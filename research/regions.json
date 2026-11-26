@@ -1,0 +1,1562 @@
+{
+ "amazon": {
+  "blurb": "The Amazon is a warm, wet rainforest in South America, and a very large part of it is in Brazil. On the dark forest floor, ants, beetles and spiders live among dead leaves, fallen fruit and rotting logs.",
+  "sources": [
+   "https://www.britannica.com/animal/bullet-insect",
+   "https://britannica.com/animal/goliath-birdeater-spider",
+   "https://www.rainforest-alliance.org/species/blue-butterfly"
+  ],
+  "species": [
+   {
+    "id": "leafcutter-ant",
+    "name": "Leafcutter Ant",
+    "sci": "Atta",
+    "rank": "genus",
+    "mount": "pin",
+    "mm": 10,
+    "rare": false,
+    "quick": {
+     "Group": "Insect",
+     "Eats": "A fungus it grows itself",
+     "Job": "Farmer",
+     "Young": "Grubs raised in the fungus garden"
+    },
+    "fact": "It does not eat the leaf it is carrying. It takes the leaf home to feed a fungus, and the fungus is its food.",
+    "more": [
+     "The leaf pieces are fertilizer for an underground fungus garden. The ants are farmers.",
+     "One nest has a single queen and hundreds of thousands or even millions of workers.",
+     "Very small workers sometimes ride on top of the leaf. They guard the carrier from flies and clean the leaf.",
+     "The smallest workers stay underground and look after the fungus, the eggs and the young.",
+     "A queen can live for ten years or more."
+    ],
+    "confuse": {
+     "who": "army-ant",
+     "how": "A leafcutter carries a piece of green leaf home to its nest. An army ant carries insects it has caught and has no fixed nest at all."
+    },
+    "clues": [
+     "It was walking in a long line with hundreds of others.",
+     "Some of them are tiny and some have big heads, but they all come from one nest.",
+     "It never eats the green thing it is carrying. It feeds it to a fungus garden underground.",
+     "It was carrying a piece of leaf above its head like a flag."
+    ],
+    "safety": "care",
+    "safetyNote": "Big workers have strong cutting jaws and can give a sharp nip, so let them walk and do not pick them up.",
+    "microhabitat": [
+     "leaf-litter",
+     "tree-trunk",
+     "buttress-root"
+    ],
+    "move": {
+     "speed": "medium",
+     "style": "steady",
+     "curl": false
+    },
+    "sources": [
+     "https://stri.si.edu/node/24899",
+     "https://www.smithsonianmag.com/science-nature/small-matters-62475975/",
+     "https://en.wikipedia.org/wiki/Leafcutter_ant",
+     "https://ielc.libguides.com/sdzg/factsheets/leafcutter-ant/behavior"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is a middle-sized worker body length and is an estimate; search results gave head widths (0.6 to 5 mm) but no worker body length. The nip in safetyNote was not confirmed by a medical or extension source. The claim that they carry 20 times their weight appeared only on Wikipedia and was left out."
+   },
+   {
+    "id": "army-ant",
+    "name": "Army Ant",
+    "sci": "Eciton burchellii",
+    "rank": "species",
+    "mount": "pin",
+    "mm": 8,
+    "rare": false,
+    "quick": {
+     "Group": "Insect",
+     "Eats": "Insects and spiders",
+     "Job": "Predator",
+     "Young": "Grubs carried along by the workers"
+    },
+    "fact": "It has no nest to go home to. At night the whole colony hooks together into a living ball of ants, with the queen inside.",
+    "more": [
+     "The ball of ants is called a bivouac. It can be up to a metre across.",
+     "A colony has between 150,000 and 700,000 workers.",
+     "When they hunt, they sweep across the forest floor in a swarm that can be 15 metres wide.",
+     "Birds called antbirds follow the swarm. They eat the insects that jump out of the way.",
+     "Workers can fill a hole in the trail with their own bodies so the others can run over them."
+    ],
+    "confuse": {
+     "who": "leafcutter-ant",
+     "how": "Army ants carry prey and keep moving. Leafcutters carry leaf pieces along the same trail to the same nest every day."
+    },
+    "clues": [
+     "It was part of a wide swarm, and small animals were running away in front of it.",
+     "Birds follow its swarm to catch the insects that try to escape.",
+     "Workers make bridges out of their own bodies.",
+     "It has no nest. The colony marches, and sleeps in a ball made of ants."
+    ],
+    "safety": "care",
+    "safetyNote": "It bites hard to defend itself, so watch the swarm from the side and do not stand in it.",
+    "microhabitat": [
+     "leaf-litter",
+     "rotting-log",
+     "buttress-root"
+    ],
+    "move": {
+     "speed": "fast",
+     "style": "steady",
+     "curl": false
+    },
+    "sources": [
+     "https://www.britannica.com/video/22203/Army-ants-bivouac",
+     "https://en.wikipedia.org/wiki/Eciton_burchellii",
+     "https://www.antwiki.org/wiki/Eciton_burchellii",
+     "https://antwiki.org/wiki/The_Ants_Chapter_16"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is a mid-sized worker; workers range from 3 to 12 mm. Bite severity comes from a travel-nature site, not a medical source. The stories that soldiers' jaws were used as stitches and that workers are nearly blind were not confirmed and are left out."
+   },
+   {
+    "id": "bullet-ant",
+    "name": "Bullet Ant",
+    "sci": "Paraponera clavata",
+    "rank": "species",
+    "mount": "photo",
+    "mm": 22,
+    "rare": false,
+    "quick": {
+     "Group": "Insect",
+     "Eats": "Nectar and small insects",
+     "Job": "Predator and nectar drinker",
+     "Young": "Grubs in a nest in the soil"
+    },
+    "fact": "Its sting is rated the most painful insect sting on the Schmidt pain scale. The pain can last about a day.",
+    "more": [
+     "It is one of the biggest ants, about 2 centimetres long.",
+     "The nest is in the soil at the bottom of a tree or a big vine.",
+     "Workers climb from the nest up into the treetops to find food. Sweet nectar is what they bring home most often.",
+     "It is not an angry ant. When the nest is in danger it makes a squeaking sound as a warning before it stings.",
+     "In Venezuela people call it the 24-hour ant, because of how long the sting hurts."
+    ],
+    "confuse": {
+     "who": "black-carpenter-ant",
+     "how": "Both are big dark ants, but a bullet ant is twice as long and lives in rainforest in Central and South America."
+    },
+    "clues": [
+     "It was climbing slowly down the trunk on its own, not in a line.",
+     "It was carrying a drop of sweet nectar in its jaws.",
+     "Its nest is in the soil at the foot of a tree.",
+     "A very big ant with the most painful sting of any insect on the pain scale."
+    ],
+    "safety": "observe",
+    "safetyNote": "Its sting is not usually dangerous but it is extremely painful and can hurt for up to a day, so never touch it.",
+    "microhabitat": [
+     "tree-trunk",
+     "buttress-root"
+    ],
+    "move": {
+     "speed": "medium",
+     "style": "steady",
+     "curl": false
+    },
+    "sources": [
+     "https://www.britannica.com/animal/bullet-insect",
+     "https://www.nhm.ac.uk/discover/schmidt-pain-index-insect-stings.html",
+     "https://www.gbif.org/species/144095132",
+     "https://historianatural.unal.edu.co/expo1/conga_eng.html"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is worker body length (Britannica gives 18 to 25 mm). Britannica rates the sting 4+ on the Schmidt index. Colony size varies by source (several hundred to a few thousand)."
+   },
+   {
+    "id": "titan-beetle",
+    "name": "Titan Beetle",
+    "sci": "Titanus giganteus",
+    "rank": "species",
+    "mount": "pin",
+    "mm": 150,
+    "rare": true,
+    "quick": {
+     "Group": "Beetle",
+     "Eats": "Adults do not eat",
+     "Job": "Unknown, the grub is thought to eat wood",
+     "Young": "Nobody has ever found the grub"
+    },
+    "fact": "Nobody has ever found its grub. Scientists have only seen big holes in trees and think the grub lives inside the wood for years.",
+    "more": [
+     "The biggest one that has been carefully measured was 16.7 centimetres long. That makes it one of the largest beetles in the world.",
+     "Its jaws are strong enough to snap a pencil in half.",
+     "The adult does not eat at all. It lives for only a few weeks on food it stored as a grub.",
+     "When it is bothered it hisses as a warning.",
+     "It lives in the north of Brazil and nearby countries. Males fly to lights at night."
+    ],
+    "confuse": {
+     "who": "broad-necked-root-borer",
+     "how": "They are in the same family and have the same shape, but a titan beetle is about four times as long."
+    },
+    "clues": [
+     "Something enormous and brown was sitting still on the wood.",
+     "It hissed when you came close.",
+     "As a grown-up it never eats anything.",
+     "One of the largest beetles in the world, and nobody has ever found its grub."
+    ],
+    "safety": "care",
+    "safetyNote": "It has no venom, but its jaws can snap a pencil and cut skin, so keep fingers away from the front end.",
+    "microhabitat": [
+     "rotting-log",
+     "tree-trunk"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "steady",
+     "curl": false
+    },
+    "sources": [
+     "https://eol.org/pages/350689/articles",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7073837",
+     "https://www.theanimalfacts.com/insects-spiders/titan-beetle"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length of a large adult; the largest reliably measured specimen is 167 mm. Source wording is 'largest reliably measured specimen is 16.7 cm' so the game says 'one of the largest', not 'the largest'. A grub size of 30 cm is only a guess from boreholes and is left out. Microhabitat is uncertain: adults are mostly seen flying to lights."
+   },
+   {
+    "id": "hercules-beetle",
+    "name": "Hercules Beetle",
+    "sci": "Dynastes hercules",
+    "rank": "species",
+    "mount": "pin",
+    "mm": 150,
+    "rare": true,
+    "quick": {
+     "Group": "Beetle",
+     "Eats": "Adults eat soft fruit",
+     "Job": "Decomposer",
+     "Young": "Huge grubs in rotting wood"
+    },
+    "fact": "The male has a horn so long that, measured with the horn, this is the longest beetle in the world.",
+    "more": [
+     "One male was measured at 172 millimetres long with his horn. That is longer than a pencil is wide by a long way, about the length of a grown-up's hand.",
+     "Only males have the long horns. Horn size changes a lot from one male to the next, much more than legs or wings do.",
+     "It lives in patches of rainforest in Brazil, Ecuador, Colombia and Peru.",
+     "Scientists are still arguing about whether it is one kind of beetle or several kinds that look alike."
+    ],
+    "confuse": {
+     "who": "eastern-hercules-beetle",
+     "how": "They are cousins. The eastern one lives in North America and is about a third as long."
+    },
+    "clues": [
+     "It was the biggest thing under the log by far.",
+     "It lives in the same rainforest patches as the titan beetle but it is shiny, not flat and brown.",
+     "Only the male has the long curved horn.",
+     "Counting the horn, it is the longest beetle in the world."
+    ],
+    "safety": "safe",
+    "safetyNote": "It has no sting and no venom; the horns can pinch a finger, so hold it gently by the sides.",
+    "microhabitat": [
+     "rotting-log",
+     "fallen-fruit"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "steady",
+     "curl": false
+    },
+    "sources": [
+     "https://www.wikiwand.com/en/articles/Hercules_beetle",
+     "https://www.guinnessworldrecords.com/records/partners/organisations/royal-entomological-society",
+     "https://edis.ifas.ufl.edu/publication/IN1142/pdf",
+     "https://deepblue.lib.umich.edu/items/1aa498cc-dea9-4aff-94f2-7937f7860152"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is total length of a big male INCLUDING the horn (record 172 mm, Guinness via Royal Entomological Society); females are much shorter. Brazilian occurrence rests on the UF/IFAS statement of 'pockets of montane and lowland rainforest in Brazil, Ecuador, Colombia, and Peru'; no state-level Brazilian Amazon record was found. A 2015 revision splits D. hercules into several species, so the Brazilian animal may be called something else. Diet, grubs in rotting wood, and the pinch are standard for Dynastes but were NOT confirmed in the search results."
+   },
+   {
+    "id": "harlequin-beetle",
+    "name": "Harlequin Beetle",
+    "sci": "Acrocinus longimanus",
+    "rank": "species",
+    "mount": "pin",
+    "mm": 60,
+    "rare": false,
+    "quick": {
+     "Group": "Beetle",
+     "Eats": "Tree sap",
+     "Job": "Wood borer",
+     "Young": "Grubs tunnel in bark and wood"
+    },
+    "fact": "Tiny pseudoscorpions ride under its wing covers. When the beetle flies to a new tree, they fly with it.",
+    "more": [
+     "The male's front legs are longer than his whole body. Its science name means long hands.",
+     "The riders tie themselves on with silk, like a seat belt.",
+     "More than thirty pseudoscorpions have been found on one beetle.",
+     "Its black, red and yellow pattern hides it on a tree trunk covered in fungus and lichen."
+    ],
+    "confuse": {
+     "who": "pseudoscorpion",
+     "how": "The pseudoscorpion is the tiny rider. The harlequin beetle is the big animal it rides on."
+    },
+    "clues": [
+     "It was hard to see against the patchy bark.",
+     "It feeds on sap.",
+     "Tiny hitch-hikers with pincers ride under its wings.",
+     "A patterned beetle whose front legs are longer than its whole body."
+    ],
+    "safety": "safe",
+    "safetyNote": "It is harmless to people.",
+    "microhabitat": [
+     "tree-trunk",
+     "rotting-log"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "steady",
+     "curl": false
+    },
+    "sources": [
+     "https://news.mongabay.com/2014/03/wonderful-creatures-meet-the-beetle-riding-arachnid/",
+     "https://revistas.unal.edu.co/index.php/imanimundo/article/view/63117",
+     "https://www.britannica.com/animal/harlequin-beetle",
+     "https://en.wikipedia.org/wiki/Harlequin_beetle"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (4.3 to 7.5 cm). 'Harmless' was not stated by a source; it is a longhorn beetle with no sting. Fig-tree hosts were not confirmed and are left out."
+   },
+   {
+    "id": "amazonian-giant-centipede",
+    "name": "Amazonian Giant Centipede",
+    "sci": "Scolopendra viridicornis",
+    "rank": "species",
+    "mount": "photo",
+    "mm": 180,
+    "rare": false,
+    "quick": {
+     "Group": "Myriapod",
+     "Eats": "Insects and other small animals",
+     "Job": "Predator",
+     "Young": "Not confirmed for this species"
+    },
+    "fact": "It is a hunter with a venomous bite, and it can grow to about 19 centimetres long.",
+    "more": [
+     "It lives across Brazil, including the Amazon states of Amazonas and Para.",
+     "Even a hunter this big gets hunted. Scientists once found one inside a young pit viper snake.",
+     "Scientists found a chemical in its body that kills germs."
+    ],
+    "confuse": {
+     "who": "centipede",
+     "how": "It is the same kind of animal as the small orange centipede under the creek log, but three times as long."
+    },
+    "clues": [
+     "It was long and flat and it poured itself into a crack.",
+     "It hunts other animals and uses venom to catch them.",
+     "Snakes sometimes eat it.",
+     "A giant many-legged hunter, as long as a grown-up's hand."
+    ],
+    "safety": "observe",
+    "safetyNote": "A giant centipede bite causes burning pain that is often severe and can last from half an hour to days; deaths are very rare, but children are at more risk.",
+    "microhabitat": [
+     "rotting-log",
+     "leaf-litter",
+     "buttress-root"
+    ],
+    "move": {
+     "speed": "very-fast",
+     "style": "erratic",
+     "curl": false
+    },
+    "sources": [
+     "https://scielo.br/j/aa/a/gS94pqsmxMqqhXwtvTSwWdp/?lang=en",
+     "https://en.wikipedia.org/wiki/Scolopendra_viridicornis",
+     "https://publication.plazi.org/GgServer/html/EF367556FFD4F614FEAC331DFB4DFFEF"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. SWAP OF SPECIES under the same id: Scolopendra gigantea is not confirmed from the Brazilian Amazon (catalogue: Caribbean coast of Colombia to Suriname, Trinidad, islands; old Brazilian records 'need confirmation'). S. viridicornis is the big centipede listed from Amazonas and Para. mm is body length of one estimated 190 mm adult. Movement speed and mother-guards-eggs are general centipede knowledge, not confirmed for this species."
+   },
+   {
+    "id": "goliath-birdeater",
+    "name": "Goliath Birdeater",
+    "sci": "Theraphosa blondi",
+    "rank": "species",
+    "mount": "photo",
+    "mm": 100,
+    "rare": false,
+    "quick": {
+     "Group": "Arachnid",
+     "Eats": "Earthworms, insects, frogs",
+     "Job": "Predator",
+     "Young": "Spiderlings from an egg sac in the burrow"
+    },
+    "fact": "Its name says it eats birds, but it almost never does. It mostly eats earthworms and insects.",
+    "more": [
+     "It is one of the biggest spiders in the world. A big one weighs about 170 grams, as much as a small apple.",
+     "It lives in a deep burrow in the ground.",
+     "It cannot see well. It feels the ground shake when something walks past its burrow.",
+     "It lives in rainforest from Venezuela to the north of Brazil."
+    ],
+    "confuse": {
+     "who": "wolf-spider",
+     "how": "A wolf spider would fit on a coin. A goliath birdeater would cover a dinner plate with its legs out."
+    },
+    "clues": [
+     "It was sitting at the mouth of a hole in the ground.",
+     "It cannot see well, so it feels for footsteps through the ground.",
+     "It mostly eats earthworms, not what its name says.",
+     "A huge hairy spider, one of the biggest in the world."
+    ],
+    "safety": "observe",
+    "safetyNote": "It is a very large tarantula with big fangs, so it is one to look at and never to pick up.",
+    "microhabitat": [
+     "buttress-root",
+     "leaf-litter",
+     "rotting-log"
+    ],
+    "move": {
+     "speed": "medium",
+     "style": "stop-start",
+     "curl": false
+    },
+    "sources": [
+     "https://britannica.com/animal/goliath-birdeater-spider",
+     "https://virginiazoo.org/animal/goliath-birdeater/",
+     "https://www.nationalgeographic.com/animals/invertebrates/g/goliath-birdeater/",
+     "https://animals.howstuffworks.com/arachnids/goliath-birdeater.htm"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length without legs; sources conflict (Britannica up to 75 mm, National Geographic and HowStuffWorks 120 to 130 mm). Weight 170 g is from a general fact site. National Geographic titles it 'the biggest spider on the planet'; the game says 'one of the biggest' to stay safe. Venom severity and itchy defensive hairs were NOT seen in search results, so safetyNote makes no claim about them."
+   },
+   {
+    "id": "blue-morpho",
+    "name": "Blue Morpho",
+    "sci": "Morpho",
+    "rank": "genus",
+    "mount": "pin",
+    "mm": 70,
+    "rare": false,
+    "quick": {
+     "Group": "Butterfly",
+     "Eats": "Juice of rotting fruit",
+     "Job": "Fruit feeder",
+     "Young": "Caterpillars on leaves"
+    },
+    "fact": "Its wings have no blue colour in them. Tiny ridges on the wing scales bounce the light, and that makes the blue.",
+    "more": [
+     "It does not visit flowers. It drinks the juice of rotting fruit through a tongue like a straw.",
+     "Grown-up morphos spend most of their time on the forest floor and in the low bushes, with their wings shut.",
+     "The underside of the wings is brown with eyespots, so with its wings shut it is hard to see.",
+     "It lives for about 115 days from egg to the end of its life."
+    ],
+    "confuse": {
+     "name": "Owl butterfly",
+     "how": "Both sit on rotting fruit with brown wings shut. Only the morpho flashes blue when it opens them."
+    },
+    "clues": [
+     "It was sitting on the ground with its wings shut, and it was brown.",
+     "There are eyespots on the underside of its wings.",
+     "It was drinking from a rotting fruit.",
+     "When it opens its wings they flash bright shining blue."
+    ],
+    "safety": "safe",
+    "safetyNote": "It is harmless; its wings are delicate, so do not hold it by them.",
+    "microhabitat": [
+     "fallen-fruit",
+     "leaf-litter"
+    ],
+    "move": {
+     "speed": "fast",
+     "style": "erratic",
+     "curl": false
+    },
+    "sources": [
+     "https://www.floridamuseum.ufl.edu/science/morpho-peleides-lepidoptera-photo",
+     "https://kids.britannica.com/students/article/morpho/53800",
+     "https://www.rainforest-alliance.org/species/blue-butterfly"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is FOREWING length and is an estimate from wingspan (sources give wingspan 12.5 to 20 cm; no forewing figure found). The Florida Museum page is about Morpho peleides, a Central American species; the record is at genus level for the Amazon blue morphos. Erratic flight is not sourced."
+   },
+   {
+    "id": "whip-spider",
+    "name": "Whip Spider",
+    "sci": "Heterophrynus",
+    "rank": "genus",
+    "mount": "photo",
+    "mm": 30,
+    "rare": false,
+    "quick": {
+     "Group": "Arachnid, not a spider",
+     "Eats": "Insects",
+     "Job": "Predator",
+     "Young": "Ride on the mother's back"
+    },
+    "fact": "It has eight legs but walks on only six. The front two are long thin feelers that it waves around in the dark.",
+    "more": [
+     "It has no venom and no silk.",
+     "It often walks sideways, like a crab.",
+     "It comes out at night. In the day it hides in places like the folds of big tree roots.",
+     "The babies climb onto their mother's back and ride there until they shed their skin for the first time."
+    ],
+    "confuse": {
+     "who": "harvestman",
+     "how": "Both have very long thin legs. A whip spider is flat, has spiny grabbing claws at the front, and walks sideways."
+    },
+    "clues": [
+     "It was pressed flat against the tree and did not move.",
+     "It slid away sideways like a crab.",
+     "It has no venom and makes no silk.",
+     "It walks on six legs and uses the other two as long whips to feel its way."
+    ],
+    "safety": "care",
+    "safetyNote": "It has no venom and rarely bites, but its spiny front claws can prick a finger.",
+    "microhabitat": [
+     "buttress-root",
+     "tree-trunk",
+     "rotting-log"
+    ],
+    "move": {
+     "speed": "fast",
+     "style": "stop-start",
+     "curl": true
+    },
+    "sources": [
+     "https://www.wikipedia.org/wiki/Amblypygi",
+     "https://regionalia.blb-karlsruhe.de/files/22507/BLB_Foelix_Hebets_Whip_Spiders.pdf",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7475008",
+     "https://news.cornell.edu/node/275326"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is an estimate; the order ranges from 5 to 45 mm and no Heterophrynus figure was found. curl=true means it freezes flat against the bark (freezing is my reading, not a quoted source)."
+   }
+  ]
+ },
+ "sonoran": {
+  "blurb": "The Sonoran Desert in Arizona gets rain in two seasons, gentle rain in winter and big thunderstorms in summer. It has more kinds of living things than any other desert in North America.",
+  "sources": [
+   "https://www.nps.gov/im/sodn/climate.htm",
+   "https://www.usgs.gov/geology-and-ecology-of-national-parks/ecology-saguaro-national-park"
+  ],
+  "species": [
+   {
+    "id": "giant-desert-hairy-scorpion",
+    "name": "Giant Desert Hairy Scorpion",
+    "sci": "Hadrurus arizonensis",
+    "rank": "species",
+    "mount": "photo",
+    "mm": 140,
+    "rare": true,
+    "quick": {
+     "Group": "Arachnid",
+     "Eats": "Insects and other small animals",
+     "Job": "Predator",
+     "Young": "Not confirmed in sources"
+    },
+    "fact": "Shine an ultraviolet torch on it at night and it glows blue-green. Nobody is sure why scorpions do this.",
+    "more": [
+     "It is the largest scorpion in North America, about 14 centimetres long.",
+     "The glow comes from a thin layer in its hard outer skin.",
+     "A scorpion that has just shed its skin does not glow until the new skin hardens.",
+     "It shelters in burrows, small caves and cracks."
+    ],
+    "confuse": {
+     "who": "arizona-bark-scorpion",
+     "how": "The hairy scorpion is big, thick and lives in a burrow. The bark scorpion is small, thin and climbs."
+    },
+    "clues": [
+     "It was hiding in a hole under the rock.",
+     "Just after it sheds its skin, it cannot do its glowing trick.",
+     "Under an ultraviolet torch it glows blue-green.",
+     "The largest scorpion in North America, with pincers and a curled tail."
+    ],
+    "safety": "observe",
+    "safetyNote": "Its sting is painful, something like a bee sting, and is not strong enough to be deadly to a healthy person, but it must never be handled.",
+    "microhabitat": [
+     "burrow",
+     "flat-rock",
+     "sandy-wash"
+    ],
+    "move": {
+     "speed": "medium",
+     "style": "stop-start",
+     "curl": false
+    },
+    "sources": [
+     "https://animals.howstuffworks.com/arachnids/why-scorpions-glow-under-black-light.htm",
+     "https://archive.org/download/biostor-217378/biostor-217378.pdf",
+     "https://en.wikipedia.org/wiki/Hadrurus_arizonensis",
+     "https://lazoo.org/explore-your-zoo/our-animals/invertebrates/desert-hairy-scorpion/"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is TOTAL length including the tail, as scorpion lengths are given that way (14 cm; one source says 10 to 18 cm). Fluorescence is sourced for scorpions in general, not this species by name. 'Like a bee sting' comes from Wikipedia and a zoo page, not a medical source. Babies riding on the mother's back was not confirmed for this record."
+   },
+   {
+    "id": "arizona-bark-scorpion",
+    "name": "Arizona Bark Scorpion",
+    "sci": "Centruroides sculpturatus",
+    "rank": "species",
+    "mount": "photo",
+    "mm": 65,
+    "rare": false,
+    "quick": {
+     "Group": "Arachnid",
+     "Eats": "Insects",
+     "Job": "Predator",
+     "Young": "Not confirmed in sources"
+    },
+    "fact": "It is the only scorpion in Arizona that really likes to climb. It often rests upside down, or flat against a wall.",
+    "more": [
+     "Its sting is the most serious of any scorpion in North America.",
+     "It likes company. It is the only Arizona scorpion that shares its hiding place with others.",
+     "It lives under tree bark, which is how it got its name.",
+     "It is small and slim, 5 to 7 centimetres long with its tail."
+    ],
+    "confuse": {
+     "who": "giant-desert-hairy-scorpion",
+     "how": "The bark scorpion is the small thin one that climbs. The hairy scorpion is the big one in a burrow."
+    },
+    "clues": [
+     "It was clinging to the underside of the wood, upside down.",
+     "Several of them were hiding together.",
+     "It is small and thin, and it can climb straight up.",
+     "A slim climbing scorpion with the most serious sting in North America."
+    ],
+    "safety": "observe",
+    "safetyNote": "Its sting causes pain, numbness and tingling, and can make a small child seriously ill, so a sting to a child needs a call to poison control straight away.",
+    "microhabitat": [
+     "dead-cactus",
+     "fallen-branch",
+     "flat-rock"
+    ],
+    "move": {
+     "speed": "fast",
+     "style": "stop-start",
+     "curl": false
+    },
+    "sources": [
+     "https://extension.arizona.edu/sites/extension.arizona.edu/files/pubs/az1768-2018.pdf",
+     "https://emra.org/emresident/article/scorpions-sting",
+     "https://msdmanuals.com/professional/injuries-poisoning/bites-and-stings/scorpion-stings",
+     "https://telemedicine.arizona.edu/sites/default/files/webinar_files/Biology%20of%20Centruroides%20Klotz.pdf",
+     "https://ipm.ucanr.edu/home-and-landscape/scorpions/",
+     "https://www.seattlechildrens.org/conditions/a-z/scorpion-sting/"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is TOTAL length including tail. Source wording is 'most clinically significant venomous species of scorpion indigenous to North America'; the game says 'most serious sting'. Deaths have been recorded in children under six (MSD Manual), and an antivenom exists. A group size (20 to 30) was not confirmed and is left out."
+   },
+   {
+    "id": "desert-blonde-tarantula",
+    "name": "Desert Blonde Tarantula",
+    "sci": "Aphonopelma chalcodes",
+    "rank": "species",
+    "mount": "photo",
+    "mm": 60,
+    "rare": false,
+    "quick": {
+     "Group": "Arachnid",
+     "Eats": "Insects",
+     "Job": "Predator",
+     "Young": "Not confirmed in sources"
+    },
+    "fact": "She may live in the same burrow for decades.",
+    "more": [
+     "It comes out at night, which keeps it out of the heat of the day.",
+     "It digs its burrow under a stone, or moves into a hole a mouse has left.",
+     "It is shy and will not bite a person unless it is badly bothered.",
+     "The hairs on its body are a defence. They can make skin itch.",
+     "You are most likely to see one walking about in the summer rainy season."
+    ],
+    "confuse": {
+     "who": "wolf-spider",
+     "how": "A wolf spider is small and runs fast. A tarantula is as big as your hand and walks slowly."
+    },
+    "clues": [
+     "It was sitting just inside a hole in the ground.",
+     "It only comes out after dark.",
+     "It can live in the same burrow for many, many years.",
+     "A big pale hairy spider of the desert."
+    ],
+    "safety": "observe",
+    "safetyNote": "It is timid and its venom is not dangerous to people, but its loose hairs can irritate skin and eyes and a fall can kill it, so it is never picked up.",
+    "microhabitat": [
+     "burrow",
+     "flat-rock"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "stop-start",
+     "curl": false
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Aphonopelma_chalcodes",
+     "https://desertmuseum.org/books/nhsd_tarantula.php",
+     "https://www.nps.gov/articles/tarantula.htm",
+     "https://www.livescience.com/60240-north-american-desert-tarantulas-photos.html"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length without legs and is NOT from a fetched source (search results gave only a female leg span of about 13 cm). Lifespan figures conflict between sources (females 20 to 25 years on one fact sheet) so the game says 'decades' as Wikipedia does. 'A fall can kill it' is general tarantula-keeping knowledge, not sourced here."
+   },
+   {
+    "id": "tarantula-hawk",
+    "name": "Tarantula Hawk",
+    "sci": "Pepsis",
+    "rank": "genus",
+    "mount": "photo",
+    "mm": 40,
+    "rare": false,
+    "quick": {
+     "Group": "Wasp",
+     "Eats": "Adults drink nectar",
+     "Job": "Predator of tarantulas",
+     "Young": "One grub that feeds on a tarantula"
+    },
+    "fact": "The mother wasp stings a tarantula so it cannot move, then drags it to a burrow and lays one egg on it.",
+    "more": [
+     "The grub hatches and eats the spider, which is still alive.",
+     "Grown-up tarantula hawks are gentle and feed almost only on nectar from flowers.",
+     "Its sting scores 4, the top of the Schmidt pain scale. The pain lasts about five minutes.",
+     "The scientist who made the pain scale said the only thing to do is lie down and scream."
+    ],
+    "confuse": {
+     "who": "desert-blonde-tarantula",
+     "how": "One is the hunter and one is the hunted. The wasp has wings and six legs. The tarantula has eight legs and no wings."
+    },
+    "clues": [
+     "It was walking quickly over the ground, searching.",
+     "As a grown-up it only drinks nectar.",
+     "It was dragging something much bigger than itself toward a hole.",
+     "A big wasp that hunts tarantulas to feed its young."
+    ],
+    "safety": "observe",
+    "safetyNote": "It is not aggressive, but its sting is one of the most painful of any insect for about five minutes, so watch and never touch.",
+    "microhabitat": [
+     "sandy-wash",
+     "burrow"
+    ],
+    "move": {
+     "speed": "fast",
+     "style": "erratic",
+     "curl": false
+    },
+    "sources": [
+     "https://www.nhm.ac.uk/discover/the-most-painful-wasp-sting-in-the-world-explained.html",
+     "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/tarantula-hawk-wasp-sting",
+     "https://daily.jstor.org/sting-dont-stand-so-close-to-the-tarantula-hawk"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is NOT from a fetched source (commonly given as up to about 50 mm). One source ranks the sting second behind the bullet ant; both rate it 4. It is found walking on open ground rather than under cover, so it suits the wash and burrow covers only."
+   },
+   {
+    "id": "pinacate-beetle",
+    "name": "Pinacate Beetle",
+    "sci": "Eleodes",
+    "rank": "genus",
+    "mount": "pin",
+    "mm": 30,
+    "rare": false,
+    "quick": {
+     "Group": "Beetle",
+     "Eats": "Dead plant bits",
+     "Job": "Scavenger",
+     "Young": "Not confirmed in sources"
+    },
+    "fact": "When it is scared it does a headstand, with its back end pointing up at you. If that does not work, it sprays a stinky liquid.",
+    "more": [
+     "It cannot fly. Its wing covers are joined together and there are no flying wings underneath.",
+     "The grasshopper mouse knows how to beat it. The mouse grabs the beetle, pushes its back end into the soil, and eats it from the head down.",
+     "The spray smells bad and can sting skin and eyes.",
+     "People also call it the stink beetle."
+    ],
+    "confuse": {
+     "who": "ground-beetle",
+     "how": "Both are black ground-running beetles. A ground beetle sprints for cover. A pinacate beetle stops and stands on its head."
+    },
+    "clues": [
+     "A black beetle walking along in the open as if nothing could hurt it.",
+     "It cannot fly, because its wing covers are stuck shut.",
+     "One kind of mouse eats it by pushing its back end into the dirt first.",
+     "When you scare it, it stands on its head."
+    ],
+    "safety": "care",
+    "safetyNote": "It is harmless, but its spray smells bad and can irritate skin and eyes, so wash hands after touching it.",
+    "microhabitat": [
+     "flat-rock",
+     "fallen-branch",
+     "sandy-wash"
+    ],
+    "move": {
+     "speed": "medium",
+     "style": "steady",
+     "curl": true
+    },
+    "sources": [
+     "https://bugoftheweek.com/blog/2013/1/17/headstands-in-the-desert-ieleodes-spi",
+     "https://www.extension.arizona.edu/sites/extension.arizona.edu/files/barnesm/PinacateBeetle.pdf",
+     "https://bugguide.net/node/view/21103",
+     "https://pbssocal.org/redefine/the-pinacate-beetle-is-not-afraid-of-you"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is NOT from a fetched source. curl=true here stands for the headstand freeze (it stops and tips up, it does not ball up). Diet was not confirmed in search results; darkling beetles are scavengers."
+   },
+   {
+    "id": "giant-desert-centipede",
+    "name": "Giant Desert Centipede",
+    "sci": "Scolopendra heros",
+    "rank": "species",
+    "mount": "photo",
+    "mm": 165,
+    "rare": false,
+    "quick": {
+     "Group": "Myriapod",
+     "Eats": "Insects, lizards, young mice",
+     "Job": "Predator",
+     "Young": "Not confirmed in sources"
+    },
+    "fact": "It is the largest centipede in North America. A big one is 20 centimetres long, and it can catch lizards and young mice.",
+    "more": [
+     "It hides in the day and comes out to hunt at night.",
+     "It can pinch with its last pair of legs as well as bite with its front fangs.",
+     "Look for it under rocks and logs.",
+     "It is not out to get people and would rather run away."
+    ],
+    "confuse": {
+     "who": "desert-millipede",
+     "how": "The centipede is flat and fast and hunts. The millipede is round and slow and eats dead plants."
+    },
+    "clues": [
+     "It shot out from under the rock and was gone in a second.",
+     "It can pinch with its back legs as well as bite at the front.",
+     "It is big enough to catch a lizard.",
+     "The largest centipede in North America."
+    ],
+    "safety": "observe",
+    "safetyNote": "Its bite causes sharp, searing pain and swelling; no deaths are confirmed, but it should never be handled.",
+    "microhabitat": [
+     "flat-rock",
+     "fallen-branch",
+     "dead-cactus"
+    ],
+    "move": {
+     "speed": "very-fast",
+     "style": "erratic",
+     "curl": false
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Scolopendra_heros",
+     "https://www.terminix.com/blog/education/giant-desert-centipedes/",
+     "https://arthropod.uark.edu/?p=27347",
+     "https://mdc.mo.gov/discover-nature/field-guide/giant-redheaded-centipede"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is average body length (about 6.5 inches, up to nearly 8). Colour varies by region so no colour clue is used. Diet list is from a pest-control education page. Egg guarding was not confirmed."
+   },
+   {
+    "id": "desert-millipede",
+    "name": "Desert Millipede",
+    "sci": "Orthoporus ornatus",
+    "rank": "species",
+    "mount": "jar",
+    "mm": 130,
+    "rare": false,
+    "quick": {
+     "Group": "Myriapod",
+     "Eats": "Dead plants and dead animals",
+     "Job": "Decomposer",
+     "Young": "Not confirmed in sources"
+    },
+    "fact": "It spends most of the year underground. After a big summer storm, lots of them come up at once.",
+    "more": [
+     "When it is scared it curls into a coil and lets out a bad-tasting liquid.",
+     "It eats just about anything that is dead, plant or animal.",
+     "It can live for up to ten years.",
+     "By eating fallen plant bits it puts goodness back into the desert soil."
+    ],
+    "confuse": {
+     "who": "millipede",
+     "how": "It is the same kind of animal as the creek millipede, but more than twice as long and built for the desert."
+    },
+    "clues": [
+     "It only showed up after the rain.",
+     "It eats dead things and helps make soil.",
+     "It curled into a tight coil when you touched it.",
+     "A long, round, slow animal with hundreds of legs, out after a desert storm."
+    ],
+    "safety": "care",
+    "safetyNote": "It is harmless and cannot bite, but the liquid it gives off can irritate skin and eyes, so wash hands afterwards.",
+    "microhabitat": [
+     "sandy-wash",
+     "fallen-branch",
+     "flat-rock"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "steady",
+     "curl": true
+    },
+    "sources": [
+     "https://www.nps.gov/petr/planyourvisit/millipedes.htm",
+     "https://www.marfapublicradio.org/show/nature-notes/2017-01-12/millipedes-the-crypt-dwellers-of-west-texas",
+     "https://www.nps.gov/petr/learn/nature/millipede.htm",
+     "https://en.wikipedia.org/wiki/Orthoporus_ornatus"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length; sources range from about 10 cm typical to 15 cm average (NPS, 6 inches). The ten-year lifespan is from Wikipedia only."
+   },
+   {
+    "id": "vinegaroon",
+    "name": "Vinegaroon",
+    "sci": "Mastigoproctus tohono",
+    "rank": "species",
+    "mount": "photo",
+    "mm": 50,
+    "rare": true,
+    "quick": {
+     "Group": "Arachnid",
+     "Eats": "Insects",
+     "Job": "Predator",
+     "Young": "Not confirmed in sources"
+    },
+    "fact": "It sprays vinegar. The spray comes from the base of its thin tail and is mostly the same acid that makes vinegar sour.",
+    "more": [
+     "It has no venom at all. It has no stinger like a scorpion and no venomous bite like some spiders.",
+     "The Arizona kind was only given its own name in 2018. Before that, people thought all the big vinegaroons were one kind.",
+     "It hides in a burrow to stay out of the sun and away from hunters.",
+     "The spray does not hurt skin, but it stings badly in eyes or noses."
+    ],
+    "confuse": {
+     "who": "giant-desert-hairy-scorpion",
+     "how": "A scorpion has a thick tail with a sting. A vinegaroon has a thin whip of a tail and no sting at all."
+    },
+    "clues": [
+     "A dark animal with big pincers and a tail as thin as a thread.",
+     "It has no venom and no sting.",
+     "Scientists only gave the Arizona kind its own name in 2018.",
+     "When it is scared, it sprays something that smells just like vinegar."
+    ],
+    "safety": "care",
+    "safetyNote": "It has no venom; its vinegar spray is harmless on skin but stings badly in the eyes, so keep faces away.",
+    "microhabitat": [
+     "flat-rock",
+     "burrow",
+     "fallen-branch"
+    ],
+    "move": {
+     "speed": "medium",
+     "style": "stop-start",
+     "curl": false
+    },
+    "sources": [
+     "https://edis.ifas.ufl.edu/publication/IN890/pdf",
+     "https://www.kqed.org/science/1978748/the-vinegaroon-sprays-acid-to-foil-its-foes",
+     "https://research.amnh.org/users/lorenzo/PDF/Barrales_et_al_2018.pdf",
+     "https://wac.nmbe.ch/order/uropygi/speciesdata/8251"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length without the tail and is NOT from a fetched source. Current name for the Arizona animal is Mastigoproctus tohono Barrales-Alcala, Francke and Prendini 2018 (split from M. giganteus). Its type locality is Portal, Cochise County, in far southeastern Arizona, which is sky-island and Chihuahuan-edge country, not the low Sonoran Desert around Tucson and Phoenix; that placement is my reading of the locality and is why it is marked rare. The 85 percent acetic acid figure is from the UF/IFAS sheet on M. giganteus."
+   },
+   {
+    "id": "sun-spider",
+    "name": "Sun Spider",
+    "sci": "Solifugae",
+    "rank": "order",
+    "mount": "photo",
+    "mm": 25,
+    "rare": false,
+    "quick": {
+     "Group": "Arachnid, not a spider",
+     "Eats": "Insects",
+     "Job": "Predator",
+     "Young": "Not confirmed in sources"
+    },
+    "fact": "It is not a spider and not a scorpion. It has no venom and no silk, only very big jaws and a lot of speed.",
+    "more": [
+     "People say it chases them. It is really running into their shadow to get out of the sun.",
+     "It hunts at night and is very hard to find in the day.",
+     "It is also called a wind scorpion and a camel spider.",
+     "Its jaws are huge for its size."
+    ],
+    "confuse": {
+     "who": "wolf-spider",
+     "how": "Both are fast runners with no web. A sun spider has giant jaws at the front and looks as if it has ten legs."
+    },
+    "clues": [
+     "It ran so fast it was hard to see where it went.",
+     "It seemed to run straight at you, but it only wanted your shadow.",
+     "It has no venom and no silk.",
+     "A pale, fast desert hunter with huge jaws that is not a spider and not a scorpion."
+    ],
+    "safety": "care",
+    "safetyNote": "It has no venom, but its big jaws can give a painful nip if it is grabbed.",
+    "microhabitat": [
+     "flat-rock",
+     "sandy-wash",
+     "fallen-branch"
+    ],
+    "move": {
+     "speed": "very-fast",
+     "style": "erratic",
+     "curl": false
+    },
+    "sources": [
+     "https://ph.health.mil/topics/entomology/what/Pages/Camel-Spider.aspx",
+     "https://a-z-animals.com/blog/camel-spiders-of-arizona/",
+     "https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/Solpugids_0.pdf",
+     "https://cales.arizona.edu/yavapai/anr/hort/byg/archive/solpugid2020.html"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is NOT from a fetched source; record is at order level because Arizona has many species. The painful nip is from a general animal site, not a medical source."
+   },
+   {
+    "id": "palo-verde-beetle",
+    "name": "Palo Verde Beetle",
+    "sci": "Derobrachus hovorei",
+    "rank": "species",
+    "mount": "pin",
+    "mm": 76,
+    "rare": false,
+    "quick": {
+     "Group": "Beetle",
+     "Eats": "Adults do not eat",
+     "Job": "Root borer",
+     "Young": "Grubs in tree roots for 3 to 4 years"
+    },
+    "fact": "Its grub lives underground in tree roots for three or four years. The grown-up beetle then lives for about one month.",
+    "more": [
+     "It is one of the largest beetles in North America, about 8 centimetres long.",
+     "The grown-up does not eat. It lives on the food it stored as a grub.",
+     "The grubs feed on the roots of the palo verde tree, which is how the beetle got its name.",
+     "Grown-ups come out of the ground in summer and are around from July to October."
+    ],
+    "confuse": {
+     "who": "broad-necked-root-borer",
+     "how": "They are close cousins with the same life. The palo verde beetle is the desert one and is twice as long."
+    },
+    "clues": [
+     "It came up out of a hole in the ground.",
+     "As a grown-up it never eats, and it lives about a month.",
+     "Its grub spent three or four years chewing tree roots.",
+     "A huge brown beetle with long antennae, named after a green-barked desert tree."
+    ],
+    "safety": "care",
+    "safetyNote": "It has no sting or venom, but it has strong jaws and may nip if it is held.",
+    "microhabitat": [
+     "burrow",
+     "fallen-branch",
+     "sandy-wash"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "steady",
+     "curl": false
+    },
+    "sources": [
+     "https://desertmuseum.org/kids/oz/long-fact-sheets/Palo%20Vere%20Grub.php",
+     "https://en.wikipedia.org/wiki/Derobrachus_hovorei",
+     "https://bugguide.net/node/view/74830",
+     "https://pbssocal.org/redefine/this-month-desert-monsters-emerge-from-their-subterranean-lairs"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (about 3 inches; sources say up to 4). The nip is not from a fetched source. Emergence being triggered by monsoon rain was not confirmed, only the summer timing."
+   }
+  ]
+ },
+ "madagascar": {
+  "blurb": "Madagascar is a big island off the coast of Africa. Most of its millipedes, and many of its other animals, live nowhere else on Earth.",
+  "sources": [
+   "https://journalmcd.com/index.php/mcd/article/view/mcd.v15i1.4/659",
+   "https://pubmed.ncbi.nlm.nih.gov/36454829/"
+  ],
+  "species": [
+   {
+    "id": "hissing-cockroach",
+    "name": "Madagascar Hissing Cockroach",
+    "sci": "Gromphadorhina portentosa",
+    "rank": "species",
+    "mount": "pin",
+    "mm": 65,
+    "rare": false,
+    "quick": {
+     "Group": "Cockroach",
+     "Eats": "Rotting plants",
+     "Job": "Decomposer",
+     "Young": "Born live, up to 60 at once"
+    },
+    "fact": "It hisses by pushing air out of breathing holes in its sides. No voice, no wings, only air.",
+    "more": [
+     "It has no wings at all, which is unusual for a cockroach.",
+     "Males have horns. They ram each other with them, hissing the whole time, and the loser is not hurt.",
+     "The mother keeps her eggs inside her body until they hatch, so the babies are born live.",
+     "It lives in hollow logs on the forest floor and does not come into houses.",
+     "Just after it sheds its skin it is white, until the new skin hardens."
+    ],
+    "confuse": {
+     "who": "wood-cockroach",
+     "how": "A wood cockroach is small, flat and has wings. A hissing cockroach is as long as your finger, has no wings, and hisses."
+    },
+    "clues": [
+     "It was hiding inside a hollow log.",
+     "It has no wings, so it could only walk away.",
+     "The males have horns and push each other around.",
+     "When you touched it, it hissed like a tiny snake."
+    ],
+    "safety": "safe",
+    "safetyNote": "It is harmless; its jaws are too weak to hurt a finger.",
+    "microhabitat": [
+     "rotting-log",
+     "leaf-litter"
+    ],
+    "move": {
+     "speed": "medium",
+     "style": "steady",
+     "curl": false
+    },
+    "sources": [
+     "https://www.nationalgeographic.com/animals/invertebrates/facts/madagascar-hissing-cockroach",
+     "https://extension.okstate.edu/fact-sheets/madagascar-hissing-cockroaches-information-and-care.html",
+     "https://lawrencehallofscience.org/animals/madagascar-hissing-cockroach/"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (5 to 7.5 cm). It is a good climber (San Francisco Zoo). Lifespan 2 to 5 years (National Geographic)."
+   },
+   {
+    "id": "giraffe-weevil",
+    "name": "Giraffe Weevil",
+    "sci": "Trachelophorus giraffa",
+    "rank": "species",
+    "mount": "pin",
+    "mm": 25,
+    "rare": false,
+    "quick": {
+     "Group": "Beetle",
+     "Eats": "Leaves of one kind of tree",
+     "Job": "Leaf eater",
+     "Young": "One grub inside a rolled-up leaf"
+    },
+    "fact": "The male's neck is two or three times as long as the female's. Males use their necks to push and shove each other.",
+    "more": [
+     "The mother rolls a leaf into a tube, lays one egg inside, and then snips the tube off the tree.",
+     "It lives on one kind of small tree and spends almost its whole life there.",
+     "A male is about 2.5 centimetres long with his neck, which is long for a weevil of his family."
+    ],
+    "confuse": {
+     "name": "Giraffe",
+     "how": "A giraffe uses its long neck to reach food. This beetle uses its long neck to wrestle."
+    },
+    "clues": [
+     "It was sitting on a leaf of the only kind of tree it likes.",
+     "The mother rolls a leaf into a tube for her one egg.",
+     "Two males were pushing each other with their necks.",
+     "A small red and black beetle with a very, very long neck."
+    ],
+    "safety": "safe",
+    "safetyNote": "It is harmless to people.",
+    "microhabitat": [
+     "low-branch"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "steady",
+     "curl": false
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Giraffe_weevil",
+     "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/giraffe-necked-weevil-facts"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is total length of a male including the neck. 'Harmless' is not from a stated source. Red and black colouring in the last clue is well known but was not in the search snippets."
+   },
+   {
+    "id": "giant-pill-millipede",
+    "name": "Giant Pill-Millipede",
+    "sci": "Zoosphaerium",
+    "rank": "genus",
+    "mount": "photo",
+    "mm": 60,
+    "rare": false,
+    "quick": {
+     "Group": "Myriapod",
+     "Eats": "Dead leaves",
+     "Job": "Decomposer",
+     "Young": "Not confirmed in sources"
+    },
+    "fact": "It rolls into a ball. A female of the biggest kind rolls into a ball the size of a tennis ball.",
+    "more": [
+     "The biggest kind is the largest giant pill-millipede known. Females reach 9 centimetres long and males about half that.",
+     "It lives only in Madagascar.",
+     "Animals on islands sometimes grow much bigger than their relatives. This is called island gigantism.",
+     "One kind sometimes gathers in swarms of tens of thousands."
+    ],
+    "confuse": {
+     "who": "pill-bug",
+     "how": "Both roll into a ball, but they are not related. A pill bug is a crustacean the size of a pea. This is a millipede the size of a ball."
+    },
+    "clues": [
+     "It was round and shiny and did not try to run.",
+     "It eats dead leaves on the forest floor.",
+     "Its tiny cousin lives under the creek log and does the same trick.",
+     "It rolled into a hard ball as big as a tennis ball."
+    ],
+    "safety": "safe",
+    "safetyNote": "It is harmless and cannot bite or sting.",
+    "microhabitat": [
+     "leaf-litter",
+     "rotting-log",
+     "mossy-stone"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "steady",
+     "curl": true
+    },
+    "sources": [
+     "https://treatment.plazi.org/GgServer/html/03BF4B62FF9AE0111C36FA798627FBCB",
+     "https://en.wikipedia.org/wiki/Zoosphaerium_neptunus"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length for the genus in general; the record species Zoosphaerium neptunus has females to 90 mm and males about 45 mm. Diet and 'harmless' are general pill-millipede knowledge, not in search snippets. mount is photo because giant pill-millipedes are restricted to shrinking forest (my judgement). Note the creek pill bug is a crustacean, not a millipede, so the 'cousin' clue means look-alike, see confuse."
+   },
+   {
+    "id": "fire-millipede",
+    "name": "Fire Millipede",
+    "sci": "Aphistogoniulus",
+    "rank": "genus",
+    "mount": "photo",
+    "mm": 110,
+    "rare": false,
+    "quick": {
+     "Group": "Myriapod",
+     "Eats": "Dead leaves and rotting wood",
+     "Job": "Decomposer",
+     "Young": "Not confirmed in sources"
+    },
+    "fact": "Scientists call these the fire millipedes because they are bright red and black.",
+    "more": [
+     "They are big, about 11 centimetres long.",
+     "They live only in Madagascar.",
+     "Some kinds have scary science names that mean things like devil and vampire.",
+     "Each kind lives in its own patch of forest. When the forest between patches is cut down, they cannot reach each other."
+    ],
+    "confuse": {
+     "who": "millipede",
+     "how": "It has the same round body and two pairs of legs on each segment, but it is twice as long and bright red and black."
+    },
+    "clues": [
+     "It was walking slowly over the wet leaves in plain sight.",
+     "Each kind lives in its own small patch of forest.",
+     "Some of its relatives are named after devils and vampires.",
+     "A big millipede coloured red and black like fire."
+    ],
+    "safety": "care",
+    "safetyNote": "It cannot bite, but like most millipedes it may give off a liquid that irritates skin, so do not pick it up.",
+    "microhabitat": [
+     "leaf-litter",
+     "rotting-log"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "steady",
+     "curl": true
+    },
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4086051",
+     "https://bonn.leibniz-lib.de/en/node/7115",
+     "https://tb.plazi.org/GgServer/html/0394B500FFD3FFB5FF322C9CD5F7F8AD",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3232213"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (species range from about 105 to 146 mm; one source says up to 185 mm). Diet, coiling and defensive liquid are general millipede biology, NOT confirmed for this genus in search results. mount is photo because species have tiny ranges in threatened forest."
+   },
+   {
+    "id": "flatid-leaf-bug",
+    "name": "Flatid Leaf Bug",
+    "sci": "Flatida rosea",
+    "rank": "species",
+    "mount": "pin",
+    "mm": 20,
+    "rare": false,
+    "quick": {
+     "Group": "Planthopper",
+     "Eats": "Sap",
+     "Job": "Sap sucker",
+     "Young": "White fluffy nymphs"
+    },
+    "fact": "A group of them sits on a stem all facing the same way. Together they look like a spike of pink flowers.",
+    "more": [
+     "The young have no wings. They are covered in white wax with a tail of waxy threads.",
+     "It pushes its mouth through the bark and sucks sap.",
+     "The young make lots of sweet honeydew, and a bird called a coua comes to feed on it.",
+     "If you disturb the grown-ups, they jump."
+    ],
+    "confuse": {
+     "name": "Flower",
+     "how": "Touch the stem gently. Flowers stay put. These jump away."
+    },
+    "clues": [
+     "It was sitting in a row with others, all facing the same way.",
+     "It sucks sap through the bark.",
+     "Its young are white and fluffy with waxy tails.",
+     "Together they look like pink flowers, until one of them jumps."
+    ],
+    "safety": "safe",
+    "safetyNote": "It is harmless to people.",
+    "microhabitat": [
+     "low-branch",
+     "tree-trunk"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "stop-start",
+     "curl": false
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Flatida_rosea",
+     "https://photos.wildmadagascar.org/images/madagascar_ankarafantsika_0294.shtml"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. The name Phromnia rosea is a synonym; the current name is Flatida rosea. It lives in DRY forest in Madagascar on a liana, not rainforest floor. mm is NOT from a fetched source. 'Harmless' is not from a stated source."
+   },
+   {
+    "id": "comet-moth",
+    "name": "Comet Moth",
+    "sci": "Argema mittrei",
+    "rank": "species",
+    "mount": "photo",
+    "mm": 100,
+    "rare": true,
+    "quick": {
+     "Group": "Moth",
+     "Eats": "Adults cannot eat",
+     "Job": "Leaf eater as a caterpillar",
+     "Young": "Caterpillars that spin a silk cocoon"
+    },
+    "fact": "The grown-up moth has no mouth. It cannot eat, and it lives for only about four or five days.",
+    "more": [
+     "Its tails are about 15 centimetres long.",
+     "It is one of the largest silk moths in the world, about 20 centimetres across.",
+     "Its cocoon is full of little holes. Scientists think the holes let rain drain out so the moth inside does not drown.",
+     "It lives only in the rainforests of Madagascar. Males have big feathery antennae."
+    ],
+    "confuse": {
+     "who": "sunset-moth",
+     "how": "The comet moth is yellow, flies at night and has two very long tails. The sunset moth is many colours and flies in the day."
+    },
+    "clues": [
+     "It was resting very still and did not fly away.",
+     "Its cocoon has holes in it, maybe to let the rain out.",
+     "It has no mouth and lives for less than a week.",
+     "A huge yellow moth with two long red tails like a comet."
+    ],
+    "safety": "safe",
+    "safetyNote": "It is harmless; it is a rare moth with a very short life, so it is only ever photographed.",
+    "microhabitat": [
+     "low-branch",
+     "tree-trunk"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "steady",
+     "curl": true
+    },
+    "sources": [
+     "https://a-z-animals.com/animals/comet-moth/",
+     "https://en.wikipedia.org/wiki/Comet_moth"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is FOREWING length and is an estimate (half of the roughly 20 cm wingspan); no forewing figure found. Lifespan varies by source (4 to 5 days, 4 to 6 days, about a week, under 12 days). All figures come from general fact sites and Wikipedia, no museum page was reached. Yellow with red tails is well known but was not in the snippets. curl=true means it sits still by day (not sourced)."
+   },
+   {
+    "id": "sunset-moth",
+    "name": "Madagascan Sunset Moth",
+    "sci": "Chrysiridia rhipheus",
+    "rank": "species",
+    "mount": "pin",
+    "mm": 40,
+    "rare": false,
+    "quick": {
+     "Group": "Moth",
+     "Eats": "Caterpillars eat a poisonous plant",
+     "Job": "Leaf eater",
+     "Young": "Caterpillars on one kind of plant"
+    },
+    "fact": "It is a moth that flies in the daytime. It is so colourful that the first scientist to describe it thought it was a butterfly.",
+    "more": [
+     "The shiny colours are not paint. They come from the way thin layers in the wing scales bend the light. Only the black is real colour.",
+     "Its caterpillars eat a poisonous plant and keep the poison in their bodies, even after they turn into moths.",
+     "Big groups of them fly from one side of Madagascar to the other to find fresh plants.",
+     "Its wings are 7 to 9 centimetres across."
+    ],
+    "confuse": {
+     "who": "comet-moth",
+     "how": "The sunset moth flies in the day and shines in many colours. The comet moth flies at night and is yellow with long tails."
+    },
+    "clues": [
+     "It was out in the daytime, which is odd for its kind.",
+     "Its caterpillar eats a poisonous plant and stays poisonous.",
+     "People once thought it was a butterfly.",
+     "A day-flying moth with wings in every colour of a sunset."
+    ],
+    "safety": "safe",
+    "safetyNote": "It is harmless to touch, though its body holds plant poisons that make it bad for birds to eat.",
+    "microhabitat": [
+     "low-branch",
+     "tree-trunk"
+    ],
+    "move": {
+     "speed": "fast",
+     "style": "erratic",
+     "curl": false
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Chrysiridia_rhipheus",
+     "https://earthpedia.earth.com/animal-encyclopedia/undefined/uraniidae/chrysiridia-rhipheus"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is FOREWING length and is an estimate from the 7 to 9 cm wingspan. All claims rest on Wikipedia and a mirror-style encyclopedia page. It is a flier, not a ground or under-cover animal, so it is a weak fit for the turn-over-cover mechanic."
+   },
+   {
+    "id": "darwins-bark-spider",
+    "name": "Darwin's Bark Spider",
+    "sci": "Caerostris darwini",
+    "rank": "species",
+    "mount": "photo",
+    "mm": 20,
+    "rare": false,
+    "quick": {
+     "Group": "Arachnid",
+     "Eats": "Flying insects caught over water",
+     "Job": "Predator",
+     "Young": "Not confirmed in sources"
+    },
+    "fact": "Its silk is the toughest stuff made by any living thing that scientists have tested. It is more than ten times as tough as the material in bulletproof vests.",
+    "more": [
+     "It builds its web across a river. The lines that hold the web can be 25 metres long, from one bank to the other.",
+     "The web itself can be 2.8 square metres, the largest round web ever measured.",
+     "Scientists only found it in 2009 and named it in 2010.",
+     "The female is big and the male is tiny. Bark spiders are very hard to see when they sit on bark."
+    ],
+    "confuse": {
+     "who": "wolf-spider",
+     "how": "A wolf spider hunts on foot with no web. This spider builds one of the biggest webs in the world."
+    },
+    "clues": [
+     "It looked like a bump on the bark until it moved.",
+     "The male is tiny next to the female.",
+     "It strings its web right across a river.",
+     "Its silk is the toughest ever tested, tougher than a bulletproof vest."
+    ],
+    "safety": "care",
+    "safetyNote": "No source says its bite is a danger to people, but it is a spider, so it is watched and not handled.",
+    "microhabitat": [
+     "tree-trunk",
+     "low-branch"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "stop-start",
+     "curl": true
+    },
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC2939878",
+     "https://www.livescience.com/8686-itsy-bitsy-spider-web-10-times-stronger-kevlar.html",
+     "https://insider.si.edu/2010/10/newly-named-spider-from-madagascar-spins-some-of-the-largest-webs-on-record",
+     "https://www.bioone.org/doi/full/10.1636/B09-113.1"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is female body length and is NOT confirmed (commonly given as about 18 to 22 mm; search results gave only 3 to 4 cm with legs out). Source wording: 'toughest biological material' ever studied, 'over 10 times' Kevlar (Agnarsson, Kuntner and Blackledge 2010). 'Largest orb ever measured, to our knowledge' is the authors' wording. Bite severity is unknown from sources. curl=true means it sits tight on bark."
+   },
+   {
+    "id": "blue-stick-insect",
+    "name": "Blue Stick Insect",
+    "sci": "Achrioptera manga",
+    "rank": "species",
+    "mount": "photo",
+    "mm": 150,
+    "rare": true,
+    "quick": {
+     "Group": "Stick insect",
+     "Eats": "Leaves",
+     "Job": "Leaf eater",
+     "Young": "Not confirmed in sources"
+    },
+    "fact": "Most stick insects hide by looking like a twig. The male of this one is bright blue, and scientists do not know why.",
+    "more": [
+     "It was only named in 2019. Its name, manga, is the word for blue in the language of Madagascar.",
+     "It is a giant, between 15 and 24 centimetres long.",
+     "It lives in just two small forests in the far north of Madagascar.",
+     "Before 2019 people mixed it up with a green cousin."
+    ],
+    "confuse": {
+     "name": "Twig",
+     "how": "Most stick insects look just like a twig. This one gives itself away by being blue."
+    },
+    "clues": [
+     "It was holding on to a low branch and swaying a little.",
+     "It lives in only two small forests in the whole world.",
+     "Scientists gave it a name in 2019.",
+     "A giant stick insect that does not hide. The male is bright blue."
+    ],
+    "safety": "safe",
+    "safetyNote": "It is harmless, but it lives in only two small forests, so it is photographed and left where it is.",
+    "microhabitat": [
+     "low-branch",
+     "tree-trunk"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "steady",
+     "curl": true
+    },
+    "sources": [
+     "https://news.mongabay.com/2019/04/colorful-display-of-newly-described-stick-insects-confounds-scientists",
+     "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2019.00105/full",
+     "https://en.wikipedia.org/wiki/Achrioptera_manga"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length at the low end of the 15 to 24 cm range given for these giant species (males are the smaller sex; not confirmed). Female colour was not confirmed and is not mentioned. Diet 'leaves' and swaying are general stick-insect biology, not in snippets. It lives in dry northern forest, not eastern rainforest."
+   },
+   {
+    "id": "brown-leaf-chameleon",
+    "name": "Brown Leaf Chameleon",
+    "sci": "Brookesia superciliaris",
+    "rank": "species",
+    "mount": "photo",
+    "mm": 90,
+    "rare": false,
+    "quick": {
+     "Group": "Reptile",
+     "Eats": "Small insects",
+     "Job": "Predator",
+     "Young": "Hatch from eggs"
+    },
+    "fact": "It looks just like a dead leaf. If something scares it, it tucks its legs in, rolls onto its side and plays dead.",
+    "more": [
+     "It spends its days hunting among the dead leaves on the forest floor.",
+     "It is small for a chameleon, about 9 centimetres long with its tail.",
+     "It lives in the forests of eastern Madagascar."
+    ],
+    "confuse": {
+     "who": "redback-salamander",
+     "how": "Both are small four-legged animals in the leaves. The salamander has wet skin and runs. The chameleon has dry skin and plays dead."
+    },
+    "clues": [
+     "Not an insect at all. It had four legs and a tail.",
+     "It walks slowly through the dead leaves looking for insects.",
+     "It rolled onto its side and lay completely still.",
+     "A tiny chameleon shaped and coloured like a dead leaf."
+    ],
+    "safety": "safe",
+    "safetyNote": "It is harmless and fragile, so look, take a photo and let it walk away.",
+    "microhabitat": [
+     "leaf-litter",
+     "low-branch",
+     "mossy-stone"
+    ],
+    "move": {
+     "speed": "slow",
+     "style": "stop-start",
+     "curl": true
+    },
+    "sources": [
+     "https://wikipedia.com/wiki/Brown_leaf_chameleon",
+     "https://www.animalia.bio/brown-leaf-chameleon",
+     "https://madcham.de/en/brookesia-supercilliaris"
+    ],
+    "verified": false,
+    "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. My added tenth record. mm is TOTAL length including tail (85 to 95 mm). Diet and egg-laying are general chameleon biology, not in search snippets. 'Sleeps on low twigs at night' was not confirmed and is left out. Chameleons are protected in trade, so mount is photo."
+   }
+  ]
+ }
+}
