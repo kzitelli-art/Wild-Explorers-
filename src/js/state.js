@@ -1,6 +1,6 @@
 /* The live save. S is one object for the life of the page; loading or
    restoring replaces its contents, never the object. */
-import { KEY } from './config.js';
+import { KEY as FIRST_KEY } from './config.js';
 import { blank, migrate, versionOf, SAVE_VERSION } from './save.js';
 
 export const S = blank();
@@ -9,6 +9,9 @@ export function replaceState(next) {
   Object.assign(S, next);
 }
 let locked = false;       // set when the stored save is from a newer build: never write over it
+let KEY = FIRST_KEY;      // which explorer's save is open
+/** switch to another explorer's storage. Nothing is written until the next save(). */
+export function useKey(k) { KEY = k; locked = false; }
 export function save() {
   if (locked) return;
   try {
@@ -39,5 +42,5 @@ export function loadStored() {
     return { fresh: true, locked: true };
   }
 }
-export const player = () => S.profile.name;
+export const player = () => (S.profile && S.profile.name) || 'Explorer';
 export const possessive = () => { const n = player(); return n + (/s$/i.test(n) ? '’' : '’s'); };

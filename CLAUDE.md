@@ -49,6 +49,7 @@ A bug-catching and natural-history game for one child, Zayn (about six), played 
 
 - `src/js/` modules (`save.js` is the schema and migrations, `field.js` the patch and close-up, `encounters/` one file per catching verb), `src/styles.css`, `src/index.html`.
 - `data/regions/*.json` the four regions, `data/species/<habitat>.json` species records, `data/habitats/*.json` sites, pools and encounter type, `data/research.json`, `data/master-list.json` the upstream list. `art/<id>.svg` one drawing per creature.
+- `src/js/explorers.js` keeps one save per child. Explorer `p1` uses the original key `creek-catcher-v2` (Zayn's); others use `creek-catcher-v2.<id>`. Never move or rename the first.
 - `src/js/progress.js` derives the character (rank, skills, kit, badges) from the save; nothing about him is stored except his look.
 - `FACTS.md` says how each fact was checked. So far that is search extracts only, not full page reads.
 - `tests/fixtures/v3-export.json` is a real build `e` export. Every schema change must keep `migrate()` loading it.

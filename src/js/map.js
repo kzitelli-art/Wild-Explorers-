@@ -7,14 +7,15 @@ import { lockOf, badgeBook, rank, kit } from './progress.js';
 import { $, esc, spk, toast, show } from './ui.js';
 import { enterHabitat, TRAIL_ON } from './field.js';
 import { avatar } from './me.js';
+import { currentId } from './explorers.js';
 import { BANNERS } from './banners.js';
 
 function announceNewKit() {
   let seen = [];
-  try { seen = JSON.parse(localStorage.getItem('cc-kit-seen') || '[]'); } catch (e) {}
+  try { seen = JSON.parse(localStorage.getItem('cc-kit-seen.' + currentId()) || '[]'); } catch (e) {}
   const have = kit().filter(k => k.have).map(k => k.id), fresh = kit().filter(k => k.have && !seen.includes(k.id) && k.id !== 'cup');
   if (fresh.length && seen.length) toast(`New kit: ${fresh.map(k => k.name).join(', ')}. ${fresh[0].opens} is open.`);
-  try { localStorage.setItem('cc-kit-seen', JSON.stringify(have)); } catch (e) {}
+  try { localStorage.setItem('cc-kit-seen.' + currentId(), JSON.stringify(have)); } catch (e) {}
 }
 
 export function renderMap() {

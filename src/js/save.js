@@ -2,7 +2,7 @@
    damaged one is repaired. Pure functions only. Zayn has a real collection,
    so the rule is: migrate() never throws away anything it does not understand. */
 import { byId, LEGACY_IDS, SITEKEYS } from './data.js';
-import { DEFAULTS } from './config.js';
+import { DEFAULTS, LEGACY_PLAYER } from './config.js';
 
 export const SAVE_VERSION = 5;
 
@@ -30,7 +30,7 @@ const STEPS = {
     d.research = rekey(d.research, LEGACY_IDS);
     d.placed = (Array.isArray(d.placed) ? d.placed : []).map(p =>
       p && typeof p === 'object' ? { ...p, id: LEGACY_IDS[p.id] || p.id } : p);
-    if (!d.profile || typeof d.profile !== 'object') d.profile = blankProfile();
+    if (!d.profile || typeof d.profile !== 'object') d.profile = { ...blankProfile(), name: LEGACY_PLAYER };
     return d;
   },
   /* 4 -> 5: the fact pass corrected twelve typical lengths (the harvestman's

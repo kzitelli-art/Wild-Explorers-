@@ -11,6 +11,8 @@ import { $, openSheet, closeSheet, toast, esc } from './ui.js';
 import { renderCase, museum } from './museum.js';
 import { renderGuide, tally } from './guide.js';
 import { toMap, onMap } from './field.js';
+import { addFromFile } from './who.js';
+import { explorers, retireExplorer, currentId } from './explorers.js';
 
 const refresh = () => { museum.sel = null; renderCase(); renderGuide(); tally(); toMap(); };
 const stamp = () => { const d = new Date();
@@ -57,13 +59,19 @@ function importSave(file) {
     <dt>Mounted</dt><dd>${r.data.placed.filter(x => x.pinned).length} pinned in the case</dd>
     ${r.summary.wildFinds ? `<dt>Wild finds</dt><dd>${+r.summary.wildFinds} recorded outside</dd>` : ''}
     ${np ? `<dt>Photos</dt><dd>${np} included</dd>` : ''}</dl>
-   <div class="release">This replaces the collection currently on this device. Export a copy first if you want to keep it.</div>
-   <div class="btnrow"><button class="ghost" id="no">Cancel</button><button id="yes">Restore it</button></div>`);
+   <div class="release">"Replace" puts this collection in place of ${esc(player())}'s. "New explorer" keeps ${esc(player())} and adds ${esc(r.data.profile.name || 'this one')} beside them.</div>
+   <div class="stack"><button id="asnew">Add as a new explorer${r.data.profile.name ? ': ' + esc(r.data.profile.name) : ''}</button>
+    <button class="ghost" id="yes">Replace ${esc(player())}'s collection</button><button class="ghost" id="no">Cancel</button></div>`);
     $('no').onclick = closeSheet;
     $('yes').onclick = async () => {
       replaceState(r.data); save(); closeSheet();
       for (const [k, v] of Object.entries(r.photos)) await photoPut(k, v);
       refresh(); toast('Collection restored.');
+    };
+    $('asnew').onclick = async () => {
+      addFromFile(r.data); save(); closeSheet();
+      for (const [k, v] of Object.entries(r.photos)) await photoPut(k, v);
+      refresh(); toast(`${player()} has joined.`);
     };
   };
   fr.readAsText(file);
@@ -98,6 +106,7 @@ function backupSheet() {
    <button id="s-exp">Export a copy</button>
    <button class="ghost" id="s-imp">Restore from a file</button>
    <button class="ghost" id="s-rst">Start over</button>
+   ${explorers().length > 1 ? `<button class="ghost" id="s-rm">Remove ${esc(player())} from this device</button>` : ''}
    <button class="ghost" id="s-close">Close</button></div>`);
   const commit = () => {
     const clean = t => (t || '').replace(/[<>]/g, '').trim();
@@ -115,6 +124,10 @@ function backupSheet() {
   $('s-exp').onclick = () => { commit(); exportSave(); };
   $('s-imp').onclick = () => $('impfile').click();
   $('s-rst').onclick = e => resetSave(e.currentTarget);
+  if ($('s-rm')) { let arm = false; $('s-rm').onclick = e => {
+    const b = e.currentTarget;
+    if (!arm) { arm = true; b.textContent = `Remove ${player()}? Tap again`; b.classList.add('danger'); setTimeout(() => { arm = false; b.textContent = `Remove ${player()} from this device`; b.classList.remove('danger'); }, 4000); return; }
+    retireExplorer(currentId()); closeSheet(); window.dispatchEvent(new Event('cc-who')); }; }
   $('s-close').onclick = () => { commit(); closeSheet(); if (onMap()) toMap(); };
 }
 

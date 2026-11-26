@@ -4,8 +4,12 @@ export const BUILD = typeof __BUILD__ === 'string' ? __BUILD__ : 'dev';
 export const KEY = 'creek-catcher-v2';            // never rename: this is where the collection lives
 export const PHOTO_DB = 'creek-catcher-photos';
 
+/* Build e wrote Zayn's name into the game. A save from it can only be his,
+   so the migration names it. Nothing else defaults to a name. */
+export const LEGACY_PLAYER = 'Zayn';
+
 export const DEFAULTS = {
-  player: 'Zayn',
+  player: '',
   places: ['Mercer County Park, NJ', 'Loyalhanna Creek, PA', 'Home garden'],
 };
 

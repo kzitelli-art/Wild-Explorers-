@@ -97,6 +97,14 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - [ ] Is walking speed right, or does crossing the woods feel slow?
 - [ ] Performance: does the scrolling stutter on his iPad? If so, try the address with `?debug=1` and screenshot the green box.
 
+## Explorers
+
+- [ ] Open the game where Zayn plays. With only his collection on the iPad it should go straight to the map, still "Zayn", still his badges.
+- [ ] Me → **Switch explorer** → **New explorer**. A sibling types their name and taps Skin, Hair, Vest and Hat. Is the name box big enough, and does Safari zoom in when typing? (It should not.)
+- [ ] Play a round as the new explorer, then switch back to Zayn. His museum must be exactly as he left it. If it is not, stop and tell me.
+- [ ] Close and reopen the game: it should now ask "Who's exploring?" with both cards.
+- [ ] Safari tab and Home Screen icon are separate. To move Zayn into the icon: export from the tab, then in the icon Museum → Backup → Restore from a file → **Add as a new explorer**.
+
 ## Questions I still need answered
 1. Home Screen icon or Safari tab?
 2. What has Zayn said or done since July that should change the order of work?

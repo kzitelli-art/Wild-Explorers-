@@ -13,7 +13,7 @@ const SKIN = ['#f6d7b8', '#e8b98c', '#c98e5e', '#9a6238', '#6b4226'];
 const HAIR = ['#2a1c12', '#5a3a1e', '#a8742c', '#d8b25a', '#14110f'];
 const VEST = ['#5a7a3e', '#a8842c', '#3f6a8a', '#a8452e', '#6b4a8a'];
 const HAT = ['#c9a878', '#5a7a3e', '#8a5a34', '#3f6a8a', '#a8452e'];
-const LOOKS = { skin: ['Skin', SKIN], hair: ['Hair', HAIR], vest: ['Vest', VEST], hat: ['Hat', HAT] };
+export const LOOKS = { skin: ['Skin', SKIN], hair: ['Hair', HAIR], vest: ['Vest', VEST], hat: ['Hat', HAT] };
 
 /** the character, drawn with whatever kit he has earned */
 export function avatar(look, kitList, size = 180) {
@@ -46,10 +46,10 @@ export function renderMe() {
   const rk = rank(), ks = kit(), sk = skills(), look = S.profile.look;
   const pct = rk.next ? Math.round(100 * (rk.badges - rk.next.from) / (rk.next.at - rk.next.from)) : 100;
   $('me').innerHTML = `
-  <div class="mecard">
+  <div class="mecard"><button class="ghost meswitch" id="meswitch">Switch explorer</button>
    <div class="mefig">${avatar(look, ks, 200)}</div>
    <div class="meinfo">
-    <h2>${esc(S.profile.name)}</h2>
+    <h2>${esc(S.profile.name || 'Explorer')}</h2>
     <div class="merank">Level ${rk.level} &middot; ${rk.title}</div>
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="mestat">${(t => [`${t.m} mastered`, t.rel && `${t.rel} let go`, t.w && `${t.w} found outside`, t.p && `${t.p} in the real case`].filter(Boolean).join(' &middot; '))(tally())}</div>
@@ -73,6 +73,7 @@ export function renderMe() {
     <div class="menote">${b.inBuild} of the ${b.slots} animals are in the game so far. More are on the way.</div>`; }).join('')}
   <div class="legend"><span class="bdg seen"></span>seen <span class="bdg bronze"></span>caught <span class="bdg silver"></span>studied <span class="bdg gold"></span>mastered</div>`;
 
+  $('meswitch').onclick = () => window.dispatchEvent(new Event('cc-who'));
   $('me').querySelectorAll('[data-look]').forEach(b => b.onclick = () => {
     const k = b.dataset.look; look[k] = (look[k] + 1) % LOOKS[k][1].length; save(); renderMe(); });
   $('me').querySelectorAll('.bdg[data-id]').forEach(b => b.onclick = () => { const s = byId(b.dataset.id); if (S.found[s.id]) detail(s); });

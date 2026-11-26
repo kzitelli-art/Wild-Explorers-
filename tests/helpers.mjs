@@ -17,7 +17,7 @@ export const VIEWPORTS = [
   { name: 'desktop', width: 1280, height: 800,  touch: false },
 ];
 
-export async function open(browser, vp, { url = URL0, query = '', init, offline = true, place = 'forest', trail = false } = {}) {
+export async function open(browser, vp, { url = URL0, query = '', init, offline = true, place = 'forest', trail = false, explorer = 'Sam' } = {}) {
   if (!trail && !process.env.CC_LEGACY) query += (query ? '&' : '?') + 'trail=0';      // the older tests drive the patch screen directly
   const ctx = await browser.newContext({
     viewport: { width: vp.width, height: vp.height },
@@ -38,11 +38,22 @@ export async function open(browser, vp, { url = URL0, query = '', init, offline 
   await page.goto(url + query, { waitUntil: 'domcontentloaded' });
   const h = { ctx, page, errors, external, vp };
   if (process.env.CC_LEGACY) { await page.waitForSelector('.site'); return h; }
+  await page.waitForSelector('#v-field.on #map .region, #v-who.on #who > *');
+  if (await page.locator('#v-who.on').count()) await newExplorer(h, explorer);      // a device with no explorer yet
   await page.waitForSelector('#map .region');
   if (place) await go(h, place);
   return h;
 }
 
+/** make a new explorer on the who's-exploring screen */
+export async function newExplorer(h, name) {
+  const { page } = h;
+  if (await page.locator('#whonew').count()) await tap(h, page.locator('#whonew'));
+  await page.waitForSelector('#w-name');
+  await page.fill('#w-name', name);
+  await tap(h, page.locator('#w-go'));
+  await page.waitForSelector('#v-field.on #map .region');
+}
 /** from the map into a place */
 export async function go(h, place) {
   await tap(h, h.page.locator(`#map [data-go=${place}]`));

@@ -5,6 +5,8 @@
 import { PHOTO_DB } from './config.js';
 import { S } from './state.js';
 import { legacyPhotoKey } from './save.js';
+import { photoPrefix } from './explorers.js';
+const P = k => photoPrefix() + k;
 
 const PDB = { db: null };
 function pdb() {
@@ -18,12 +20,12 @@ function pdb() {
 }
 export async function photoPut(key, dataUrl) {
   try { const d = await pdb(); return await new Promise((res, rej) => {
-    const t = d.transaction('p', 'readwrite'); t.objectStore('p').put(dataUrl, key);
+    const t = d.transaction('p', 'readwrite'); t.objectStore('p').put(dataUrl, P(key));
     t.oncomplete = () => res(true); t.onerror = () => rej(t.error); }); } catch (e) { return false; }
 }
 async function rawGet(key) {
   try { const d = await pdb(); return await new Promise(res => {
-    const q = d.transaction('p', 'readonly').objectStore('p').get(key);
+    const q = d.transaction('p', 'readonly').objectStore('p').get(P(key));
     q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch (e) { return null; }
 }
 /** A photo taken in build `e` is stored under the old id. It is still found,
@@ -31,14 +33,14 @@ async function rawGet(key) {
 export async function photoGet(key) {
   const v = await rawGet(key);
   if (v) return v;
-  const old = legacyPhotoKey(key);
+  const old = !photoPrefix() && legacyPhotoKey(key);      // build e photos belong to the first explorer only
   if (!old) return null;
   const ov = await rawGet(old);
   if (ov) await photoPut(key, ov);
   return ov;
 }
 export async function photoDel(key) {
-  const keys = [key, legacyPhotoKey(key)].filter(Boolean);
+  const keys = [P(key), !photoPrefix() && legacyPhotoKey(key)].filter(Boolean);
   try { const d = await pdb(); return await new Promise(res => {
     const t = d.transaction('p', 'readwrite'); keys.forEach(k => t.objectStore('p').delete(k));
     t.oncomplete = () => res(true); t.onerror = () => res(false); }); } catch (e) { return false; }
