@@ -31,11 +31,18 @@ function rasterise(svg) {
     im.src = url;
   });
 }
-export async function prewarm() {
+/* Bitmaps are made for one place at a time, when he walks into it, and the
+   previous place's are dropped. Making all of them at start-up cost an older
+   iPad a lot of memory for animals that were not even on screen. */
+let warming = 0;
+export async function prewarm(habitat) {
   if (RENDERER !== 'img') return;
+  const mine = ++warming;
+  RASTER.clear();
   for (const s of SPECIES) {
-    const r = await rasterise(art(s, RASTER_AT)); if (r) RASTER.set(s.id, r);
-    if (s.curledArt) { const c = await rasterise(artCurled(s, RASTER_AT)); if (c) RASTER.set(s.id + ':curl', c); }
+    if (habitat && s.habitat !== habitat) continue;
+    const r = await rasterise(art(s, RASTER_AT)); if (mine !== warming) return; if (r) RASTER.set(s.id, r);
+    if (s.curledArt) { const c = await rasterise(artCurled(s, RASTER_AT)); if (mine !== warming) return; if (c) RASTER.set(s.id + ':curl', c); }
   }
   window.dispatchEvent(new Event('cc-raster-ready'));
 }

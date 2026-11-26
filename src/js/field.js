@@ -9,7 +9,7 @@ import { SITES, HABITATS, REGIONS, art, byId as SPECIES_BY } from './data.js';
 import { S, save } from './state.js';
 import { rOf, weightOf } from './research.js';
 import { pickSpawn } from './spawn.js';
-import { COARSE, perf, perfReset, dbg } from './render.js';
+import { COARSE, perf, perfReset, dbg, prewarm } from './render.js';
 import { $, openSheet, closeSheet, toast, show, spk } from './ui.js';
 import { renderMap } from './map.js';
 import { renderGuide, tally } from './guide.js';
@@ -68,7 +68,7 @@ export function enterHabitat(id) {
   F.habitat = id; F.visit = new Set();
   $('map').hidden = true; $('play').hidden = false;
   $('fieldtip').textContent = habitat().tip || 'Grab where it is going, not where it is.';
-  scenery(); newPatch(); renderGuide();
+  scenery(); newPatch(); renderGuide(); prewarm(id);
   window.scrollTo(0, 0);
 }
 export function toMap() {

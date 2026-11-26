@@ -105,7 +105,7 @@ test('with sw.js beside it, the page opens again with no connection', async () =
 test('the bitmap renderer really rasterises (known problem 1)', async () => {
   const h = await open(browser, TABLET, { query: '?renderer=img&debug=1' });
   const { page } = h;
-  await page.waitForFunction(() => window.__cc.RASTER.size >= 73, null, { timeout: 20000 });
+  await page.waitForFunction(() => window.__cc.RASTER.size >= 30, null, { timeout: 20000 });
   assert.ok(await page.evaluate(() => window.__cc.RASTER.has('pill-bug:curl') && window.__cc.RASTER.has('snail')), 'every drawing rasterised, curled pill bug included');
   // gradients survive rasterising: the Hercules beetle bitmap is not a flat black shape
   const colours = await page.evaluate(async () => {
@@ -123,7 +123,7 @@ test('the bitmap renderer really rasterises (known problem 1)', async () => {
   await page.waitForSelector('#sheet.on #ok'); await tap(h, page.locator('#sheet #ok'));
   await tap(h, page.locator('.tab[data-v=guide]'));
   await page.waitForSelector('#v-guide.on');
-  assert.match(await page.locator('#dbg').innerText(), /renderer img\s+raster 7\d/);
+  assert.match(await page.locator('#dbg').innerText(), /renderer img\s+raster 30/);
   await shot(h, 'debug-overlay');
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
@@ -181,5 +181,27 @@ test('profile: the name and place come from the save, not the code', async () =>
   assert.equal(s.found['bess-beetle'].place, 'Mercer County Park, NJ', 'earlier finds keep where they were found');
   const src = fs.readdirSync(path.join(ROOT, 'src/js')).filter(f => f.endsWith('.js') && f !== 'config.js').map(f => fs.readFileSync(path.join(ROOT, 'src/js', f), 'utf8')).join('');
   assert.ok(!/['"`][^'"`\n]*(Zayn|Mercer)/.test(src), 'no name or place hardcoded outside config.js');
+  await h.ctx.close();
+});
+
+test('a button still works while another finger rests on the screen', async () => {
+  const h = await open(browser, TABLET, { place: null });
+  const { page } = h;
+  await page.evaluate(() => {
+    const mk = (id, el) => { const r = el.getBoundingClientRect(); return new Touch({ identifier: id, target: el, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }); };
+    const thumb = mk(1, document.body), tab = document.querySelector('.tab[data-v=me]'), finger = mk(2, tab);
+    const fire = (el, type, touches, changed) => el.dispatchEvent(new TouchEvent(type, { bubbles: true, touches, changedTouches: changed, targetTouches: touches }));
+    fire(document.body, 'touchstart', [thumb], [thumb]);
+    fire(tab, 'touchstart', [thumb, finger], [finger]);
+    fire(tab, 'touchend', [thumb], [finger]);        // Safari sends no click here; the game must
+  });
+  await page.waitForSelector('#v-me.on .mecard');
+  // and an error can never leave a sheet stuck open
+  await tap(h, page.locator('.tab[data-v=museum]'));
+  await tap(h, page.locator('#backup'));
+  await page.waitForSelector('#sheet.on');
+  await page.evaluate(() => setTimeout(() => { throw new Error('test failure'); }, 0));
+  await page.waitForSelector('#sheet:not(.on)', { state: 'attached' });
+  assert.match(await page.evaluate(() => localStorage.getItem('cc-last-error')), /test failure/);
   await h.ctx.close();
 });

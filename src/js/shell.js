@@ -75,7 +75,41 @@ function offline() {
   addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
 
+/* ============ A RESTING THUMB ============
+   Safari sends no click while a second finger is on the glass. A child holding
+   an iPad often has a thumb resting on the screen, and then every button looks
+   dead. So a quick tap on a button made while another finger is down is
+   treated as the click it was meant to be. */
+function restingThumb() {
+  const starts = new Map();
+  addEventListener('touchstart', e => { for (const t of e.changedTouches) starts.set(t.identifier, { x: t.clientX, y: t.clientY, at: Date.now(), el: t.target }); }, { passive: true });
+  const end = e => {
+    for (const t of e.changedTouches) {
+      const s = starts.get(t.identifier); starts.delete(t.identifier);
+      if (!s || e.type === 'touchcancel' || e.touches.length === 0) continue;      // a lone finger gets its click from Safari
+      const btn = s.el && s.el.closest && s.el.closest('button');
+      if (btn && !btn.disabled && Date.now() - s.at < 700 && Math.hypot(t.clientX - s.x, t.clientY - s.y) < 14) btn.click();
+    }
+  };
+  addEventListener('touchend', end, { passive: true }); addEventListener('touchcancel', end, { passive: true });
+}
+
+/* ============ IF SOMETHING BREAKS ============
+   An error must never leave him stuck on a sheet. The message is kept so a
+   grown-up can read it on the Backup sheet and send it on. */
+function safetyNet() {
+  const note = msg => {
+    try { localStorage.setItem('cc-last-error', new Date().toISOString() + '  ' + String(msg).slice(0, 300)); } catch (e) {}
+    const el = document.getElementById('toast') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'toast' }));
+    el.textContent = 'Something went wrong. Tap Trail to carry on.'; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 4000);
+    document.getElementById('sheet').classList.remove('on'); document.body.classList.remove('sheet-open');
+  };
+  addEventListener('error', e => note((e.message || 'error') + ' @' + (e.lineno || '?')));
+  addEventListener('unhandledrejection', e => note('promise: ' + (e.reason && e.reason.message || e.reason)));
+}
+
 export function initShell() {
+  restingThumb(); safetyNet();
   document.documentElement.classList.toggle('inbrowser', !STANDALONE);
   watchZoom(); homeScreenHint(); offline();
 }

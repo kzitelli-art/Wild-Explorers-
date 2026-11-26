@@ -84,6 +84,7 @@ function backupSheet() {
   openSheet(`<h3>Backup</h3>
   <div class="measure">${Object.entries(S.found).filter(([id, f]) => byId(id) && f.state !== 'spotted').length} species &middot; ${
     S.placed.filter(p => p.pinned).length} in the case &middot; build ${BUILD}</div>
+  ${(() => { try { const e = localStorage.getItem('cc-last-error'); return e ? `<div class="measure">Last problem: ${esc(e)}</div>` : ''; } catch (e) { return ''; } })()}
   <div class="release">Keep a copy somewhere safe. The collection lives only on this device
    and disappears if the browser data is cleared.</div>
   <form class="recform" onsubmit="return false">
