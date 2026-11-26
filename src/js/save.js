@@ -1,0 +1,131 @@
+/* The save file: its shape, how old ones are brought forward, and how a
+   damaged one is repaired. Pure functions only. Zayn has a real collection,
+   so the rule is: migrate() never throws away anything it does not understand. */
+import { byId, LEGACY_IDS, SITEKEYS } from './data.js';
+import { DEFAULTS } from './config.js';
+
+export const SAVE_VERSION = 4;
+
+export function blankProfile() {
+  return { name: DEFAULTS.player, places: [...DEFAULTS.places], place: DEFAULTS.places[0] };
+}
+export function blank() {
+  return { found: {}, placed: [], research: {}, profile: blankProfile(), meta: { version: SAVE_VERSION, saved: null } };
+}
+
+/* ---- migrations: one step per version, each takes and returns plain data ---- */
+const rekey = (obj, map) => {
+  const out = {};
+  for (const [k, v] of Object.entries(obj || {})) {
+    const nk = map[k] || k;
+    if (!(nk in out) || map[k]) out[nk] = v;
+  }
+  return out;
+};
+const STEPS = {
+  /* 3 -> 4: species ids now match the master list (bess -> bess-beetle), and
+     the player's name and places move out of the code into a profile. */
+  3(d) {
+    d.found = rekey(d.found, LEGACY_IDS);
+    d.research = rekey(d.research, LEGACY_IDS);
+    d.placed = (Array.isArray(d.placed) ? d.placed : []).map(p =>
+      p && typeof p === 'object' ? { ...p, id: LEGACY_IDS[p.id] || p.id } : p);
+    if (!d.profile || typeof d.profile !== 'object') d.profile = blankProfile();
+    return d;
+  },
+};
+
+export function versionOf(d) {
+  const v = d && d.meta && +d.meta.version;
+  return Number.isFinite(v) && v > 0 ? v : 3;      // build `e` and everything before it wrote 3 or nothing
+}
+
+/** Bring any earlier save up to the current shape. Returns a new object. */
+export function migrate(raw) {
+  if (!raw || typeof raw !== 'object') return blank();
+  let d = JSON.parse(JSON.stringify(raw));
+  let v = versionOf(d);
+  if (v > SAVE_VERSION) throw new Error('save is from a newer version of the game');
+  while (v < SAVE_VERSION) {
+    d = STEPS[v] ? STEPS[v](d) : d;
+    v++;
+  }
+  d.meta = { ...(d.meta || {}), version: SAVE_VERSION };
+  return normalise(d);
+}
+
+/** Repair a current-version save. Entries for species this build does not
+    know are kept untouched so a later build can still show them. */
+export function normalise(d) {
+  const out = blank();
+  if (!d || typeof d !== 'object') return out;
+  const states = new Set(['spotted', 'caught', 'studied']);
+  const rec = r => (r && typeof r === 'object') ? r : null;
+
+  Object.entries(d.found || {}).forEach(([id, f]) => {
+    if (!f || typeof f !== 'object') return;
+    out.found[id] = { state: states.has(f.state) ? f.state : 'caught',
+      place: typeof f.place === 'string' ? f.place : '',
+      wild: rec(f.wild), physical: rec(f.physical) };
+  });
+
+  (Array.isArray(d.placed) ? d.placed : []).forEach(p => {
+    if (!p || typeof p.id !== 'string' || out.placed.some(x => x.id === p.id)) return;
+    const sp = byId(p.id);
+    out.placed.push({ id: p.id,
+      mm: Number.isFinite(+p.mm) && +p.mm > 0 ? +p.mm : (sp ? sp.mm : 0),
+      mul: Number.isFinite(+p.mul) ? Math.min(1.6, Math.max(.5, +p.mul)) : 1,
+      x: p.x != null && Number.isFinite(+p.x) ? +p.x : null,
+      y: p.y != null && Number.isFinite(+p.y) ? +p.y : null,
+      rot: Number.isFinite(+p.rot) ? Math.max(-40, Math.min(40, +p.rot)) : 0,
+      pinned: !!p.pinned, released: !!p.released || !!(sp && sp.mount === 'photo') });
+  });
+
+  Object.entries(d.research || {}).forEach(([id, r]) => {
+    if (!r || typeof r !== 'object') return;
+    out.research[id] = { n: Math.max(0, +r.n || 0),
+      sites: Array.isArray(r.sites) ? [...new Set(r.sites.filter(x => SITEKEYS.includes(x)))] : [],
+      onsight: !!r.onsight, best: Math.max(0, +r.best || 0) };
+  });
+
+  const p = d.profile && typeof d.profile === 'object' ? d.profile : {};
+  const clean = t => typeof t === 'string' ? t.replace(/[<>]/g, '').trim().slice(0, 60) : '';
+  const places = (Array.isArray(p.places) ? p.places : []).map(clean).filter(Boolean);
+  out.profile.name = clean(p.name) || DEFAULTS.player;
+  out.profile.places = places.length ? [...new Set(places)] : [...DEFAULTS.places];
+  out.profile.place = out.profile.places.includes(clean(p.place)) ? clean(p.place) : out.profile.places[0];
+
+  out.meta = { version: SAVE_VERSION, saved: d.meta && d.meta.saved || null };
+  return out;
+}
+
+/** photo keys in an old export or an old database: `bess:wild` -> `bess-beetle:wild` */
+export function photoKey(k) {
+  const i = String(k).lastIndexOf(':');
+  if (i < 0) return k;
+  const id = k.slice(0, i);
+  return (LEGACY_IDS[id] || id) + k.slice(i);
+}
+export function legacyPhotoKey(k) {
+  const i = String(k).lastIndexOf(':');
+  const sp = i > 0 && byId(k.slice(0, i));
+  return sp && sp.legacyId ? sp.legacyId + k.slice(i) : null;
+}
+
+/** Check and convert an export file. Returns {ok, error} or {ok, data, photos, summary}. */
+export function readExport(p) {
+  if (!p || typeof p !== 'object' || p.app !== 'creek-catcher') return { ok: false, error: 'That is not a Creek Catcher save.' };
+  if (+p.version > SAVE_VERSION) return { ok: false, error: 'That save is from a newer version of the game.' };
+  let data;
+  try {
+    const d = p.data && typeof p.data === 'object' ? p.data : {};
+    const v = +(d.meta && d.meta.version) || +p.version || 3;
+    data = migrate({ ...d, meta: { ...(d.meta || {}), version: v } });
+  } catch (e) { return { ok: false, error: 'That save could not be read.' }; }
+  const n = Object.values(data.found).filter(f => f.state !== 'spotted').length;
+  if (!n && !data.placed.length) return { ok: false, error: 'That save is empty — nothing to restore.' };
+  const photos = {};
+  for (const [k, v] of Object.entries(p.photos || {}))
+    if (typeof v === 'string' && v.startsWith('data:image')) photos[photoKey(k)] = v;
+  return { ok: true, data, photos, collected: n, summary: p.summary || {}, exported: p.exported || null };
+}

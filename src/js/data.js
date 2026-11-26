@@ -1,0 +1,26 @@
+/* Everything the game knows about animals and places, loaded from data/ and art/
+   by the build. Nothing in here touches the DOM, so tests can import it. */
+import DATA from '../generated/data.js';
+
+export const SPECIES = DATA.species;
+const INDEX = new Map(SPECIES.map(s => [s.id, s]));
+export const byId = id => INDEX.get(id) || null;
+
+/** build `e` id -> current id, for save migration and old photo keys */
+export const LEGACY_IDS = Object.fromEntries(SPECIES.filter(s => s.legacyId).map(s => [s.legacyId, s.id]));
+
+export const HABITATS = DATA.habitats;                     // { forest: {...}, ... }
+export const SITES = {};                                   // siteKey -> {name, verb, n, pool, habitat}
+for (const h of Object.values(HABITATS))
+  for (const [k, v] of Object.entries(h.sites)) SITES[k] = { ...v, key: k, habitat: h.id };
+export const SITEKEYS = Object.keys(SITES);
+export const RESEARCH_GOALS = DATA.research;
+
+/** inline SVG for one drawing at a given scale */
+export function artSvg(key, scale = 1) {
+  const a = DATA.art[key];
+  if (!a) return '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="art" width="${+(a.w * scale).toFixed(2)}" height="${+(a.h * scale).toFixed(2)}" viewBox="${a.vb}">${a.body}</svg>`;
+}
+export const art = (s, scale = 1) => artSvg(s.art || s.id, scale);
+export const artCurled = (s, scale = 1) => artSvg(s.curledArt || s.art || s.id, scale);

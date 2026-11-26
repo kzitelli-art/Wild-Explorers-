@@ -1,0 +1,151 @@
+/* ============ GUIDE, RESEARCH, FIELD RECORD ============ */
+import { SPECIES, byId, art } from './data.js';
+import { S, save, player, possessive } from './state.js';
+import { rOf, mastered, RESEARCH } from './research.js';
+import { photoGet, photoPut, photoDel, shrink } from './photos.js';
+import { $, card, openSheet, closeSheet, toast, spk, esc } from './ui.js';
+import { renderCase } from './museum.js';
+
+function renderTray() {
+  $('tray').innerHTML = SPECIES.map(s => {
+    const st = S.found[s.id] ? S.found[s.id].state : 'hidden';
+    return `<div class="slot ${mastered(s) ? 'mastered' : ''}" data-id="${s.id}" title="${st === 'hidden' ? 'not yet found' : s.name}">${
+      st === 'hidden' ? `<svg width="30" height="30"><circle cx="15" cy="15" r="4" fill="#2e2820"/></svg>` : art(s, .3)}</div>`; }).join('');
+  document.querySelectorAll('.slot').forEach(el => el.onclick = () => {
+    const s = byId(el.dataset.id); if (S.found[s.id]) detail(s); });
+}
+export function renderGuide() {
+  $('guidegrid').innerHTML = SPECIES.map(s => {
+    const f = S.found[s.id], st = f ? f.state : 'hidden', r = rOf(s.id);
+    const n = RESEARCH.filter(x => x.ok(r, s)).length;
+    const mast = mastered(s);
+    const cls = mast ? 'mastered' : st === 'hidden' ? 'hidden-state' : st;
+    const sub = mast ? 'Mastered' : { hidden: 'Not yet seen', spotted: 'Seen — it got away', caught: 'Caught', studied: 'Studied' }[st];
+    return `<div class="gcard ${cls}${s.rare ? ' rare' : ''}" data-id="${s.id}">${s.rare && st !== 'hidden' ? '<div class="raretag">Rare</div>' : ''}${
+      (f && (f.wild || f.physical)) ? `<div class="wildtag">${f.physical ? '&#10003;' : '&#9873;'}</div>` : ''}${art(s, .5)}
+   <div class="gn">${st === 'hidden' ? '?????' : s.name}</div><div class="gs">${sub}</div>
+   <div class="dots">${RESEARCH.map((_, k) => `<span class="dot ${k < n ? 'on' : ''}"></span>`).join('')}</div></div>`; }).join('');
+  document.querySelectorAll('.gcard').forEach(el => el.onclick = () => {
+    const s = byId(el.dataset.id); if (S.found[s.id]) detail(s); });
+  renderTray();
+}
+
+/* ---------- field record ----------
+   Parent-entered. A game catch already earned the specimen; this adds the
+   provenance: where it really was, when, what he said about it, and
+   whether it made it into the real case on the shelf. */
+const today = () => { const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const prettyDate = s => { if (!s) return ''; const [y, m, d] = s.split('-');
+  return new Date(+y, +m - 1, +d).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }); };
+
+async function recordForm(s, kind) {
+  const cur = (S.found[s.id] || {})[kind] || {};
+  const wild = kind === 'wild', places = S.profile.places;
+  let pending = cur.photo ? await photoGet(s.id + ':' + kind) : null;
+  const paint = () => {
+    card.innerHTML = `<h3>${wild ? 'Found in the wild' : 'Into the real case'}</h3>
+   <div class="sci">${s.name}</div>
+   <form class="recform" onsubmit="return false">
+    <label>Date<input type="date" id="f-date" value="${esc(cur.date || today())}"></label>
+    <label>Where<input type="text" id="f-place" list="places" value="${esc(cur.place || S.profile.place)}"></label>
+    <datalist id="places">${places.map(p => `<option value="${esc(p)}">`).join('')}</datalist>
+    ${wild ? `<label>What ${esc(player())} said about it<textarea id="f-note" rows="3"
+      placeholder="Under a log by the creek. It squeaked.">${esc(cur.note || '')}</textarea></label>` : ''}
+    <label>Photo${wild ? ' of the animal' : ' of the mounted specimen'}
+     <input type="file" id="f-photo" accept="image/*" capture="environment"></label>
+    <div class="photoprev" id="prev">${pending ? `<img src="${pending}" alt="">
+      <button type="button" class="tiny" id="dropphoto">Remove photo</button>` : '<span>No photo yet</span>'}</div>
+   </form>
+   <div class="btnrow">
+    <button class="ghost" id="cancel">Cancel</button>
+    ${cur.date ? `<button class="ghost danger" id="del">Delete</button>` : ''}
+    <button id="ok">Save it</button></div>`;
+
+    $('f-photo').onchange = async e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      toast('Shrinking the photo…');
+      try { pending = await shrink(f); paint(); } catch (err) { toast('Could not read that image.'); }
+    };
+    const dp = $('dropphoto');
+    if (dp) dp.onclick = () => { pending = null; paint(); };
+    $('cancel').onclick = () => detail(s);
+    const del = $('del');
+    if (del) del.onclick = async () => {
+      const f = S.found[s.id]; if (f) f[kind] = null;
+      await photoDel(s.id + ':' + kind); save(); renderGuide(); renderCase(); tally();
+      toast('Record removed.'); detail(s);
+    };
+    $('ok').onclick = async () => {
+      const f = S.found[s.id]; if (!f) return;
+      const note = wild ? ($('f-note').value || '').trim() : '';
+      f[kind] = { date: $('f-date').value || today(),
+        place: ($('f-place').value || '').trim() || S.profile.place,
+        note, photo: !!pending };
+      if (pending) await photoPut(s.id + ':' + kind, pending); else await photoDel(s.id + ':' + kind);
+      save(); renderGuide(); renderCase(); tally();
+      toast(wild ? 'Wild find recorded.' : 'Added to the real case.');
+      detail(s);
+    };
+  };
+  openSheet(); paint();
+}
+
+async function recBlock(s, kind) {
+  const r = (S.found[s.id] || {})[kind];
+  const wild = kind === 'wild';
+  if (!r) return `<button class="addrec" data-add="${kind}">${
+    wild ? '+ Record a wild find' : '+ Mark it mounted in the real case'}</button>`;
+  const img = r.photo ? await photoGet(s.id + ':' + kind) : null;
+  return `<div class="rec ${kind}">
+  <div class="rechead">${wild ? 'FOUND IN THE WILD' : 'IN ' + esc(possessive()).toUpperCase() + ' REAL CASE'}</div>
+  <div class="recmeta">${prettyDate(r.date)}${r.place ? ' &middot; ' + esc(r.place) : ''}</div>
+  ${img ? `<img class="recphoto" src="${img}" alt="">` : ''}
+  ${r.note ? `<div class="recnote">&ldquo;${esc(r.note)}&rdquo;</div>` : ''}
+  <button class="tiny" data-add="${kind}">Edit</button></div>`;
+}
+
+export async function detail(s) {
+  const r = rOf(s.id), st = S.found[s.id].state, studied = st === 'studied', mast = mastered(s);
+  const q = s.quick || {};
+  const who = s.confuse && (s.confuse.who ? (byId(s.confuse.who) || {}).name : s.confuse.name);
+  openSheet(`${art(s, 1.1)}
+  <h3>${mast ? '&#9733; ' : ''}${s.name}</h3>
+  <div class="sci">${studied ? s.sci + ' (' + s.rank + ')' : 'Name not yet recorded'}</div>
+  ${st === 'spotted'
+    ? '<div class="fact">You have seen it, but it reached cover before you got a proper look.</div>'
+    : `<div class="fact">${spk(s.fact)}${s.fact}</div>
+     <dl class="quick">${Object.entries(q).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+     ${s.mount === 'photo' ? '<div class="release">Photographed and released. This one is never pinned.</div>' : ''}
+     <div class="moreblock"><div class="morehead">More about it</div>
+      ${(s.more || []).map(t => `<div class="morefact">${spk(t)}${t}</div>`).join('')}</div>
+     ${who ? `<div class="mixup">${spk('Often mixed up with the ' + who + '. ' + s.confuse.how)}<b>Often mixed up with the ${who}</b>${s.confuse.how}</div>` : ''}`}
+  <div class="morehead" style="margin-top:20px">${esc(possessive())} field record</div>
+  <div class="fieldrec" id="fieldrec"><span class="measure">loading…</span></div>
+  <div class="morehead" style="margin-top:20px">Research</div>
+  <div class="rlist">${RESEARCH.map(x => { const ok = x.ok(r, s);
+    return `<div class="rline ${ok ? 'done' : ''}"><span class="rbox">${ok ? '&#10003;' : ''}</span><span>${x.t(s)}</span></div>`; }).join('')}</div>
+  <div class="measure">Caught ${r.n} &middot; best ${r.best || 0} mm &middot; ${(r.sites || []).length} kind${(r.sites || []).length === 1 ? '' : 's'} of cover</div>
+  <button id="ok" style="margin-top:16px">Close</button>`);
+  $('ok').onclick = closeSheet;
+  const holder = $('fieldrec');
+  if (holder) {
+    const html = (await recBlock(s, 'wild')) + (await recBlock(s, 'physical'));
+    if (!holder.isConnected) return;
+    holder.innerHTML = html;
+    holder.querySelectorAll('[data-add]').forEach(b => b.onclick = () => recordForm(s, b.dataset.add));
+  }
+}
+
+const known = () => Object.entries(S.found).filter(([id]) => byId(id)).map(([, f]) => f);
+export function tally() {
+  const fs = known();
+  const c = fs.filter(f => f.state !== 'spotted').length;
+  const m = SPECIES.filter(s => mastered(s)).length;
+  const w = fs.filter(f => f.wild).length;
+  const p = fs.filter(f => f.physical).length;
+  const rel = S.placed.filter(x => x.released && byId(x.id)).length;
+  $('tally').textContent =
+    `${c} of ${SPECIES.length} collected · ${m} mastered` + (rel ? ` · ${rel} let go` : '')
+    + (w ? ` · ${w} found outside` : '') + (p ? ` · ${p} in the real case` : '');
+}

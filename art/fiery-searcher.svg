@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="46" height="92" viewBox="0 0 46 92">
+<ellipse cx="23" cy="56" rx="17" ry="29" fill="#1e5a34"/>
+<ellipse cx="23" cy="56" rx="17" ry="29" fill="url(#fiery-searcher-sg)"/>
+<defs><linearGradient id="fiery-searcher-sg" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#b8912a"/><stop offset=".18" stop-color="#2e7a42"/>
+<stop offset=".55" stop-color="#15522c"/><stop offset=".85" stop-color="#2e7a42"/><stop offset="1" stop-color="#b8912a"/>
+</linearGradient></defs>
+<line x1="8" y1="30" x2="8" y2="82" stroke="#0e3d20" stroke-width=".8"/><line x1="11.8" y1="30" x2="11.8" y2="82" stroke="#0e3d20" stroke-width=".8"/><line x1="15.6" y1="30" x2="15.6" y2="82" stroke="#0e3d20" stroke-width=".8"/><line x1="19.4" y1="30" x2="19.4" y2="82" stroke="#0e3d20" stroke-width=".8"/><line x1="23.2" y1="30" x2="23.2" y2="82" stroke="#0e3d20" stroke-width=".8"/><line x1="27" y1="30" x2="27" y2="82" stroke="#0e3d20" stroke-width=".8"/><line x1="30.799999999999997" y1="30" x2="30.799999999999997" y2="82" stroke="#0e3d20" stroke-width=".8"/><line x1="34.599999999999994" y1="30" x2="34.599999999999994" y2="82" stroke="#0e3d20" stroke-width=".8"/><line x1="38.4" y1="30" x2="38.4" y2="82" stroke="#0e3d20" stroke-width=".8"/>
+<path d="M8 14 Q23 7 38 14 Q41 22 38 27 Q23 20 8 27 Q5 22 8 14Z" fill="#1a6b38"/>
+<path d="M8 14 Q23 7 38 14 Q41 22 38 27 Q23 20 8 27 Q5 22 8 14Z" fill="none" stroke="#c8a03a" stroke-width="2"/>
+<ellipse cx="23" cy="8" rx="7.5" ry="5.5" fill="#123f22"/>
+<path d="M18 6 Q12 1 9 2 M28 6 Q34 1 37 2" stroke="#123f22" stroke-width="1.5" fill="none"/>
+<path d="M19 43 Q9 39 3 50" stroke="#123f22" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+<path d="M27 43 Q37 39 43 50" stroke="#123f22" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+<path d="M19 56 Q9 52 3 63" stroke="#123f22" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+<path d="M27 56 Q37 52 43 63" stroke="#123f22" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+<path d="M19 69 Q9 65 3 76" stroke="#123f22" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+<path d="M27 69 Q37 65 43 76" stroke="#123f22" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>

@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium, VIEWPORTS, open, tap, playRound, readSave, shot } from './helpers.mjs';
 
-const LEGACY = (process.env.CC_FILE || '').endsWith('index.html') && !(process.env.CC_FILE || '').includes('dist');
+const LEGACY = !!process.env.CC_LEGACY;
 let browser;
 test.before(async () => { browser = await chromium.launch(); });
 test.after(async () => { await browser.close(); });

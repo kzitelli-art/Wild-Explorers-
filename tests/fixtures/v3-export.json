@@ -1,0 +1,651 @@
+{
+  "app": "creek-catcher",
+  "version": 3,
+  "exported": "2026-09-01T15:00:05.000Z",
+  "photos": {
+    "bess:wild": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAQABgDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABgAF/8QAGxABAAAHAAAAAAAAAAAAAAAAAAIEBRZTktL/xAAXAQADAQAAAAAAAAAAAAAAAAACAwQF/8QAGREAAgMBAAAAAAAAAAAAAAAAABICAyFC/9oADAMBAAIRAxEAPwDCE76pmCc0h6LBOxaZnnN4eWPWmuSwXoWJIoA//9k="
+  },
+  "speciesInBuild": 29,
+  "summary": {
+    "collected": 22,
+    "mounted": 17,
+    "mastered": 1,
+    "wildFinds": 2,
+    "realSpecimens": 1
+  },
+  "data": {
+    "found": {
+      "pillbug": {
+        "state": "caught",
+        "place": "Mercer County Park, NJ",
+        "wild": {
+          "date": "2026-07-04",
+          "place": "Mercer County Park, NJ",
+          "note": "He rolled up in my hand",
+          "photo": false
+        },
+        "physical": null
+      },
+      "sowbug": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "springtail": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "slug": {
+        "state": "caught",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "snail": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "worm": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "millipede": {
+        "state": "spotted",
+        "place": "",
+        "wild": null,
+        "physical": null
+      },
+      "centipede": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "harvestman": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "spider": {
+        "state": "caught",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "pseudo": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "bess": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": {
+          "date": "2026-08-14",
+          "place": "Loyalhanna Creek, PA",
+          "note": "Under a log by the creek. It squeaked.",
+          "photo": true
+        },
+        "physical": {
+          "date": "2026-08-20",
+          "place": "Home garden",
+          "note": "",
+          "photo": false
+        }
+      },
+      "stag": {
+        "state": "caught",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "borer": {
+        "state": "spotted",
+        "place": "",
+        "wild": null,
+        "physical": null
+      },
+      "click": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "ground": {
+        "state": "caught",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "rove": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "carrion": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "woodroach": {
+        "state": "caught",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "termite": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "ant": {
+        "state": "spotted",
+        "place": "",
+        "wild": null,
+        "physical": null
+      },
+      "camel": {
+        "state": "caught",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "grub": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "salamander": {
+        "state": "studied",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      },
+      "hercules": {
+        "state": "caught",
+        "place": "Mercer County Park, NJ",
+        "wild": null,
+        "physical": null
+      }
+    },
+    "placed": [
+      {
+        "id": "pillbug",
+        "mm": 10,
+        "mul": 0.8,
+        "x": 60.5,
+        "y": 70,
+        "rot": -20,
+        "pinned": true,
+        "released": false
+      },
+      {
+        "id": "sowbug",
+        "mm": 13,
+        "mul": 0.9,
+        "x": 210.5,
+        "y": 70,
+        "rot": -13,
+        "pinned": false,
+        "released": false
+      },
+      {
+        "id": "springtail",
+        "mm": 16,
+        "mul": 1,
+        "x": 360.5,
+        "y": 70,
+        "rot": -6,
+        "pinned": true,
+        "released": true
+      },
+      {
+        "id": "slug",
+        "mm": 19,
+        "mul": 1.1,
+        "x": 510.5,
+        "y": 70,
+        "rot": 1,
+        "pinned": true,
+        "released": false
+      },
+      {
+        "id": "snail",
+        "mm": 22,
+        "mul": 1.2,
+        "x": 660.5,
+        "y": 70,
+        "rot": 8,
+        "pinned": true,
+        "released": false
+      },
+      {
+        "id": "worm",
+        "mm": 25,
+        "mul": 0.8,
+        "x": 810.5,
+        "y": 70,
+        "rot": 15,
+        "pinned": false,
+        "released": false
+      },
+      {
+        "id": "centipede",
+        "mm": 31,
+        "mul": 1,
+        "x": 210.5,
+        "y": 165,
+        "rot": -11,
+        "pinned": true,
+        "released": true
+      },
+      {
+        "id": "harvestman",
+        "mm": 34,
+        "mul": 1.1,
+        "x": 360.5,
+        "y": 165,
+        "rot": -4,
+        "pinned": true,
+        "released": true
+      },
+      {
+        "id": "spider",
+        "mm": 37,
+        "mul": 1.2,
+        "x": 510.5,
+        "y": 165,
+        "rot": 3,
+        "pinned": false,
+        "released": true
+      },
+      {
+        "id": "pseudo",
+        "mm": 40,
+        "mul": 0.8,
+        "x": 660.5,
+        "y": 165,
+        "rot": 10,
+        "pinned": true,
+        "released": false
+      },
+      {
+        "id": "bess",
+        "mm": 43,
+        "mul": 0.9,
+        "x": 810.5,
+        "y": 165,
+        "rot": 17,
+        "pinned": true,
+        "released": false
+      },
+      {
+        "id": "stag",
+        "mm": 46,
+        "mul": 1,
+        "x": 60.5,
+        "y": 260,
+        "rot": -16,
+        "pinned": true,
+        "released": true
+      },
+      {
+        "id": "click",
+        "mm": 52,
+        "mul": 1.2,
+        "x": 360.5,
+        "y": 260,
+        "rot": -2,
+        "pinned": true,
+        "released": false
+      },
+      {
+        "id": "ground",
+        "mm": 55,
+        "mul": 0.8,
+        "x": 510.5,
+        "y": 260,
+        "rot": 5,
+        "pinned": true,
+        "released": false
+      },
+      {
+        "id": "rove",
+        "mm": 58,
+        "mul": 0.9,
+        "x": 660.5,
+        "y": 260,
+        "rot": 12,
+        "pinned": true,
+        "released": false
+      },
+      {
+        "id": "carrion",
+        "mm": 61,
+        "mul": 1,
+        "x": 810.5,
+        "y": 260,
+        "rot": 19,
+        "pinned": false,
+        "released": true
+      },
+      {
+        "id": "woodroach",
+        "mm": 64,
+        "mul": 1.1,
+        "x": 60.5,
+        "y": 355,
+        "rot": -14,
+        "pinned": true,
+        "released": false
+      },
+      {
+        "id": "termite",
+        "mm": 67,
+        "mul": 1.2,
+        "x": 210.5,
+        "y": 355,
+        "rot": -7,
+        "pinned": true,
+        "released": false
+      },
+      {
+        "id": "camel",
+        "mm": 73,
+        "mul": 0.9,
+        "x": 510.5,
+        "y": 355,
+        "rot": 7,
+        "pinned": false,
+        "released": false
+      },
+      {
+        "id": "grub",
+        "mm": 76,
+        "mul": 1,
+        "x": 660.5,
+        "y": 355,
+        "rot": 14,
+        "pinned": true,
+        "released": true
+      },
+      {
+        "id": "salamander",
+        "mm": 79,
+        "mul": 1.1,
+        "x": 810.5,
+        "y": 355,
+        "rot": -19,
+        "pinned": true,
+        "released": true
+      },
+      {
+        "id": "hercules",
+        "mm": 82,
+        "mul": 1.2,
+        "x": 60.5,
+        "y": 450,
+        "rot": -12,
+        "pinned": true,
+        "released": false
+      }
+    ],
+    "research": {
+      "pillbug": {
+        "n": 1,
+        "sites": [
+          "log"
+        ],
+        "onsight": true,
+        "best": 10
+      },
+      "sowbug": {
+        "n": 4,
+        "sites": [
+          "log",
+          "bark"
+        ],
+        "onsight": false,
+        "best": 13
+      },
+      "springtail": {
+        "n": 1,
+        "sites": [
+          "log",
+          "bark",
+          "stone"
+        ],
+        "onsight": true,
+        "best": 16
+      },
+      "slug": {
+        "n": 4,
+        "sites": [
+          "log"
+        ],
+        "onsight": false,
+        "best": 19
+      },
+      "snail": {
+        "n": 1,
+        "sites": [
+          "log",
+          "bark"
+        ],
+        "onsight": true,
+        "best": 22
+      },
+      "worm": {
+        "n": 4,
+        "sites": [
+          "log",
+          "bark",
+          "stone"
+        ],
+        "onsight": false,
+        "best": 25
+      },
+      "centipede": {
+        "n": 4,
+        "sites": [
+          "log",
+          "bark"
+        ],
+        "onsight": false,
+        "best": 31
+      },
+      "harvestman": {
+        "n": 1,
+        "sites": [
+          "log",
+          "bark",
+          "stone"
+        ],
+        "onsight": true,
+        "best": 34
+      },
+      "spider": {
+        "n": 4,
+        "sites": [
+          "log"
+        ],
+        "onsight": false,
+        "best": 37
+      },
+      "pseudo": {
+        "n": 1,
+        "sites": [
+          "log",
+          "bark"
+        ],
+        "onsight": true,
+        "best": 40
+      },
+      "bess": {
+        "n": 6,
+        "sites": [
+          "log",
+          "stump"
+        ],
+        "onsight": true,
+        "best": 44
+      },
+      "stag": {
+        "n": 1,
+        "sites": [
+          "log"
+        ],
+        "onsight": true,
+        "best": 46
+      },
+      "click": {
+        "n": 1,
+        "sites": [
+          "log",
+          "bark",
+          "stone"
+        ],
+        "onsight": true,
+        "best": 52
+      },
+      "ground": {
+        "n": 4,
+        "sites": [
+          "log"
+        ],
+        "onsight": false,
+        "best": 55
+      },
+      "rove": {
+        "n": 1,
+        "sites": [
+          "log",
+          "bark"
+        ],
+        "onsight": true,
+        "best": 58
+      },
+      "carrion": {
+        "n": 4,
+        "sites": [
+          "log",
+          "bark",
+          "stone"
+        ],
+        "onsight": false,
+        "best": 61
+      },
+      "woodroach": {
+        "n": 1,
+        "sites": [
+          "log"
+        ],
+        "onsight": true,
+        "best": 64
+      },
+      "termite": {
+        "n": 4,
+        "sites": [
+          "log",
+          "bark"
+        ],
+        "onsight": false,
+        "best": 67
+      },
+      "camel": {
+        "n": 4,
+        "sites": [
+          "log"
+        ],
+        "onsight": false,
+        "best": 73
+      },
+      "grub": {
+        "n": 1,
+        "sites": [
+          "log",
+          "bark"
+        ],
+        "onsight": true,
+        "best": 76
+      },
+      "salamander": {
+        "n": 4,
+        "sites": [
+          "log",
+          "bark",
+          "stone"
+        ],
+        "onsight": false,
+        "best": 79
+      },
+      "hercules": {
+        "n": 1,
+        "sites": [
+          "log"
+        ],
+        "onsight": true,
+        "best": 82
+      },
+      "millipede": {
+        "n": 0,
+        "sites": [],
+        "clean": false,
+        "best": 0
+      },
+      "borer": {
+        "n": 0,
+        "sites": [],
+        "clean": false,
+        "best": 0
+      },
+      "ant": {
+        "n": 0,
+        "sites": [],
+        "clean": false,
+        "best": 0
+      },
+      "elephantstag": {
+        "n": 0,
+        "sites": [],
+        "clean": false,
+        "best": 0
+      },
+      "eyedclick": {
+        "n": 0,
+        "sites": [],
+        "clean": false,
+        "best": 0
+      },
+      "searcher": {
+        "n": 0,
+        "sites": [],
+        "clean": false,
+        "best": 0
+      },
+      "glowworm": {
+        "n": 0,
+        "sites": [],
+        "clean": false,
+        "best": 0
+      }
+    },
+    "meta": {
+      "version": 3,
+      "saved": "2026-09-01T15:00:00.000Z"
+    }
+  }
+}

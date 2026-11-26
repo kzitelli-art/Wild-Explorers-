@@ -1,0 +1,139 @@
+// Pure logic: save migration, repair, spawn weighting, research goals, the data validator.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { ROOT } from '../tools/collect.mjs';
+import { collect } from '../tools/collect.mjs';
+import { validate } from '../tools/validate.mjs';
+import { migrate, normalise, blank, readExport, photoKey, SAVE_VERSION } from '../src/js/save.js';
+import { SPECIES, byId, LEGACY_IDS, SITES } from '../src/js/data.js';
+import { weightOf, mastered, RESEARCH } from '../src/js/research.js';
+import { pickSpawn, buildPool } from '../src/js/spawn.js';
+
+const V3 = JSON.parse(fs.readFileSync(ROOT + '/tests/fixtures/v3-export.json', 'utf8'));
+const clone = x => JSON.parse(JSON.stringify(x));
+
+test('the version 3 fixture is a real build-e export', () => {
+  assert.equal(V3.app, 'creek-catcher'); assert.equal(V3.version, 3); assert.equal(V3.data.meta.version, 3);
+  assert.ok(V3.data.found.bess && V3.data.placed.length > 10);
+});
+
+test('migrate: a version 3 save loads with nothing lost', () => {
+  const before = clone(V3.data), s = migrate(V3.data);
+  assert.deepEqual(V3.data, before, 'the input is not modified');
+  assert.equal(s.meta.version, SAVE_VERSION);
+  assert.equal(Object.keys(s.found).length, Object.keys(before.found).length);
+  assert.equal(s.placed.length, before.placed.length);
+  assert.equal(Object.keys(s.research).length, Object.keys(before.research).length);
+  for (const [old, f] of Object.entries(before.found)) {
+    const id = LEGACY_IDS[old]; assert.ok(id && byId(id), `${old} maps to a species`);
+    assert.equal(s.found[id].state, f.state);
+    assert.equal(s.found[id].place, f.place || '');
+    assert.deepEqual(s.found[id].wild, f.wild); assert.deepEqual(s.found[id].physical, f.physical);
+  }
+  before.placed.forEach((p, i) => {            // order, exact position, angle, size, pin state all survive
+    const q = s.placed[i];
+    assert.equal(q.id, LEGACY_IDS[p.id]);
+    for (const k of ['x', 'y', 'rot', 'mm', 'mul', 'pinned', 'released']) assert.equal(q[k], p[k], `${p.id}.${k}`);
+  });
+  for (const [old, r] of Object.entries(before.research)) {
+    const q = s.research[LEGACY_IDS[old]];
+    assert.equal(q.n, r.n); assert.equal(q.best, r.best); assert.equal(q.onsight, !!r.onsight); assert.deepEqual(q.sites, r.sites);
+  }
+  assert.equal(s.profile.name, 'Zayn');
+  assert.ok(s.profile.places.includes('Mercer County Park, NJ') && s.profile.places.includes('Loyalhanna Creek, PA'));
+  assert.ok(mastered(byId('bess-beetle'), s), 'the mastered bess beetle is still mastered');
+});
+
+test('migrate: running it twice changes nothing more', () => {
+  const once = migrate(V3.data);
+  assert.deepEqual(migrate(once), once);
+  assert.deepEqual(normalise(once), once);
+});
+
+test('migrate: a save from a newer build is refused, not truncated', () => {
+  assert.throws(() => migrate({ found: {}, meta: { version: SAVE_VERSION + 1 } }));
+});
+
+test('migrate: a save with no version is treated as version 3', () => {
+  const s = migrate({ found: { bess: { state: 'studied' } }, placed: [{ id: 'bess', x: 10, y: 20 }], research: {} });
+  assert.equal(s.found['bess-beetle'].state, 'studied'); assert.equal(s.placed[0].id, 'bess-beetle');
+});
+
+test('normalise: species this build does not know are kept, garbage is repaired', () => {
+  const s = normalise({ found: { 'moon-moth': { state: 'studied', place: 'X' }, 'bess-beetle': { state: 'nonsense' }, junk: 7 },
+    placed: [{ id: 'moon-moth', x: 5, y: 6 }, { id: 'bess-beetle', mul: 99, rot: 400 }, { id: 'bess-beetle' }, null, 'x'],
+    research: { 'moon-moth': { n: 3 }, 'bess-beetle': { n: -4, sites: ['log', 'log', 'nowhere'] } },
+    profile: { name: '  <b>Zayn</b> ', places: ['A', 'A', ''], place: 'B' }, meta: { version: SAVE_VERSION } });
+  assert.equal(s.found['moon-moth'].state, 'studied'); assert.equal(s.research['moon-moth'].n, 3);
+  assert.equal(s.placed.length, 2); assert.equal(s.placed[0].id, 'moon-moth');
+  assert.equal(s.found['bess-beetle'].state, 'caught'); assert.equal(s.found.junk, undefined);
+  assert.equal(s.placed[1].mul, 1.6); assert.equal(s.placed[1].rot, 40);
+  assert.deepEqual(s.research['bess-beetle'], { n: 0, sites: ['log'], onsight: false, best: 0 });
+  assert.equal(s.profile.name, 'bZayn/b'); assert.deepEqual(s.profile.places, ['A']); assert.equal(s.profile.place, 'A');
+  assert.deepEqual(normalise(null), blank()); assert.deepEqual(normalise('x'), blank());
+});
+
+test('readExport: a version 3 export file converts, photos and all', () => {
+  const r = readExport(V3);
+  assert.ok(r.ok); assert.equal(r.collected, V3.summary.collected);
+  assert.deepEqual(Object.keys(r.photos), ['bess-beetle:wild']);
+  assert.equal(photoKey('pillbug:physical'), 'pill-bug:physical');
+  assert.equal(readExport({ app: 'other' }).ok, false);
+  assert.equal(readExport({ app: 'creek-catcher', version: 99, data: {} }).ok, false);
+  assert.equal(readExport({ app: 'creek-catcher', version: 3, data: {} }).ok, false, 'an empty save is refused');
+});
+
+test('every build-e species id has a new id', () => {
+  assert.equal(Object.keys(LEGACY_IDS).length, 29);
+});
+
+test('spawn weighting: familiar things recede', () => {
+  const s = byId('millipede'), st = blank();
+  assert.equal(weightOf(s, 4, st), 4);
+  st.research[s.id] = { n: 4, sites: ['log'], onsight: false, best: 0 };
+  assert.equal(weightOf(s, 4, st), 2);
+  st.found[s.id] = { state: 'studied' };
+  st.research[s.id] = { n: 2, sites: ['log', 'bark'], onsight: true, best: s.mm * 1.2 };
+  assert.ok(mastered(s, st)); assert.equal(weightOf(s, 4, st), 1); assert.equal(weightOf(s, 1, st), 1);
+});
+
+test('spawn: rares are held out of the normal draw, at most two of a kind, phone cap', () => {
+  const cfg = SITES.log, { pool, rares } = buildPool(cfg);
+  assert.ok(rares.length && rares.every(r => r.rare) && pool.every(p => !p.rare));
+  assert.equal(pool.length, Object.entries(cfg.pool).filter(([id]) => !byId(id).rare).reduce((a, [, w]) => a + w, 0));
+  let seed = 7; const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let rareFlips = 0;
+  for (let i = 0; i < 2000; i++) {
+    const { picks, hasRare } = pickSpawn(cfg, { rng, cap: 4 });
+    assert.ok(picks.length >= 1 && picks.length <= 4);
+    for (const p of picks) assert.ok(picks.filter(x => x.id === p.id).length <= 2);
+    assert.equal(picks.some(p => p.rare), hasRare); if (hasRare) rareFlips++;
+  }
+  assert.ok(rareFlips > 200 && rareFlips < 360, `rare on about 14% of flips, got ${rareFlips / 20}%`);
+  assert.equal(pickSpawn(cfg, { rng: () => 0.99 }).hasRare, false);
+});
+
+test('research goals read from data', () => {
+  const s = byId('bess-beetle');
+  assert.equal(RESEARCH.length, 5);
+  assert.equal(RESEARCH[4].t(s), `Find a big one — over ${Math.round(s.mm * 1.15)} mm`);
+  assert.equal(RESEARCH.filter(g => g.ok({ n: 1, sites: ['log'], onsight: false, best: 0 }, s)).length, 1);
+});
+
+test('validator: the shipped data passes, and broken data is caught', () => {
+  const d = collect();
+  assert.deepEqual(validate(d, { needSources: false }).errors, []);
+  const breakIt = fn => { const c = clone(d); fn(c); return validate(c, { needSources: false }).errors.join('\n'); };
+  assert.match(breakIt(c => { delete c.art['bess-beetle']; }), /no drawing/);
+  assert.match(breakIt(c => { c.species[0].clues.pop(); }), /four clues/);
+  assert.match(breakIt(c => { c.habitats.forest.sites.log.pool['no-such-bug'] = 1; }), /not a species/);
+  assert.match(breakIt(c => { for (const s of Object.values(c.habitats.forest.sites)) delete s.pool['bess-beetle']; }), /no spawn pool/);
+  assert.match(breakIt(c => { c.species[0].confuse = { who: 'nobody', how: 'x' }; }), /does not resolve/);
+  assert.match(breakIt(c => { c.species[0].mount = 'glue'; }), /mount/);
+  assert.match(breakIt(c => { delete c.species[0].quick.Eats; }), /quick\.Eats/);
+  assert.match(breakIt(c => { c.species[1].id = c.species[0].id; }), /duplicate id/);
+  assert.match(breakIt(c => { c.master.pop(); }), /master-list/);
+  assert.match(validate(clone(d), { needSources: true }).errors.concat(validate(Object.assign(clone(d), { species: clone(d).species.map(s => ({ ...s, sources: [] })) }), { needSources: true }).errors).join('\n'), /no sources/);
+  assert.equal(SPECIES.length, d.species.length);
+});

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="52" viewBox="0 0 26 52">
+<ellipse cx="13" cy="33" rx="9" ry="15" fill="#e0d3b8"/>
+<path d="M5 24 Q13 22 21 24" stroke="#c3b192" stroke-width="1" fill="none"/><path d="M5 29 Q13 27 21 29" stroke="#c3b192" stroke-width="1" fill="none"/><path d="M5 34 Q13 32 21 34" stroke="#c3b192" stroke-width="1" fill="none"/><path d="M5 39 Q13 37 21 39" stroke="#c3b192" stroke-width="1" fill="none"/><path d="M5 44 Q13 42 21 44" stroke="#c3b192" stroke-width="1" fill="none"/>
+<ellipse cx="13" cy="18" rx="7" ry="6" fill="#d8c9ab"/>
+<ellipse cx="13" cy="8" rx="7" ry="6" fill="#b8945f"/>
+<path d="M9 5 Q5 1 3 2 M17 5 Q21 1 23 2" stroke="#b8945f" stroke-width="1.4" fill="none"/>
+<path d="M9 19 Q9.149999999999999 15 7.5 26" stroke="#c3b192" stroke-width="0.935" fill="none" stroke-linecap="round"/>
+<path d="M17 19 Q16.85 15 18.5 26" stroke="#c3b192" stroke-width="0.935" fill="none" stroke-linecap="round"/>
+<path d="M9 32 Q9.149999999999999 28 7.5 39" stroke="#c3b192" stroke-width="0.935" fill="none" stroke-linecap="round"/>
+<path d="M17 32 Q16.85 28 18.5 39" stroke="#c3b192" stroke-width="0.935" fill="none" stroke-linecap="round"/>
+<path d="M9 45 Q9.149999999999999 41 7.5 52" stroke="#c3b192" stroke-width="0.935" fill="none" stroke-linecap="round"/>
+<path d="M17 45 Q16.85 41 18.5 52" stroke="#c3b192" stroke-width="0.935" fill="none" stroke-linecap="round"/></svg>

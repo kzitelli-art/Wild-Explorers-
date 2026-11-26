@@ -1,0 +1,125 @@
+{
+ "id": "forest",
+ "name": "Forest floor",
+ "encounter": "scatter",
+ "sites": {
+  "log": {
+   "name": "rotting log",
+   "verb": "Roll it over",
+   "n": [
+    4,
+    6
+   ],
+   "pool": {
+    "bess-beetle": 4,
+    "ground-beetle": 3,
+    "click-beetle": 3,
+    "millipede": 3,
+    "slug": 2,
+    "wolf-spider": 2,
+    "rove-beetle": 2,
+    "termite": 2,
+    "beetle-grub": 2,
+    "redback-salamander": 2,
+    "stag-beetle": 1,
+    "american-carrion-beetle": 1,
+    "broad-necked-root-borer": 1,
+    "eastern-hercules-beetle": 1,
+    "eyed-click-beetle": 1,
+    "glowworm-beetle": 1
+   },
+   "cover": "log",
+   "wide": true
+  },
+  "bark": {
+   "name": "loose bark",
+   "verb": "Lift it",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "click-beetle": 4,
+    "centipede": 3,
+    "wood-cockroach": 3,
+    "rove-beetle": 3,
+    "millipede": 2,
+    "ground-beetle": 2,
+    "black-carpenter-ant": 2,
+    "wolf-spider": 1,
+    "pseudoscorpion": 1,
+    "springtail": 2,
+    "fiery-searcher": 1,
+    "eyed-click-beetle": 1
+   },
+   "cover": "bark"
+  },
+  "stone": {
+   "name": "flat stone",
+   "verb": "Roll it back",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "pill-bug": 4,
+    "sowbug": 4,
+    "millipede": 3,
+    "centipede": 2,
+    "earthworm": 2,
+    "black-carpenter-ant": 2,
+    "slug": 2,
+    "snail": 2,
+    "ground-beetle": 1
+   },
+   "cover": "stone"
+  },
+  "stump": {
+   "name": "old stump",
+   "verb": "Look inside",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "bess-beetle": 3,
+    "broad-necked-root-borer": 3,
+    "stag-beetle": 2,
+    "beetle-grub": 3,
+    "click-beetle": 2,
+    "termite": 2,
+    "black-carpenter-ant": 2,
+    "wolf-spider": 1,
+    "american-carrion-beetle": 1,
+    "elephant-stag-beetle": 1,
+    "eastern-hercules-beetle": 1,
+    "eyed-click-beetle": 1
+   },
+   "cover": "stump"
+  },
+  "leaves": {
+   "name": "leaf litter",
+   "verb": "Sweep it aside",
+   "n": [
+    4,
+    6
+   ],
+   "pool": {
+    "springtail": 4,
+    "pill-bug": 3,
+    "sowbug": 3,
+    "harvestman": 3,
+    "camel-cricket": 3,
+    "redback-salamander": 2,
+    "snail": 2,
+    "earthworm": 2,
+    "wood-cockroach": 2,
+    "american-carrion-beetle": 1,
+    "fiery-searcher": 1,
+    "glowworm-beetle": 1
+   },
+   "cover": "leaves"
+  }
+ },
+ "nothing": "That is fine. Take the slow ones first — a pill bug is a sure thing, and you do not have to catch everything under there."
+}

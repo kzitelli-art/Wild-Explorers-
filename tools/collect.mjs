@@ -1,0 +1,36 @@
+// Gathers everything under data/ and art/ into the one object the game ships with.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+const jsonIn = dir => fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => [f.replace(/\.json$/, ''), readJson(path.join(dir, f))]) : [];
+
+export function parseArt(svg, name = '') {
+  const head = svg.match(/<svg\b([^>]*)>/);
+  if (!head) throw new Error(`art/${name}: no <svg> element`);
+  const attr = k => (head[1].match(new RegExp(`\\b${k}="([^"]+)"`)) || [])[1];
+  const vb = attr('viewBox'), w = +attr('width'), h = +attr('height');
+  if (!vb || !(w > 0) || !(h > 0)) throw new Error(`art/${name}: needs width, height and viewBox`);
+  const body = svg.slice(head.index + head[0].length, svg.lastIndexOf('</svg>')).replace(/\s*\n\s*/g, ' ').trim();
+  return { w, h, vb, body };
+}
+
+export function collect(root = ROOT) {
+  // forest first so the original 29 keep their order in the guide; the rest follow by file name
+  const files = jsonIn(path.join(root, 'data/species')).sort(([a], [b]) => (a !== 'forest') - (b !== 'forest') || a.localeCompare(b));
+  const species = files.flatMap(([file, list]) => list.map(s => ({ ...s, file })));
+  const habitats = Object.fromEntries(jsonIn(path.join(root, 'data/habitats')).map(([, h]) => [h.id, h]));
+  const regions = jsonIn(path.join(root, 'data/regions')).map(([, r]) => r);
+  const research = readJson(path.join(root, 'data/research.json'));
+  const master = readJson(path.join(root, 'data/master-list.json')).species;
+  const art = {};
+  for (const f of fs.readdirSync(path.join(root, 'art')).filter(f => f.endsWith('.svg')).sort())
+    art[f.replace(/\.svg$/, '')] = parseArt(fs.readFileSync(path.join(root, 'art', f), 'utf8'), f);
+  return { species, habitats, regions, research, master, art };
+}
+
+/** what actually ships: the master list and file bookkeeping stay out of the page */
+export function shipped(d) {
+  return { species: d.species.map(({ file, sources, notes, verified, ...s }) => s), habitats: d.habitats, regions: d.regions, research: d.research, art: d.art };
+}

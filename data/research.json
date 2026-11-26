@@ -1,0 +1,7 @@
+[
+ {"id": "catch", "text": "Catch one", "test": {"n": 1}},
+ {"id": "second", "text": "Catch a second one", "test": {"n": 2}},
+ {"id": "cover", "text": "Find it under two kinds of cover", "test": {"sites": 2}},
+ {"id": "onsight", "text": "Name it with no clues at all", "test": {"onsight": true}},
+ {"id": "big", "text": "Find a big one — over {big} mm", "test": {"big": 1.15}}
+]

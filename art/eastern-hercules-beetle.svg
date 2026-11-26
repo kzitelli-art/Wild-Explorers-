@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="146" viewBox="0 0 72 146">
+<path d="M36 44 Q34 22 22 10 Q30 16 33 26" fill="none" stroke="#2a2416" stroke-width="6" stroke-linecap="round"/>
+<path d="M36 40 Q40 26 52 18 Q44 26 40 34" fill="none" stroke="#1e1a10" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="36" cy="96" rx="27" ry="44" fill="#8a8a4a"/>
+<ellipse cx="36" cy="96" rx="27" ry="44" fill="url(#eastern-hercules-beetle-hg)"/>
+<defs><linearGradient id="eastern-hercules-beetle-hg" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#a8a862"/><stop offset=".45" stop-color="#7d7d3f"/><stop offset="1" stop-color="#96964f"/>
+</linearGradient></defs>
+<ellipse cx="24" cy="74" rx="5" ry="4" fill="#2b2a14"/><ellipse cx="48" cy="80" rx="5" ry="4" fill="#2b2a14"/><ellipse cx="30" cy="104" rx="5" ry="4" fill="#2b2a14"/><ellipse cx="52" cy="110" rx="5" ry="4" fill="#2b2a14"/><ellipse cx="38" cy="128" rx="5" ry="4" fill="#2b2a14"/><ellipse cx="20" cy="116" rx="5" ry="4" fill="#2b2a14"/>
+<line x1="36" y1="52" x2="36" y2="138" stroke="#2b2a14" stroke-width="1.8"/>
+<path d="M12 44 Q36 32 60 44 Q64 58 60 68 Q36 56 12 68 Q8 58 12 44Z" fill="#2a2416"/>
+<ellipse cx="36" cy="34" rx="12" ry="9" fill="#211c11"/>
+<path d="M32 83 Q12.900000000000002 79 3 90" stroke="#2a2416" stroke-width="2.55" fill="none" stroke-linecap="round"/>
+<path d="M40 83 Q59.099999999999994 79 69 90" stroke="#2a2416" stroke-width="2.55" fill="none" stroke-linecap="round"/>
+<path d="M32 96 Q12.900000000000002 92 3 103" stroke="#2a2416" stroke-width="2.55" fill="none" stroke-linecap="round"/>
+<path d="M40 96 Q59.099999999999994 92 69 103" stroke="#2a2416" stroke-width="2.55" fill="none" stroke-linecap="round"/>
+<path d="M32 109 Q12.900000000000002 105 3 116" stroke="#2a2416" stroke-width="2.55" fill="none" stroke-linecap="round"/>
+<path d="M40 109 Q59.099999999999994 105 69 116" stroke="#2a2416" stroke-width="2.55" fill="none" stroke-linecap="round"/></svg>

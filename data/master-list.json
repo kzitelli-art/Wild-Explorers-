@@ -1,19 +1,19 @@
 {
   "_schema": {
-    "id": "slug, stable, used as key everywhere",
-    "name": "display name",
-    "sci": "scientific name — LEFT BLANK ON PURPOSE, fill from a field guide",
-    "group": "beetle | odonate | lepidoptera | hymenoptera | orthoptera | truebug | fly | arachnid | myriapod | crustacean | mollusk | annelid",
-    "type": "what the player sorts it into: insect | arachnid | myriapod | crustacean | mollusk | annelid",
-    "tool": "net | cup | log | creek | light | dig | special",
-    "habitat": "creek | pond | wetland | forest-floor | rotten-log | meadow | garden | night | sand",
-    "role": "predator | pollinator | decomposer | plant-eater | scavenger | builder",
-    "specimen": "pin | jar | photo | shed",
-    "rarity": "common | uncommon | rare | epic",
-    "season": "spring | summer | fall | year",
-    "safety": "safe | care | observe",
-    "hook": "one-line fact, the seed of the encyclopedia page",
-    "tier": "1 = build now, 2 = likely local find, 3 = silhouette only for launch"
+      "id": "slug, stable, used as key everywhere",
+      "name": "display name",
+      "sci": "scientific name — LEFT BLANK ON PURPOSE, fill from a field guide",
+      "group": "beetle | odonate | lepidoptera | hymenoptera | orthoptera | truebug | fly | arachnid | myriapod | crustacean | mollusk | annelid | cockroach | termite | amphibian | hexapod",
+      "type": "what the player sorts it into: insect | arachnid | myriapod | crustacean | mollusk | annelid",
+      "tool": "net | cup | log | creek | light | dig | special",
+      "habitat": "creek | pond | wetland | forest-floor | rotten-log | meadow | garden | night | sand",
+      "role": "predator | pollinator | decomposer | plant-eater | scavenger | builder",
+      "specimen": "pin | jar | photo | shed",
+      "rarity": "common | uncommon | rare | epic",
+      "season": "spring | summer | fall | year",
+      "safety": "safe | care | observe",
+      "hook": "one-line fact, the seed of the encyclopedia page",
+      "tier": "1 = build now, 2 = likely local find, 3 = silhouette only for launch"
   },
 
   "species": [
@@ -33,7 +33,6 @@
     {"id":"predaceous-diving-beetle","name":"Predaceous Diving Beetle","sci":"","group":"beetle","type":"insect","tool":"creek","habitat":["pond","wetland"],"role":["predator"],"specimen":"pin","rarity":"uncommon","season":["summer"],"safety":"care","hook":"Carries an air bubble under its wing covers like a scuba tank","tier":2},
     {"id":"whirligig-beetle","name":"Whirligig Beetle","sci":"","group":"beetle","type":"insect","tool":"creek","habitat":["pond","creek"],"role":["predator","scavenger"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"safe","hook":"Eyes split in two — half above water, half below","tier":2},
     {"id":"water-scavenger-beetle","name":"Water Scavenger Beetle","sci":"","group":"beetle","type":"insect","tool":"creek","habitat":["pond","wetland"],"role":["scavenger"],"specimen":"pin","rarity":"uncommon","season":["summer"],"safety":"care","hook":"Swims by paddling its legs one at a time","tier":3},
-
     {"id":"common-green-darner","name":"Common Green Darner","sci":"","group":"odonate","type":"insect","tool":"net","habitat":["pond","meadow"],"role":["predator"],"specimen":"pin","rarity":"common","season":["summer","fall"],"safety":"safe","hook":"Migrates hundreds of miles, like a monarch","tier":1},
     {"id":"blue-dasher","name":"Blue Dasher","sci":"","group":"odonate","type":"insect","tool":"net","habitat":["pond"],"role":["predator"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"safe","hook":"Perches on a favorite stick and returns to it again and again","tier":1},
     {"id":"eastern-pondhawk","name":"Eastern Pondhawk","sci":"","group":"odonate","type":"insect","tool":"net","habitat":["pond"],"role":["predator"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"safe","hook":"Females are bright green, males turn powder blue with age","tier":2},
@@ -48,7 +47,6 @@
     {"id":"ebony-jewelwing","name":"Ebony Jewelwing","sci":"","group":"odonate","type":"insect","tool":"net","habitat":["creek"],"role":["predator"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"safe","hook":"Flutters like a butterfly along shaded creek banks","tier":1},
     {"id":"bluet-damselfly","name":"Bluet Damselfly","sci":"","group":"odonate","type":"insect","tool":"net","habitat":["pond","creek"],"role":["predator"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"safe","hook":"Folds its wings back when resting — that is the damselfly tell","tier":1},
     {"id":"forktail-damselfly","name":"Forktail Damselfly","sci":"","group":"odonate","type":"insect","tool":"net","habitat":["pond","wetland"],"role":["predator"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"safe","hook":"One of the smallest and most patient hunters at the pond","tier":2},
-
     {"id":"monarch","name":"Monarch","sci":"","group":"lepidoptera","type":"insect","tool":"net","habitat":["meadow","garden"],"role":["pollinator"],"specimen":"pin","rarity":"common","season":["summer","fall"],"safety":"safe","hook":"Caterpillars eat only milkweed, which makes them taste terrible","tier":1},
     {"id":"eastern-tiger-swallowtail","name":"Eastern Tiger Swallowtail","sci":"","group":"lepidoptera","type":"insect","tool":"net","habitat":["meadow","garden"],"role":["pollinator"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"safe","hook":"Some females are entirely black, mimicking a poisonous species","tier":1},
     {"id":"black-swallowtail","name":"Black Swallowtail","sci":"","group":"lepidoptera","type":"insect","tool":"net","habitat":["garden","meadow"],"role":["pollinator"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"safe","hook":"Caterpillars live on parsley and dill in the garden","tier":1},
@@ -65,7 +63,6 @@
     {"id":"imperial-moth","name":"Imperial Moth","sci":"","group":"lepidoptera","type":"insect","tool":"light","habitat":["night"],"role":["prey"],"specimen":"pin","rarity":"rare","season":["summer"],"safety":"safe","hook":"Yellow with purple blotches, big as a hand","tier":3},
     {"id":"hummingbird-clearwing","name":"Hummingbird Clearwing Moth","sci":"","group":"lepidoptera","type":"insect","tool":"net","habitat":["garden","meadow"],"role":["pollinator"],"specimen":"pin","rarity":"uncommon","season":["summer"],"safety":"safe","hook":"Hovers at flowers in daylight and gets mistaken for a bird","tier":2},
     {"id":"woolly-bear","name":"Woolly Bear Caterpillar","sci":"","group":"lepidoptera","type":"insect","tool":"cup","habitat":["forest-floor","meadow"],"role":["plant-eater"],"specimen":"photo","rarity":"common","season":["fall"],"safety":"safe","hook":"Freezes solid over winter and thaws out in spring","tier":1},
-
     {"id":"bald-faced-hornet","name":"Bald-faced Hornet","sci":"","group":"hymenoptera","type":"insect","tool":"special","habitat":["forest-floor","garden"],"role":["predator","builder"],"specimen":"photo","rarity":"uncommon","season":["summer","fall"],"safety":"observe","hook":"Chews wood into paper to build a hanging nest","tier":1},
     {"id":"eastern-yellowjacket","name":"Eastern Yellowjacket","sci":"","group":"hymenoptera","type":"insect","tool":"special","habitat":["forest-floor","garden"],"role":["predator","scavenger"],"specimen":"photo","rarity":"common","season":["summer","fall"],"safety":"observe","hook":"Nests underground, which is why you step on them by accident","tier":1},
     {"id":"paper-wasp","name":"Paper Wasp","sci":"","group":"hymenoptera","type":"insect","tool":"special","habitat":["garden"],"role":["predator","builder"],"specimen":"photo","rarity":"common","season":["summer"],"safety":"observe","hook":"Builds an open umbrella of cells with no outer shell","tier":1},
@@ -78,7 +75,6 @@
     {"id":"sweat-bee","name":"Sweat Bee","sci":"","group":"hymenoptera","type":"insect","tool":"net","habitat":["meadow","garden"],"role":["pollinator"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"care","hook":"Some are metallic green and land on you for the salt","tier":2},
     {"id":"mining-bee","name":"Mining Bee","sci":"","group":"hymenoptera","type":"insect","tool":"net","habitat":["garden","sand"],"role":["pollinator"],"specimen":"pin","rarity":"uncommon","season":["spring"],"safety":"care","hook":"Nests alone in a tiny hole in bare ground","tier":3},
     {"id":"black-carpenter-ant","name":"Black Carpenter Ant","sci":"","group":"hymenoptera","type":"insect","tool":"log","habitat":["rotten-log","forest-floor"],"role":["builder","scavenger"],"specimen":"pin","rarity":"common","season":["year"],"safety":"safe","hook":"Hollows out damp wood but does not eat it","tier":1},
-
     {"id":"carolina-mantis","name":"Carolina Mantis","sci":"","group":"orthoptera","type":"insect","tool":"cup","habitat":["meadow","garden"],"role":["predator"],"specimen":"pin","rarity":"uncommon","season":["summer","fall"],"safety":"safe","hook":"The native mantis, smaller than the one everybody knows","tier":2},
     {"id":"chinese-mantis","name":"Chinese Mantis","sci":"","group":"orthoptera","type":"insect","tool":"cup","habitat":["meadow","garden"],"role":["predator"],"specimen":"pin","rarity":"common","season":["summer","fall"],"safety":"safe","hook":"Introduced from Asia, and now the big one you usually find","tier":1},
     {"id":"katydid","name":"Katydid","sci":"","group":"orthoptera","type":"insect","tool":"net","habitat":["meadow","night"],"role":["plant-eater"],"specimen":"pin","rarity":"common","season":["summer","fall"],"safety":"safe","hook":"Looks exactly like a leaf, veins and all","tier":1},
@@ -89,7 +85,6 @@
     {"id":"carolina-grasshopper","name":"Carolina Grasshopper","sci":"","group":"orthoptera","type":"insect","tool":"net","habitat":["meadow","sand"],"role":["plant-eater"],"specimen":"pin","rarity":"common","season":["summer","fall"],"safety":"safe","hook":"Flashes black wings in flight, then vanishes when it lands","tier":1},
     {"id":"differential-grasshopper","name":"Differential Grasshopper","sci":"","group":"orthoptera","type":"insect","tool":"net","habitat":["meadow"],"role":["plant-eater"],"specimen":"pin","rarity":"common","season":["summer","fall"],"safety":"safe","hook":"Black chevrons stacked down each back leg","tier":2},
     {"id":"walking-stick","name":"Walking Stick","sci":"","group":"orthoptera","type":"insect","tool":"special","habitat":["forest-floor"],"role":["plant-eater"],"specimen":"pin","rarity":"uncommon","season":["summer","fall"],"safety":"safe","hook":"Sways like a twig in the wind so predators skip over it","tier":2},
-
     {"id":"wheel-bug","name":"Wheel Bug","sci":"","group":"truebug","type":"insect","tool":"special","habitat":["garden","meadow"],"role":["predator"],"specimen":"pin","rarity":"uncommon","season":["summer","fall"],"safety":"observe","hook":"A cogwheel on its back and a bite worse than a sting","tier":2},
     {"id":"assassin-bug","name":"Assassin Bug","sci":"","group":"truebug","type":"insect","tool":"cup","habitat":["meadow","garden"],"role":["predator"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"care","hook":"Stabs prey with a folding beak and drinks it","tier":2},
     {"id":"leaf-footed-bug","name":"Leaf-footed Bug","sci":"","group":"truebug","type":"insect","tool":"cup","habitat":["garden","meadow"],"role":["plant-eater"],"specimen":"pin","rarity":"common","season":["summer","fall"],"safety":"safe","hook":"Flat leafy flags on its back legs","tier":2},
@@ -103,7 +98,6 @@
     {"id":"giant-water-bug","name":"Giant Water Bug","sci":"","group":"truebug","type":"insect","tool":"creek","habitat":["pond","wetland"],"role":["predator"],"specimen":"pin","rarity":"rare","season":["summer"],"safety":"observe","hook":"Called the toe-biter, and males carry eggs on their backs","tier":3},
     {"id":"water-scorpion","name":"Water Scorpion","sci":"","group":"truebug","type":"insect","tool":"creek","habitat":["pond","wetland"],"role":["predator"],"specimen":"pin","rarity":"uncommon","season":["summer"],"safety":"care","hook":"The tail is a snorkel, not a stinger","tier":3},
     {"id":"backswimmer","name":"Backswimmer","sci":"","group":"truebug","type":"insect","tool":"creek","habitat":["pond"],"role":["predator"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"care","hook":"Swims upside down and bites if you hold it","tier":2},
-
     {"id":"robber-fly","name":"Robber Fly","sci":"","group":"fly","type":"insect","tool":"net","habitat":["meadow","sand"],"role":["predator"],"specimen":"pin","rarity":"uncommon","season":["summer"],"safety":"care","hook":"Snatches other insects out of the air mid-flight","tier":2},
     {"id":"crane-fly","name":"Crane Fly","sci":"","group":"fly","type":"insect","tool":"net","habitat":["wetland","forest-floor"],"role":["decomposer"],"specimen":"pin","rarity":"common","season":["spring","summer"],"safety":"safe","hook":"Not a giant mosquito — it cannot bite at all","tier":1},
     {"id":"hoverfly","name":"Hoverfly","sci":"","group":"fly","type":"insect","tool":"net","habitat":["garden","meadow"],"role":["pollinator"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"safe","hook":"Dressed like a bee but has only two wings and no sting","tier":1},
@@ -118,7 +112,6 @@
     {"id":"lacewing","name":"Lacewing","sci":"","group":"fly","type":"insect","tool":"net","habitat":["garden","meadow"],"role":["predator"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"safe","hook":"Lays each egg on a thin stalk so the babies cannot eat each other","tier":2},
     {"id":"antlion","name":"Antlion","sci":"","group":"fly","type":"insect","tool":"dig","habitat":["sand"],"role":["predator"],"specimen":"jar","rarity":"uncommon","season":["summer"],"safety":"safe","hook":"The larva digs a sand funnel and waits at the bottom","tier":2},
     {"id":"scorpionfly","name":"Scorpionfly","sci":"","group":"fly","type":"insect","tool":"net","habitat":["forest-floor"],"role":["scavenger"],"specimen":"pin","rarity":"uncommon","season":["summer"],"safety":"safe","hook":"The male's curled tail looks dangerous and is completely harmless","tier":3},
-
     {"id":"fishing-spider","name":"Fishing Spider","sci":"","group":"arachnid","type":"arachnid","tool":"creek","habitat":["creek","pond"],"role":["predator"],"specimen":"photo","rarity":"uncommon","season":["summer"],"safety":"care","hook":"Runs across water and can dive to catch small fish","tier":2},
     {"id":"wolf-spider","name":"Wolf Spider","sci":"","group":"arachnid","type":"arachnid","tool":"log","habitat":["forest-floor","rotten-log"],"role":["predator"],"specimen":"photo","rarity":"common","season":["year"],"safety":"care","hook":"Carries her babies on her back after they hatch","tier":1},
     {"id":"orb-weaver","name":"Orb-weaver","sci":"","group":"arachnid","type":"arachnid","tool":"special","habitat":["garden","meadow"],"role":["predator","builder"],"specimen":"photo","rarity":"common","season":["summer","fall"],"safety":"safe","hook":"Rebuilds the whole web most nights, eating the old silk","tier":1},
@@ -132,6 +125,16 @@
     {"id":"springtail","name":"Springtail","sci":"","group":"hexapod","type":"hexapod","tool":"log","habitat":["rotten-log","forest-floor"],"role":["decomposer"],"specimen":"jar","rarity":"common","season":["year"],"safety":"safe","hook":"Launches itself with a spring folded under its belly","tier":2},
     {"id":"slug","name":"Slug","sci":"","group":"mollusk","type":"mollusk","tool":"cup","habitat":["forest-floor","garden"],"role":["decomposer","plant-eater"],"specimen":"jar","rarity":"common","season":["spring","summer","fall"],"safety":"safe","hook":"A snail that gave up its shell","tier":1},
     {"id":"snail","name":"Snail","sci":"","group":"mollusk","type":"mollusk","tool":"cup","habitat":["forest-floor","garden"],"role":["decomposer","plant-eater"],"specimen":"jar","rarity":"common","season":["spring","summer","fall"],"safety":"safe","hook":"Grows its shell with it, adding a coil at a time","tier":1},
-    {"id":"earthworm","name":"Earthworm","sci":"","group":"annelid","type":"annelid","tool":"dig","habitat":["forest-floor","garden"],"role":["decomposer","builder"],"specimen":"jar","rarity":"common","season":["year"],"safety":"safe","hook":"Eats its way through soil and rebuilds it as it goes","tier":1}
+    {"id":"earthworm","name":"Earthworm","sci":"","group":"annelid","type":"annelid","tool":"dig","habitat":["forest-floor","garden"],"role":["decomposer","builder"],"specimen":"jar","rarity":"common","season":["year"],"safety":"safe","hook":"Eats its way through soil and rebuilds it as it goes","tier":1},
+    {"id":"sowbug","name":"Sowbug","sci":"","group":"crustacean","type":"crustacean","tool":"log","habitat":["rotten-log","forest-floor"],"role":["decomposer"],"specimen":"jar","rarity":"common","season":["year"],"safety":"safe","hook":"The pill bug's cousin that cannot roll up","tier":1},
+    {"id":"rove-beetle","name":"Rove Beetle","sci":"","group":"beetle","type":"insect","tool":"log","habitat":["forest-floor","rotten-log"],"role":["predator"],"specimen":"pin","rarity":"common","season":["year"],"safety":"safe","hook":"Curls its tail up like a scorpion, but it is a bluff","tier":1},
+    {"id":"wood-cockroach","name":"Wood Cockroach","sci":"","group":"cockroach","type":"insect","tool":"log","habitat":["rotten-log","forest-floor"],"role":["decomposer"],"specimen":"pin","rarity":"common","season":["summer"],"safety":"safe","hook":"A cockroach that belongs in the forest, not the kitchen","tier":1},
+    {"id":"termite","name":"Termite","sci":"","group":"termite","type":"insect","tool":"log","habitat":["rotten-log"],"role":["decomposer"],"specimen":"jar","rarity":"common","season":["year"],"safety":"safe","hook":"Eats wood with the help of microbes in its gut","tier":1},
+    {"id":"beetle-grub","name":"Beetle Grub","sci":"","group":"beetle","type":"insect","tool":"log","habitat":["rotten-log"],"role":["decomposer"],"specimen":"jar","rarity":"common","season":["year"],"safety":"safe","hook":"A beetle before it is a beetle","tier":1},
+    {"id":"redback-salamander","name":"Redback Salamander","sci":"","group":"amphibian","type":"amphibian","tool":"log","habitat":["rotten-log","forest-floor"],"role":["predator"],"specimen":"photo","rarity":"common","season":["spring","fall"],"safety":"observe","hook":"Has no lungs and breathes through its skin","tier":1},
+    {"id":"elephant-stag-beetle","name":"Elephant Stag Beetle","sci":"","group":"beetle","type":"insect","tool":"log","habitat":["rotten-log","night"],"role":["decomposer"],"specimen":"pin","rarity":"epic","season":["summer"],"safety":"care","hook":"Antler-like jaws nearly half its length","tier":1},
+    {"id":"eyed-click-beetle","name":"Eyed Click Beetle","sci":"","group":"beetle","type":"insect","tool":"log","habitat":["rotten-log"],"role":["predator"],"specimen":"pin","rarity":"rare","season":["summer"],"safety":"safe","hook":"Two false eyes stare off its back","tier":1},
+    {"id":"fiery-searcher","name":"Fiery Searcher","sci":"","group":"beetle","type":"insect","tool":"log","habitat":["forest-floor"],"role":["predator"],"specimen":"pin","rarity":"rare","season":["spring","summer"],"safety":"care","hook":"A metallic green caterpillar hunter that climbs trees","tier":1},
+    {"id":"glowworm-beetle","name":"Glowworm","sci":"","group":"beetle","type":"insect","tool":"log","habitat":["forest-floor"],"role":["predator"],"specimen":"jar","rarity":"rare","season":["summer"],"safety":"safe","hook":"A wingless female beetle with rows of lights","tier":1}
   ]
 }

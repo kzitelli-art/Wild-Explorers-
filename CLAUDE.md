@@ -38,4 +38,16 @@ A bug-catching and natural-history game for one child, Zayn (about six), played 
 
 ## Commands
 
-Fill these in during Phase 0: build, test, validate data, serve locally.
+- `npm install` once. Dev dependencies only (esbuild, two font packages). Tests use the Playwright library; `npx playwright install chromium` if it is not already on the machine.
+- `npm run build` validates the data, then writes `dist/index.html` (self-contained) plus `sw.js`, the manifest and icons beside it.
+- `npm test` builds, then runs unit tests and the Playwright loop at 390×844, 820×1180 and 1280×800. Screenshots land in `tests/screenshots/`.
+- `npm run validate` checks species, pools, art and sources without building.
+- `npm run serve` builds and serves `dist/` on http://localhost:8080 (needed to try the service worker).
+- `npm run test:v0` runs the loop against the untouched build `e` (tag `v0-single-file`).
+
+## Layout
+
+- `src/js/` modules (`save.js` is the schema and migrations, `field.js` the patch and close-up, `encounters/` one file per catching verb), `src/styles.css`, `src/index.html`.
+- `data/species/*.json` species records, `data/habitats/*.json` sites and pools, `data/research.json`, `data/master-list.json` the upstream list. `art/<id>.svg` one drawing per creature.
+- `tests/fixtures/v3-export.json` is a real build `e` export. Every schema change must keep `migrate()` loading it.
+- Deploy: drag the whole `dist` folder onto Netlify. `index.html` alone still works, but `sw.js` beside it is what makes a Home Screen install open with no signal.

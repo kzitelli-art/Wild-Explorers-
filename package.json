@@ -5,6 +5,16 @@
   "type": "module",
   "description": "A bug-catching and natural-history game for one child. Builds to one self-contained index.html.",
   "scripts": {
-    "test:v0": "CC_FILE=index.html node --test tests/loop.test.mjs"
+    "build": "node tools/build.mjs",
+    "validate": "node tools/validate.mjs",
+    "test": "npm run -s build && node --test tests/*.test.mjs",
+    "test:unit": "npm run -s build && node --test tests/unit.test.mjs",
+    "test:v0": "git show v0-single-file:index.html > tests/.v0.html && CC_FILE=tests/.v0.html CC_LEGACY=1 node --test tests/loop.test.mjs",
+    "serve": "npm run -s build && node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/special-elite": "^5.3.0",
+    "esbuild": "^0.28.2"
   }
 }

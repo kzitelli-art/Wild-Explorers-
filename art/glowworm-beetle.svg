@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="102" viewBox="0 0 34 102">
+<path d="M17 12 Q25 34 17 56 Q9 78 17 96" stroke="#3a3226" stroke-width="13" fill="none" stroke-linecap="round"/>
+<path d="M17 12 Q25 34 17 56 Q9 78 17 96" stroke="#4d4232" stroke-width="9" fill="none" stroke-linecap="round"/>
+<circle cx="10" cy="14" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="24" cy="14" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="10" cy="14" r="1.6" fill="#f6ffd0"/><circle cx="24" cy="14" r="1.6" fill="#f6ffd0"/>
+<line x1="11" y1="14" x2="23" y2="14" stroke="#2b2419" stroke-width="1"/><circle cx="14.467167917422795" cy="22" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="28.467167917422795" cy="22" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="14.467167917422795" cy="22" r="1.6" fill="#f6ffd0"/><circle cx="28.467167917422795" cy="22" r="1.6" fill="#f6ffd0"/>
+<line x1="15.467167917422795" y1="22" x2="27.467167917422795" y2="22" stroke="#2b2419" stroke-width="1"/><circle cx="17.228029523843166" cy="30" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="31.228029523843166" cy="30" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="17.228029523843166" cy="30" r="1.6" fill="#f6ffd0"/><circle cx="31.228029523843166" cy="30" r="1.6" fill="#f6ffd0"/>
+<line x1="18.228029523843166" y1="30" x2="30.228029523843166" y2="30" stroke="#2b2419" stroke-width="1"/><circle cx="17.22802952384317" cy="38" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="31.22802952384317" cy="38" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="17.22802952384317" cy="38" r="1.6" fill="#f6ffd0"/><circle cx="31.22802952384317" cy="38" r="1.6" fill="#f6ffd0"/>
+<line x1="18.22802952384317" y1="38" x2="30.22802952384317" y2="38" stroke="#2b2419" stroke-width="1"/><circle cx="14.467167917422795" cy="46" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="28.467167917422795" cy="46" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="14.467167917422795" cy="46" r="1.6" fill="#f6ffd0"/><circle cx="28.467167917422795" cy="46" r="1.6" fill="#f6ffd0"/>
+<line x1="15.467167917422795" y1="46" x2="27.467167917422795" y2="46" stroke="#2b2419" stroke-width="1"/><circle cx="10" cy="54" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="24" cy="54" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="10" cy="54" r="1.6" fill="#f6ffd0"/><circle cx="24" cy="54" r="1.6" fill="#f6ffd0"/>
+<line x1="11" y1="54" x2="23" y2="54" stroke="#2b2419" stroke-width="1"/><circle cx="5.532832082577205" cy="62" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="19.532832082577205" cy="62" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="5.532832082577205" cy="62" r="1.6" fill="#f6ffd0"/><circle cx="19.532832082577205" cy="62" r="1.6" fill="#f6ffd0"/>
+<line x1="6.532832082577205" y1="62" x2="18.532832082577205" y2="62" stroke="#2b2419" stroke-width="1"/><circle cx="2.7719704761568345" cy="70" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="16.771970476156834" cy="70" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="2.7719704761568345" cy="70" r="1.6" fill="#f6ffd0"/><circle cx="16.771970476156834" cy="70" r="1.6" fill="#f6ffd0"/>
+<line x1="3.7719704761568345" y1="70" x2="15.771970476156834" y2="70" stroke="#2b2419" stroke-width="1"/><circle cx="2.7719704761568327" cy="78" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="16.77197047615683" cy="78" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="2.7719704761568327" cy="78" r="1.6" fill="#f6ffd0"/><circle cx="16.77197047615683" cy="78" r="1.6" fill="#f6ffd0"/>
+<line x1="3.7719704761568327" y1="78" x2="15.771970476156833" y2="78" stroke="#2b2419" stroke-width="1"/><circle cx="5.532832082577203" cy="86" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="19.5328320825772" cy="86" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="5.532832082577203" cy="86" r="1.6" fill="#f6ffd0"/><circle cx="19.5328320825772" cy="86" r="1.6" fill="#f6ffd0"/>
+<line x1="6.532832082577203" y1="86" x2="18.5328320825772" y2="86" stroke="#2b2419" stroke-width="1"/><circle cx="9.999999999999996" cy="94" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="23.999999999999996" cy="94" r="3.4" fill="#d8f07a" opacity=".9"/>
+<circle cx="9.999999999999996" cy="94" r="1.6" fill="#f6ffd0"/><circle cx="23.999999999999996" cy="94" r="1.6" fill="#f6ffd0"/>
+<line x1="10.999999999999996" y1="94" x2="22.999999999999996" y2="94" stroke="#2b2419" stroke-width="1"/>
+<ellipse cx="17" cy="10" rx="6.5" ry="5" fill="#2b2419"/>
+<path d="M13 8 Q9 4 7 5 M21 8 Q25 4 27 5" stroke="#2b2419" stroke-width="1.3" fill="none"/></svg>

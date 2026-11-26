@@ -1,0 +1,255 @@
+/* ============ FIELD ============
+   Two screens on purpose:
+     the patch   : calm, no timer, choose what to turn over
+     the closeup : one spot, zoomed right in
+   What happens in the close-up belongs to the habitat's encounter type
+   (see encounters/). This file owns everything around it. */
+import { TUNING } from './config.js';
+import { SITES, HABITATS, art } from './data.js';
+import { S, save } from './state.js';
+import { rOf, weightOf } from './research.js';
+import { pickSpawn } from './spawn.js';
+import { COARSE, perf, perfReset, dbg } from './render.js';
+import { $, openSheet, closeSheet, toast, show } from './ui.js';
+import { renderGuide, tally } from './guide.js';
+import { queue, needsNaming, addSpecimen } from './naming.js';
+import { coverArt } from './covers.js';
+import { ENCOUNTERS } from './encounters/index.js';
+
+const patchEl = $('field'), stage = $('closeup');
+const notesP = $('notes'), notesC = $('notes2'), TBAR = $('timerbar');
+
+/* Shared with the encounter modules. */
+export const F = {
+  stage, habitat: 'forest', enc: null,
+  crits: [], patch: [], phase: 'idle', site: null, hasRare: false,
+  clock: 0, misses: 0, running: true,
+  SCALE: 1, ARTS: .8, GRAB: 30, CUPR: 27,
+  box: null,
+  say, pop, mark, spotted,
+};
+export const siteCfg = () => SITES[F.site.type];
+
+export function metrics() {
+  const W = (F.phase === 'idle' ? patchEl : stage).getBoundingClientRect().width || 900;
+  F.SCALE = Math.max(.42, Math.min(1, W / 900));
+  F.ARTS = W < 420 ? 1.22 : W < 560 ? 1.1 : W < 760 ? .94 : .8;
+  F.GRAB = (COARSE ? TUNING.grabTouch : TUNING.grabMouse) * Math.max(.75, F.SCALE);
+  F.CUPR = COARSE ? 34 : 27;
+  if (F.enc && F.enc.resize) F.enc.resize(F);
+}
+
+/* ---------- backdrops ---------- */
+function litterInto(el, n, op) {
+  el.setAttribute('viewBox', '0 0 1000 1000');
+  el.setAttribute('preserveAspectRatio', 'none');
+  let s = '';
+  for (let i = 0; i < n; i++) { const x = Math.random() * 1000, y = Math.random() * 1000, r = 8 + Math.random() * 22, a = Math.random() * 360;
+    s += `<ellipse cx="${x | 0}" cy="${y | 0}" rx="${r | 0}" ry="${r * .55 | 0}" fill="${['#6b5b34', '#7a6a3d', '#584a2b', '#8a7444', '#4f4227'][i % 5]}" opacity="${op}" transform="rotate(${a | 0} ${x | 0} ${y | 0})"/>`; }
+  el.innerHTML = s;
+}
+let sceneryDone = false;
+export function scenery() {
+  if (sceneryDone) return;
+  litterInto($('litter'), 80, '.45');
+  litterInto($('litter2'), 46, '.32');
+  sceneryDone = true;
+}
+
+/* ---------- the patch: pick something to turn over ---------- */
+function toPatch() {
+  stage.hidden = true; patchEl.hidden = false; F.phase = 'idle';
+  $('fieldbar').style.visibility = 'visible';
+  metrics();
+}
+export function newPatch() {
+  clearStage();
+  [...patchEl.querySelectorAll('.site')].forEach(n => n.remove());
+  toPatch();
+  const R = patchEl.getBoundingClientRect(), W = R.width || 900, H = R.height || 520;
+  const types = Object.keys(HABITATS[F.habitat].sites).sort(() => Math.random() - .5).slice(0, 3);
+  const slots = [[W * .26, H * .28], [W * .72, H * .34], [W * .46, H * .72]];
+  F.patch = types.map((type, i) => {
+    const cfg = SITES[type], big = !!cfg.wide;
+    const w = big ? Math.max(150, Math.min(260, W * .44)) : Math.max(110, Math.min(160, W * .32));
+    const h = Math.round(w * (big ? .36 : .52));
+    const [cx, cy] = slots[i];
+    const el = document.createElement('div'); el.className = 'site';
+    el.style.cssText = `left:${cx - w / 2}px;top:${cy - h / 2}px;width:${w}px;height:${h}px`;
+    el.innerHTML = coverArt(cfg, w, h) + `<div class="prompt">${cfg.verb} &mdash; ${cfg.name}</div>`;
+    const rec = { type, el, done: false };
+    el.addEventListener('pointerdown', e => { e.stopPropagation(); flip(rec); });
+    patchEl.appendChild(el); return rec;
+  });
+  say('Three things worth turning over. Different things live under each.');
+}
+function clearStage() {
+  if (F.enc && F.enc.end) F.enc.end(F);
+  F.enc = null;
+  F.crits.forEach(c => c.el.remove()); F.crits = [];
+  [...stage.querySelectorAll('.site,.underside')].forEach(n => n.remove());
+}
+
+/* ---------- the closeup ---------- */
+function flip(site) {
+  if (F.phase !== 'idle' || site.done) return;
+  site.done = true; F.site = site; F.misses = 0; F.clock = 0;
+  site.el.classList.add('flipped');
+  perfReset();
+
+  patchEl.hidden = true; stage.hidden = false;
+  stage.style.animation = 'none'; void stage.offsetWidth; stage.style.animation = '';
+  $('fieldbar').style.visibility = 'hidden';
+  F.phase = 'freeze'; metrics();
+  F.box = null;
+
+  const R = stage.getBoundingClientRect(), W = R.width, H = R.height;
+  // the underside of whatever he just turned over, filling the view
+  const u = document.createElement('div'); u.className = 'underside';
+  const uw = Math.min(W * .86, 520), uh = Math.min(H * .5, 300);
+  u.style.cssText = `left:${(W - uw) / 2}px;top:${H * .5 - uh / 2}px;width:${uw}px;height:${uh}px;opacity:.5`;
+  u.innerHTML = coverArt(siteCfg(), uw, uh);
+  stage.appendChild(u);
+
+  const { picks, hasRare } = pickSpawn(siteCfg(), { weight: weightOf, cap: F.SCALE < .7 ? 4 : Infinity });
+  F.hasRare = hasRare;
+  F.enc = ENCOUNTERS[HABITATS[F.habitat].encounter];
+  $('timer').style.display = F.enc.limit ? 'block' : 'none';
+  F.enc.start(F, picks, W, H);
+}
+
+/** one animal on the stage: every encounter type makes them the same way */
+export function makeCrit(s, x, y, dir, html, scale, mul) {
+  const el = document.createElement('div'); el.className = 'crit hot';
+  el.innerHTML = html; stage.appendChild(el);
+  const c = { s, el, x, y, t: 0, state: 'live', dir, mul, mm: Math.round(s.mm * mul), scale };
+  F.crits.push(c); return c;
+}
+export const rollSize = () => TUNING.sizeRoll[0] + Math.random() * (TUNING.sizeRoll[1] - TUNING.sizeRoll[0]);
+function spotted(c) {
+  c.state = 'escaped'; c.el.classList.add('gone');
+  if (!S.found[c.s.id]) S.found[c.s.id] = { state: 'spotted', place: '', wild: null, physical: null };
+}
+
+/* ---------- loop ---------- */
+let last = performance.now();
+export const boxOf = () => F.box || (F.box = stage.getBoundingClientRect());
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!F.running) { last = now; return; }
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  perf(now);
+  if (F.enc && F.enc.frame) F.enc.frame(F, dt);
+  if (F.phase === 'freeze' || F.phase === 'run') {
+    F.clock += dt;
+    const R = stage.getBoundingClientRect();
+    const alive = F.enc.update(F, dt, R.width, R.height);
+    const limit = F.enc.limit;
+    if (limit) {
+      const left = Math.max(0, 1 - F.clock / limit);
+      TBAR.style.width = (left * 100) + '%';
+      TBAR.style.background = left < .25 ? 'var(--bad)' : left < .55 ? 'var(--warn)' : 'var(--go)';
+    }
+    if (!alive || (limit && F.clock > limit)) finish();
+  }
+}
+
+/* ---------- small effects the encounters share ---------- */
+function mark(x, y) {
+  const m = document.createElement('div'); m.className = 'land';
+  m.style.cssText = `left:${x}px;top:${y}px;width:${F.CUPR * 2}px;height:${F.CUPR * 2}px`;
+  stage.appendChild(m); setTimeout(() => m.remove(), 620);
+}
+function pop(x, y, t, big) {
+  const e = document.createElement('div'); e.className = 'catchpop' + (big ? ' big' : '');
+  e.style.cssText = `left:${x}px;top:${y}px`; e.textContent = t; stage.appendChild(e); setTimeout(() => e.remove(), 900);
+}
+let noteT;
+function say(t) {
+  const el = stage.hidden ? notesP : notesC;
+  [notesP, notesC].forEach(n => { if (n !== el) n.textContent = ''; });
+  el.style.opacity = '0'; clearTimeout(noteT);
+  noteT = setTimeout(() => { el.textContent = t; el.style.opacity = '1'; }, 150);
+}
+
+function finish() {
+  if (F.phase === 'done') return; F.phase = 'done';
+  $('timer').style.display = 'none';
+  F.crits.forEach(c => c.el.classList.remove('hot'));
+  F.crits.forEach(c => { if (c.state === 'live') spotted(c); });
+  if (F.site) F.site.el.classList.add('spent');
+  const got = F.crits.filter(c => c.state === 'caught');
+  got.forEach(c => { const r = rOf(c.s.id); r.n++;
+    if (!r.sites.includes(F.site.type)) r.sites.push(F.site.type);
+    if (c.mm > r.best) r.best = c.mm; });
+  save(); renderGuide(); tally();
+  setTimeout(() => { F.running = false; requestAnimationFrame(() => haul(got)); }, got.length ? 420 : 120);
+}
+
+function backToPatch() {
+  if (F.enc && F.enc.end) F.enc.end(F);
+  F.enc = null;
+  F.crits.forEach(c => c.el.remove()); F.crits = [];
+  [...stage.querySelectorAll('.underside')].forEach(n => n.remove());
+  F.running = true; last = performance.now();
+  if (F.patch.every(p => p.done)) newPatch();
+  else { toPatch(); const n = F.patch.filter(p => !p.done).length;
+    say(n === 1 ? 'One more thing to turn over.' : 'Two more things to turn over.'); }
+}
+
+function haul(got) {
+  const uniq = [...new Map(got.map(c => [c.s.id, c])).values()];
+  const missed = F.crits.filter(c => c.state === 'escaped').length;
+  const after = () => { closeSheet(); backToPatch(); };
+  if (!uniq.length) {
+    openSheet(`<h3>Nothing this time</h3>
+   <div class="fact">${siteCfg().nothing || HABITATS[F.habitat].nothing || 'That is fine. You do not have to catch everything under there.'}</div>
+   <button id="ok">Back to the trail</button>`);
+    $('ok').onclick = after; return;
+  }
+  openSheet(`<h3>Under the ${siteCfg().name}</h3>
+  <div class="haul">${uniq.map(c => `<div>${art(c.s, .4 * c.mul)}<div class="n">${c.mm} mm</div></div>`).join('')}</div>
+  <div class="missed">${missed ? `${missed} got away.` : 'Nothing escaped.'}</div>
+  <button id="ok" style="margin-top:14px">Look at them</button>`);
+  $('ok').onclick = () => {
+    const ask = uniq.filter(needsNaming);
+    uniq.filter(c => !needsNaming(c)).forEach(swapIfBigger);
+    if (ask.length) queue(ask, () => { show('museum'); after(); });
+    else { toast('Added to the case.'); after(); }
+  };
+}
+function swapIfBigger(c) {
+  const p = S.placed.find(x => x.id === c.s.id);
+  if (!p) { addSpecimen(c.s, c.mm, c.mul, c.s.mount === 'photo'); return; }
+  if (c.mm > (p.mm || 0)) { p.mm = c.mm; p.mul = c.mul; save(); }
+}
+
+let rzT;
+function relayout() {
+  clearTimeout(rzT);
+  rzT = setTimeout(() => { F.box = null; metrics(); if (F.phase === 'idle') newPatch(); }, 260);
+}
+
+export function initField() {
+  addEventListener('scroll', () => { F.box = null; }, { passive: true });
+  const fwd = type => e => {
+    if (type === 'down' && e.target.id === 'leave') return;
+    if (type === 'move') dbg.ptr++;
+    if (!F.enc) return;
+    const R = boxOf();
+    F.enc.pointer(F, type, e.clientX - R.left, e.clientY - R.top, e);
+  };
+  stage.addEventListener('pointermove', fwd('move'), { passive: true });
+  stage.addEventListener('pointerleave', fwd('leave'));
+  stage.addEventListener('pointerdown', fwd('down'));
+  stage.addEventListener('pointerup', fwd('up'));
+  stage.addEventListener('pointercancel', fwd('up'));
+  // walking away is always allowed
+  $('leave').addEventListener('click', e => { e.stopPropagation(); if (F.phase === 'freeze' || F.phase === 'run') finish(); });
+  $('movealong').onclick = () => newPatch();
+  addEventListener('resize', relayout, { passive: true });
+  addEventListener('orientationchange', () => setTimeout(relayout, 300));
+  dbg.info = () => ({ live: F.crits.filter(c => c.state === 'live').length,
+    stage: Math.round(stage.clientWidth) + 'x' + Math.round(stage.clientHeight), scale: F.SCALE.toFixed(2) });
+  requestAnimationFrame(frame);
+}

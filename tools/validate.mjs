@@ -1,0 +1,75 @@
+// Checks the data before every build. A new creature is data plus art, so
+// this is where a mistake in either gets caught. Run: npm run validate
+import { collect } from './collect.mjs';
+import { COVERS } from '../src/js/covers.js';
+import { fileURLToPath } from 'node:url';
+
+const MOUNTS = ['pin', 'jar', 'photo'], QUICK = ['Group', 'Eats', 'Job', 'Young'];
+const MOVE = { dash: 'number', startle: 'number', jitter: 'number', burst: 'boolean', curl: 'boolean', size: 'number' };
+const isStr = v => typeof v === 'string' && v.trim().length > 0;
+
+export function validate(d, { needSources = true } = {}) {
+  const errors = [], warnings = [];
+  const err = (who, m) => errors.push(`${who}: ${m}`), warn = (who, m) => warnings.push(`${who}: ${m}`);
+  const ids = new Set(), legacy = new Set(), master = new Set(d.master.map(m => m.id));
+  if (master.size !== d.master.length) err('master-list', 'duplicate ids');
+
+  const pooled = new Set(), siteKeys = new Set();
+  for (const h of Object.values(d.habitats)) {
+    const who = `habitat ${h.id}`;
+    if (!isStr(h.name)) err(who, 'needs a name');
+    if (!isStr(h.encounter)) err(who, 'needs an encounter type');
+    for (const [k, s] of Object.entries(h.sites || {})) {
+      const sw = `${who} site ${k}`;
+      if (siteKeys.has(k)) err(sw, 'site keys must be unique across all habitats (they are stored in saves)');
+      siteKeys.add(k);
+      if (!isStr(s.name) || !isStr(s.verb)) err(sw, 'needs name and verb');
+      if (!Array.isArray(s.n) || s.n.length !== 2 || !(s.n[0] >= 1) || !(s.n[1] >= s.n[0])) err(sw, 'n must be [min,max]');
+      if (!COVERS[s.cover]) err(sw, `unknown cover drawing "${s.cover}"`);
+      const pool = Object.entries(s.pool || {});
+      if (!pool.length) err(sw, 'empty pool');
+      for (const [id, w] of pool) { pooled.add(id); if (!(Number.isInteger(w) && w >= 1)) err(sw, `weight for ${id} must be a whole number`); }
+    }
+    if (!Object.keys(h.sites || {}).length) err(who, 'has no sites');
+  }
+
+  for (const s of d.species) {
+    const who = `species ${s.id || '(no id)'}`;
+    if (!isStr(s.id) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.id)) err(who, 'id must be lowercase-hyphenated');
+    if (ids.has(s.id)) err(who, 'duplicate id'); ids.add(s.id);
+    if (s.legacyId) { if (legacy.has(s.legacyId)) err(who, 'duplicate legacyId'); legacy.add(s.legacyId); }
+    for (const k of ['name', 'sci', 'rank', 'fact']) if (!isStr(s[k])) err(who, `missing ${k}`);
+    if (!MOUNTS.includes(s.mount)) err(who, `mount must be one of ${MOUNTS}`);
+    if (!(s.mm > 0)) err(who, 'mm must be a positive length');
+    for (const [k, t] of Object.entries(MOVE)) if (typeof (s.move || {})[k] !== t) err(who, `move.${k} must be a ${t}`);
+    for (const k of QUICK) if (!isStr((s.quick || {})[k])) err(who, `quick.${k} missing`);
+    if (!Array.isArray(s.more) || s.more.length < 2 || !s.more.every(isStr)) err(who, 'needs at least two "more" facts');
+    if (!Array.isArray(s.clues) || s.clues.length !== 4 || !s.clues.every(isStr)) err(who, 'needs exactly four clues');
+    if (!d.art[s.art || s.id]) err(who, `no drawing art/${s.art || s.id}.svg`);
+    if (s.curledArt && !d.art[s.curledArt]) err(who, `no drawing art/${s.curledArt}.svg`);
+    if (s.move && s.move.curl && s.curledArt === undefined && s.id === 'pill-bug') err(who, 'pill bug lost its curled drawing');
+    if (!pooled.has(s.id)) err(who, 'is in no spawn pool, so it can never be found');
+    if (s.confuse) {
+      if (!isStr(s.confuse.how)) err(who, 'confuse.how missing');
+      if (s.confuse.who ? !d.species.some(x => x.id === s.confuse.who) : !isStr(s.confuse.name)) err(who, `confuse.who "${s.confuse.who}" does not resolve`);
+    }
+    if (!master.has(s.id)) err(who, 'is not in data/master-list.json');
+    const urls = Array.isArray(s.sources) ? s.sources : [];
+    if (!urls.every(u => /^https?:\/\/\S+$/.test(u))) err(who, 'sources must be URLs');
+    if (!urls.length) (needSources ? err : warn)(who, 'has no sources: every fact needs one');
+    const text = [s.fact, ...(s.more || []), ...(s.clues || []), s.confuse && s.confuse.how, ...Object.values(s.quick || {})].filter(Boolean).join(' ');
+    if (/[<>]/.test(text)) err(who, 'text must not contain markup');
+  }
+  for (const id of pooled) if (!ids.has(id)) err('pools', `"${id}" is in a spawn pool but is not a species`);
+  for (const g of d.research) if (!isStr(g.id) || !isStr(g.text) || !g.test) err('research', 'each goal needs id, text and test');
+  return { errors, warnings };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const d = collect();
+  const { errors, warnings } = validate(d, { needSources: !process.argv.includes('--allow-unsourced') });
+  warnings.forEach(w => console.warn('warning  ' + w));
+  errors.forEach(e => console.error('ERROR    ' + e));
+  console.log(`${d.species.length} species, ${Object.keys(d.habitats).length} habitats, ${Object.keys(d.art).length} drawings: ${errors.length} errors, ${warnings.length} warnings`);
+  process.exit(errors.length ? 1 : 0);
+}
