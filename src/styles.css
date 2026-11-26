@@ -515,3 +515,65 @@ body:has(#hshint){--chrome:208px}
 .field{height:clamp(300px,calc(100svh - var(--chrome)),1100px)!important;min-height:300px!important;max-height:none!important}
 .foam{height:auto!important;min-height:clamp(320px,calc(100svh - var(--chrome) - 4px),1100px)!important}
 @media (max-width:760px){:root{--chrome:176px} body:has(#hshint){--chrome:256px}}
+
+/* ============ THE TRAIL ============ */
+.mute{flex:0 0 auto;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:#e0d5bf;display:grid;place-items:center}
+.mute .cross{display:none}.mute.off .waves{display:none}.mute.off .cross{display:inline}.mute.off{color:#8a8272}
+.field::after{content:'';position:absolute;inset:0;z-index:46;pointer-events:none;background:var(--light,#fff);mix-blend-mode:multiply;transition:background 1.2s linear}
+.field.trail{cursor:pointer;touch-action:none}
+.tworld{position:absolute;left:0;top:0;will-change:transform;--shadow:10px}
+.tground{position:absolute;left:0;top:0;display:block}
+.tent{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.ttree{opacity:.93;filter:drop-shadow(var(--shadow) var(--shadow) 10px rgba(0,0,0,.4))}
+.ttrunk i{display:block;width:26px;height:26px;border-radius:50%;background:#3a2c1c;box-shadow:0 0 0 4px rgba(0,0,0,.18)}
+.tcamp{transform:translate(-50%,-78%)}
+.tfire .flame{transform-origin:23px 34px;animation:flick .35s infinite alternate ease-in-out}
+@keyframes flick{to{transform:scale(1.12,.9) rotate(3deg)}}
+.night .tcampfire{filter:drop-shadow(0 0 22px #ffb040) drop-shadow(0 0 50px #ff9020)}
+.tspot{pointer-events:auto;cursor:pointer;transition:opacity .4s,transform .3s}
+.tspot svg{display:block;position:relative;filter:drop-shadow(0 8px 6px rgba(0,0,0,.42))}
+.tspot .tsh{display:none}
+.tspot.wet svg{filter:drop-shadow(0 4px 3px rgba(10,40,50,.5))}
+.tspot.rustle svg{animation:wiggle .6s ease-in-out}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg) translateY(-2px)}45%{transform:rotate(6deg)}70%{transform:rotate(-4deg)}}
+.tspot .thint{position:absolute;left:50%;top:-14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 0 4px rgba(255,233,160,.35);opacity:0;transform:scale(.4);transition:.25s}
+.tspot.near.fresh .thint{opacity:1;transform:scale(1);animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.35)}}
+.tspot.flipped svg{transform:rotate(-24deg) translateY(-8px);transition:transform .25s cubic-bezier(.4,1.6,.5,1)}
+.tspot.spent{opacity:.45;pointer-events:none}
+.tspot.spent .thint{display:none}
+.tleaf{position:absolute;width:11px;height:7px;border-radius:60% 10% 60% 10%;background:#b0924a;pointer-events:none;animation:toss .8s ease-out forwards}
+@keyframes toss{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+.tbeam{width:150px;height:150px;opacity:0;transition:opacity .9s}
+.tbeam i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,244,190,.75),rgba(255,236,160,.32) 55%,rgba(255,236,160,0))}
+.tbeam b{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,235,.9),rgba(255,255,235,0));animation:beat 2.2s infinite}
+.tbeam.show{opacity:1}.tbeam.used{opacity:.25}.tbeam.used b{animation:none;opacity:0}
+.tme{transform:none;left:0;top:0;will-change:transform}
+.tme .tbody{position:absolute;left:0;top:0;transform:translate(-50%,-92%);display:block}
+.tme.left .tbody{transform:translate(-50%,-92%) scaleX(-1)}
+.tme .tbody svg{display:block;transform-origin:50% 100%}
+.tme.walk .tbody svg{animation:bob .3s infinite alternate ease-in-out}
+@keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-4px) rotate(3deg)}}
+.tme .tbody.hop svg{animation:hop .45s ease-out}
+@keyframes hop{35%{transform:translateY(-18px) scale(1.06,.96)}70%{transform:translateY(0) scale(.96,1.05)}}
+.tme.shake .tbody svg{animation:shake .25s 2}
+.tme .tsh{position:absolute;left:-22px;top:-9px;width:44px;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.4),rgba(0,0,0,0))}
+.tme.wet .tsh{background:none;border:2px solid rgba(235,248,248,.7);animation:ring .7s infinite}
+@keyframes ring{from{transform:scale(.6);opacity:1}to{transform:scale(1.5);opacity:0}}
+.tme .tbubble{position:absolute;left:14px;top:-104px;background:#fff;color:#2b2620;font:600 15px/1 var(--read);padding:6px 10px;border-radius:12px;opacity:0;transition:.3s;white-space:nowrap}
+.tme .tbubble.on{opacity:1}
+.thand{pointer-events:none;animation:tap 1s infinite}
+@keyframes tap{0%,100%{transform:translate(-30%,-10%)}50%{transform:translate(-30%,-34%)}}
+.tflies{position:absolute;inset:0;z-index:47;pointer-events:none;opacity:0;transition:opacity 2s}
+.evening .tflies{opacity:.5}.night .tflies{opacity:1}
+.tflies i{position:absolute;width:6px;height:6px;border-radius:50%;background:#f4ff9a;box-shadow:0 0 10px 3px rgba(230,255,120,.8);animation:fly 4s infinite ease-in-out}
+@keyframes fly{0%,100%{transform:translate(0,0);opacity:0}30%{opacity:1}50%{transform:translate(26px,-22px);opacity:.3}75%{opacity:1}}
+.field.trail .notes{z-index:50}
+#movealong[hidden]{display:none}
+
+.tally b{font-weight:600}
+@media (max-width:760px){ nav{gap:4px} .tab{padding:10px 9px} .tally span{display:none} .tally{padding:8px 11px} .mute{width:38px;height:38px} }
+
+.ttree{transition:opacity .35s}
+.ttree.thin{opacity:.5}
+.ttree.see{opacity:.32}

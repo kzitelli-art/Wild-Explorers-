@@ -81,6 +81,22 @@ Play one full round at each address and screenshot the green box at the bottom-l
 - [ ] iPad portrait and landscape: the play area should now fill most of the screen. Screenshot both.
 - [ ] Phone (if he ever uses one): four tabs fit on one line.
 
+## The trail prototype (Chestnut Ridge)
+
+Watch him the first time without helping. What he does unprompted is the whole point of this build.
+
+- [ ] Map → Chestnut Ridge → "Walk the trail". Does he put a finger down and lead his character without being told? (The line at the bottom says to; a white hand bobs over the nearest log.)
+- [ ] Does he hold and drag, or tap-tap-tap? Both work. Which does he do?
+- [ ] A log wiggles and rustles. **Does he walk toward the sound?** This is the test of the whole idea.
+- [ ] Does he notice the small glowing dot over a log when he is close, and touch the log?
+- [ ] Sound: is it on (speaker button, top right)? Too loud, too quiet, annoying? Does the bess beetle's squeak get a reaction?
+- [ ] The creek: does he try to walk in? Without waders his character stops and shakes his head. Does he understand why?
+- [ ] Does he find a sunbeam (a glowing patch that appears when he is near)? Does he step into it?
+- [ ] As the light goes gold and then blue: does he notice? Does he head back to the tent on his own when the fireflies come out, or keep going?
+- [ ] At the tent: "Sleep until morning" or "Keep exploring"? Next morning the logs are in new places. Does he notice?
+- [ ] Is walking speed right, or does crossing the woods feel slow?
+- [ ] Performance: does the scrolling stutter on his iPad? If so, try the address with `?debug=1` and screenshot the green box.
+
 ## Questions I still need answered
 1. Home Screen icon or Safari tab?
 2. What has Zayn said or done since July that should change the order of work?

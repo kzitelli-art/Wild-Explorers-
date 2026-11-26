@@ -40,7 +40,7 @@ export async function prewarm(habitat) {
   const mine = ++warming;
   RASTER.clear();
   for (const s of SPECIES) {
-    if (habitat && s.habitat !== habitat) continue;
+    if (habitat && ![].concat(habitat).includes(s.habitat)) continue;
     const r = await rasterise(art(s, RASTER_AT)); if (mine !== warming) return; if (r) RASTER.set(s.id, r);
     if (s.curledArt) { const c = await rasterise(artCurled(s, RASTER_AT)); if (mine !== warming) return; if (c) RASTER.set(s.id + ':curl', c); }
   }

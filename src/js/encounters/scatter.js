@@ -4,6 +4,7 @@ import { TUNING } from '../config.js';
 import { critArt } from '../render.js';
 import { rOf } from '../research.js';
 import { makeCrit, rollSize, SHADOW } from '../field.js';
+import { SFX } from '../sound.js';
 
 let cupEl = null, shadowEl = null, dirty = true, pending = null, freezeT = null;
 const cup = { x: -999, y: -999, ready: true };
@@ -42,7 +43,8 @@ function pounce(F, tx, ty) {
     F.crits.forEach(c => { if (c.state !== 'live') return;
       const d = Math.hypot(c.x - tx, c.y - ty); if (d < F.GRAB + c.s.move.size * F.SCALE && d < best) { best = d; hit = c; } });
     if (hit) {
-      hit.state = 'caught'; hit.el.classList.add('gone');
+      hit.state = 'caught'; hit.el.classList.add('gone'); SFX.pop();
+      if (hit.s.sound && SFX[hit.s.sound]) setTimeout(SFX[hit.s.sound], 260);
       const r = rOf(hit.s.id), rec = r.n > 0 && hit.mm > (r.best || 0);
       F.pop(tx, ty, hit.s.rare ? `${hit.mm} mm — got it!` : rec ? `${hit.mm} mm — a record` : `${hit.mm} mm`, rec || hit.s.rare);
     } else {
@@ -54,7 +56,7 @@ function pounce(F, tx, ty) {
             setTimeout(() => { if (c.state === 'live') { c.curled = false; c.el.innerHTML = SHADOW + critArt(c.s, c.scale, false); } }, 2600); }
           else { c.t = 99; c.dir += (Math.random() - .5) * 1.2; }
         } });
-      F.mark(tx, ty); F.pop(tx, ty, 'missed');
+      F.mark(tx, ty); F.pop(tx, ty, 'missed'); SFX.miss();
     }
     setTimeout(() => { cup.ready = true; dirty = true; }, TUNING.recoverMs);
   }, TUNING.cupDelayMs);

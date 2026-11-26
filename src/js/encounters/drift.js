@@ -7,6 +7,7 @@
 import { COARSE, critArt } from '../render.js';
 import { rOf } from '../research.js';
 import { makeCrit, rollSize } from '../field.js';
+import { SFX } from '../sound.js';
 
 const TUNE = { current: 78, settleMs: 220, netTouch: 112, netMouse: 92, follow: 70, lookMs: 1300, gapS: 0.85 };
 let rocks = [], flowEl = null, netEl = null, ghostEl = null, lookT = null;
@@ -107,7 +108,7 @@ export const drift = {
         else c.spin = Math.max(-28, Math.min(28, lat * .5));                         // head upstream, so it goes down tail first
         // into the net?
         if (net.down && net.set && Math.abs(c.x - net.x) < net.w / 2 + c.s.move.size && c.y > net.y - 8 && c.y < net.y + net.w * .4) {
-          c.state = 'caught'; c.el.classList.add('gone');
+          c.state = 'caught'; c.el.classList.add('gone'); SFX.pop();
           const r = rOf(c.s.id), rec = r.n > 0 && c.mm > (r.best || 0);
           F.pop(c.x, net.y, c.s.rare ? `${c.mm} mm, got it!` : rec ? `${c.mm} mm, a record` : `${c.mm} mm`, rec || c.s.rare);
         } else if (c.y > H + 40) F.spotted(c);
@@ -121,7 +122,7 @@ export const drift = {
     if (type === 'down') {
       if (F.phase !== 'run' && F.phase !== 'freeze') return;
       net.down = true; net.set = false; net.t0 = performance.now();
-      net.x = net.tx = x; net.y = net.ty = y;
+      net.x = net.tx = x; net.y = net.ty = y; SFX.splash();
       netEl.classList.remove('set'); netEl.style.display = 'block'; ghostEl.style.display = 'none';
       netEl.style.animation = 'none'; void netEl.offsetWidth; netEl.style.animation = '';
       place(netEl, x, y);

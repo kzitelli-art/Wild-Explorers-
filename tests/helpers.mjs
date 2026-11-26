@@ -17,7 +17,8 @@ export const VIEWPORTS = [
   { name: 'desktop', width: 1280, height: 800,  touch: false },
 ];
 
-export async function open(browser, vp, { url = URL0, query = '', init, offline = true, place = 'forest' } = {}) {
+export async function open(browser, vp, { url = URL0, query = '', init, offline = true, place = 'forest', trail = false } = {}) {
+  if (!trail && !process.env.CC_LEGACY) query += (query ? '&' : '?') + 'trail=0';      // the older tests drive the patch screen directly
   const ctx = await browser.newContext({
     viewport: { width: vp.width, height: vp.height },
     hasTouch: vp.touch, isMobile: vp.touch, deviceScaleFactor: 1,

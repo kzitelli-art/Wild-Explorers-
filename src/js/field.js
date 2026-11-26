@@ -12,6 +12,11 @@ import { pickSpawn } from './spawn.js';
 import { COARSE, perf, perfReset, dbg, prewarm } from './render.js';
 import { $, openSheet, closeSheet, toast, show, spk } from './ui.js';
 import { renderMap } from './map.js';
+import { SFX } from './sound.js';
+import { trailFor, enterTrail, leaveTrail, resumeTrail } from './trail.js';
+import { QS } from './render.js';
+
+export const TRAIL_ON = QS.get('trail') !== '0';
 import { renderGuide, tally } from './guide.js';
 import { queue, needsNaming, addSpecimen } from './naming.js';
 import { coverArt } from './covers.js';
@@ -29,7 +34,7 @@ export const F = {
   SCALE: 1, ARTS: .8, GRAB: 30, CUPR: 27,
   box: null,
   say, pop, mark, spotted,
-  visit: new Set(),
+  visit: new Set(), trail: false,
 };
 export const habitat = () => HABITATS[F.habitat];
 /** where a catch is stamped: the real place they are playing for the home region, the region itself elsewhere */
@@ -52,28 +57,45 @@ function litterInto(el, kind, pal, zoom) {
   el.innerHTML = sceneSvg(kind, pal, zoom);
 }
 const grad = (c, shape) => `radial-gradient(${shape},${c[0]},${c[1]} 45%,${c[2]})`;
+const PAL = ['#6b5b34', '#7a6a3d', '#584a2b', '#8a7444', '#4f4227'];
+let stageFor = null;
+/** the close-up's ground. On the trail the place can change from one log to the next. */
+export function stageScenery() {
+  if (stageFor === F.habitat) return;
+  const b = habitat().backdrop || {}, bg = b.bg || ['#7a6242', '#5b4830', '#382c1d'];
+  stage.style.background = grad(b.close || bg, '85% 65% at 50% 42%');
+  litterInto($('litter2'), b.kind || 'leaf', b.litter || PAL, 1.7);
+  stage.dataset.habitat = stageFor = F.habitat;
+}
 export function scenery() {
-  const b = habitat().backdrop || {}, bg = b.bg || ['#7a6242', '#5b4830', '#382c1d'], close = b.close || bg;
+  const b = habitat().backdrop || {}, bg = b.bg || ['#7a6242', '#5b4830', '#382c1d'];
   patchEl.style.background = grad(bg, '90% 70% at 50% 25%');
-  stage.style.background = grad(close, '85% 65% at 50% 42%');
-  const pal = b.litter || ['#6b5b34', '#7a6a3d', '#584a2b', '#8a7444', '#4f4227'];
-  litterInto($('litter'), b.kind || 'leaf', pal, 1);
-  litterInto($('litter2'), b.kind || 'leaf', pal, 1.7);
-  patchEl.dataset.habitat = stage.dataset.habitat = F.habitat;
+  litterInto($('litter'), b.kind || 'leaf', b.litter || PAL, 1);
+  patchEl.dataset.habitat = F.habitat;
+  stageFor = null; stageScenery();
 }
 
 /* ---------- the map: choose a place ---------- */
 export function enterHabitat(id) {
   if (!HABITATS[id]) return;
-  F.habitat = id; F.visit = new Set();
+  const tr = TRAIL_ON && trailFor(id);
+  F.habitat = tr ? 'forest' : id; F.visit = new Set();
   $('map').hidden = true; $('play').hidden = false;
+  $('movealong').hidden = !!tr; $('litter').style.display = tr ? 'none' : '';
+  if (tr) {                                   // a region he walks through
+    clearStage(); [...patchEl.querySelectorAll('.site')].forEach(n => n.remove());
+    patchEl.style.background = '#3d3222'; toPatch(); stageFor = null; stageScenery();
+    enterTrail(tr); renderGuide(); prewarm(tr.habitats); window.scrollTo(0, 0);
+    return;
+  }
+  leaveTrail();
   $('fieldtip').textContent = habitat().tip || 'Grab where it is going, not where it is.';
   scenery(); newPatch(); renderGuide(); prewarm(id);
   window.scrollTo(0, 0);
 }
 export function toMap() {
   if (F.phase !== 'idle' && F.phase !== 'done') return;
-  clearStage(); F.phase = 'idle'; F.running = true;
+  clearStage(); F.phase = 'idle'; F.running = true; leaveTrail();
   $('play').hidden = true; $('map').hidden = false;
   renderMap();
 }
@@ -114,8 +136,9 @@ function clearStage() {
 }
 
 /* ---------- the closeup ---------- */
-function flip(site) {
+export function flip(site) {
   if (F.phase !== 'idle' || site.done) return;
+  SFX.thud();
   site.done = true; F.site = site; F.misses = 0; F.clock = 0;
   site.el.classList.add('flipped');
   perfReset();
@@ -216,6 +239,7 @@ function backToPatch() {
   F.crits.forEach(c => c.el.remove()); F.crits = [];
   [...stage.querySelectorAll('.underside')].forEach(n => n.remove());
   F.running = true; last = performance.now();
+  if (F.trail) { toPatch(); resumeTrail(); return; }
   if (F.patch.every(p => p.done)) { if (!reading()) newPatch(); }
   else { toPatch(); const n = F.patch.filter(p => !p.done).length;
     say(n === 1 ? 'One more thing to turn over.' : 'Two more things to turn over.'); }
@@ -225,14 +249,20 @@ function backToPatch() {
    After all three spots, a simple reading from what he caught this visit.
    Volunteer stream monitors do the same thing with a net and a tally sheet.
    Three rocks is a look, not a survey, and the sheet says so. */
-function reading() {
-  const rd = habitat().reading, ids = [...F.visit];
-  if (!rd || !ids.length) return false;
-  const all = ids.map(id => SPECIES_BY(id)).filter(Boolean), clean = all.filter(s => s.water === 'sensitive');
-  const known = s => { const f = S.found[s.id]; return f && f.state !== 'spotted'; };
-  const line = clean.length >= 3 ? `${clean.length} kinds that need clean water. That is a very good sign for this creek.`
+/** one sentence about the water, from the animals caught; '' when none of them came from a creek */
+export function streamLine(all) {
+  if (!all.some(s => HABITATS[s.habitat].reading)) return '';
+  const clean = all.filter(s => s.water === 'sensitive');
+  return clean.length >= 3 ? `${clean.length} kinds that need clean water. That is a very good sign for this creek.`
     : clean.length ? `${clean.length === 1 ? 'One kind' : 'Two kinds'} that need${clean.length === 1 ? 's' : ''} clean water. That is a good sign.`
     : 'None of the clean-water animals this time. That does not mean the water is dirty. Stream monitors look under many rocks before they decide.';
+}
+function reading() {
+  const rd = habitat().reading, ids = [...F.visit];
+  if (!rd || !ids.length || F.trail) return false;
+  const all = ids.map(id => SPECIES_BY(id)).filter(Boolean);
+  const known = s => { const f = S.found[s.id]; return f && f.state !== 'spotted'; };
+  const line = streamLine(all);
   openSheet(`<h3>Stream reading</h3>
    <div class="measure">From what was in your net this visit</div>
    <div class="haul">${all.map(s => `<div class="${s.water === 'sensitive' ? 'cleanmark' : ''}">${art(s, .42)}<div class="n">${known(s) ? s.name : '?'}${s.water === 'sensitive' ? '<br>needs clean water' : ''}</div></div>`).join('')}</div>
@@ -274,7 +304,7 @@ function swapIfBigger(c) {
 let rzT;
 function relayout() {
   clearTimeout(rzT);
-  rzT = setTimeout(() => { F.box = null; if (onMap()) return; metrics(); if (F.phase === 'idle') newPatch(); }, 260);
+  rzT = setTimeout(() => { F.box = null; if (onMap()) return; metrics(); if (F.phase === 'idle' && !F.trail) newPatch(); }, 260);
 }
 
 export function initField() {

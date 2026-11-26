@@ -154,6 +154,6 @@ export function tally() {
   const w = fs.filter(f => f.wild).length;
   const p = fs.filter(f => f.physical).length;
   const rel = S.placed.filter(x => x.released && byId(x.id)).length;
-  $('tally').textContent = `${c} badge${c === 1 ? '' : 's'}`;
+  $('tally').innerHTML = `<b>${c}</b><span> badge${c === 1 ? '' : 's'}</span>`;
   return { c, m, w, p, rel };
 }

@@ -8,6 +8,7 @@ import { $, card, openSheet, toast, spk, esc } from './ui.js';
 import { renderGuide, tally } from './guide.js';
 import { siteCfg, stampPlace } from './field.js';
 import { museum } from './museum.js';
+import { SFX } from './sound.js';
 
 const RANK = ['Knew it on sight', 'Named it from one clue', 'Worked it out', 'Took some help', 'Got there in the end'];
 
@@ -43,7 +44,7 @@ function observe(c, done) {
     if (more) more.onclick = () => { shown++; paint(); };
     card.querySelectorAll('.opt').forEach(b => b.onclick = () => {
       if (opts[+b.dataset.k].id === s.id) return reveal(c, shown, done);
-      b.classList.add('wrong'); b.disabled = true;
+      b.classList.add('wrong'); b.disabled = true; SFX.miss();
       if (shown < bank.length) { shown++;
         setTimeout(() => { const keep = [...card.querySelectorAll('.opt.wrong')].map(x => x.dataset.k);
           paint(); keep.forEach(k => { const el = card.querySelector(`.opt[data-k="${k}"]`);
@@ -63,7 +64,7 @@ function reveal(c, used, done) {
   S.found[s.id] = { state: (prev && prev.state === 'studied') ? 'studied' : (earned ? 'studied' : 'caught'),
     place: stampPlace(),
     wild: prev && prev.wild || null, physical: prev && prev.physical || null };
-  save(); tally(); renderGuide();
+  save(); tally(); renderGuide(); SFX.chime();
   const studied = S.found[s.id].state === 'studied';
   const onlyRelease = s.mount === 'photo';   // salamanders and spiders are never pinned
   card.innerHTML = `${art(s, 1.15)}

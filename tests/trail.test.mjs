@@ -1,0 +1,124 @@
+// The walking trail: finger-follow walking, rustling logs that open the catch
+// round, the creek's edge, sunbeams, the day turning to dusk, and camp.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium, VIEWPORTS, ROOT, open, tap, nameAll, readSave, shot } from './helpers.mjs';
+
+const [PHONE, TABLET, DESKTOP] = VIEWPORTS;
+const V3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/v3-export.json'), 'utf8'));
+const seed = raw => { if (!localStorage.getItem('creek-catcher-v2')) localStorage.setItem('creek-catcher-v2', raw); };
+const withSave = d => ({ content: `(${seed})(${JSON.stringify(JSON.stringify(d))})` });
+const T = page => page.evaluate(() => { const t = window.__cc.trail; return { me: { ...t.me }, day: t.day.t, cam: { ...t.cam }, spots: t.spots.map(s => ({ x: s.x, y: s.y, habitat: s.habitat, done: s.rec.done })), beams: t.beams.map(b => ({ x: b.x, y: b.y, found: b.found, used: b.used })) }; });
+const enter = async h => { await tap(h, h.page.locator('#map [data-go=forest]')); await h.page.waitForSelector('#field.trail .tme .avatar'); };
+/** put a finger on a world point (scrolling is the game's job, so only points on screen) */
+const press = async (h, wx, wy, ms = 0) => { const { page } = h; const t = await T(page), b = await page.locator('#field').boundingBox();
+  const x = b.x + Math.max(8, Math.min(b.width - 8, wx - t.cam.x)), y = b.y + Math.max(8, Math.min(b.height - 8, wy - t.cam.y));
+  await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(ms || 60); await page.mouse.up(); };
+const walkTo = async (h, wx, wy, reach = 30) => { for (let i = 0; i < 60; i++) { const t = await T(h.page); if (Math.hypot(t.me.x - wx, t.me.y - wy) < reach) return true;
+    if (await h.page.locator('#closeup:not([hidden])').count() || await h.page.locator('#sheet.on').count()) return false; await press(h, wx, wy, 450); } return false; };
+let browser;
+test.before(async () => { browser = await chromium.launch(); });
+test.after(async () => { await browser.close(); });
+
+for (const vp of VIEWPORTS) test(`trail at ${vp.name}: walk to a rustling log, catch, and come back to the same woods`, async () => {
+  const h = await open(browser, vp, { place: null, trail: true });
+  const { page } = h;
+  assert.match(await page.locator('#map .region').first().innerText(), /Walk the trail/);
+  await enter(h);
+  await page.waitForSelector('.thand');                         // first time: a hand shows where to touch
+  const start = await T(page);
+  assert.equal(start.spots.filter(s => s.habitat === 'forest').length, 9); assert.equal(start.spots.filter(s => s.habitat === 'creek').length, 4);
+  await shot(h, 'trail-start');
+  // a finger held to the right: he walks toward it
+  await press(h, start.me.x + 150, start.me.y, 700);
+  const moved = await T(page);
+  assert.ok(moved.me.x > start.me.x + 60, `walked right (${start.me.x} -> ${moved.me.x})`);
+  assert.ok(moved.day > 0, 'walking uses a little daylight');
+  // walk to the nearest forest log on this side of the creek and touch it
+  const creekX = y => page.evaluate(y => window.__cc.trail.creekX(y), y);
+  let spot = null;
+  for (const s of start.spots.filter(s => s.habitat === 'forest').sort((a, b) => Math.hypot(a.x - moved.me.x, a.y - moved.me.y) - Math.hypot(b.x - moved.me.x, b.y - moved.me.y)))
+    if (s.x < await creekX(s.y)) { spot = s; break; }
+  for (let i = 0; i < 40 && !(await page.locator('#closeup:not([hidden])').count()); i++) {
+    const t = await T(page), el = page.locator('.tspot.fresh').nth(0);
+    const onScreen = Math.abs(spot.x - t.cam.x - vp.width / 2) < vp.width / 2 - 60 && spot.y - t.cam.y > 40 && spot.y - t.cam.y < (await page.locator('#field').boundingBox()).height - 40;
+    if (onScreen) { const b = await page.locator('#field').boundingBox(); await page.mouse.click(b.x + spot.x - t.cam.x, b.y + spot.y - t.cam.y); await page.waitForTimeout(900); }
+    else await press(h, spot.x, spot.y, 600);
+  }
+  await page.waitForSelector('#closeup:not([hidden]) .crit');
+  assert.equal(await page.locator('.thand').count(), 0);
+  await tap(h, page.locator('#leave'));
+  await page.waitForSelector('#sheet.on #ok'); await tap(h, page.locator('#sheet #ok'));
+  await page.waitForSelector('#field.trail:not([hidden]) .tme .avatar');
+  const back = await T(page);
+  assert.equal(back.spots.filter(s => s.done).length, 1, 'that log is done, the rest are as he left them');
+  assert.ok(back.day > moved.day + 0.05, 'turning a log over uses daylight');
+  assert.equal(await page.locator('.tspot.spent').count(), 1);
+  await shot(h, 'trail-after');
+  assert.deepEqual(h.errors, []);
+  assert.deepEqual(h.external, []);
+  await h.ctx.close();
+});
+
+test('the creek stops him until he has waders, then he can wade and net', async () => {
+  const h = await open(browser, DESKTOP, { place: null, trail: true });
+  const { page } = h; await enter(h);
+  const cx = await page.evaluate(() => window.__cc.trail.creekX(700));
+  await page.evaluate(x => { const t = window.__cc.trail; t.me.x = x - 200; t.me.y = 700; }, cx);
+  await walkTo(h, cx + 20, 700, 10);
+  const t1 = await T(page);
+  assert.ok(t1.me.x < cx - 60, `stopped at the bank (${Math.round(t1.me.x)} of ${Math.round(cx)})`);
+  await page.waitForFunction(() => /waders/.test(document.getElementById('notes').textContent));
+  await h.ctx.close();
+
+  const g = await open(browser, DESKTOP, { place: null, trail: true, init: withSave(V3.data) });
+  await enter(g);
+  await g.page.evaluate(x => { const t = window.__cc.trail; t.me.x = x - 200; t.me.y = 700; }, cx);
+  await walkTo(g, cx, 700, 30);
+  assert.ok(Math.abs((await T(g.page)).me.x - cx) < 60, 'with waders he walks into the water');
+  assert.ok(await g.page.locator('.tme.wet').count());
+  await shot(g, 'trail-creek');
+  await g.ctx.close();
+});
+
+test('sunbeams hide until he is near and give some day back; dusk comes; camp ends the day', async () => {
+  const h = await open(browser, TABLET, { place: null, trail: true });
+  const { page } = h; await enter(h);
+  const t0 = await T(page), beam = t0.beams[0];
+  assert.equal(await page.locator('.tbeam.show').count(), 0, 'hidden to begin with');
+  await page.evaluate(b => { const t = window.__cc.trail; t.me.x = b.x - 120; t.me.y = b.y; t.day.t = .5; t.day.left = true; }, beam);
+  await page.waitForSelector('.tbeam.show');
+  await walkTo(h, beam.x, beam.y, 30);
+  await page.waitForSelector('.tbeam.used');
+  assert.ok((await T(page)).day < .45, 'the day brightens');
+  // late in the day
+  await page.evaluate(() => { const t = window.__cc.trail; t.day.t = .9995; t.me.x = t.CAMP.x + 320; t.me.y = t.CAMP.y + 200; t.target = { x: t.me.x + 300, y: t.me.y }; });
+  await page.waitForSelector('#field.night');
+  await page.waitForFunction(() => /getting dark/.test(document.getElementById('notes').textContent), null, { timeout: 20000 });
+  assert.notEqual(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--light').trim()), 'rgb(255,255,255)');
+  await shot(h, 'trail-dusk');
+  // home
+  await page.evaluate(() => { const t = window.__cc.trail; t.me.x = t.CAMP.x + 150; t.me.y = t.CAMP.y + 60; t.target = { x: t.CAMP.x, y: t.CAMP.y + 30 }; });
+  await page.waitForSelector('#sheet.on #newday');
+  assert.match(await page.locator('#card').innerText(), /Back at camp/);
+  await tap(h, page.locator('#newday'));
+  await page.waitForFunction(() => window.__cc.trail.day.t < .05 && !document.getElementById('field').classList.contains('night'));
+  const t2 = await T(page);
+  assert.notDeepEqual(t2.spots.map(s => Math.round(s.x)), t0.spots.map(s => Math.round(s.x)), 'a new day lays the woods out differently');
+  assert.deepEqual(h.errors, []);
+  await h.ctx.close();
+});
+
+test('sound: off by the speaker button, remembered, and never an error', async () => {
+  const h = await open(browser, PHONE, { place: null, trail: true });
+  const { page } = h;
+  assert.equal(await page.locator('#mute').getAttribute('aria-pressed'), 'true');
+  await tap(h, page.locator('#mute'));
+  assert.equal(await page.locator('#mute.off').count(), 1);
+  assert.equal(await page.evaluate(() => localStorage.getItem('cc-muted')), '1');
+  await enter(h); await press(h, 600, 700, 500);
+  assert.deepEqual(h.errors, []);
+  await h.ctx.close();
+});

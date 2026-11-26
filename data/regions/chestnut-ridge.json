@@ -13,5 +13,7 @@
  "colors": [
   "#6b7a42",
   "#3d4a2a"
- ]
+ ],
+ "trail": true,
+ "trailBlurb": "Forest floor and creek. Listen for rustling."
 }

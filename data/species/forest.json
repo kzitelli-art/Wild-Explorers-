@@ -581,7 +581,8 @@
    "https://bugguide.net/node/view/2864/bgref",
    "https://bugoftheweek.com/blog/2026/5/18/from-the-bug-of-the-week-mailbag-song-of-the-bess-beetle-odontotaenius-disjunctus"
   ],
-  "checked": "search-extract"
+  "checked": "search-extract",
+  "sound": "squeak"
  },
  {
   "id": "stag-beetle",
