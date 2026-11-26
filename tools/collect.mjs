@@ -32,5 +32,5 @@ export function collect(root = ROOT) {
 
 /** what actually ships: the master list and file bookkeeping stay out of the page */
 export function shipped(d) {
-  return { species: d.species.map(({ file, sources, notes, verified, ...s }) => s), habitats: d.habitats, regions: d.regions, research: d.research, art: d.art };
+  return { species: d.species.map(({ file, sources, notes, verified, checked, safetyNote, ...s }) => s), habitats: d.habitats, regions: d.regions, research: d.research, art: d.art };
 }

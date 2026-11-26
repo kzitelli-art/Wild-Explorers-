@@ -18,7 +18,7 @@ test('a version 3 save already on the device is upgraded in place, with a copy k
   const h = await open(browser, DESKTOP, { init: { content: `(${seedV3})(${JSON.stringify(JSON.stringify(V3.data))})` } });
   const { page } = h;
   const s = await readSave(page);
-  assert.equal(s.meta.version, 4);
+  assert.equal(s.meta.version, 5);
   assert.equal(Object.keys(s.found).length, Object.keys(V3.data.found).length);
   assert.equal(s.placed.length, V3.data.placed.length);
   assert.ok(s.found['bess-beetle'] && !s.found.bess);
@@ -61,7 +61,7 @@ test('a version 3 export file restores through Backup, photo included', async ()
   await shot(h, 'restored-detail');
   // and the round trip: what this build exports, it can read back
   const exp = await page.evaluate(() => window.__cc.buildExport());
-  assert.equal(exp.version, 4); assert.ok(exp.photos['bess-beetle:wild'].startsWith('data:image/jpeg'));
+  assert.equal(exp.version, 5); assert.ok(exp.photos['bess-beetle:wild'].startsWith('data:image/jpeg'));
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
 });

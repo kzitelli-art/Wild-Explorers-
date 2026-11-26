@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { ROOT } from '../tools/collect.mjs';
 import { collect } from '../tools/collect.mjs';
 import { validate } from '../tools/validate.mjs';
-import { migrate, normalise, blank, readExport, photoKey, SAVE_VERSION } from '../src/js/save.js';
+import { migrate, normalise, blank, readExport, photoKey, sizeFix, SAVE_VERSION } from '../src/js/save.js';
 import { SPECIES, byId, LEGACY_IDS, SITES } from '../src/js/data.js';
 import { weightOf, mastered, RESEARCH } from '../src/js/research.js';
 import { pickSpawn, buildPool } from '../src/js/spawn.js';
@@ -34,15 +34,23 @@ test('migrate: a version 3 save loads with nothing lost', () => {
   before.placed.forEach((p, i) => {            // order, exact position, angle, size, pin state all survive
     const q = s.placed[i];
     assert.equal(q.id, LEGACY_IDS[p.id]);
-    for (const k of ['x', 'y', 'rot', 'mm', 'mul', 'pinned', 'released']) assert.equal(q[k], p[k], `${p.id}.${k}`);
+    for (const k of ['x', 'y', 'rot', 'mul', 'pinned', 'released']) assert.equal(q[k], p[k], `${p.id}.${k}`);
+    assert.equal(q.mm, sizeFix(q.id, p.mm), `${p.id}.mm`);      // twelve corrected lengths are re-scaled, the rest untouched
   });
   for (const [old, r] of Object.entries(before.research)) {
     const q = s.research[LEGACY_IDS[old]];
-    assert.equal(q.n, r.n); assert.equal(q.best, r.best); assert.equal(q.onsight, !!r.onsight); assert.deepEqual(q.sites, r.sites);
+    assert.equal(q.n, r.n); assert.equal(q.best, sizeFix(LEGACY_IDS[old], r.best)); assert.equal(q.onsight, !!r.onsight); assert.deepEqual(q.sites, r.sites);
   }
   assert.equal(s.profile.name, 'Zayn');
   assert.ok(s.profile.places.includes('Mercer County Park, NJ') && s.profile.places.includes('Loyalhanna Creek, PA'));
   assert.ok(mastered(byId('bess-beetle'), s), 'the mastered bess beetle is still mastered');
+});
+
+test('migrate: corrected lengths re-scale recorded sizes once', () => {
+  const s = migrate({ placed: [{ id: 'harvestman', mm: 45, mul: 1 }, { id: 'bess', mm: 40, mul: 1.1 }], research: { harvestman: { n: 2, best: 54 } }, meta: { version: 3 } });
+  assert.equal(s.placed[0].mm, 6); assert.equal(s.placed[1].mm, 40); assert.equal(s.research.harvestman.best, 7);
+  assert.equal(migrate(s).placed[0].mm, 6);
+  assert.equal(byId('harvestman').mm, 6);
 });
 
 test('migrate: running it twice changes nothing more', () => {

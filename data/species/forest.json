@@ -3,10 +3,10 @@
   "id": "pill-bug",
   "legacyId": "pillbug",
   "name": "Pill Bug",
-  "sci": "Armadillidiidae",
-  "rank": "family",
+  "sci": "Armadillidium vulgare",
+  "rank": "species",
   "mount": "jar",
-  "mm": 12,
+  "mm": 10,
   "move": {
    "dash": 46,
    "startle": 1.9,
@@ -18,35 +18,45 @@
   "curledArt": "pill-bug-curled",
   "quick": {
    "Group": "Crustacean",
-   "Eats": "Rotting leaves and wood",
+   "Eats": "Rotting plants, rotting wood and fungus",
    "Job": "Decomposer",
    "Young": "Carried in a pouch under the mother"
   },
-  "fact": "A crustacean, not an insect. It breathes with gills, so it dies if the wood dries out.",
+  "fact": "A crustacean, not an insect. It breathes with gills, so it must stay somewhere damp.",
   "more": [
-   "Its closest relatives are crabs, shrimp and lobsters. It is the only crustacean that spends its whole life on land.",
-   "It eats its own droppings to get back copper it needs. Its blood is blue because of that copper, not iron like ours.",
-   "It can drink through its back end as well as its mouth.",
-   "Rolling into a ball is called conglobation, and it protects the soft belly and slows down drying out."
+   "It is a crustacean, like crabs, shrimp and lobsters, but it lives on land.",
+   "It sometimes eats its own droppings. Scientists think this may help it get back copper, which its blood needs.",
+   "It can take in water through its back end as well as its mouth.",
+   "Rolling into a ball protects it from enemies and helps stop it drying out.",
+   "It is not from here. Pill bugs came to North America from Europe."
   ],
   "confuse": {
    "who": "sowbug",
-   "how": "A sowbug cannot roll into a ball, and it has two little tails at the back. A pill bug has none."
+   "how": "A sowbug cannot roll into a ball, and it has two little tails sticking out at the back. A pill bug can roll up."
   },
   "clues": [
    "When you got close, it rolled itself into a ball.",
    "Not an insect at all. Its cousins are crabs and shrimp.",
-   "It breathes with gills, so it dies if the wood dries out.",
+   "It breathes with gills, so it must stay somewhere damp.",
    "Some people call it a roly-poly."
   ],
-  "sources": []
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/pillbugs-sowbugs-land-isopods",
+   "https://ask.ifas.ufl.edu/publication/IN1099",
+   "https://animaldiversity.org/accounts/Armadillidium_vulgare/",
+   "https://biokids.umich.edu/critters/Armadillidium_vulgare",
+   "https://hgic.clemson.edu/factsheet/sowbugs-pillbugs/",
+   "https://www.scilit.net/publications/56ba672ffc9c4f56bfe1d23b7c0c32a4",
+   "https://cob.silverchair.com/jeb/article-pdf/31/4/491/2371318/jexbio_31_4_491.pdf"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "sowbug",
   "legacyId": "sowbug",
   "name": "Sowbug",
-  "sci": "Oniscidae",
-  "rank": "family",
+  "sci": "Oniscidea",
+  "rank": "suborder",
   "mount": "jar",
   "mm": 11,
   "move": {
@@ -59,27 +69,36 @@
   },
   "quick": {
    "Group": "Crustacean",
-   "Eats": "Rotting leaves and wood",
+   "Eats": "Rotting plants, rotting wood and fungus",
    "Job": "Decomposer",
    "Young": "Carried in a pouch under the mother"
   },
   "fact": "The pill bug’s cousin that cannot roll up. When you scare it, all it can do is run.",
   "more": [
-   "Look at the back end. A sowbug has two short pointed tails sticking out. A pill bug has a smooth curve.",
-   "It is flatter than a pill bug, which lets it squeeze further into cracks in bark.",
-   "Both are crustaceans that left the water, and both still need damp air to breathe."
+   "Look at the back end. A sowbug has two short pointed tails sticking out. A pill bug does not.",
+   "Sowbug is a name for several kinds of land crustacean. Most of the common ones in our woods came from Europe.",
+   "Both are crustaceans that live on land, and both still need damp places to breathe.",
+   "The mother carries her eggs in a pouch of liquid under her body until they hatch."
   ],
   "confuse": {
    "who": "pill-bug",
-   "how": "Poke it. A pill bug rolls into a perfect ball. A sowbug runs for cover."
+   "how": "Poke it gently. A pill bug rolls into a ball. A sowbug cannot, so it runs for cover."
   },
   "clues": [
    "You tried to scare it and it ran instead of rolling up.",
    "Two little pointed tails stick out of the back end.",
-   "It is flatter and greyer than its rounder cousin.",
+   "It breathes with gills and has to stay somewhere damp.",
    "It is the one that cannot roll into a ball."
   ],
-  "sources": []
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/pillbugs-sowbugs-land-isopods",
+   "https://extension.psu.edu/introduction-to-invasive-terrestrial-isopods",
+   "https://ask.ifas.ufl.edu/publication/IN1099",
+   "https://bugguide.net/node/view/727693",
+   "https://hgic.clemson.edu/factsheet/sowbugs-pillbugs/",
+   "https://animaldiversity.org/accounts/Armadillidium_vulgare/"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "springtail",
@@ -88,7 +107,7 @@
   "sci": "Collembola",
   "rank": "class",
   "mount": "jar",
-  "mm": 3,
+  "mm": 2,
   "move": {
    "dash": 96,
    "startle": 0.4,
@@ -101,26 +120,37 @@
    "Group": "Hexapod, not an insect",
    "Eats": "Fungus and rotting matter",
    "Job": "Decomposer",
-   "Young": "Miniature adults"
+   "Young": "Look like tiny adults"
   },
-  "fact": "It has a folded spring under its belly. Let go of it and the springtail is a foot away.",
+  "fact": "It has a folded spring under its belly. When the spring lets go, the springtail is flung through the air.",
   "more": [
-   "The spring is called a furcula. It is latched under the body, and releasing the latch flings the animal into the air.",
-   "It has six legs, but it is not an insect. Its mouthparts are tucked inside its head, which puts it in its own group.",
-   "There can be a hundred thousand of them in a single square metre of forest soil.",
-   "Some kinds live on snow and get called snow fleas, though they are not fleas either."
+   "The spring is called a furcula. A catch holds it under the body, and letting go of the catch flings the animal into the air.",
+   "One kind that is less than 2 mm long can jump up to 16 cm.",
+   "It has six legs, but it is not counted as a true insect. Its mouthparts are tucked inside its head.",
+   "Tens of thousands of them can live in a single square metre of forest soil.",
+   "Some kinds come out on snow in huge numbers and get called snow fleas, though they are not fleas."
   ],
   "confuse": {
    "name": "Flea",
-   "how": "Both jump, but a springtail jumps with a spring on its belly and cannot bite anything."
+   "how": "Both jump, but a springtail jumps with a spring under its belly. A flea jumps with its back legs."
   },
   "clues": [
    "Something tiny pinged away from your hand like a spark.",
    "It is barely bigger than a speck of pepper.",
    "It jumps using a folded spring under its belly.",
-   "There may be a hundred thousand of them in a square metre of this soil."
+   "Tens of thousands of them can live in a square metre of this soil."
   ],
-  "sources": []
+  "sources": [
+   "https://genent.cals.ncsu.edu/bug-bytes/hexapods/",
+   "https://genent.cals.ncsu.edu/insect-identification/class-collembola",
+   "https://www.britannica.com/animal/springtail",
+   "https://uwm.edu/field-station/bug-of-the-week/super-springtails/",
+   "https://uwm.edu/field-station/bug-of-the-week/springtails/",
+   "https://extension.psu.edu/springtails",
+   "https://mdc.mo.gov/magazines/conservationist/1999-06/invisible-forest",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC9905565"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "slug",
@@ -142,22 +172,32 @@
    "Group": "Mollusk",
    "Eats": "Fungus, leaves, rotting plants",
    "Job": "Decomposer",
-   "Young": "Tiny slugs from jelly eggs"
+   "Young": "Tiny slugs from eggs laid in damp places"
   },
-  "fact": "A snail that gave up its shell. That slime is what it walks on.",
+  "fact": "A snail without a shell. It glides along on a layer of its own slime.",
   "more": [
-   "The slime is two kinds at once: thin and slippery for gliding, thick and sticky if something tries to grab it.",
-   "It has thousands of tiny teeth on a ribbon called a radula, which it uses like a file.",
-   "The top pair of tentacles are eyes. The bottom pair are for smelling.",
-   "It still has a shell, shrunk to a small plate hidden under the skin of its back."
+   "It makes two kinds of slime. One is thin and watery, and one is thick and sticky.",
+   "It has thousands of tiny teeth on a ribbon called a radula.",
+   "The top pair of tentacles carry the eyes. The bottom pair are for feeling and smelling.",
+   "Many slugs still have a shell. It has shrunk to a small flat plate hidden inside the back.",
+   "Slugs come from snails that lost their shells long ago."
   ],
   "clues": [
    "It left a shiny wet trail behind it.",
-   "No legs, no shell, and in no hurry at all.",
+   "No legs, no shell you can see, and in no hurry at all.",
    "It moves along on one big muscular foot.",
-   "It is a snail that gave up its shell."
+   "It is a snail without a shell."
   ],
-  "sources": []
+  "sources": [
+   "https://www.jic.ac.uk/research-impact/technology-research-platforms/entomology-and-insectary/slugwatch/all-about-slugs/",
+   "https://www.carnegiemnh.org/mollusks/land-snails-ecology-diet-behavior/",
+   "https://carnegiemnh.org/mollusks/land-snails-ecology-life-history/",
+   "https://lanwebs.lander.edu/faculty/rsfox/invertebrates/limax.html",
+   "https://www.jic.ac.uk/research-impact/scientific-facilities/entomology-and-insectary/slugwatch/slug-identification-guide/dusky-slug/",
+   "https://www.delta-intkey.com/britmo/www/agriolim.htm",
+   "https://en.wikipedia.org/wiki/Slug"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "snail",
@@ -179,31 +219,40 @@
    "Group": "Mollusk",
    "Eats": "Fungus, leaves, rotting plants",
    "Job": "Decomposer",
-   "Young": "Hatch with a soft shell already on"
+   "Young": "Hatch from eggs with a tiny shell already started"
   },
   "fact": "It grew that shell itself, adding a little more to the opening as it got bigger.",
   "more": [
-   "The shell coils in the same direction for almost every snail of a kind. A shell that coils the wrong way is a rare find.",
-   "It needs calcium to build the shell, which is why snails are common where the soil is limey.",
-   "In dry weather it seals the shell opening with dried slime and waits, sometimes for months.",
-   "A snail and a slug are the same kind of animal. One kept the shell and one did not."
+   "Nearly all snail shells coil the same way, to the right. A shell that coils to the left is a rare find.",
+   "It needs calcium to build the shell. Without enough, the shell grows thin and can crack.",
+   "In dry weather it seals the shell opening with a layer of dried slime and waits.",
+   "A snail and a slug are close relatives. Slugs come from snails that lost the shell."
   ],
   "clues": [
    "It pulled itself inside and waited.",
    "It carries its own house on its back.",
    "It grew that house itself, a little at a time.",
-   "Same animal as a slug, except this one kept the shell."
+   "A close relative of the slug, except this one kept the shell."
   ],
-  "sources": []
+  "sources": [
+   "https://carnegiemnh.org/mollusks/land-snails-ecology-life-history/",
+   "https://www.carnegiemnh.org/mollusks/land-snails-ecology-diet-behavior/",
+   "https://carnegiemnh.org/mollusks/land-snails-resources-terminology/",
+   "https://www.carnegiemnh.org/science/mollusks/va_neohelix_albolabris.html",
+   "https://www.carnegiemnh.org/science/mollusks/pa_vitrina_angelicae.html",
+   "https://pubmed.ncbi.nlm.nih.gov/16217668/",
+   "https://www.jic.ac.uk/research-impact/technology-research-platforms/entomology-and-insectary/slugwatch/all-about-slugs/"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "earthworm",
   "legacyId": "worm",
   "name": "Earthworm",
-  "sci": "Lumbricina",
-  "rank": "suborder",
+  "sci": "Lumbricidae",
+  "rank": "family",
   "mount": "jar",
-  "mm": 90,
+  "mm": 110,
   "move": {
    "dash": 40,
    "startle": 1.3,
@@ -214,24 +263,40 @@
   },
   "quick": {
    "Group": "Segmented worm",
-   "Eats": "Soil and dead leaves",
-   "Job": "Ecosystem builder",
+   "Eats": "Dead leaves and soil",
+   "Job": "Soil mixer, and a newcomer here",
    "Young": "Hatch from a tiny lemon-shaped cocoon"
   },
-  "fact": "It eats its way through the ground and rebuilds the soil behind it.",
+  "fact": "It eats dead leaves and soil and mixes up the ground as it goes. Most earthworms in our woods are newcomers that people brought from Europe and Asia.",
   "more": [
-   "The thick band around its middle is the clitellum. It makes the cocoon the eggs go into.",
-   "It has no lungs. It breathes straight through its damp skin, which is why it drowns on the surface after heavy rain.",
-   "Its burrows let air and water down into the soil. A field of worms can turn over tonnes of earth in a year.",
-   "Cut in half it does not become two worms. That is a story, and usually both halves die."
+   "The thick band around its body is the clitellum. It makes the cocoon the eggs go into.",
+   "It has no lungs. It breathes through its damp skin.",
+   "Long ago, ice sheets covered the north and wiped out the earthworms there. The forests grew back without them.",
+   "In a forest, too many worms can eat up the layer of dead leaves that wildflowers and small animals need. In a garden, their tunnels let air into the soil.",
+   "You can help by never tipping leftover fishing worms out in the woods.",
+   "Cut in half it does not become two worms. That is a story. At best the head end lives."
   ],
   "clues": [
    "Long, soft, pink, and it tried to get back into the soil.",
-   "It has no legs, no eyes and no lungs.",
-   "It breathes through its skin, which is why rain drives it up.",
-   "It eats its way through the ground and rebuilds the soil behind it."
+   "It has no legs and no lungs.",
+   "It breathes through its damp skin.",
+   "It eats dead leaves and soil, and most of its kind here came from across the sea."
   ],
-  "sources": []
+  "sources": [
+   "https://caryinstitute.org/news-insights/podcast/earthworms-are-invading-our-forests",
+   "https://nwf.org/Magazines/National-Wildlife/2021/April-May/Conservation/Earthworms",
+   "https://www.climatehubs.usda.gov/hubs/northern-forests/topic/non-native-invasive-earthworms-midwest-and-eastern-united-states",
+   "https://extension.psu.edu/earthworms",
+   "https://www.alleghenycounty.us/files/assets/county/v/1/parks/north-park/latodami/invasive-plants-and-animals.pdf",
+   "https://www.fs.usda.gov/features/invasive-jumping-worms-can-change-their-world",
+   "https://iucngisd.org/gisd/species.php?sc=1555",
+   "https://www.earthwormsoc.org.uk/FAQchop",
+   "https://www.scientificamerican.com/article/why-earthworms-surface-after-rain/",
+   "https://www.nationalgeographic.com/animals/invertebrates/facts/common-earthworm",
+   "https://mdc.mo.gov/discover-nature/field-guide/earthworms",
+   "https://www.iowadnr.gov/news-release/2018-05-15/5-cool-things-you-should-know-about-worms"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "millipede",
@@ -253,26 +318,36 @@
    "Group": "Myriapod",
    "Eats": "Dead leaves and rotten wood",
    "Job": "Decomposer",
-   "Young": "Hatch with six legs and add more"
+   "Young": "Hatch with only three pairs of legs and add more"
   },
-  "fact": "Two pairs of legs on every segment, and it eats dead leaves. It never hunts anything.",
+  "fact": "Two pairs of legs on most segments, and it eats dead leaves. It never hunts anything.",
   "more": [
-   "It adds segments and legs every time it moults, so an old millipede has far more legs than a young one.",
-   "No millipede has a thousand legs. The record holder has about 1,300, but most have under 200.",
-   "Instead of running it curls into a spiral, protecting the soft underside.",
-   "Many can release a bad-smelling liquid. Some kinds smell like almonds, and it stains your fingers."
+   "It adds segments and legs each time it sheds its skin, so an old millipede has far more legs than a young one.",
+   "Its name means a thousand feet, but only one kind is known to have that many. It lives deep underground in Australia and has 1,306 legs.",
+   "The big American giant millipede of eastern forests can be 10 cm long and live for years.",
+   "When it is scared it often curls into a spiral.",
+   "Some kinds ooze a liquid that smells like almonds and can stain your skin. Wash your hands after touching one."
   ],
   "confuse": {
    "who": "centipede",
-   "how": "Count the legs on one segment. Two pairs means millipede and it eats leaves. One pair means centipede and it hunts."
+   "how": "Count the legs on one segment. Two pairs means millipede, and it eats leaves. One pair means centipede, and it hunts."
   },
   "clues": [
    "It curled up like a watch spring instead of running.",
-   "Two pairs of legs on every single segment.",
+   "Two pairs of legs on almost every segment.",
    "It eats dead leaves and never hunts anything.",
-   "Its name means a thousand feet, though it never has that many."
+   "Its name means a thousand feet, though the ones here never have that many."
   ],
-  "sources": []
+  "sources": [
+   "https://ui.adsabs.harvard.edu/abs/2021NatSR..1123126M",
+   "https://www.csiro.au/en/news/All/News/2021/December/Legs-for-days-Scientists-discovers-worlds-first-true-millipede-in-Western-Australia",
+   "https://mlbs.virginia.edu/organism/north-american-millipede",
+   "https://www.fws.gov/media/american-giant-millipede",
+   "https://en.wikipedia.org/wiki/Narceus_americanus",
+   "https://sciencedaily.com/releases/2023/04/230419095525.htm",
+   "https://blog.nature.org/2017/10/17/millipede-protects-itself-cyanide-yellow-spotted-bugs"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "centipede",
@@ -281,7 +356,7 @@
   "sci": "Chilopoda",
   "rank": "class",
   "mount": "jar",
-  "mm": 60,
+  "mm": 45,
   "move": {
    "dash": 186,
    "startle": 0.35,
@@ -294,26 +369,33 @@
    "Group": "Myriapod",
    "Eats": "Insects, spiders, worms",
    "Job": "Predator",
-   "Young": "Guarded by the mother in a curled coil"
+   "Young": "Some mothers coil around their eggs to guard them"
   },
   "fact": "One pair of legs per segment, and it hunts. A millipede has two pairs and eats dead leaves.",
   "more": [
-   "The front pair of legs are not for walking. They are hollow fangs that inject venom.",
-   "It is flat so it can slip into cracks, and it always has an odd number of leg pairs.",
+   "The front pair of legs are not for walking. They are pincer-like fangs that carry venom. A big one can give a painful nip, so look and do not hold.",
+   "It always has an odd number of leg pairs, so no centipede has exactly a hundred legs.",
    "It has no waxy waterproof layer, so it must stay under damp cover or dry out.",
-   "The mother curls her whole body around the eggs and cleans them until they hatch."
+   "In some kinds the mother curls her whole body around the eggs and guards them until they hatch. Other kinds hide each egg in the soil and leave."
   ],
   "confuse": {
    "who": "millipede",
-   "how": "A centipede is flat, fast and orange-brown. A millipede is round, slow and curls up."
+   "how": "A centipede has one pair of legs on each segment and hunts. A millipede has two pairs, eats dead leaves, and curls up."
   },
   "clues": [
-   "It went fast, and it did not run in a straight line.",
-   "Flat, orange-brown, and one pair of legs per segment.",
-   "Its front legs are hollow fangs full of venom.",
+   "It was hiding in the damp, because it dries out quickly in open air.",
+   "Orange-brown, with one pair of legs on each segment.",
+   "Its front legs are pincer-like fangs that carry venom.",
    "Its name means a hundred feet, and it is a hunter, not a leaf eater."
   ],
-  "sources": []
+  "sources": [
+   "https://en.wikipedia.com/wiki/Centipede",
+   "https://museumsvictoria.com.au/article/do-centipedes-really-have-100-legs/",
+   "https://dash.harvard.edu/entities/publication/73120378-d6c8-6bd4-e053-0100007fdf3b",
+   "https://archive.org/download/biostor-76493/biostor-76493.pdf",
+   "https://en.wikipedia.org/wiki/Scolopocryptops_sexspinosus"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "harvestman",
@@ -322,7 +404,7 @@
   "sci": "Opiliones",
   "rank": "order",
   "mount": "photo",
-  "mm": 45,
+  "mm": 6,
   "move": {
    "dash": 120,
    "startle": 0.7,
@@ -333,28 +415,38 @@
   },
   "quick": {
    "Group": "Arachnid, not a spider",
-   "Eats": "Dead insects, fungus, droppings",
-   "Job": "Scavenger",
+   "Eats": "Small insects, dead insects, rotting plants",
+   "Job": "Scavenger and predator",
    "Young": "Hatch looking like tiny adults"
   },
-  "fact": "Everybody calls it a daddy longlegs, but it is not a spider. It has no silk and no venom at all.",
+  "fact": "Everybody calls it a daddy longlegs, but it is not a spider. It makes no silk and has no venom at all.",
   "more": [
-   "A spider’s body is two parts joined by a waist. A harvestman’s is one single oval, with no waist.",
-   "It has two eyes on a little turret. Most spiders have eight.",
+   "A spider’s body has two parts. A harvestman’s body looks like one single oval.",
+   "It has just two eyes. Most spiders have eight.",
    "If something grabs a leg, the leg comes off and keeps twitching to distract the attacker. It never grows back.",
-   "The story that it is the most venomous spider but cannot bite is completely made up. It has no venom glands."
+   "The story that it is the most venomous spider but cannot bite is made up. It has no venom glands.",
+   "Its body is small, no more than about 12 mm long. Nearly all of what you see is legs."
   ],
   "confuse": {
    "name": "Spider",
-   "how": "Look for a waist. A spider has one, a harvestman does not. And a harvestman never builds a web."
+   "how": "A spider’s body has two parts. A harvestman’s looks like one. And a harvestman never spins a web."
   },
   "clues": [
-   "Very long thin legs and a body no bigger than a pea.",
+   "Very long thin legs and a little round body.",
    "No web anywhere, and it did not spin any silk.",
-   "Its body is one single piece, with no waist.",
+   "Its body looks like one single piece.",
    "Everyone calls it a daddy longlegs, but it is not a spider."
   ],
-  "sources": []
+  "sources": [
+   "https://hgic.clemson.edu/factsheet/daddy-longlegs/",
+   "https://mdc.mo.gov/discover-nature/field-guide/daddy-longlegs-harvestmen",
+   "https://mdc.mo.gov/magazines/xplor/2020-03/wild",
+   "https://www.burkemuseum.org/collections-and-research/biology/arachnology-and-entomology/spider-myths/myth-daddy-longlegs-would",
+   "https://spiders.ucr.edu/daddy-long-legs",
+   "https://wiki.bugwood.org/NPIPM:Opiliones",
+   "https://biocontrol.entomology.cornell.edu/predators/Phalangium.php"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "wolf-spider",
@@ -378,20 +470,27 @@
    "Job": "Predator",
    "Young": "Ride on the mother’s back"
   },
-  "fact": "The mother carries her egg sac behind her, then the spiderlings ride on her back for a week.",
+  "fact": "The mother carries her egg sac behind her, then the spiderlings ride on her back for a week or more.",
   "more": [
-   "It does not build a web. It has excellent eyes and chases its food down on foot.",
-   "Two of its eight eyes are large and face forward, which is why it can judge a pounce.",
-   "Shine a light across the ground at night and its eyes glow back at you like green sparks.",
-   "It runs in bursts and freezes, which makes it very hard to follow with your eye."
+   "It does not build a web to catch food. It chases its food down on foot.",
+   "It has eight eyes in three rows. The two in the middle row are very large.",
+   "Shine a flashlight across the ground at night and its eyes shine back at you.",
+   "The egg sac is a ball of silk fixed to her back end, so she can keep hunting while she carries it."
   ],
   "clues": [
-   "It ran in bursts. Sprint, freeze, sprint again.",
+   "Its eyes shine back if you point a flashlight at it in the dark.",
    "Eight legs, hairy, and there was no web anywhere.",
    "It chases its food down instead of trapping it.",
    "The mother carries her babies around on her back."
   ],
-  "sources": []
+  "sources": [
+   "https://www.britannica.com/animal/wolf-spider",
+   "https://bohart.ucdavis.edu/sites/g/files/dgvnsk4616/files/media/documents/note_35_wolf_spiders.pdf",
+   "https://dnr.illinois.gov/education/wildaboutpages/wildaboutinvertebrates/wildaboutspiders/family-lycosidae/waspwolfspiderva.html",
+   "https://www.livescience.com/41467-wolf-spider.html",
+   "https://www.eol.org/pages/8778/articles"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "pseudoscorpion",
@@ -413,22 +512,30 @@
    "Group": "Arachnid",
    "Eats": "Mites, springtails, tiny larvae",
    "Job": "Predator",
-   "Young": "Carried in a silk sac by the mother"
+   "Young": "Carried in a sac under the mother"
   },
-  "fact": "A scorpion the size of a grain of rice, with the pincers and none of the tail.",
+  "fact": "It looks like a scorpion smaller than a grain of rice, with the pincers and none of the tail.",
   "more": [
-   "It has no sting. The venom is in the pincers instead.",
-   "It spins silk, but from glands in its jaws rather than its back end, and uses it to build a hibernation chamber.",
-   "To travel it grabs the leg of a passing beetle or fly and hitches a ride. That is called phoresy.",
-   "Finding one means the log is in good condition. They only live in undisturbed leaf litter and bark."
+   "It has no stinger. In many kinds the venom is in the pincers instead. It is harmless to people.",
+   "It spins silk from its jaws, not its back end, and uses it to build tiny shelters.",
+   "To travel it grabs onto a passing beetle or fly and hitches a ride. That is called phoresy.",
+   "It hunts mites, springtails and other animals even smaller than itself."
   ],
   "clues": [
-   "Something the size of a grain of rice, with pincers.",
+   "Something smaller than a grain of rice, with pincers.",
    "It looks like a scorpion that lost its tail.",
-   "It travels by grabbing the leg of a passing beetle.",
+   "It travels by hitching a ride on a passing beetle or fly.",
    "A tiny arachnid with the pincers and no sting."
   ],
-  "sources": []
+  "sources": [
+   "https://www.americanarachnology.org/about-arachnids/arachnid-orders/pseudoscorpiones/",
+   "https://extension.psu.edu/pseudoscorpions",
+   "https://mdc.mo.gov/discover-nature/field-guide/pseudoscorpions",
+   "https://commonnaturalist.com/2021/05/14/hitchhiking-pseudoscorpions/",
+   "https://britishspiders.org.uk/sites/default/files/2020-08/Pseudoscorpion_online.pdf",
+   "https://museum.wa.gov.au/catalogues-beta/pseudoscorpions2012"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "bess-beetle",
@@ -448,31 +555,40 @@
   },
   "quick": {
    "Group": "Beetle",
-   "Eats": "Rotten wood, softened by fungus",
+   "Eats": "Rotten wood",
    "Job": "Decomposer",
-   "Young": "Pale grubs fed by both parents"
+   "Young": "Pale grubs fed by the adults"
   },
-  "fact": "Parents stay in the log and feed their grubs chewed wood. Almost no other beetle does this.",
+  "fact": "Adults stay in the log with their grubs and feed them chewed wood. Almost no other beetle does this.",
   "more": [
-   "It makes at least fourteen different squeaking sounds by rubbing its wings against its back.",
-   "The grubs squeak too, by rubbing a stubby back leg against a rough patch, and the adults answer.",
-   "It cannot actually digest wood on its own. It eats wood that has been chewed and left to rot first.",
-   "A whole family, parents and young together, lives in one log gallery. That is nearly unheard of in beetles."
+   "Scientists counted fourteen different sound signals from this beetle. That was more than for any other insect known at the time.",
+   "The grubs squeak too, by scraping a tiny back leg against a rough patch. It is how they ask the adults for food.",
+   "The grubs do not eat fresh wood. They eat wood the adults have already chewed and digested.",
+   "Adults and grubs live together in tunnels inside a rotting log, and can be found there all year round."
   ],
   "clues": [
-   "A wide flat black beetle, about as long as your thumb.",
+   "A big flat black beetle, about as long as your thumb.",
    "Pick one up and it squeaks at you.",
-   "It spends its whole life inside one rotting log.",
-   "The parents feed their grubs chewed wood. Almost no beetle does that."
+   "It lives inside a rotting log all year round.",
+   "The adults feed their grubs chewed wood. Almost no beetle does that."
   ],
-  "sources": []
+  "sources": [
+   "https://ask.ifas.ufl.edu/publication/IN879",
+   "https://edis.ifas.ufl.edu/publication/IN879/pdf",
+   "https://core.ac.uk/download/77948846.pdf",
+   "https://www.archive.org/download/comparativebehav00schu/comparativebehav00schu_bw.pdf",
+   "https://dnr.illinois.gov/content/dam/soi/en/web/dnr/education/cdindex/hornedpassalusbeetleapdf.pdf",
+   "https://bugguide.net/node/view/2864/bgref",
+   "https://bugoftheweek.com/blog/2026/5/18/from-the-bug-of-the-week-mailbag-song-of-the-bess-beetle-odontotaenius-disjunctus"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "stag-beetle",
   "legacyId": "stag",
   "name": "Stag Beetle",
-  "sci": "Lucanidae",
-  "rank": "family",
+  "sci": "Lucanus capreolus",
+  "rank": "species",
   "mount": "pin",
   "mm": 30,
   "move": {
@@ -485,24 +601,32 @@
   },
   "quick": {
    "Group": "Beetle",
-   "Eats": "Sap and rotting wood",
+   "Eats": "Adults sip tree sap, grubs eat rotting wood",
    "Job": "Decomposer",
-   "Young": "Grubs that live years in dead wood"
+   "Young": "Grubs that live a year or more in dead wood"
   },
-  "fact": "Those antlers are jaws. Males wrestle with them and try to flip each other over.",
+  "fact": "Those antlers are jaws. Males fight each other with them.",
   "more": [
-   "The big jaws belong to males only. Females have small ordinary jaws, and can bite harder.",
-   "A male’s jaws are often too large to be useful for eating. They are for fighting rivals.",
-   "The grub can spend three to six years inside a rotting log before it becomes an adult.",
-   "Adults live only a few weeks. Almost the whole life of a stag beetle happens inside dead wood."
+   "The big jaws belong to males. Females have smaller jaws.",
+   "The grub lives in rotting wood for a year or more, often about two years, before it becomes an adult.",
+   "Adults drink the sap of trees. The grubs eat rotting logs.",
+   "This kind is called the reddish-brown stag beetle, and it is fairly common in the northeast."
   ],
   "clues": [
-   "A dark heavy beetle with something like antlers on its head.",
+   "A reddish-brown beetle with something like antlers on its head.",
    "Those antlers are actually its jaws.",
-   "The males wrestle with them and try to flip each other over.",
+   "The males fight each other with them.",
    "Named after the deer, because of the antlers."
   ],
-  "sources": []
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/stag-beetles-lucanids",
+   "https://marylandbiodiversity.com/view/11133",
+   "https://www.uky.edu/Ag/CritterFiles/casefile/insects/beetles/stag/stag.htm",
+   "https://arthropod.uark.edu/?p=27505",
+   "https://en.wikipedia.org/wiki/Lucanus_capreolus",
+   "https://bugguide.net/node/view/3107/data"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "broad-necked-root-borer",
@@ -524,22 +648,31 @@
    "Group": "Beetle",
    "Eats": "Grubs chew living roots",
    "Job": "Plant eater",
-   "Young": "Fat grubs deep under a stump"
+   "Young": "Big grubs in the soil among tree roots"
   },
-  "fact": "The grubs spend three years underground chewing roots before one summer above it.",
+  "fact": "The grubs spend about three years underground chewing roots before they come out as beetles.",
   "more": [
-   "It is one of the largest beetles in the northeast, and the females are heavier than the males.",
-   "The antennae are made of overlapping plates, like a stack of coins seen edge-on.",
-   "Adults come out on warm nights in midsummer and are often found at porch lights.",
-   "Because the grubs eat roots, an old stump is the best place to look for the adults."
+   "It is a big beetle, and the females are larger than the males. A female can be 5 cm long or more.",
+   "Each antenna is made of twelve pieces, and is about half as long as the body.",
+   "Adults are mostly out at dusk and at night. Males fly more than females and come to lights.",
+   "A young grub chews on the outside of a root. As it grows it tunnels right inside."
   ],
   "clues": [
-   "A big heavy brown beetle with very long antennae.",
-   "Its antennae look like a stack of coins seen edge-on.",
+   "A big heavy beetle that comes out at dusk.",
+   "Its antennae are about half as long as its body.",
    "Its grubs live underground chewing on tree roots.",
-   "Three years under the ground, then one summer above it."
+   "About three years under the ground before it ever sees daylight."
   ],
-  "sources": []
+  "sources": [
+   "https://wiki.bugwood.org/Archive:Hickory/Prionus",
+   "https://www.virginiafruit.ento.vt.edu/Prionus.html",
+   "https://www.canr.msu.edu/ipm/diseases/prionus_borers",
+   "https://en.wikipedia.org/wiki/Prionus_laticollis",
+   "https://www.inaturalist.org/guide_taxa/789023",
+   "https://blogs.ifas.ufl.edu/nassauco/?p=2438",
+   "https://bugguide.net/node/view/128762/bgimage"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "click-beetle",
@@ -559,24 +692,33 @@
   },
   "quick": {
    "Group": "Beetle",
-   "Eats": "Grubs eat roots and other grubs",
+   "Eats": "Grubs eat roots, seeds, rotting wood or other grubs",
    "Job": "Plant eater and predator",
-   "Young": "Hard shiny wireworms"
+   "Young": "Hard thin grubs called wireworms"
   },
   "fact": "On its back it snaps a hinge in its body and launches into the air with a click.",
   "more": [
-   "The hinge is a spine that clicks into a notch. Releasing it flips the beetle several inches up.",
-   "The jump is not aimed. It is a way to startle a predator and land somewhere else.",
-   "The grubs are called wireworms and are tough, shiny and orange, nothing like a soft white grub.",
-   "A click beetle can jump many times in a row without tiring, since the energy comes from a spring, not muscle in the moment."
+   "The hinge is a spine that snaps into a notch. Letting it go can flip the beetle several centimetres into the air.",
+   "The click is mostly for startling enemies. It also gets the beetle back on its feet.",
+   "The grubs are called wireworms. They are thin, hard and yellow to brown, nothing like a soft white grub.",
+   "A click beetle can throw itself more than twenty times its own body length."
   ],
   "clues": [
-   "A small stiff brown beetle with a pointed back end.",
+   "A slim brown beetle, long and a little flat.",
    "Put it on its back and it will not use its legs to get up.",
    "It snaps its body and flips itself into the air.",
    "It makes a sharp click when it jumps."
   ],
-  "sources": []
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/click-beetles-elaterids",
+   "https://pubs.ext.vt.edu/3104/3104-1575.html",
+   "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-elateridae/",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8955093/",
+   "https://machinedesign.com/mechanical-motion-systems/article/21152682/oh-snap-how-click-beetles-use-a-basic-principle-of-mechanical-engineering",
+   "https://hopper.science.oregonstate.edu/mint/wirewfact.pdf",
+   "https://texasinsects.tamu.edu/click-beetlewireworm/"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "ground-beetle",
@@ -596,24 +738,33 @@
   },
   "quick": {
    "Group": "Beetle",
-   "Eats": "Caterpillars, slugs, insect eggs",
+   "Eats": "Caterpillars, slugs, snails, other insects",
    "Job": "Predator",
-   "Young": "Long dark larvae that also hunt"
+   "Young": "Larvae that also hunt"
   },
   "fact": "Hides under cover all day and hunts across the forest floor at night.",
   "more": [
-   "In many kinds the wing covers are fused shut. They cannot fly at all, so they run instead.",
-   "A single ground beetle can eat its own body weight in caterpillars and slugs in a night.",
-   "Some can spray a hot, stinging chemical from the back end when handled.",
-   "It is one of the largest beetle families on earth, with tens of thousands of kinds."
+   "In some kinds, mostly the big ones, the wing covers are joined shut. They cannot fly at all, so they run.",
+   "A ground beetle can eat about its own body weight in food each day.",
+   "Many make a nasty chemical to put off enemies. One kind, the bombardier beetle, fires it out boiling hot.",
+   "It is one of the largest beetle families on earth, with more than forty thousand kinds."
   ],
   "clues": [
-   "A shiny black beetle that ran flat out for the leaves.",
-   "It has wing covers but it does not fly. It runs.",
+   "A shiny dark beetle that ran for cover.",
+   "It has wing covers but it rarely flies. It runs.",
    "It hides under cover all day and hunts across the ground at night.",
-   "Fast, dark, and always found under something."
+   "Fast, dark, and usually found under something."
   ],
-  "sources": []
+  "sources": [
+   "https://hort.extension.wisc.edu/articles/ground-beetles/",
+   "https://mdc.mo.gov/discover-nature/field-guide/ground-beetles-carabids",
+   "https://extension.sdstate.edu/ground-beetles-predators-provide-benefits-agricultural-landscapes",
+   "https://www.britannica.com/animal/ground-beetle",
+   "https://texasinsects.tamu.edu/ground-beetle/",
+   "https://animaldiversity.org/accounts/Brachinus_fumans",
+   "https://ipm.ucanr.edu/PMG/NE/predaceous_ground_beetle.html"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "rove-beetle",
@@ -622,7 +773,7 @@
   "sci": "Staphylinidae",
   "rank": "family",
   "mount": "pin",
-  "mm": 12,
+  "mm": 8,
   "move": {
    "dash": 150,
    "startle": 0.5,
@@ -633,16 +784,16 @@
   },
   "quick": {
    "Group": "Beetle",
-   "Eats": "Maggots, mites, small insects",
+   "Eats": "Maggots, mites, springtails, small insects",
    "Job": "Predator",
-   "Young": "Slim larvae in the same damp litter"
+   "Young": "Slim larvae, many of them hunters too"
   },
-  "fact": "Its wing covers are far too short, so most of its body is left bare. It curls its tail up like a scorpion.",
+  "fact": "Its wing covers are very short, so most of its body is left bare. It curls its tail up like a scorpion.",
   "more": [
-   "Underneath those stubby covers is a full pair of flying wings, folded up like origami. It can still fly.",
-   "The raised tail is a bluff. It has no sting at all.",
-   "It is one of the biggest families of living things known, with over sixty thousand kinds described.",
-   "Some kinds live inside ant nests, smelling enough like ants that the colony never notices."
+   "Underneath those stubby covers is a full pair of flying wings, folded up small. Most kinds can still fly.",
+   "The raised tail is a bluff. It cannot sting, though a big one may nip with its jaws.",
+   "It is the biggest beetle family of all, with over sixty-three thousand kinds named so far.",
+   "Some kinds live inside ant nests, and some even look and act like ants."
   ],
   "clues": [
    "A slim dark beetle that curled its tail up at you.",
@@ -650,7 +801,16 @@
    "The raised tail is a bluff. There is no sting.",
    "Folded under those stubby covers is a full pair of flying wings."
   ],
-  "sources": []
+  "sources": [
+   "https://ask.ifas.ufl.edu/publication/IN271",
+   "https://mdc.mo.gov/discover-nature/field-guide/rove-beetles-staphylinids",
+   "https://www.britannica.com/animal/rove-beetle",
+   "https://hort.extension.wisc.edu/articles/rove-beetles-staphylinidae/",
+   "https://wpcdn.web.wsu.edu/wp-puyallup/uploads/sites/408/2015/02/PLS-56-Rove-Beetles.pdf",
+   "https://cals.cornell.edu/integrated-pest-management/eco-resilience/biocontrol/biocontrol-agents/rove-beetle/about-rove-beetles",
+   "https://ipm.ifas.ufl.edu/resources/extension_resources/mgtoolbox/documents/RoveBeetle.pdf"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "american-carrion-beetle",
@@ -670,24 +830,32 @@
   },
   "quick": {
    "Group": "Beetle",
-   "Eats": "Dead animals, and the maggots on them",
+   "Eats": "Fly maggots and dead animals",
    "Job": "Scavenger",
-   "Young": "Larvae feeding in the same place"
+   "Young": "Larvae feeding on the same dead animal"
   },
-  "fact": "It finds dead animals and cleans them up. The yellow patch on its back is how you know it.",
+  "fact": "It finds dead animals and helps clean them up. The yellow shield behind its head, with a black spot in the middle, is how you know it.",
   "more": [
-   "It can smell a dead animal from a long way off and is often the first thing to arrive.",
-   "It eats fly maggots as well as the carcass, so it competes with flies while it feeds.",
-   "It carries tiny mites on its back. The mites ride along and eat fly eggs when they arrive.",
-   "Without carrion beetles and their relatives, dead animals would take far longer to disappear."
+   "The adults mostly eat the fly maggots on a dead animal, and some of the meat too.",
+   "Its grubs eat the dead animal, and other grubs that are feeding there.",
+   "It carries tiny mites. The mites ride along from one dead animal to the next.",
+   "With its black body and yellow shield it looks rather like a bumble bee.",
+   "When the grubs are grown they drop to the ground and dig into the soil to change into beetles."
   ],
   "clues": [
-   "A black beetle with a yellow-orange patch on its back.",
-   "It arrives at dead animals before almost anything else.",
-   "It eats the carcass and the fly maggots on it.",
-   "It carries tiny mites around on its back."
+   "A black beetle with a yellow shield behind its head.",
+   "It turns up where an animal has died.",
+   "It eats the fly maggots there, and some of the carcass.",
+   "It carries tiny mites around with it."
   ],
-  "sources": []
+  "sources": [
+   "https://extension.umaine.edu/home-and-garden-ipm/fact-sheets/common-name-listing/american-carrion-beetle/",
+   "https://mdc.mo.gov/discover-nature/field-guide/american-carrion-beetle",
+   "https://www.lsuagcenter.com/articles/page1619566292701",
+   "https://en.wikipedia.org/wiki/American_carrion_beetle",
+   "https://animaldiversity.org/collections/contributors/phil_myers/coleoptera/Silphidae/Necrophorus_and_mites9017"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "wood-cockroach",
@@ -696,7 +864,7 @@
   "sci": "Parcoblatta",
   "rank": "genus",
   "mount": "pin",
-  "mm": 25,
+  "mm": 22,
   "move": {
    "dash": 200,
    "startle": 0.3,
@@ -707,28 +875,36 @@
   },
   "quick": {
    "Group": "Cockroach",
-   "Eats": "Rotting wood and leaf litter",
+   "Eats": "Rotting leaves, wood and other dead plant matter",
    "Job": "Decomposer",
-   "Young": "Nymphs under the same bark"
+   "Young": "Wingless nymphs"
   },
-  "fact": "A woodland cockroach, not a house one. It cannot live indoors and it does not want to.",
+  "fact": "A woodland cockroach, not a house one. Indoors it dries out and soon dies.",
   "more": [
-   "It needs damp rotting wood. Put one in a dry house and it dies within days.",
-   "Males can fly and are often the ones that wander onto porches at night. Females have short wings and stay put.",
-   "It is a genuine part of the forest, breaking down dead wood alongside the beetles and millipedes.",
-   "Cockroaches are among the oldest insect groups, older than the dinosaurs by a long way."
+   "It needs damp places with plenty of rotting leaves and wood. In a dry house it dries out and dies quickly.",
+   "Males have long wings, fly well, and come to lights at night. Females have short wings and do not fly.",
+   "It lives in leaf litter, under fallen logs, under loose bark and in wood piles. Sometimes it rides indoors on firewood.",
+   "Insects much like cockroaches were already living in forests more than 300 million years ago, long before the dinosaurs."
   ],
   "confuse": {
    "name": "German cockroach",
-   "how": "A wood roach is found under bark in the forest and cannot survive in a house."
+   "how": "A wood roach lives outdoors under bark and logs and does not breed in houses. A German cockroach lives indoors."
   },
   "clues": [
-   "Flat, chestnut brown, very fast, with long antennae.",
+   "Brown, with wings, and it was hiding under loose bark.",
    "It looks like the ones people hate, but it lives under bark.",
-   "Put it in a house and it would die within days.",
-   "A cockroach that belongs in the forest, breaking down dead wood."
+   "Put it in a house and it would dry out and die.",
+   "A cockroach that belongs in the forest, feeding on rotting leaves and wood."
   ],
-  "sources": []
+  "sources": [
+   "https://extension.psu.edu/wood-cockroaches",
+   "https://www.canr.msu.edu/resources/wood-cockroach",
+   "https://apps.extension.umn.edu/garden/diagnose/insect/general-curiosity-insects/beetles/medium/wood-cockroaches.html",
+   "https://www.lsuagcenter.com/profiles/madeleinestout/articles/page1708022719770",
+   "https://www.app.pan.pl/archive/published/app63/app003242016.html",
+   "https://www.canr.msu.edu/resources/german-cockroach"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "termite",
@@ -737,7 +913,7 @@
   "sci": "Reticulitermes",
   "rank": "genus",
   "mount": "jar",
-  "mm": 6,
+  "mm": 4,
   "move": {
    "dash": 44,
    "startle": 1.4,
@@ -750,26 +926,36 @@
    "Group": "Insect",
    "Eats": "Wood",
    "Job": "Decomposer",
-   "Young": "Raised by the whole colony"
+   "Young": "Fed and cared for by the workers"
   },
-  "fact": "It actually eats wood, which almost nothing can. Tiny helpers in its gut do the digesting for it.",
+  "fact": "It eats wood, which very few animals can. Tiny helpers in its gut do the digesting for it.",
   "more": [
-   "The helpers are microbes that break cellulose down into sugar. Without them the termite would starve on a full stomach.",
-   "A newly hatched termite has no microbes yet and must get them from another termite in the colony.",
-   "Termites are more closely related to cockroaches than to ants, despite looking like pale ants.",
-   "In the forest they are recyclers, turning fallen trees back into soil."
+   "The helpers are microbes that break the wood down into food. Without them the termite could not live on wood.",
+   "Each time a young termite sheds its skin it loses its helpers, and has to get new ones from a nestmate.",
+   "Termites belong to the cockroach group. They only look a bit like ants.",
+   "One colony can hold a hundred thousand termites or more.",
+   "In the forest they live in rotten logs and eat them."
   ],
   "confuse": {
    "name": "Ant",
-   "how": "A termite is pale, soft, with a thick waist and straight antennae. An ant is hard, dark, with a pinched waist and bent antennae."
+   "how": "A termite is pale and soft, with a thick waist and straight antennae. An ant has a pinched waist and bent antennae."
   },
   "clues": [
-   "Pale, soft-bodied, and it looked almost see-through.",
+   "Pale and soft-bodied, with no wings.",
    "Straight antennae and a thick waist, not a pinched one.",
-   "It actually eats wood, which almost nothing can do.",
+   "It actually eats wood, which very few animals can do.",
    "Microbes in its gut do the digesting for it."
   ],
-  "sources": []
+  "sources": [
+   "https://edis.ifas.ufl.edu/publication/ig097",
+   "https://edis.ifas.ufl.edu/in369",
+   "https://extension.umd.edu/resource/termites",
+   "https://www.frontiersin.org/articles/10.3389/fevo.2020.00014/full",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5748591",
+   "https://bygl.osu.edu/node/2351",
+   "https://d.lib.msu.edu/etd/15875/FULL_TEXT/view"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "black-carpenter-ant",
@@ -793,24 +979,33 @@
    "Job": "Predator and scavenger",
    "Young": "Grubs tended in nest chambers"
   },
-  "fact": "It hollows out damp wood to nest in, but it does not eat the wood. It throws the sawdust out.",
+  "fact": "It hollows out wood to nest in, but it does not eat the wood. It dumps the sawdust outside.",
   "more": [
-   "Look for a small pile of what looks like pencil shavings under a log. That is the doorway to a nest.",
-   "It cannot eat wood at all. It hunts insects and drinks honeydew from aphids.",
-   "A colony can have several thousand workers, all daughters of one queen.",
-   "Workers come in different sizes in the same nest, and the big ones do the heavy jobs."
+   "Look for a small pile of sawdust under a hole in a log. That can be the doorway to a nest.",
+   "It does not eat wood. It eats insects, alive and dead, and drinks honeydew, a sweet juice made by aphids.",
+   "A colony has one queen and a few thousand workers. Every worker is female.",
+   "Workers come in different sizes in the same nest. Small ones are about 6 mm long and big ones about 13 mm."
   ],
   "confuse": {
    "who": "termite",
-   "how": "Look at the waist. An ant is pinched in the middle like a wasp. A termite is straight-sided."
+   "how": "Look at the waist. An ant is pinched in the middle. A termite is thick all the way down."
   },
   "clues": [
-   "Dark, hard, hurrying, with a pinched-in waist.",
+   "Black, hurrying, with a pinched-in waist.",
    "Its antennae are bent, like a bent elbow.",
-   "There was a pile of sawdust like pencil shavings nearby.",
+   "There was a pile of sawdust nearby.",
    "It hollows out wood to nest in but never eats it."
   ],
-  "sources": []
+  "sources": [
+   "https://extension.psu.edu/carpenter-ants",
+   "https://ohioline.osu.edu/factsheet/hyg-2063",
+   "https://urbanentomology.tamu.edu/urban-pests/ants/carpenter/",
+   "https://www.umass.edu/agriculture-food-environment/landscape/publications-resources/insect-mite-guide/camponotus-pennsylvanicus",
+   "https://nwf.org/Educational-Resources/Wildlife-Guide/Invertebrates/Ants/Black-Carpenter-Ant",
+   "https://animaldiversity.org/accounts/Camponotus_pennsylvanicus/",
+   "https://extension.umd.edu/resource/termites"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "camel-cricket",
@@ -819,7 +1014,7 @@
   "sci": "Rhaphidophoridae",
   "rank": "family",
   "mount": "pin",
-  "mm": 25,
+  "mm": 20,
   "move": {
    "dash": 150,
    "startle": 0.6,
@@ -830,31 +1025,40 @@
   },
   "quick": {
    "Group": "Insect",
-   "Eats": "Fungus, plant matter, dead insects",
+   "Eats": "Fungus, dead insects, plant matter",
    "Job": "Scavenger",
-   "Young": "Nymphs like small wingless adults"
+   "Young": "Nymphs like small adults"
   },
-  "fact": "It has no ears and it makes no sound at all. Its only trick is to jump straight at whatever scared it.",
+  "fact": "It has no wings and it never chirps. Its big back legs make it a very strong jumper.",
   "more": [
-   "Almost every other cricket sings. This one has no wings to rub together, so it is silent.",
-   "The jump-toward-you thing is not an attack. It cannot hear or see well and simply jumps blind.",
-   "Those long antennae are how it feels its way around in total darkness.",
-   "It is also called a cave cricket, because caves and dark damp cellars suit it perfectly."
+   "Most other crickets chirp. This one has nothing to chirp with, so it is silent.",
+   "Other crickets hear with little eardrums on their front legs. Camel crickets do not have them. They can still feel shaking through their legs.",
+   "Its antennae are much longer than its body.",
+   "It is also called a cave cricket. Some kinds live in caves and cellars, but many live in the woods under logs and stones."
   ],
   "clues": [
-   "Humpbacked, long back legs, and it jumped right at you.",
-   "It has enormous antennae for feeling in the dark.",
-   "It has no ears and it never makes a sound.",
-   "Also called a cave cricket, because caves suit it."
+   "Humpbacked, with long back legs, and it jumped a long way.",
+   "Its antennae are much longer than its body.",
+   "It has no wings and it never chirps.",
+   "Also called a cave cricket, because some kinds live in caves."
   ],
-  "sources": []
+  "sources": [
+   "https://hgic.clemson.edu/factsheet/camel-crickets/",
+   "https://mdc.mo.gov/discover-nature/field-guide/camel-crickets-cave-crickets",
+   "https://apps.extension.umn.edu/garden/diagnose/insect/indoor/beetles/large/camelcricket.html",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3852832",
+   "https://animaldiversity.org/accounts/Ceuthophilus_latens",
+   "https://biokids.umich.edu/critters/Ceuthophilus_latens/",
+   "https://val.vtecostudies.org/?p=4119"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "beetle-grub",
   "legacyId": "grub",
   "name": "Beetle Grub",
-  "sci": "Coleoptera larva",
-  "rank": "larva",
+  "sci": "Scarabaeoidea (larva)",
+  "rank": "superfamily",
   "mount": "jar",
   "mm": 25,
   "move": {
@@ -871,20 +1075,29 @@
    "Job": "Decomposer",
    "Young": "This is the young stage"
   },
-  "fact": "This is a beetle before it is a beetle. It will spend years like this and a few weeks as an adult.",
+  "fact": "This is a beetle before it is a beetle. It can spend a year or more as a grub.",
   "more": [
-   "It lies in a C shape, has a hard brown head and six small legs at the front end.",
-   "Which beetle it becomes depends on where you found it. In rotten wood it is likely a stag or bess beetle. Under a stump it may be a root borer.",
-   "Between grub and adult it becomes a pupa, and rebuilds almost its entire body inside the skin.",
-   "For most beetles the grub stage is the long part of life. The adult exists mainly to find a mate."
+   "It is white and curled in a C shape, with a brown head and six legs near the front.",
+   "Grubs like this belong to the scarab group of beetles. June beetles, stag beetles and bess beetles are all in that group.",
+   "Between grub and adult it becomes a pupa. Then the beetle comes out.",
+   "Some kinds are grubs for one year. Others take two or three.",
+   "Grubs like this live in soil, rotting wood or manure."
   ],
   "clues": [
    "Soft, pale and curled into a C shape.",
    "A hard brown head and six little legs at one end.",
    "It is not finished yet. This is a beetle before it is a beetle.",
-   "It will spend years like this and a few weeks as an adult."
+   "It can spend a year or more like this before it turns into a beetle."
   ],
-  "sources": []
+  "sources": [
+   "https://extension.umn.edu/corn-pest-management/white-grubs",
+   "https://extension.umd.edu/resource/white-grubs-lawn-and-garden-soil",
+   "https://ask.ifas.ufl.edu/publication/IN202",
+   "https://extension.okstate.edu/programs/turfgrass-science/educational-materials/white-grubs",
+   "https://bugguide.net/node/view/2863",
+   "https://unsm-ento.unl.edu/Guide/Scarabaeoidea/Lucanidae/LUC/LUCA/Lucanus.html"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "redback-salamander",
@@ -893,7 +1106,7 @@
   "sci": "Plethodon cinereus",
   "rank": "species",
   "mount": "photo",
-  "mm": 90,
+  "mm": 75,
   "move": {
    "dash": 130,
    "startle": 0.8,
@@ -904,26 +1117,40 @@
   },
   "quick": {
    "Group": "Amphibian",
-   "Eats": "Springtails, mites, tiny insects",
+   "Eats": "Tiny animals in the leaf litter",
    "Job": "Predator",
    "Young": "Hatch as tiny salamanders, no tadpole stage"
   },
-  "fact": "It has no lungs. It breathes entirely through its skin, so it must stay damp and must be put straight back.",
+  "fact": "It has no lungs. It breathes through its damp skin, so it must stay wet and must be put straight back.",
   "more": [
-   "It never goes near a pond. The eggs are laid in rotting wood and hatch as miniature adults.",
-   "In some forests the total weight of redback salamanders is greater than all the birds and mammals combined.",
-   "If a predator grabs the tail, the tail drops off and wriggles. A new one grows back shorter.",
-   "One salamander may defend the same small patch of forest floor for years.",
-   "Warm dry hands can hurt it. Wet your hands first, look quickly, and put the log back exactly as it was."
+   "It never needs a pond. The eggs are laid in damp hidden places on land and hatch as tiny salamanders.",
+   "The mother stays curled around her eggs until they hatch.",
+   "In one New Hampshire forest, scientists found the salamanders weighed about twice as much as all the birds put together, and about the same as all the mice and other small mammals.",
+   "If a predator grabs the tail, the tail can break off. A new one grows back.",
+   "It marks a small patch of forest floor with its scent and defends it from other salamanders.",
+   "Dry hands can dry out its skin. Look quickly, do not hold it, and put the log back exactly as it was."
   ],
   "clues": [
    "Not an insect at all. It had four legs and a long tail.",
    "Damp skin, a dark body and a reddish stripe down its back.",
-   "It has no lungs and breathes entirely through its skin.",
+   "It has no lungs and breathes through its damp skin.",
    "Put it straight back. It needs that log to stay wet."
   ],
-  "sources": [],
-  "releaseNote": "It breathes through its skin and needs that log to stay wet."
+  "sources": [
+   "https://www.osti.gov/biblio/5268469",
+   "https://agris.fao.org/search/en/records/65de46336eef00c2cea041ef",
+   "https://lternet.edu/?p=59002",
+   "https://animaldiversity.org/accounts/Plethodon_cinereus",
+   "https://amphibiaweb.org/species/4126",
+   "https://www.virginiaherpetologicalsociety.com/amphibians/salamanders/eastern-red-backed-salamander/index.php",
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/eastern-red-backed-salamander",
+   "https://www.maine.gov/ifw/fish-wildlife/wildlife/species-information/reptiles-amphibians/eastern-red-backed-salamander.html",
+   "https://bioone.org/journals/Copeia/volume-2004/issue-1/CE-02-124R2/Tail-Autotomy-in-Territorial-Salamanders-Influences-Scent-Marking-by-Residents/10.1643/CE-02-124R2.full",
+   "https://www.mdpi.com/2076-2615/12/16/2105",
+   "https://bio.davidson.edu/herpcons/herps_of_NC/salamanders/Plecin/Ple_cin.html"
+  ],
+  "releaseNote": "It breathes through its skin and needs that log to stay wet.",
+  "checked": "search-extract"
  },
  {
   "id": "eastern-hercules-beetle",
@@ -944,29 +1171,39 @@
   },
   "quick": {
    "Group": "Beetle",
-   "Eats": "Adults sip tree sap and fruit",
+   "Eats": "Adults sip tree sap and rotting fruit",
    "Job": "Decomposer",
-   "Young": "Enormous grubs in rotting wood"
+   "Young": "Big grubs in rotting wood"
   },
-  "fact": "The rhinoceros beetle. Males carry a horn on the head and another on the back, and use them to pry rivals off a branch.",
+  "fact": "A rhinoceros beetle. Males carry a horn on the head and another just behind it, and use them to fight other males.",
   "more": [
-   "It is the heaviest beetle in the United States. A big male can be as long as your palm is wide.",
-   "For its size it is one of the strongest animals alive, able to shift many times its own weight.",
-   "The horns are males only, and they are not weapons for hurting. Two males grip each other and try to throw the other off.",
-   "The greenish wing covers change colour with damp. In dry air they are pale olive with black spots; in humid air they darken almost to black.",
-   "The grub is the size of your thumb and takes a year or two in rotten wood before it becomes an adult."
+   "It is one of the biggest and heaviest insects in the United States. A big male is about 6 cm long, horns included.",
+   "Only males have the horns. They cannot hurt you, though they can give a pinch.",
+   "Its wing covers are usually green, grey or tan with black marks. They change colour when the air is damp.",
+   "The grub lives in rotting wood. Growing from egg to beetle can take up to three years.",
+   "It needs big old rotting stumps and dead trees, and it may be getting rarer as those disappear.",
+   "This is close to the northern edge of where it lives."
   ],
   "confuse": {
    "who": "elephant-stag-beetle",
-   "how": "A Hercules has horns growing from the head and thorax. A stag beetle’s antlers are its jaws, at the front of the face."
+   "how": "A Hercules has horns growing from the head and the back. A stag beetle’s antlers are its jaws."
   },
   "clues": [
    "Something under there was far bigger than everything else.",
    "A huge beetle with a horn curving up from its head.",
-   "Another horn comes off its back, and the two work like pincers.",
-   "It is the heaviest beetle in the country. People call it the rhinoceros beetle."
+   "Another horn comes off its back, and the two can pinch together.",
+   "It is one of the heaviest beetles in the country. People call it a rhinoceros beetle."
   ],
-  "sources": []
+  "sources": [
+   "https://hgic.clemson.edu/eastern-hercules-beetles/",
+   "https://www.britannica.com/animal/eastern-Hercules-beetle",
+   "https://mdc.mo.gov/discover-nature/field-guide/eastern-hercules-beetle",
+   "https://www.lsuagcenter.com/articles/page1777488631569",
+   "https://unsm-ento.unl.edu/Guide/Scarabaeoidea/Scarabaeidae/Dynastinae/Dynastinae-Tribes/Dynastini/Dynastes/D-tityus/Dtityus.html",
+   "https://www.uky.edu/Ag/CritterFiles/casefile/insects/beetles/hercules/rearing/rearing.htm",
+   "https://en.wikipedia.org/wiki/Dynastes_tityus"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "elephant-stag-beetle",
@@ -987,28 +1224,39 @@
   },
   "quick": {
    "Group": "Beetle",
-   "Eats": "Sap and rotting wood",
+   "Eats": "Grubs eat rotting wood",
    "Job": "Decomposer",
-   "Young": "Grubs in old hardwood stumps"
+   "Young": "Grubs in rotting logs and stumps"
   },
-  "fact": "The biggest stag beetle in North America. A big male’s jaws are almost as long as the rest of him.",
+  "fact": "The biggest stag beetle in North America. A big male is about 6 cm long, and more than a third of that is jaws.",
   "more": [
-   "Those antlers are jaws, and on a large male they are so oversized he can barely feed with them.",
-   "Females are far smaller with ordinary jaws, and they bite much harder than the males do.",
-   "It needs old rotting hardwood, so it disappears from woods that get tidied up. Finding one means the forest is in good shape.",
-   "The grubs can take several years in a stump before the adult emerges for a few short weeks."
+   "Those antlers are jaws, and they have more branches than any other stag beetle’s.",
+   "Females are much smaller, about 3 to 3.5 cm long.",
+   "The grubs eat rotting wood and take a year or more to grow up.",
+   "It is the largest insect in the United States that depends on dead wood.",
+   "It mostly lives further south. The nearest places it is known for sure are Maryland and Delaware."
   ],
   "confuse": {
    "who": "stag-beetle",
-   "how": "Same idea, much bigger. An elephant stag’s jaws are branched and nearly half its body length."
+   "how": "Same idea, much bigger. An elephant stag’s jaws are branched and make up more than a third of its length."
   },
   "clues": [
    "A big reddish-brown beetle with enormous branched antlers.",
    "Those antlers are its jaws, not horns on its head.",
-   "They are nearly half the length of its whole body.",
+   "On a big male they make up more than a third of his whole length.",
    "The largest stag beetle in North America."
   ],
-  "sources": []
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/giant-stag-beetle-elk-stag-beetle",
+   "https://research.fs.usda.gov/treesearch/54135",
+   "https://bugguide.net/node/view/3105",
+   "https://marylandbiodiversity.com/species/11134",
+   "https://animaldiversity.org/accounts/Lucanus_elaphus",
+   "https://unsm-ento.unl.edu/Guide/Scarabaeoidea/Lucanidae/LUC/LUCA/elaphus/elaphus.html",
+   "https://texasinsects.tamu.edu/stag-beetle/",
+   "https://www.texasento.net/elaphus.htm"
+  ],
+  "checked": "unconfirmed"
  },
  {
   "id": "eyed-click-beetle",
@@ -1017,7 +1265,7 @@
   "sci": "Alaus oculatus",
   "rank": "species",
   "mount": "pin",
-  "mm": 42,
+  "mm": 35,
   "rare": true,
   "move": {
    "dash": 96,
@@ -1031,26 +1279,33 @@
    "Group": "Beetle",
    "Eats": "Larvae hunt wood-boring grubs",
    "Job": "Predator",
-   "Young": "Tough larvae inside rotting logs"
+   "Young": "Larvae inside rotting logs"
   },
-  "fact": "Two huge false eyes stare off its back. They are not eyes at all, and its real ones are small and underneath.",
+  "fact": "Two huge false eyes stare off its back. They are only markings. Its real eyes are much smaller, on its head.",
   "more": [
-   "The fake eyes make a bird think it is facing something much larger. The real eyes are tiny, near the mouth.",
-   "It is a click beetle like the little brown ones, but four times the size, and the click is loud enough to startle you.",
-   "Its larva is a predator that hunts the grubs of other beetles inside dead wood.",
-   "The speckled grey and black pattern is thousands of tiny scales, and it makes the beetle nearly invisible on bark."
+   "The false eyes may make a hungry animal stop and think twice.",
+   "It is a click beetle like the little brown ones, but more than twice as long.",
+   "Its larva is a hunter. It eats the grubs of other beetles inside rotting logs.",
+   "Most click beetle grubs eat plants or rotting stuff. This one is unusual because it hunts."
   ],
   "confuse": {
    "who": "click-beetle",
-   "how": "Same family, same trick, but this one is huge and has two staring false eyes on its back."
+   "how": "Same family, same trick, but this one is much bigger and has two staring false eyes on its back."
   },
   "clues": [
-   "A big speckled grey beetle with two eyes staring off its back.",
-   "Those eyes are fake. The real ones are small and underneath.",
-   "Put it on its back and it snaps into the air with a loud click.",
-   "A click beetle four times the size of the little brown ones."
+   "A big beetle with two eyes staring off its back.",
+   "Those eyes are fake. The real ones are much smaller, on its head.",
+   "Put it on its back and it snaps into the air with a click.",
+   "A click beetle more than twice the size of the little brown ones."
   ],
-  "sources": []
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/eyed-click-beetle-eyed-elater",
+   "https://hgic.clemson.edu/eastern-eyed-click-beetle/",
+   "https://marylandbiodiversity.com/species/10225",
+   "https://en.wikipedia.org/wiki/Alaus_oculatus",
+   "https://pubs.ext.vt.edu/3104/3104-1575.html"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "fiery-searcher",
@@ -1071,37 +1326,45 @@
   },
   "quick": {
    "Group": "Beetle",
-   "Eats": "Caterpillars, by the hundred",
+   "Eats": "Caterpillars and other soft insects",
    "Job": "Predator",
-   "Young": "Larvae that also hunt caterpillars"
+   "Young": "Larvae, also hunters"
   },
-  "fact": "Also called the caterpillar hunter. Green and gold, and it will climb trees at night to hunt.",
+  "fact": "Also called the caterpillar hunter. Its wing covers are shiny green with a red-gold rim, and it climbs trees to hunt.",
   "more": [
-   "One beetle can eat several hundred caterpillars in its life, which is why farmers and foresters like it.",
-   "Unlike most ground beetles it can fly, and it climbs into the canopy after prey.",
-   "It lives two or three years, which is a long life for a beetle.",
-   "Handle it carefully. It sprays a strong-smelling chemical that lingers on your fingers for hours."
+   "It hunts caterpillars and other soft insects that it can grip in its jaws.",
+   "It climbs up into trees to look for caterpillars.",
+   "Adults live two or three years, which is a long life for a beetle. They spend the winter under bark or in the soil.",
+   "Look, but do not pick it up. It gives off a strong bad smell when it is handled."
   ],
   "confuse": {
    "who": "ground-beetle",
-   "how": "Same family, but this one is big and brilliant metallic green with a gold rim."
+   "how": "Same family, but this one is big and shiny metallic green with a red-gold rim."
   },
   "clues": [
    "It was brilliant metallic green and it moved fast.",
-   "Green wing covers with a gold rim all the way round.",
-   "It hunts caterpillars, hundreds of them, and climbs trees to do it.",
+   "Green wing covers with a red-gold rim all the way round.",
+   "It hunts caterpillars, and climbs trees to do it.",
    "Its other name is the caterpillar hunter."
   ],
-  "sources": []
+  "sources": [
+   "https://bygl.osu.edu/node/1628",
+   "https://bygl.osu.edu/node/304",
+   "https://www.virginiafruit.ento.vt.edu/carabini.html",
+   "https://ask.ifas.ufl.edu/publication/IN1173",
+   "https://arthropod.uark.edu/?p=27496",
+   "https://www.usgs.gov/media/images/calosoma-scrutator-side-ar"
+  ],
+  "checked": "search-extract"
  },
  {
   "id": "glowworm-beetle",
   "legacyId": "glowworm",
   "name": "Glowworm",
-  "sci": "Phengodidae",
-  "rank": "family",
+  "sci": "Phengodes",
+  "rank": "genus",
   "mount": "jar",
-  "mm": 50,
+  "mm": 40,
   "rare": true,
   "move": {
    "dash": 52,
@@ -1117,23 +1380,31 @@
    "Job": "Predator",
    "Young": "Look much like the adult female"
   },
-  "fact": "A row of glowing green lights runs down each side. This is a female beetle that never grows wings and stays looking like a larva her whole life.",
+  "fact": "A row of glowing yellow-green lights runs along her body. This is a female beetle that never grows wings and looks like a larva her whole life.",
   "more": [
-   "Males are ordinary winged beetles and look nothing like her. Nobody worked out they were the same animal for a long time.",
-   "Some kinds also glow red at the head, which is why they get called railroad worms, like a train at night.",
-   "She hunts millipedes, which are far bigger than she is, and follows their trails to find them.",
-   "The glow is the same cold chemical light a firefly makes, and gives off almost no heat at all."
+   "Males are winged beetles with big feathery antennae, and look nothing like her. They use the antennae to follow her scent.",
+   "Glowworms in this family are sometimes called railroad worms, because the row of lights looks like a train at night. The famous ones with a red light on the head live in Brazil, not here.",
+   "She hunts millipedes and other small animals in the soil and leaf litter.",
+   "Nobody is sure why she glows. It may warn night hunters that she tastes bad."
   ],
   "confuse": {
    "name": "Firefly",
-   "how": "A firefly flashes on and off in the air. A glowworm shines steadily and never leaves the ground."
+   "how": "A firefly flies and flashes. A female glowworm has no wings and stays on the ground."
   },
   "clues": [
-   "Long and soft, with a row of green lights down each side.",
-   "It glows steadily instead of flashing.",
+   "Long and soft, with a row of yellow-green lights along its body.",
+   "It glows, but it cannot fly.",
    "It is a female beetle that never grows wings.",
-   "It hunts millipedes much bigger than itself."
+   "It hunts millipedes."
   ],
-  "sources": []
+  "sources": [
+   "https://ask.ifas.ufl.edu/publication/IN609",
+   "https://edis.ifas.ufl.edu/publication/IN609/pdf",
+   "https://arthropod.uark.edu/?p=27535",
+   "https://en.wikipedia.org/wiki/Phengodidae",
+   "https://en.wikipedia.org/wiki/Railroad_worm",
+   "https://www.Britannica.Com/animal/Phrixothrix"
+  ],
+  "checked": "search-extract"
  }
 ]

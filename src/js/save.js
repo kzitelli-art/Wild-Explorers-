@@ -4,7 +4,7 @@
 import { byId, LEGACY_IDS, SITEKEYS } from './data.js';
 import { DEFAULTS } from './config.js';
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
 export function blankProfile() {
   return { name: DEFAULTS.player, places: [...DEFAULTS.places], place: DEFAULTS.places[0] };
@@ -33,7 +33,23 @@ const STEPS = {
     if (!d.profile || typeof d.profile !== 'object') d.profile = blankProfile();
     return d;
   },
+  /* 4 -> 5: the fact pass corrected twelve typical lengths (the harvestman's
+     45 mm was a leg span). Recorded sizes were rolled from the old lengths,
+     so they are re-scaled to the corrected ones. Nothing else changes. */
+  4(d) {
+    const scaled = (v, id) => Math.max(1, Math.round(v * MM_FIX[id][1] / MM_FIX[id][0]));
+    for (const p of Array.isArray(d.placed) ? d.placed : [])
+      if (p && MM_FIX[p.id] && Number.isFinite(+p.mm) && +p.mm > 0) p.mm = scaled(+p.mm, p.id);
+    for (const [id, r] of Object.entries(d.research || {}))
+      if (r && MM_FIX[id] && +r.best > 0) r.best = scaled(+r.best, id);
+    return d;
+  },
 };
+/* [length in build e, corrected length] in mm */
+const MM_FIX = { 'pill-bug': [12, 10], springtail: [3, 2], earthworm: [90, 110], centipede: [60, 45], harvestman: [45, 6],
+  'rove-beetle': [12, 8], 'wood-cockroach': [25, 22], termite: [6, 4], 'camel-cricket': [25, 20],
+  'redback-salamander': [90, 75], 'eyed-click-beetle': [42, 35], 'glowworm-beetle': [50, 40] };
+export const sizeFix = (id, v) => MM_FIX[id] && v > 0 ? Math.max(1, Math.round(v * MM_FIX[id][1] / MM_FIX[id][0])) : v;
 
 export function versionOf(d) {
   const v = d && d.meta && +d.meta.version;

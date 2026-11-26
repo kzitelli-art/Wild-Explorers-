@@ -21,3 +21,7 @@ One line per call made where the handoff was silent. Newest at the bottom.
 - 2026-11-26 Build `e` never called `prewarm()`, a second reason its bitmap renderer never ran. It is now called at start-up. A third bug surfaced in the split: a line break inside one drawing's tag made it invalid when rasterised; the art loader now keeps the space.
 - 2026-11-26 The Phase 0 split landed as one commit rather than one per fix: the fixes are a few lines each inside files that the split created, and separating them would have meant committing code that never existed on its own.
 - 2026-11-26 Build id is the date plus the short git hash, with `+` when the tree has uncommitted changes.
+- 2026-11-26 Fact pass: the build environment could not open source pages, only read search-result extracts. Facts were corrected against those and each record is marked `checked: "search-extract"`, not verified. FACTS.md says this at the top. A full read of the sources is still owed.
+- 2026-11-26 Twelve typical lengths changed in the fact pass. Save version 5 re-scales recorded specimen sizes and best sizes by new/old length so labels and the "find a big one" goal stay consistent. Positions, pins and counts are untouched.
+- 2026-11-26 The elephant stag beetle stays in the game although no New Jersey or Pennsylvania record could be confirmed: it may already be in Zayn's collection. Its text now says it mostly lives further south.
+- 2026-11-26 Sources and the `checked` flag stay in the data files and FACTS.md; they are not shipped inside the page.
