@@ -113,6 +113,8 @@ export const drift = {
           F.pop(c.x, net.y, c.s.rare ? `${c.mm} mm, got it!` : rec ? `${c.mm} mm, a record` : `${c.mm} mm`, rec || c.s.rare);
         } else if (c.y > H + 40) F.spotted(c);
       }
+      const crawl = F.phase === 'run' && c.t > c.go && d.style !== 'tumble' && c.moving !== false;
+      if (crawl !== c.crawl) { c.crawl = crawl; c.el.classList.toggle('run', crawl); }
       c.el.style.transform = `translate(${c.x}px,${c.y}px) translate(-50%,-50%) rotate(${c.spin}deg)`;
     });
     return alive;

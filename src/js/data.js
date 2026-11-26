@@ -16,15 +16,22 @@ for (const h of Object.values(HABITATS))
 export const SITEKEYS = Object.keys(SITES);
 export const REGIONS = DATA.regions;
 export const WARDROBE = DATA.wardrobe;
+export const MERITS = DATA.merits;
 export const RESEARCH_GOALS = DATA.research;
 
 /** inline SVG for one drawing at a given scale */
+let copy = 0;
 export function artSvg(key, scale = 1) {
   const a = DATA.art[key];
   if (!a) return '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="art" width="${+(a.w * scale).toFixed(2)}" height="${+(a.h * scale).toFixed(2)}" viewBox="${a.vb}">${a.body}</svg>`;
+  // Every copy on the page gets its own gradient ids. With shared ids, a copy inside a hidden
+  // view (the guide behind an open card) owns the gradient and every other copy loses its shading.
+  const n = ++copy, body = a.body.indexOf('id="') < 0 ? a.body : a.body.split(`"${key}-`).join(`"${key}-${n}-`).split(`#${key}-`).join(`#${key}-${n}-`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="art" width="${+(a.w * scale).toFixed(2)}" height="${+(a.h * scale).toFixed(2)}" viewBox="${a.vb}">${body}</svg>`;
 }
 export const art = (s, scale = 1) => artSvg(s.art || s.id, scale);
 export const artCurled = (s, scale = 1) => artSvg(s.curledArt || s.art || s.id, scale);
+/** a drawing scaled to fit inside a square of `px` */
+export const artFit = (s, px) => art(s, artSize(s, px));
 /** scale that fits a drawing inside a square of `px` */
 export const artSize = (s, px) => { const a = DATA.art[s.art || s.id]; return a ? +(px / Math.max(a.w, a.h)).toFixed(3) : 1; };

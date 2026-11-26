@@ -33,7 +33,15 @@
     "harlequin-beetle": 3,
     "amazonian-giant-centipede": 3,
     "goliath-birdeater": 3,
-    "whip-spider": 3
+    "whip-spider": 3,
+    "velvet-worm": 1,
+    "ringed-caecilian": 1,
+    "three-striped-poison-frog": 2,
+    "giant-jewel-beetle": 2,
+    "wandering-spider": 2,
+    "trap-jaw-ant": 2,
+    "orchid-bee": 2,
+    "headlight-beetle": 2
    },
    "cover": "log",
    "wide": true
@@ -50,7 +58,16 @@
     "army-ant": 3,
     "amazonian-giant-centipede": 3,
     "goliath-birdeater": 3,
-    "blue-morpho": 3
+    "blue-morpho": 3,
+    "velvet-worm": 1,
+    "ringed-caecilian": 1,
+    "three-striped-poison-frog": 3,
+    "owl-butterfly": 2,
+    "blushing-phantom": 2,
+    "wandering-spider": 2,
+    "trap-jaw-ant": 3,
+    "purple-warrior-scarab": 2,
+    "amazon-horned-frog": 2
    },
    "cover": "leaves"
   },
@@ -67,7 +84,11 @@
     "bullet-ant": 3,
     "amazonian-giant-centipede": 3,
     "goliath-birdeater": 3,
-    "whip-spider": 3
+    "whip-spider": 3,
+    "velvet-worm": 1,
+    "lantern-bug": 1,
+    "wandering-spider": 2,
+    "orchid-bee": 2
    },
    "cover": "root"
   },
@@ -80,7 +101,12 @@
    ],
    "pool": {
     "hercules-beetle": 1,
-    "blue-morpho": 3
+    "blue-morpho": 3,
+    "owl-butterfly": 3,
+    "blushing-phantom": 3,
+    "orchid-bee": 2,
+    "purple-warrior-scarab": 2,
+    "headlight-beetle": 1
    },
    "cover": "fruit"
   },
@@ -96,7 +122,10 @@
     "bullet-ant": 3,
     "titan-beetle": 1,
     "harlequin-beetle": 3,
-    "whip-spider": 3
+    "whip-spider": 3,
+    "lantern-bug": 1,
+    "giant-jewel-beetle": 3,
+    "resin-bug": 2
    },
    "cover": "bark"
   }

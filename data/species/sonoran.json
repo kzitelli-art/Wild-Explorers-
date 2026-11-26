@@ -21,6 +21,18 @@
    "Job": "Predator",
    "Young": "Not confirmed in sources"
   },
+  "chips": {
+   "eats": "Insects, small animals",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It glows blue-green under ultraviolet light.",
+   "Nobody is sure why scorpions glow.",
+   "Freshly shed scorpions do not glow at first.",
+   "It is North America's largest scorpion.",
+   "Its sting feels something like a bee sting.",
+   "It hides in burrows, caves and cracks."
+  ],
   "fact": "Shine an ultraviolet torch on it at night and it glows blue-green. Nobody is sure why scorpions do this.",
   "more": [
    "It is the largest scorpion in North America, about 14 centimetres long.",
@@ -48,7 +60,8 @@
    "https://lazoo.org/explore-your-zoo/our-animals/invertebrates/desert-hairy-scorpion/"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is TOTAL length including the tail, as scorpion lengths are given that way (14 cm; one source says 10 to 18 cm). Fluorescence is sourced for scorpions in general, not this species by name. 'Like a bee sting' comes from Wikipedia and a zoo page, not a medical source. Babies riding on the mother's back was not confirmed for this record."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is TOTAL length including the tail, as scorpion lengths are given that way (14 cm; one source says 10 to 18 cm). Fluorescence is sourced for scorpions in general, not this species by name. 'Like a bee sting' comes from Wikipedia and a zoo page, not a medical source. Babies riding on the mother's back was not confirmed for this record.",
+  "legs": 8
  },
  {
   "id": "arizona-bark-scorpion",
@@ -71,6 +84,18 @@
    "Job": "Predator",
    "Young": "Not confirmed in sources"
   },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It often rests upside down.",
+   "It is Arizona's only scorpion that loves climbing.",
+   "It shares its hiding place with others.",
+   "Its sting is North America's most serious scorpion sting.",
+   "A sting to a child needs poison control.",
+   "It lives under tree bark."
+  ],
   "fact": "It is the only scorpion in Arizona that really likes to climb. It often rests upside down, or flat against a wall.",
   "more": [
    "Its sting is the most serious of any scorpion in North America.",
@@ -100,7 +125,8 @@
    "https://www.seattlechildrens.org/conditions/a-z/scorpion-sting/"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is TOTAL length including tail. Source wording is 'most clinically significant venomous species of scorpion indigenous to North America'; the game says 'most serious sting'. Deaths have been recorded in children under six (MSD Manual), and an antivenom exists. A group size (20 to 30) was not confirmed and is left out."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is TOTAL length including tail. Source wording is 'most clinically significant venomous species of scorpion indigenous to North America'; the game says 'most serious sting'. Deaths have been recorded in children under six (MSD Manual), and an antivenom exists. A group size (20 to 30) was not confirmed and is left out.",
+  "legs": 8
  },
  {
   "id": "desert-blonde-tarantula",
@@ -123,6 +149,18 @@
    "Job": "Predator",
    "Young": "Not confirmed in sources"
   },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "She may live in one burrow for decades.",
+   "It sometimes moves into an old mouse hole.",
+   "Its hairs can make your skin itch.",
+   "It comes out at night to avoid heat.",
+   "It is shy and only bites if badly bothered.",
+   "A fall can kill it."
+  ],
   "fact": "She may live in the same burrow for decades.",
   "more": [
    "It comes out at night, which keeps it out of the heat of the day.",
@@ -151,7 +189,8 @@
    "https://www.livescience.com/60240-north-american-desert-tarantulas-photos.html"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length without legs and is NOT from a fetched source (search results gave only a female leg span of about 13 cm). Lifespan figures conflict between sources (females 20 to 25 years on one fact sheet) so the game says 'decades' as Wikipedia does. 'A fall can kill it' is general tarantula-keeping knowledge, not sourced here."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length without legs and is NOT from a fetched source (search results gave only a female leg span of about 13 cm). Lifespan figures conflict between sources (females 20 to 25 years on one fact sheet) so the game says 'decades' as Wikipedia does. 'A fall can kill it' is general tarantula-keeping knowledge, not sourced here.",
+  "legs": 8
  },
  {
   "id": "tarantula-hawk",
@@ -174,6 +213,18 @@
    "Job": "Predator of tarantulas",
    "Young": "One grub that feeds on a tarantula"
   },
+  "chips": {
+   "eats": "Nectar",
+   "job": "Tarantula hunter"
+  },
+  "bits": [
+   "Its grub eats a living tarantula.",
+   "Mom stings a tarantula so it cannot move.",
+   "Its sting tops the Schmidt pain scale.",
+   "The pain lasts about five minutes.",
+   "The pain scale's maker said to lie down and scream.",
+   "Grown-ups are gentle and drink flower nectar."
+  ],
   "fact": "The mother wasp stings a tarantula so it cannot move, then drags it to a burrow and lays one egg on it.",
   "more": [
    "The grub hatches and eats the spider, which is still alive.",
@@ -200,7 +251,8 @@
    "https://daily.jstor.org/sting-dont-stand-so-close-to-the-tarantula-hawk"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is NOT from a fetched source (commonly given as up to about 50 mm). One source ranks the sting second behind the bullet ant; both rate it 4. It is found walking on open ground rather than under cover, so it suits the wash and burrow covers only."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is NOT from a fetched source (commonly given as up to about 50 mm). One source ranks the sting second behind the bullet ant; both rate it 4. It is found walking on open ground rather than under cover, so it suits the wash and burrow covers only.",
+  "legs": 6
  },
  {
   "id": "pinacate-beetle",
@@ -224,6 +276,18 @@
    "Job": "Scavenger",
    "Young": "Not confirmed in sources"
   },
+  "chips": {
+   "eats": "Dead plant bits",
+   "job": "Scavenger"
+  },
+  "bits": [
+   "When scared, it does a headstand.",
+   "Then it sprays a stinky liquid.",
+   "Grasshopper mice push its rear into soil to eat it.",
+   "It cannot fly at all.",
+   "People call it the stink beetle.",
+   "Its spray can sting skin and eyes."
+  ],
   "fact": "When it is scared it does a headstand, with its back end pointing up at you. If that does not work, it sprays a stinky liquid.",
   "more": [
    "It cannot fly. Its wing covers are joined together and there are no flying wings underneath.",
@@ -250,7 +314,8 @@
    "https://pbssocal.org/redefine/the-pinacate-beetle-is-not-afraid-of-you"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is NOT from a fetched source. curl=true here stands for the headstand freeze (it stops and tips up, it does not ball up). Diet was not confirmed in search results; darkling beetles are scavengers."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is NOT from a fetched source. curl=true here stands for the headstand freeze (it stops and tips up, it does not ball up). Diet was not confirmed in search results; darkling beetles are scavengers.",
+  "legs": 6
  },
  {
   "id": "giant-desert-centipede",
@@ -273,6 +338,18 @@
    "Job": "Predator",
    "Young": "Not confirmed in sources"
   },
+  "chips": {
+   "eats": "Insects, lizards, mice",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It can catch lizards and young mice.",
+   "It is North America's largest centipede.",
+   "It can pinch with its last pair of legs.",
+   "A big one is 20 centimetres long.",
+   "It hunts at night and hides by day.",
+   "It would rather run away from people."
+  ],
   "fact": "It is the largest centipede in North America. A big one is 20 centimetres long, and it can catch lizards and young mice.",
   "more": [
    "It hides in the day and comes out to hunt at night.",
@@ -300,7 +377,8 @@
    "https://mdc.mo.gov/discover-nature/field-guide/giant-redheaded-centipede"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is average body length (about 6.5 inches, up to nearly 8). Colour varies by region so no colour clue is used. Diet list is from a pest-control education page. Egg guarding was not confirmed."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is average body length (about 6.5 inches, up to nearly 8). Colour varies by region so no colour clue is used. Diet list is from a pest-control education page. Egg guarding was not confirmed.",
+  "legs": "many"
  },
  {
   "id": "desert-millipede",
@@ -324,6 +402,18 @@
    "Job": "Decomposer",
    "Young": "Not confirmed in sources"
   },
+  "chips": {
+   "eats": "Anything dead",
+   "job": "Recycler"
+  },
+  "bits": [
+   "Lots come up after a big summer storm.",
+   "It spends most of the year underground.",
+   "It can live for up to ten years.",
+   "Scared, it coils and lets out a bad-tasting liquid.",
+   "It eats almost anything dead.",
+   "It puts goodness back into desert soil."
+  ],
   "fact": "It spends most of the year underground. After a big summer storm, lots of them come up at once.",
   "more": [
    "When it is scared it curls into a coil and lets out a bad-tasting liquid.",
@@ -350,7 +440,8 @@
    "https://en.wikipedia.org/wiki/Orthoporus_ornatus"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length; sources range from about 10 cm typical to 15 cm average (NPS, 6 inches). The ten-year lifespan is from Wikipedia only."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length; sources range from about 10 cm typical to 15 cm average (NPS, 6 inches). The ten-year lifespan is from Wikipedia only.",
+  "legs": "many"
  },
  {
   "id": "vinegaroon",
@@ -374,6 +465,18 @@
    "Job": "Predator",
    "Young": "Not confirmed in sources"
   },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its spray is mostly the acid in vinegar.",
+   "The spray comes from the base of its tail.",
+   "It has no venom at all.",
+   "The Arizona kind got its own name in 2018.",
+   "Its spray stings badly in eyes.",
+   "It hides in a burrow away from the sun."
+  ],
   "fact": "It sprays vinegar. The spray comes from the base of its thin tail and is mostly the same acid that makes vinegar sour.",
   "more": [
    "It has no venom at all. It has no stinger like a scorpion and no venomous bite like some spiders.",
@@ -401,7 +504,8 @@
    "https://wac.nmbe.ch/order/uropygi/speciesdata/8251"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length without the tail and is NOT from a fetched source. Current name for the Arizona animal is Mastigoproctus tohono Barrales-Alcala, Francke and Prendini 2018 (split from M. giganteus). Its type locality is Portal, Cochise County, in far southeastern Arizona, which is sky-island and Chihuahuan-edge country, not the low Sonoran Desert around Tucson and Phoenix; that placement is my reading of the locality and is why it is marked rare. The 85 percent acetic acid figure is from the UF/IFAS sheet on M. giganteus."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length without the tail and is NOT from a fetched source. Current name for the Arizona animal is Mastigoproctus tohono Barrales-Alcala, Francke and Prendini 2018 (split from M. giganteus). Its type locality is Portal, Cochise County, in far southeastern Arizona, which is sky-island and Chihuahuan-edge country, not the low Sonoran Desert around Tucson and Phoenix; that placement is my reading of the locality and is why it is marked rare. The 85 percent acetic acid figure is from the UF/IFAS sheet on M. giganteus.",
+  "legs": 8
  },
  {
   "id": "sun-spider",
@@ -424,6 +528,18 @@
    "Job": "Predator",
    "Young": "Not confirmed in sources"
   },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is not a spider or a scorpion.",
+   "It runs into people's shadows to escape the sun.",
+   "Its jaws are huge for its size.",
+   "It has no venom and no silk.",
+   "It is also called a camel spider.",
+   "It hunts at night."
+  ],
   "fact": "It is not a spider and not a scorpion. It has no venom and no silk, only very big jaws and a lot of speed.",
   "more": [
    "People say it chases them. It is really running into their shadow to get out of the sun.",
@@ -451,7 +567,8 @@
    "https://cales.arizona.edu/yavapai/anr/hort/byg/archive/solpugid2020.html"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is NOT from a fetched source; record is at order level because Arizona has many species. The painful nip is from a general animal site, not a medical source."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is NOT from a fetched source; record is at order level because Arizona has many species. The painful nip is from a general animal site, not a medical source.",
+  "legs": 8
  },
  {
   "id": "palo-verde-beetle",
@@ -474,6 +591,18 @@
    "Job": "Root borer",
    "Young": "Grubs in tree roots for 3 to 4 years"
   },
+  "chips": {
+   "eats": "Nothing as adults",
+   "job": "Root borer"
+  },
+  "bits": [
+   "Its grub lives in roots for three or four years.",
+   "The grown-up lives about one month.",
+   "The grown-up beetle does not eat.",
+   "It is about 8 centimetres long.",
+   "Its grubs eat palo verde tree roots.",
+   "Grown-ups come out in summer."
+  ],
   "fact": "Its grub lives underground in tree roots for three or four years. The grown-up beetle then lives for about one month.",
   "more": [
    "It is one of the largest beetles in North America, about 8 centimetres long.",
@@ -500,6 +629,7 @@
    "https://pbssocal.org/redefine/this-month-desert-monsters-emerge-from-their-subterranean-lairs"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (about 3 inches; sources say up to 4). The nip is not from a fetched source. Emergence being triggered by monsoon rain was not confirmed, only the summer timing."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (about 3 inches; sources say up to 4). The nip is not from a fetched source. Emergence being triggered by monsoon rain was not confirmed, only the summer timing.",
+  "legs": 6
  }
 ]

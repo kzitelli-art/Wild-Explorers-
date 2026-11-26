@@ -10,7 +10,9 @@ import { detail, tally } from './guide.js';
 import { byId } from './data.js';
 
 export { avatar } from './character.js';
-import { avatar, wardrobe, unseen, petSvg } from './character.js';
+import { avatar, wardrobe, unseen, petSvg, markMeritsSeen } from './character.js';
+import { meritsHtml } from './merits.js';
+import { speak } from './ui.js';
 import { openSheet, closeSheet } from './ui.js';
 
 const stars = (n, of = 5) => `<span class="stars" aria-label="${n} of ${of} stars">${'★'.repeat(n)}<i>${'★'.repeat(of - n)}</i></span>`;
@@ -31,8 +33,7 @@ export function renderMe() {
    </div>
   </div>
 
-  <h3 class="mehead">Field kit</h3>
-  <div class="kit">${ks.map(k => `<div class="kitem ${k.have ? 'have' : ''}"><b>${k.name}</b><span>${k.have ? `Opens ${k.opens}` : `${k.need} more animal${k.need === 1 ? '' : 's'} to earn it. Opens ${k.opens}.`}</span></div>`).join('')}</div>
+  ${meritsHtml()}
 
   <h3 class="mehead">Skills</h3>
   <div class="skills">${sk.map(x => `<div class="skill"><b>${x.name}</b>${stars(x.level)}<span>${x.value} ${x.how}${x.next ? ` &middot; next star at ${x.next}` : ''}</span></div>`).join('')}</div>
@@ -47,5 +48,7 @@ export function renderMe() {
 
   $('meswitch').onclick = () => window.dispatchEvent(new Event('cc-who'));
   $('dress').onclick = () => wardrobe(openSheet, closeSheet, renderMe);
+  $('me').querySelectorAll('.merit').forEach(b => b.onclick = () => speak(b.dataset.say, null));
+  markMeritsSeen();
   $('me').querySelectorAll('.bdg[data-id]').forEach(b => b.onclick = () => { const s = byId(b.dataset.id); if (S.found[s.id]) detail(s); });
 }

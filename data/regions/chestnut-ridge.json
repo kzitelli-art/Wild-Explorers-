@@ -14,6 +14,13 @@
   "#6b7a42",
   "#3d4a2a"
  ],
- "trail": true,
+ "trail": {
+  "water": "creek",
+  "trees": "deciduous",
+  "decor": "woods",
+  "ground": "#5b4a31",
+  "path": "#c9b283",
+  "tent": "#c9783a"
+ },
  "trailBlurb": "Forest floor and creek. Listen for rustling."
 }

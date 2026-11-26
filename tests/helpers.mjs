@@ -104,7 +104,7 @@ export async function nameAll(h, choose = () => 'pin') {
       await page.waitForTimeout(520);             // a wrong answer repaints after 420 ms
     }
     await page.waitForSelector('#letgo');
-    named.push((await page.locator('#card h3').innerText()).trim());
+    named.push((await page.locator('#card .tc-top b, #card h3').first().innerText()).trim());
     const wantPin = choose(n) === 'pin' && await visible(page, '#pinit');
     await tap(h, page.locator(wantPin ? '#pinit' : '#letgo'));
     await page.waitForTimeout(120);

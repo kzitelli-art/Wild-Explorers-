@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium, VIEWPORTS, ROOT, open, tap, go, newExplorer, playRound, readSave, shot, URL0 } from './helpers.mjs';
+import { serve } from '../tools/serve.mjs';
 
 const [PHONE, TABLET, DESKTOP] = VIEWPORTS;
 const V3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/v3-export.json'), 'utf8'));
@@ -40,7 +41,9 @@ test('a new device asks for a name; nothing says Zayn', async () => {
 });
 
 test("Zayn's collection stays his; a second explorer starts empty; switching keeps both", async () => {
-  const h = await open(browser, DESKTOP, { place: null, init: withV3 });
+  // over a web server, as on the iPad: Chromium can drop storage written just before reloading a file:// page
+  const srv = await serve(0);
+  const h = await open(browser, DESKTOP, { url: `http://127.0.0.1:${srv.address().port}/`, offline: false, place: null, init: withV3 });
   const { page } = h;
   assert.match(await page.locator('.mapme').innerText(), /Zayn[\s\S]*22 badges/, 'one explorer goes straight in');
   const before = await page.evaluate(() => localStorage.getItem('creek-catcher-v2'));
@@ -62,7 +65,7 @@ test("Zayn's collection stays his; a second explorer starts empty; switching kee
   await tap(h, page.locator('.tab[data-v=museum]')); await page.waitForSelector('#foam .spec');
   assert.equal(await page.locator('#foam .spec').count(), V3.data.placed.length);
   assert.deepEqual(h.errors, []);
-  await h.ctx.close();
+  await h.ctx.close(); srv.close(); srv.closeAllConnections && srv.closeAllConnections();
 });
 
 test('a backup file can join as a new explorer, photos and all', async () => {

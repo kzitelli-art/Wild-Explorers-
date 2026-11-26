@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium, VIEWPORTS, ROOT, open, tap, go, playRound, readSave, shot } from './helpers.mjs';
+import { serve } from '../tools/serve.mjs';
 
 const [PHONE, TABLET, DESKTOP] = VIEWPORTS;
 const V3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/v3-export.json'), 'utf8'));
@@ -14,7 +15,8 @@ test.before(async () => { browser = await chromium.launch(); });
 test.after(async () => { await browser.close(); });
 
 for (const vp of [PHONE, TABLET]) test(`dress up at ${vp.name}: earned things wear, locked things say how to earn them`, async () => {
-  const h = await open(browser, vp, { place: null, init: withSave(V3.data) });
+  const srv = await serve(0);       // over a web server: the test reloads after saving
+  const h = await open(browser, vp, { url: `http://127.0.0.1:${srv.address().port}/`, offline: false, place: null, init: withSave(V3.data) });
   const { page } = h;
   await tap(h, page.locator('.tab[data-v=me]'));
   await tap(h, page.locator('#dress'));
@@ -40,9 +42,9 @@ for (const vp of [PHONE, TABLET]) test(`dress up at ${vp.name}: earned things we
   await tap(h, page.locator('.tab[data-v=field]'));
   await page.goto(page.url().replace('trail=0', 'trail=1'));
   await page.waitForSelector('#map [data-go=forest]'); await tap(h, page.locator('#map [data-go=forest]'));
-  await page.waitForSelector('.tpet .pet');
+  await page.waitForSelector('.tpet .pet', { state: 'attached' });
   assert.deepEqual(h.errors, []);
-  await h.ctx.close();
+  await h.ctx.close(); srv.close(); srv.closeAllConnections && srv.closeAllConnections();
 });
 
 test('earning something new shows a "New!" note and a dot on Me, without stopping play', async () => {
@@ -51,14 +53,18 @@ test('earning something new shows a "New!" note and a dot on Me, without stoppin
   const { page } = h;
   // seven animals already: the eighth earns the trail pup
   await page.evaluate(() => { const S = window.__cc.S; ['pill-bug', 'sowbug', 'slug', 'snail', 'earthworm', 'millipede', 'centipede'].forEach(id => { S.found[id] = { state: 'caught', place: '', wild: null, physical: null }; }); });
+  // note every notice as it appears: they take turns, and one can come and go while he is naming
+  await page.evaluate(() => { window.__notices = []; new MutationObserver(() => { const r = document.getElementById('reward'); if (r && r.classList.contains('on')) window.__notices.push(r.textContent); })
+    .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); });
   await go(h, 'forest');
   let rounds = 0;
-  while (!(await page.locator('#reward.on').count()) && rounds++ < 5) {
+  const badges = () => page.evaluate(() => Object.values(window.__cc.S.found).filter(f => f.state !== 'spotted').length);
+  while ((await badges()) < 8 && rounds++ < 6) {
     await playRound(h, () => 'release');
     if (await page.locator('#v-museum.on').count()) await tap(h, page.locator('.tab[data-v=field]'));
   }
-  await page.waitForSelector('#reward.on');
-  assert.match(await page.locator('#reward').innerText(), /New! Trail pup/);
+  // notices take turns, so the pup may come after a badge or two
+  await page.waitForFunction(() => window.__notices.some(t => /New! Trail pup/.test(t)), null, { timeout: 30000 }).catch(async e => { throw new Error('notices: ' + JSON.stringify(await page.evaluate(() => [window.__notices, Object.values(window.__cc.S.found).filter(f => f.state !== 'spotted').length, localStorage.getItem('cc-earned.p1')]))); });
   assert.equal(await page.locator('.tab[data-v=me].new').count(), 1);
   await shot(h, 'reward');
   await tap(h, page.locator('.tab[data-v=me]'));

@@ -28,6 +28,18 @@
    "Job": "Grazer",
    "Young": "This is the young stage"
   },
+  "chips": {
+   "eats": "Algae on rocks",
+   "job": "Grazer"
+  },
+  "bits": [
+   "As a grown-up it lives only a day or so.",
+   "The grown-up has no working mouth.",
+   "It sheds its skin again after it gets wings.",
+   "It lives under water for about a year.",
+   "The flaps on its belly are gills.",
+   "Each foot ends in one single claw."
+  ],
   "fact": "It lives under water for about a year. Then it grows wings and lives only a day or so, and never eats again.",
   "more": [
    "The grown-up mayfly has no working mouth. Its insides are filled with air instead of food.",
@@ -57,7 +69,8 @@
    "https://iwla.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf"
   ],
   "checked": "search-extract",
-  "notes": "mm is body length without tails or antennae. MDC gives 13 to 25 mm without tails; macroinvertebrates.org gives 5 to 15 mm for one common family; 12 is a middle value. Adult life: sources say 30 minutes to one day for many kinds, a day or two for others, so 'about a day' is fair. Nymph life is two weeks to two years, most often one year (Britannica). Tail count is not perfect: a few mayflies have two tails, so the claw and gill clues are the reliable ones. Designer's guess 'swims in bursts' is true only for the swimmer families; many common riffle mayflies cling. Search-result support seen for all claims here; no page opened in full."
+  "notes": "mm is body length without tails or antennae. MDC gives 13 to 25 mm without tails; macroinvertebrates.org gives 5 to 15 mm for one common family; 12 is a middle value. Adult life: sources say 30 minutes to one day for many kinds, a day or two for others, so 'about a day' is fair. Nymph life is two weeks to two years, most often one year (Britannica). Tail count is not perfect: a few mayflies have two tails, so the claw and gill clues are the reliable ones. Designer's guess 'swims in bursts' is true only for the swimmer families; many common riffle mayflies cling. Search-result support seen for all claims here; no page opened in full.",
+  "legs": 6
  },
  {
   "id": "stonefly",
@@ -88,6 +101,18 @@
    "Job": "Shredder and predator",
    "Young": "This is the young stage"
   },
+  "chips": {
+   "eats": "Leaves, algae, insects",
+   "job": "Shredder, hunter"
+  },
+  "bits": [
+   "It does push-ups to get more oxygen.",
+   "Finding one is a good sign for the creek.",
+   "It has two tails and two claws per foot.",
+   "Its gills are tufts near the tops of its legs.",
+   "It lives under water for most of a year.",
+   "As a winged adult it lives only a few weeks."
+  ],
   "fact": "When the water runs low on oxygen it does push-ups. That pushes fresh water over its gills.",
   "more": [
    "It has two tails and two claws on every foot. That is how you tell it from a mayfly nymph.",
@@ -116,7 +141,8 @@
    "https://iwla.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf"
   ],
   "checked": "search-extract",
-  "notes": "mm is body length without tails or antennae. MDC gives 13 to 38 mm depending on kind; 20 is a middle value. Designer's guess 'cling and crawl' is confirmed. The claim 'find a stonefly and the stream is genuinely clean' is too strong: sources say presence is usually a sign of good water quality, Maine DEP warns that absence does not by itself mean pollution, and a real rating needs many animals. Leaf-pack as a microhabitat rests on stoneflies being listed as shredders; I did not see a source that says 'leaf pack' in so many words. The 'tumbles and wriggles' drift detail comes from fishing guides, not a science source. No page opened in full."
+  "notes": "mm is body length without tails or antennae. MDC gives 13 to 38 mm depending on kind; 20 is a middle value. Designer's guess 'cling and crawl' is confirmed. The claim 'find a stonefly and the stream is genuinely clean' is too strong: sources say presence is usually a sign of good water quality, Maine DEP warns that absence does not by itself mean pollution, and a real rating needs many animals. Leaf-pack as a microhabitat rests on stoneflies being listed as shredders; I did not see a source that says 'leaf pack' in so many words. The 'tumbles and wriggles' drift detail comes from fishing guides, not a science source. No page opened in full.",
+  "legs": 6
  },
  {
   "id": "caddisfly",
@@ -146,6 +172,18 @@
    "Job": "Shredder",
    "Young": "This is the young stage"
   },
+  "chips": {
+   "eats": "Dead plant bits",
+   "job": "Shredder"
+  },
+  "bits": [
+   "It builds a house of pebbles or twigs.",
+   "It glues its house together with silk.",
+   "Its silk works under water.",
+   "The stones keep it from being swept away.",
+   "In fast water, some pick bigger stones.",
+   "In one test, hunters ate no larvae in cases."
+  ],
   "fact": "It builds its own house out of pebbles or twigs, glued together with silk, and carries it everywhere.",
   "more": [
    "The silk is sticky and comes from near its mouth. It works under water.",
@@ -170,7 +208,8 @@
    "https://iwla.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf"
   ],
   "checked": "search-extract",
-  "notes": "mm is the larva's body. With the case MDC gives 13 to 25 mm; big northern case makers reach 29 mm body length. IWLA lists 'caddisflies (except net spinners)' as Sensitive and common netspinners as Less Sensitive, so this record is the case-building kind only. Designer's guess 'cases tumble' is NOT confirmed by any source I saw; sources stress that the case helps the larva stay put. Tumble is still the best fit of the allowed values because it cannot swim. The predator test was on one western species (Dicosmoecus gilvipes). No page opened in full."
+  "notes": "mm is the larva's body. With the case MDC gives 13 to 25 mm; big northern case makers reach 29 mm body length. IWLA lists 'caddisflies (except net spinners)' as Sensitive and common netspinners as Less Sensitive, so this record is the case-building kind only. Designer's guess 'cases tumble' is NOT confirmed by any source I saw; sources stress that the case helps the larva stay put. Tumble is still the best fit of the allowed values because it cannot swim. The predator test was on one western species (Dicosmoecus gilvipes). No page opened in full.",
+  "legs": 6
  },
  {
   "id": "water-strider",
@@ -201,6 +240,18 @@
    "Job": "Predator",
    "Young": "Small wingless striders"
   },
+  "chips": {
+   "eats": "Fallen insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It stands on top of the water.",
+   "Tiny hairs on its legs hold air.",
+   "It feels ripples to find struggling insects.",
+   "It stabs food with a beak and sucks.",
+   "Each pair of legs has its own job.",
+   "Some grow wings and fly to a new creek."
+  ],
   "fact": "It stands on top of the water. Thousands of tiny hairs on its legs hold air and keep it from sinking.",
   "more": [
    "Each pair of legs has a job. The short front pair grabs food, the middle pair rows, and the long back pair steers.",
@@ -226,7 +277,8 @@
    "https://en.wikipedia.org/wiki/Aquarius_remigis"
   ],
   "checked": "search-extract",
-  "notes": "mm is body length without legs, taken from the common water strider Aquarius remigis (females 12 to 17 mm, males smaller). I kept the rank at family because no source I saw says in so many words that Aquarius remigis is the usual strider on New Jersey or western Pennsylvania creeks; it is described as found across North America on lakes, ponds and streams. Sources disagree about which legs feel the ripples, so the text does not say which. Water striders live on the surface and are not on the Save Our Streams tally sheets I saw, so water is null (not confirmed against the full current form). Designer's guess 'skate on the surface film' is confirmed. No page opened in full."
+  "notes": "mm is body length without legs, taken from the common water strider Aquarius remigis (females 12 to 17 mm, males smaller). I kept the rank at family because no source I saw says in so many words that Aquarius remigis is the usual strider on New Jersey or western Pennsylvania creeks; it is described as found across North America on lakes, ponds and streams. Sources disagree about which legs feel the ripples, so the text does not say which. Water striders live on the surface and are not on the Save Our Streams tally sheets I saw, so water is null (not confirmed against the full current form). Designer's guess 'skate on the surface film' is confirmed. No page opened in full.",
+  "legs": 6
  },
  {
   "id": "whirligig-beetle",
@@ -257,6 +309,17 @@
    "Job": "Predator",
    "Young": "Larvae that hunt under water"
   },
+  "chips": {
+   "eats": "Fallen insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its split eyes see air and water at once.",
+   "When scared, it swims in fast circles.",
+   "It dives with a bubble of air.",
+   "It feels ripples with its short fat antennae.",
+   "It can fly to another creek."
+  ],
   "fact": "Each eye is split in two. The top half looks up into the air and the bottom half looks down into the water, both at once.",
   "more": [
    "It feels ripples with its short fat antennae, which sit right at the waterline. That is how it finds food and how a crowd of them avoid bumping.",
@@ -282,7 +345,8 @@
    "https://en.wikipedia.org/wiki/Whirligig_beetle"
   ],
   "checked": "search-extract",
-  "notes": "mm is adult body length. MDC gives about 6 to 19 mm depending on kind; 10 is a middle value. Divided eyes are confirmed by several sources. Whirligigs are surface beetles that take air with them and are not on the Save Our Streams sheets I saw, so water is null (not confirmed against the full current form). They prefer calm water, so in a creek expect them on pools and quiet edges, not riffles; I did not see a source for that detail. 'Young' is from MDC saying the larvae are also carnivorous. No page opened in full."
+  "notes": "mm is adult body length. MDC gives about 6 to 19 mm depending on kind; 10 is a middle value. Divided eyes are confirmed by several sources. Whirligigs are surface beetles that take air with them and are not on the Save Our Streams sheets I saw, so water is null (not confirmed against the full current form). They prefer calm water, so in a creek expect them on pools and quiet edges, not riffles; I did not see a source for that detail. 'Young' is from MDC saying the larvae are also carnivorous. No page opened in full.",
+  "legs": 6
  },
  {
   "id": "ebony-jewelwing",
@@ -312,6 +376,18 @@
    "Job": "Predator",
    "Young": "Nymphs that hunt under water"
   },
+  "chips": {
+   "eats": "Small flying insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It flutters over the creek like a butterfly.",
+   "It is a damselfly with all-black wings.",
+   "The male has a shiny green body.",
+   "Females have a white spot near each wingtip.",
+   "Eggs go inside the soft stems of water plants.",
+   "Its young live under water and hunt."
+  ],
   "fact": "A damselfly with all-black wings that flutters low over the creek like a butterfly.",
   "more": [
    "The male has a shiny metallic green body. The female is browner.",
@@ -334,7 +410,8 @@
    "https://mynpn.usanpn.org/npnapps/species/Calopteryx/maculata"
   ],
   "checked": "search-extract",
-  "notes": "mm is total body length of the adult, head to tip of abdomen. Sources give 37 to 57 mm; 45 is a middle value. The Delaware Water Gap checklist, on the New Jersey and Pennsylvania border, lists it as abundant. The adult is not scored in stream monitoring, so water is null. Damselfly nymphs as a group are in the Less Sensitive group, which matters only if a nymph is ever added. microhabitat uses the nearest allowed values: it perches on bankside plants and flies low over the water. Mount is photo because it is a harmless, delicate adult that loses its colour when dried; pin would also be consistent with the forest beetles if the designer prefers. Could not confirm adult lifespan or territory claims, so they are left out. 'Eats small flying insects' for the adult is general damselfly biology and had no search-result support. No page opened in full."
+  "notes": "mm is total body length of the adult, head to tip of abdomen. Sources give 37 to 57 mm; 45 is a middle value. The Delaware Water Gap checklist, on the New Jersey and Pennsylvania border, lists it as abundant. The adult is not scored in stream monitoring, so water is null. Damselfly nymphs as a group are in the Less Sensitive group, which matters only if a nymph is ever added. microhabitat uses the nearest allowed values: it perches on bankside plants and flies low over the water. Mount is photo because it is a harmless, delicate adult that loses its colour when dried; pin would also be consistent with the forest beetles if the designer prefers. Could not confirm adult lifespan or territory claims, so they are left out. 'Eats small flying insects' for the adult is general damselfly biology and had no search-result support. No page opened in full.",
+  "legs": 6
  },
  {
   "id": "fishing-spider",
@@ -365,6 +442,18 @@
    "Job": "Predator",
    "Young": "Hatch from an egg sac"
   },
+  "chips": {
+   "eats": "Insects, tadpoles, fish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It runs across the top of the water.",
+   "It can dive under for a few minutes.",
+   "A silvery coat of air covers it underwater.",
+   "It can catch tadpoles and small fish.",
+   "It feels ripples when an insect falls in.",
+   "It hunts without a web."
+  ],
   "fact": "It can run across the top of the water, and it can dive under and stay there for a few minutes.",
   "more": [
    "It rests with its legs touching the water and feels the ripples when an insect falls in.",
@@ -394,7 +483,8 @@
    "https://en.wikipedia.org/wiki/Six-spotted_fishing_spider"
   ],
   "checked": "search-extract",
-  "notes": "mm is the female's body length without legs. Sources give 15 to 20 mm for the six-spotted fishing spider and up to about 25 mm for the largest kinds; males are smaller. Running on water, diving and taking small fish are each confirmed by an extension or state source. Note the Penn State page is mainly about the dark fishing spider, which is often found in woods away from water; the kinds that sit at the water's edge are other Dolomedes species, so genus rank is the honest one. 'No web to catch food' and 'egg sac' are general Dolomedes biology that I did not see stated in the search results. Not part of stream scoring, so water is null. No page opened in full."
+  "notes": "mm is the female's body length without legs. Sources give 15 to 20 mm for the six-spotted fishing spider and up to about 25 mm for the largest kinds; males are smaller. Running on water, diving and taking small fish are each confirmed by an extension or state source. Note the Penn State page is mainly about the dark fishing spider, which is often found in woods away from water; the kinds that sit at the water's edge are other Dolomedes species, so genus rank is the honest one. 'No web to catch food' and 'egg sac' are general Dolomedes biology that I did not see stated in the search results. Not part of stream scoring, so water is null. No page opened in full.",
+  "legs": 8
  },
  {
   "id": "water-penny",
@@ -424,6 +514,18 @@
    "Job": "Grazer",
    "Young": "This is the young stage"
   },
+  "chips": {
+   "eats": "Algae on rocks",
+   "job": "Grazer"
+  },
+  "bits": [
+   "It looks like a tiny copper coin.",
+   "It is really a baby beetle.",
+   "Fast water slides right over its flat body.",
+   "It is one of the best clean-water signs.",
+   "Feathery gills hide underneath it.",
+   "It stays a water penny for about two years."
+  ],
   "fact": "It is flat and round like a tiny copper coin, so fast water slides right over it instead of washing it away.",
   "more": [
    "It is a baby beetle. Turn it over and you find six legs and feathery gills hidden underneath.",
@@ -446,7 +548,8 @@
    "https://iwla.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf"
   ],
   "checked": "search-extract",
-  "notes": "mm is the length of the oval larva. Sources give 3 to 10 mm, and MDC says nearly 13 mm; 6 is a middle value. Psephenus herricki is the eastern species that has been studied (Murvosh 1971, which also gives the two-year larval life), and sources place the genus Psephenus in the Northeast, but I did not see a source that names it for New Jersey or western Pennsylvania streams, so the rank stays at family. Sensitive in Save Our Streams and in every other program I saw. One source adds that water pennies are somewhat tolerant of metal pollution. In real life it is hard to peel off a rock without hurting it, so tell the player to look and leave it. No page opened in full."
+  "notes": "mm is the length of the oval larva. Sources give 3 to 10 mm, and MDC says nearly 13 mm; 6 is a middle value. Psephenus herricki is the eastern species that has been studied (Murvosh 1971, which also gives the two-year larval life), and sources place the genus Psephenus in the Northeast, but I did not see a source that names it for New Jersey or western Pennsylvania streams, so the rank stays at family. Sensitive in Save Our Streams and in every other program I saw. One source adds that water pennies are somewhat tolerant of metal pollution. In real life it is hard to peel off a rock without hurting it, so tell the player to look and leave it. No page opened in full.",
+  "legs": 6
  },
  {
   "id": "crayfish",
@@ -477,6 +580,18 @@
    "Job": "Scavenger and predator",
    "Young": "Carried under the mother's tail"
   },
+  "chips": {
+   "eats": "Plants and animals",
+   "job": "Scavenger, hunter"
+  },
+  "bits": [
+   "Scared, it snaps its tail and shoots backwards.",
+   "A lost claw grows back after it sheds.",
+   "It climbs out of its old shell to grow.",
+   "Mom carries her eggs under her tail.",
+   "Rusty crayfish are newcomers that push others out.",
+   "Never carry a crayfish to another creek."
+  ],
   "fact": "It walks forwards, but when it is scared it snaps its tail and shoots backwards.",
   "more": [
    "It grows by climbing out of its old shell. The new shell underneath stays soft for a few days.",
@@ -508,7 +623,8 @@
    "https://vasos.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf"
   ],
   "checked": "search-extract",
-  "notes": "Rank is family on purpose. The native crayfish most often named for small streams in both states is the Appalachian brook crayfish, Cambarus bartonii (native in Pennsylvania and widespread per USGS; common in small streams of northern New Jersey per the NJ DEP status report). The rusty crayfish, Faxonius rusticus, is invasive in both states. A child cannot tell them apart from a clue, so the record does not name a species. mm is body length from the tip of the head to the end of the tail, not counting claws, and 60 is my estimate: I did NOT find a sourced length for Cambarus bartonii. Save Our Streams puts crayfish in the Less Sensitive group, mapped here to moderate. Designer's guess 'shoots backwards' is confirmed. The pinch and how to hold it are common knowledge with no search-result support. Mount is photo because it is a live animal that should go straight back where it was found, and Pennsylvania forbids moving crayfish between waters. No page opened in full."
+  "notes": "Rank is family on purpose. The native crayfish most often named for small streams in both states is the Appalachian brook crayfish, Cambarus bartonii (native in Pennsylvania and widespread per USGS; common in small streams of northern New Jersey per the NJ DEP status report). The rusty crayfish, Faxonius rusticus, is invasive in both states. A child cannot tell them apart from a clue, so the record does not name a species. mm is body length from the tip of the head to the end of the tail, not counting claws, and 60 is my estimate: I did NOT find a sourced length for Cambarus bartonii. Save Our Streams puts crayfish in the Less Sensitive group, mapped here to moderate. Designer's guess 'shoots backwards' is confirmed. The pinch and how to hold it are common knowledge with no search-result support. Mount is photo because it is a live animal that should go straight back where it was found, and Pennsylvania forbids moving crayfish between waters. No page opened in full.",
+  "legs": 10
  },
  {
   "id": "stream-snail",
@@ -537,6 +653,18 @@
    "Job": "Grazer",
    "Young": "Tiny snails from jelly eggs"
   },
+  "chips": {
+   "eats": "Algae on rocks",
+   "job": "Grazer"
+  },
+  "bits": [
+   "It has a little door it can shut.",
+   "It breathes with gills and needs oxygen-rich water.",
+   "Point up, its shell opens on the right.",
+   "Pouch snails have no door and breathe air.",
+   "Pouch snails can live in dirty water.",
+   "The door is called an operculum."
+  ],
   "fact": "This snail breathes with gills, so it needs water with plenty of oxygen in it. It also has a little door it can shut.",
   "more": [
    "The door is a thin hard plate called an operculum. When the snail pulls inside, the plate closes the opening behind it.",
@@ -563,7 +691,8 @@
    "https://mdc.mo.gov/magazines/missouri-conservationist/2024-06/nature-lab"
   ],
   "checked": "search-extract",
-  "notes": "Monitors call this animal a 'gilled snail' and call the tolerant kind a 'lunged snail' or 'pouch snail', so the game name is Gilled Snail and the rank stays at class. I could not confirm a tolerance group for the family Pleuroceridae by name, so no family is claimed. mm is shell height; the Save Our Streams chart says gilled snails are up to about 19 mm. Save Our Streams: gilled snails Sensitive, lunged snails Tolerant. Maine DEP explains why: gilled snails depend on dissolved oxygen, lunged snails take in air. The 'Eats', 'Young', drift and microhabitat values are general snail biology with no search-result support, and are the weakest part of this record. A game snail in the forest file already uses the class Gastropoda, so keep the ids distinct. No page opened in full."
+  "notes": "Monitors call this animal a 'gilled snail' and call the tolerant kind a 'lunged snail' or 'pouch snail', so the game name is Gilled Snail and the rank stays at class. I could not confirm a tolerance group for the family Pleuroceridae by name, so no family is claimed. mm is shell height; the Save Our Streams chart says gilled snails are up to about 19 mm. Save Our Streams: gilled snails Sensitive, lunged snails Tolerant. Maine DEP explains why: gilled snails depend on dissolved oxygen, lunged snails take in air. The 'Eats', 'Young', drift and microhabitat values are general snail biology with no search-result support, and are the weakest part of this record. A game snail in the forest file already uses the class Gastropoda, so keep the ids distinct. No page opened in full.",
+  "legs": 0
  },
  {
   "id": "dobsonfly",
@@ -595,6 +724,18 @@
    "Job": "Predator",
    "Young": "This is the young stage"
   },
+  "chips": {
+   "eats": "Insects, tiny fish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It can be as long as a grown-up finger.",
+   "Its eggs look like a bird dropping.",
+   "The winged adult lives about a week and never eats.",
+   "It grabs prey with strong pinching jaws.",
+   "Back-end hooks hold it to the rocks.",
+   "Fluffy gills grow at the base of its feelers."
+  ],
   "fact": "A big hunter that hides under the rocks. It can be as long as a grown-up finger, and it spends two or three years down there.",
   "more": [
    "It grabs nearly anything that swims or crawls past, with a pair of strong pinching jaws.",
@@ -628,7 +769,8 @@
    "https://riverlink.org/meet-the-macros-aquatic-insects-with-mega-superpowers/"
   ],
   "checked": "search-extract",
-  "notes": "mm is the body length of a well-grown larva. University of Florida extension gives 75 to 90 mm; MDC gives 50 to 75 mm on one page and up to about 100 mm on another; the Save Our Streams chart gives about 19 to 100 mm. Larval life of 2 to 3 years is from MDC; in the warm south it can be under a year. WATER GROUP IS UNCERTAIN: an Izaak Walton League survey sheet hosted by Nashville lists dobsonflies in the top (Sensitive) group, the EPA Mid-Atlantic sheet puts hellgrammites in Group I (sensitive), and the Susquehanna River Basin Commission calls them very sensitive. But the current League chart seems to describe them as 'somewhat tolerant of impairment', which would be Less Sensitive (moderate), and RiverLink and Ohio EPA also rate them in the middle. I could not open the current form to settle it. If the current form lists dobsonflies as Less Sensitive, change water to 'moderate'. The 'not venomous, no lasting harm' line had no search-result support; MDC says 'painful bite' and tells anglers to hold it behind the head, and one Florida extension extract (garbled) says the opposite about pain. 'Two pairs of hooks' follows Wikipedia (two prolegs, each with a pair of hooks). The egg mass sits beside the stream, not floating on it. No page opened in full."
+  "notes": "mm is the body length of a well-grown larva. University of Florida extension gives 75 to 90 mm; MDC gives 50 to 75 mm on one page and up to about 100 mm on another; the Save Our Streams chart gives about 19 to 100 mm. Larval life of 2 to 3 years is from MDC; in the warm south it can be under a year. WATER GROUP IS UNCERTAIN: an Izaak Walton League survey sheet hosted by Nashville lists dobsonflies in the top (Sensitive) group, the EPA Mid-Atlantic sheet puts hellgrammites in Group I (sensitive), and the Susquehanna River Basin Commission calls them very sensitive. But the current League chart seems to describe them as 'somewhat tolerant of impairment', which would be Less Sensitive (moderate), and RiverLink and Ohio EPA also rate them in the middle. I could not open the current form to settle it. If the current form lists dobsonflies as Less Sensitive, change water to 'moderate'. The 'not venomous, no lasting harm' line had no search-result support; MDC says 'painful bite' and tells anglers to hold it behind the head, and one Florida extension extract (garbled) says the opposite about pain. 'Two pairs of hooks' follows Wikipedia (two prolegs, each with a pair of hooks). The egg mass sits beside the stream, not floating on it. No page opened in full.",
+  "legs": 6
  },
  {
   "id": "dragonhunter",
@@ -659,6 +801,18 @@
    "Job": "Predator",
    "Young": "This is the young stage"
   },
+  "chips": {
+   "eats": "Water insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It looks exactly like a dead leaf.",
+   "Its lower lip shoots out to grab food.",
+   "Grown-ups catch and eat other dragonflies.",
+   "Flipped over, it struggles to turn back.",
+   "It lives under water three or four years.",
+   "The grown-up is North America's biggest clubtail dragonfly."
+  ],
   "fact": "It is flat, dark and almost round, exactly like a dead leaf. It lies still in the leaves and waits for food to walk past.",
   "more": [
    "It catches food with a lower lip that shoots out and grabs, faster than you can see.",
@@ -693,6 +847,7 @@
    "http://www.cnyiwla.org/p/limestone-creek.html"
   ],
   "checked": "search-extract",
-  "notes": "mm is the body length of the nymph, head to tip of abdomen. One identification guide gives 25 to 40 mm, and a BugGuide specimen measured 30 mm. Adult is 73 to 90 mm and is called the largest clubtail in North America by more than one source; adults are recorded eating darners, other clubtails and monarch butterflies. Occurrence: New Jersey is confirmed (BugGuide adults from Atlantic and Camden counties; the Delaware Water Gap checklist, New Jersey and Pennsylvania border, lists it as present and uncommon). Pennsylvania is confirmed by one dated photo from Huntingdon County in central Pennsylvania. I found NO record specific to western Pennsylvania or Loyalhanna Creek; the range maps cover the whole state, so it is plausible there but unproven. Dragonflies as a group are Less Sensitive in Save Our Streams, mapped to moderate. 'Faster than you can see' is colour, not a sourced speed. The three-to-four-year figure is BugGuide's. Mount is photo because the animal is uncommon and takes years to grow. No page opened in full."
+  "notes": "mm is the body length of the nymph, head to tip of abdomen. One identification guide gives 25 to 40 mm, and a BugGuide specimen measured 30 mm. Adult is 73 to 90 mm and is called the largest clubtail in North America by more than one source; adults are recorded eating darners, other clubtails and monarch butterflies. Occurrence: New Jersey is confirmed (BugGuide adults from Atlantic and Camden counties; the Delaware Water Gap checklist, New Jersey and Pennsylvania border, lists it as present and uncommon). Pennsylvania is confirmed by one dated photo from Huntingdon County in central Pennsylvania. I found NO record specific to western Pennsylvania or Loyalhanna Creek; the range maps cover the whole state, so it is plausible there but unproven. Dragonflies as a group are Less Sensitive in Save Our Streams, mapped to moderate. 'Faster than you can see' is colour, not a sourced speed. The three-to-four-year figure is BugGuide's. Mount is photo because the animal is uncommon and takes years to grow. No page opened in full.",
+  "legs": 6
  }
 ]

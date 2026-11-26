@@ -7,7 +7,7 @@
 
    Nothing here is shown as a number or a meter. The day is the light.
    Each day's layout comes from a seed, so tomorrow's woods are different. */
-import { HABITATS, SITES, REGIONS, byId, art } from './data.js';
+import { HABITATS, SITES, REGIONS, byId, art, artFit } from './data.js';
 import { S } from './state.js';
 import { F, flip, stageScenery, streamLine } from './field.js';
 import { coverArt } from './covers.js';
@@ -18,9 +18,11 @@ import { SFX, ambient, hush } from './sound.js';
 import { $, openSheet, closeSheet, spk, esc } from './ui.js';
 
 export const TRAIL_TUNE = { walk: 185, wade: 112, reach: 60, hear: 540, reveal: 190,
-  dayPerFlip: 0.085, dayPerPx: 1 / 15000, sunbeamGives: 0.16, forestSpots: 9, creekSpots: 4, sunbeams: 3, trees: 24 };
+  dayPerFlip: 0.085, dayPerPx: 1 / 15000, sunbeamGives: 0.16, landSpots: 9, landSpotsDry: 11, waterSpots: 4, sunbeams: 3, trees: 24 };
 
 const W = 1800, H = 1300, CAMP = { x: 210, y: 700 };
+/* the world being walked: which habitats, how it looks. Set in enterTrail(). */
+let WD = { land: 'forest', water: null, trees: 'deciduous', decor: 'woods', ground: '#5b4a31', path: '#c9b283', tent: '#c9783a' };
 const creekX = y => W * 0.735 + Math.sin(y / 230) * 115;
 const CREEK_HALF = 74;
 export const T = { on: false, region: null, me: { x: CAMP.x + 70, y: CAMP.y + 30, face: 1 }, target: null, pending: null, down: false,
@@ -32,8 +34,8 @@ const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.c
 const dayNo = () => { try { return +localStorage.getItem('cc-day') || 0; } catch (e) { return 0; } };
 const R = (a, b) => a + rng() * (b - a);
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-const inCreek = (x, y, pad = 0) => Math.abs(x - creekX(y)) < CREEK_HALF + pad;
-const hasWaders = () => isOpen('creek');
+const inCreek = (x, y, pad = 0) => !!WD.water && Math.abs(x - creekX(y)) < CREEK_HALF + pad;
+const hasWaders = () => !WD.water || isOpen(WD.water);
 /** is this point hidden by that tree's canopy? */
 const under = (t, p) => Math.hypot(p.x - t.x, p.y - (t.y - t.r * .55)) < t.r * .95 && p.y < t.y + 2;
 
@@ -47,49 +49,83 @@ function layout() {
   const shuffle = a => a.map(v => [rng(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 
   T.spots = [];
-  const fk = Object.keys(HABITATS.forest.sites), ck = Object.keys(HABITATS.creek.sites);
-  const ftypes = [...shuffle(fk), ...shuffle(fk)].slice(0, TRAIL_TUNE.forestSpots);
+  const fk = Object.keys(HABITATS[WD.land].sites), ck = WD.water ? Object.keys(HABITATS[WD.water].sites) : [];
+  const nLand = WD.water ? TRAIL_TUNE.landSpots : TRAIL_TUNE.landSpotsDry;
+  const ftypes = [...shuffle(fk), ...shuffle(fk), ...shuffle(fk)].slice(0, nLand);
   ftypes.forEach((type, i) => {
-    const far = i >= TRAIL_TUNE.forestSpots - 2;                     // two wait on the far bank, for when he has waders
-    const p = put(95, q => !inCreek(q.x, q.y, 90) && (far ? q.x > creekX(q.y) : q.x < creekX(q.y)));
-    if (p) T.spots.push({ ...p, type, habitat: 'forest' });
+    const far = WD.water && i >= nLand - 2;                         // two wait on the far bank, for when he has waders
+    const p = put(95, q => !inCreek(q.x, q.y, 90) && (!WD.water || (far ? q.x > creekX(q.y) : q.x < creekX(q.y))));
+    if (p) T.spots.push({ ...p, type, habitat: WD.land });
   });
-  shuffle(ck).slice(0, TRAIL_TUNE.creekSpots).forEach((type, i) => {
-    const y = 170 + i * ((H - 340) / (TRAIL_TUNE.creekSpots - 1)) + R(-50, 50), p = { x: creekX(y) + R(-26, 26), y };
-    taken.push({ ...p, r: 70 }); T.spots.push({ ...p, type, habitat: 'creek' });
+  if (WD.water) shuffle(ck).slice(0, TRAIL_TUNE.waterSpots).forEach((type, i) => {
+    const y = 170 + i * ((H - 340) / (TRAIL_TUNE.waterSpots - 1)) + R(-50, 50), p = { x: creekX(y) + R(-26, 26), y };
+    taken.push({ ...p, r: 70 }); T.spots.push({ ...p, type, habitat: WD.water });
   });
   T.beams = [];
   for (let i = 0; i < TRAIL_TUNE.sunbeams; i++) { const p = put(80, q => !inCreek(q.x, q.y, 60) && dist(q, CAMP) > 520); if (p) T.beams.push({ ...p, found: false, used: false }); }
   T.trees = [];
-  for (let i = 0; i < TRAIL_TUNE.trees; i++) { const p = put(62, q => !inCreek(q.x, q.y, 70), 30); if (p) T.trees.push({ ...p, r: R(58, 92), tone: Math.floor(R(0, 3)) }); }
+  for (let i = 0; i < TRAIL_TUNE.trees; i++) { const p = put(62, q => !inCreek(q.x, q.y, 70), 30); if (p) T.trees.push({ ...p, r: R(58, 92) * (WD.trees === 'canopy' ? 1.18 : WD.trees === 'desert' ? .8 : 1), tone: Math.floor(R(0, 3)) }); }
   T.decor = [];
   for (let i = 0; i < 46; i++) { const p = { x: R(40, W - 40), y: R(40, H - 40) }; if (!inCreek(p.x, p.y, 20)) T.decor.push({ ...p, kind: Math.floor(R(0, 4)), s: R(.7, 1.3) }); }
   T.spots.forEach(s => { s.rec = { type: s.type, el: null, done: false }; s.rustleAt = R(.6, 3.5); });
 }
 
 /* ---------- drawing it ---------- */
-const GREENS = [['#2f5a34', '#3f7442'], ['#356238', '#4a8048'], ['#2a5230', '#3a6a3c']];
+const G = (x, y, sc, body) => `<g transform="translate(${x | 0} ${y | 0}) scale(${sc.toFixed(2)})">${body}</g>`;
+const pebble = c => `<ellipse cx="0" cy="5" rx="13" ry="6" fill="rgba(0,0,0,.25)"/><ellipse cx="0" cy="0" rx="13" ry="9" fill="${c}"/><ellipse cx="-3" cy="-3" rx="7" ry="4" fill="rgba(255,255,255,.22)"/>`;
+const fern = c => `<path d="M0 0 Q-10 -14 -16 -4 M0 0 Q0 -18 2 -20 M0 0 Q10 -14 16 -5 M0 0 Q-6 -16 -10 -15 M0 0 Q7 -16 10 -14" stroke="${c}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+const flower = (p, c) => `${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-5" rx="3" ry="5" fill="${p}" transform="rotate(${a})"/>`).join('')}<circle r="2.4" fill="${c}"/>`;
+/* small things scattered on the ground, four kinds per world */
+const DECOR = {
+  woods: [() => pebble('#6f6c64'), () => fern('#4f8a3c'),
+    () => `<rect x="-2" y="-4" width="4" height="9" fill="#e8dcc0"/><path d="M-9 -4 Q0 -16 9 -4Z" fill="#b8492e"/><circle cx="-3" cy="-8" r="1.4" fill="#fff"/><circle cx="3" cy="-7" r="1.2" fill="#fff"/>`,
+    () => flower('#f2e7a0', '#d8962a')],
+  jungle: [() => pebble('#5a5a4a'), () => fern('#3f9a4a'),
+    () => `<path d="M0 6 L0 -10" stroke="#3d6a2c" stroke-width="2"/>${[-8, 0, 8].map((y, i) => `<path d="M0 ${y} l${i % 2 ? 9 : -9} -6 l${i % 2 ? -3 : 3} 8Z" fill="#e8402a"/>`).join('')}`,
+    () => flower('#f070b0', '#ffe060')],
+  desert: [() => pebble('#a88a6a'),
+    () => `<ellipse cx="0" cy="4" rx="8" ry="3" fill="rgba(0,0,0,.25)"/><ellipse cx="0" cy="-2" rx="7" ry="8" fill="#5a8a4a"/>${[-4, 0, 4].map(x => `<path d="M${x} -9 L${x} 5" stroke="#3d6a34" stroke-width="1"/>`).join('')}<circle cx="0" cy="-10" r="2.4" fill="#f070a0"/>`,
+    () => `<path d="M0 2 Q-8 -10 -11 -14 M0 2 Q-2 -12 -1 -17 M0 2 Q4 -12 8 -15 M0 2 Q8 -6 13 -8" stroke="#c8b070" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+    () => flower('#f8d838', '#c87a20')],
+  mada: [() => pebble('#8a5a44'), () => fern('#4f9a4a'),
+    () => `<path d="M0 6 Q-2 -6 0 -12" stroke="#3d6a2c" stroke-width="2" fill="none"/><path d="M0 -12 Q-10 -18 -6 -6 Q0 -10 0 -12 Q10 -18 6 -6 Q0 -10 0 -12Z" fill="#f2f0ff"/><circle cx="0" cy="-9" r="2" fill="#b070d0"/>`,
+    () => flower('#ff9a5a', '#a8302a')],
+};
 function groundSvg() {
-  const pal = HABITATS.forest.backdrop.litter;
-  let tiles = '';
-  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++)
-    tiles += `<svg x="${i * W / 2}" y="${j * H / 2}" width="${W / 2}" height="${H / 2}" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">${sceneSvg('leaf', pal, 1.15)}</svg>`;
+  const bd = HABITATS[WD.land].backdrop;
+  // one sheet of ground for the whole map, so there are no seams between tiles
+  const tiles = `<svg width="${W}" height="${H}" viewBox="0 0 1000 1000" preserveAspectRatio="none">${sceneSvg(bd.kind || 'leaf', bd.litter, .6)}</svg>`;
   let creek = `M${creekX(-40)} -40`; for (let y = 0; y <= H + 40; y += 40) creek += ` L${creekX(y).toFixed(1)} ${y}`;
-  const path = `M${CAMP.x + 40} ${CAMP.y + 40} C 520 ${CAMP.y - 220}, 760 ${CAMP.y + 300}, 1020 ${CAMP.y + 40} S 1240 ${CAMP.y - 260}, ${creekX(CAMP.y - 200) - 70} ${CAMP.y - 200}`;
-  const decor = T.decor.map(d => d.kind === 0 ? `<g transform="translate(${d.x | 0} ${d.y | 0}) scale(${d.s.toFixed(2)})"><ellipse cx="0" cy="5" rx="13" ry="6" fill="rgba(0,0,0,.25)"/><ellipse cx="0" cy="0" rx="13" ry="9" fill="#6f6c64"/><ellipse cx="-3" cy="-3" rx="7" ry="4" fill="#8d8a80"/></g>`
-    : d.kind === 1 ? `<g transform="translate(${d.x | 0} ${d.y | 0}) scale(${d.s.toFixed(2)})"><path d="M0 0 Q-10 -14 -16 -4 M0 0 Q0 -18 2 -20 M0 0 Q10 -14 16 -5 M0 0 Q-6 -16 -10 -15 M0 0 Q7 -16 10 -14" stroke="#4f8a3c" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>`
-    : d.kind === 2 ? `<g transform="translate(${d.x | 0} ${d.y | 0}) scale(${d.s.toFixed(2)})"><rect x="-2" y="-4" width="4" height="9" fill="#e8dcc0"/><path d="M-9 -4 Q0 -16 9 -4Z" fill="#b8492e"/><circle cx="-3" cy="-8" r="1.4" fill="#fff"/><circle cx="3" cy="-7" r="1.2" fill="#fff"/></g>`
-    : `<g transform="translate(${d.x | 0} ${d.y | 0}) scale(${d.s.toFixed(2)})">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-5" rx="3" ry="5" fill="#f2e7a0" transform="rotate(${a})"/>`).join('')}<circle r="2.4" fill="#d8962a"/></g>`).join('');
-  return `<svg class="tground" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#5b4a31"/>${tiles}
-   <path d="${path}" fill="none" stroke="#b39a6a" stroke-width="56" stroke-linecap="round" opacity=".38"/><path d="${path}" fill="none" stroke="#c9b283" stroke-width="30" stroke-linecap="round" opacity=".3"/>
-   <path d="${creek}" fill="none" stroke="#3b3528" stroke-width="${CREEK_HALF * 2 + 26}" opacity=".5"/>
+  const endX = WD.water ? creekX(CAMP.y - 200) - 70 : W - 160;
+  const path = `M${CAMP.x + 40} ${CAMP.y + 40} C 520 ${CAMP.y - 220}, 760 ${CAMP.y + 300}, 1020 ${CAMP.y + 40} S 1240 ${CAMP.y - 260}, ${endX} ${CAMP.y - 200}`;
+  const kinds = DECOR[WD.decor] || DECOR.woods;
+  const decor = T.decor.map(d => G(d.x, d.y, d.s, kinds[d.kind % kinds.length]())).join('');
+  const water = WD.water ? `<path d="${creek}" fill="none" stroke="#3b3528" stroke-width="${CREEK_HALF * 2 + 26}" opacity=".5"/>
    <path d="${creek}" fill="none" stroke="#3f7f8c" stroke-width="${CREEK_HALF * 2}"/><path d="${creek}" fill="none" stroke="#5aa3ad" stroke-width="${CREEK_HALF * 1.3}" opacity=".8"/>
-   <path d="${creek}" class="flowline" style="stroke-width:3"/><path d="${creek}" class="flowline" style="stroke-width:2;animation-delay:-.7s" transform="translate(34 0)"/><path d="${creek}" class="flowline" style="stroke-width:2;animation-delay:-.3s" transform="translate(-36 0)"/>
-   ${decor}</svg>`;
+   <path d="${creek}" class="flowline" style="stroke-width:3"/><path d="${creek}" class="flowline" style="stroke-width:2;animation-delay:-.7s" transform="translate(34 0)"/><path d="${creek}" class="flowline" style="stroke-width:2;animation-delay:-.3s" transform="translate(-36 0)"/>` : '';
+  return `<svg class="tground" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${WD.ground}"/>${tiles}
+   <path d="${path}" fill="none" stroke="${WD.path}" stroke-width="56" stroke-linecap="round" opacity=".38"/><path d="${path}" fill="none" stroke="${WD.path}" stroke-width="30" stroke-linecap="round" opacity=".32"/>
+   ${water}${decor}</svg>`;
 }
-const treeSvg = t => { const r = t.r, [a, b] = GREENS[t.tone];
-  return `<svg width="${r * 2}" height="${r * 2}" viewBox="${-r} ${-r} ${r * 2} ${r * 2}"><circle r="${r * .96}" fill="${a}"/><circle cx="${-r * .22}" cy="${-r * .25}" r="${r * .62}" fill="${b}"/><circle cx="${r * .3}" cy="${r * .12}" r="${r * .4}" fill="${b}" opacity=".7"/><circle cx="${-r * .3}" cy="${-r * .36}" r="${r * .26}" fill="#6a9a54" opacity=".7"/></svg>`; };
-const tentSvg = `<svg width="150" height="120" viewBox="0 0 150 120"><ellipse cx="72" cy="104" rx="66" ry="12" fill="rgba(0,0,0,.3)"/><path d="M10 100 L72 14 L134 100Z" fill="#c9783a"/><path d="M72 14 L134 100 L96 100Z" fill="#a85f2a"/><path d="M58 100 L72 52 L86 100Z" fill="#3a2a1c"/><path d="M72 14 L72 4" stroke="#5a4630" stroke-width="3"/><path d="M72 5 L88 10 L72 15Z" fill="#e0b23c"/></svg>`;
+/* trees, cactus and the like. Each takes a radius r and a variety 0-2, and is centred on its canopy. */
+const GREENS = [['#2f5a34', '#3f7442'], ['#356238', '#4a8048'], ['#2a5230', '#3a6a3c']];
+const crown = (r, a, b, hi = '#6a9a54') => `<circle r="${r * .96}" fill="${a}"/><circle cx="${-r * .22}" cy="${-r * .25}" r="${r * .62}" fill="${b}"/><circle cx="${r * .3}" cy="${r * .12}" r="${r * .4}" fill="${b}" opacity=".7"/><circle cx="${-r * .3}" cy="${-r * .36}" r="${r * .26}" fill="${hi}" opacity=".7"/>`;
+const palm = (r, c, d) => [...Array(9)].map((_, i) => { const a = i * 40; return `<path d="M0 0 Q${r * .35} ${-r * .3} ${r * .95} 0 Q${r * .35} ${r * .12} 0 0Z" fill="${i % 2 ? c : d}" transform="rotate(${a})"/>`; }).join('') + `<circle r="${r * .12}" fill="#6b5030"/>`;
+const TREES = {
+  deciduous: t => crown(t.r, ...GREENS[t.tone]),
+  canopy: t => t.tone === 2 ? palm(t.r, '#2f7a3a', '#3f9a4a')
+    : crown(t.r, ['#1f4a2a', '#24502e'][t.tone], ['#2f6a38', '#357a40'][t.tone], '#5aa04a') + `<path d="M${-t.r * .5} ${-t.r * .7} Q${-t.r * .2} 0 ${-t.r * .55} ${t.r * .7} M${t.r * .4} ${-t.r * .8} Q${t.r * .7} 0 ${t.r * .35} ${t.r * .8}" stroke="#2a3a18" stroke-width="3" fill="none" opacity=".55"/>`,
+  desert: t => { const r = t.r;
+    if (t.tone === 0) return `<ellipse cx="0" cy="${r * .98}" rx="${r * .42}" ry="${r * .12}" fill="rgba(0,0,0,.28)"/><path d="M0 ${r} L0 ${-r * .9} M0 ${r * .1} L${-r * .42} ${r * .1} L${-r * .42} ${-r * .45} M0 ${-r * .15} L${r * .38} ${-r * .15} L${r * .38} ${-r * .65}" stroke="#3f6a3a" stroke-width="${r * .26}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M${-r * .05} ${r * .9} L${-r * .05} ${-r * .85}" stroke="#5a8a4a" stroke-width="${r * .07}" stroke-linecap="round"/><circle cx="0" cy="${-r * .95}" r="${r * .07}" fill="#f8f0d0"/>`;
+    if (t.tone === 1) return `<ellipse cx="0" cy="${r * .4}" rx="${r * .8}" ry="${r * .2}" fill="rgba(0,0,0,.25)"/>${[[-.4, .1], [.3, 0], [0, -.3], [-.1, .25], [.5, .3]].map(([x, y]) => `<circle cx="${r * x}" cy="${r * y}" r="${r * .34}" fill="#7a8a3a"/>`).join('')}<circle cx="${-r * .15}" cy="${-r * .2}" r="${r * .2}" fill="#a8b04a" opacity=".7"/>${[[-.3, -.3], [.2, -.1], [.4, .2]].map(([x, y]) => `<circle cx="${r * x}" cy="${r * y}" r="${r * .05}" fill="#f8d838"/>`).join('')}`;
+    return `<ellipse cx="0" cy="${r * .5}" rx="${r * .85}" ry="${r * .22}" fill="rgba(0,0,0,.3)"/><path d="M${-r * .8} ${r * .45} Q${-r * .9} ${-r * .3} ${-r * .2} ${-r * .55} Q${r * .7} ${-r * .6} ${r * .8} ${r * .4}Z" fill="#a87a54"/><path d="M${-r * .5} ${-r * .2} Q${-r * .1} ${-r * .5} ${r * .4} ${-r * .3}" stroke="#c89a70" stroke-width="${r * .12}" fill="none" stroke-linecap="round"/>`; },
+  baobab: t => { const r = t.r;
+    if (t.tone === 0) return `<ellipse cx="0" cy="${r * .95}" rx="${r * .5}" ry="${r * .12}" fill="rgba(0,0,0,.28)"/><path d="M${-r * .24} ${r * .95} Q${-r * .34} ${r * .1} ${-r * .14} ${-r * .45} L${r * .14} ${-r * .45} Q${r * .34} ${r * .1} ${r * .24} ${r * .95}Z" fill="#8a6a54"/><path d="M${-r * .08} ${r * .9} Q${-r * .14} ${r * .2} ${-r * .04} ${-r * .4}" stroke="#a8866a" stroke-width="${r * .06}" fill="none"/>${[[-.5, -.75], [-.18, -.9], [.18, -.88], [.5, -.72]].map(([x, y]) => `<path d="M0 ${-r * .45} L${r * x} ${r * y}" stroke="#7a5a44" stroke-width="${r * .06}" stroke-linecap="round"/><circle cx="${r * x}" cy="${r * y}" r="${r * .17}" fill="#4f7a3a"/>`).join('')}`;
+    if (t.tone === 1) return palm(t.r * .85, '#3f8a4a', '#2f7a3a');
+    return crown(t.r, '#3a6a34', '#4f8a42', '#7ab05a'); },
+};
+const treeSvg = t => `<svg width="${t.r * 2}" height="${t.r * 2}" viewBox="${-t.r} ${-t.r} ${t.r * 2} ${t.r * 2}">${(TREES[WD.trees] || TREES.deciduous)(t)}</svg>`;
+const tentSvg = () => `<svg width="150" height="120" viewBox="0 0 150 120"><ellipse cx="72" cy="104" rx="66" ry="12" fill="rgba(0,0,0,.3)"/><path d="M10 100 L72 14 L134 100Z" fill="${WD.tent}"/><path d="M72 14 L134 100 L96 100Z" fill="rgba(0,0,0,.18)"/><path d="M58 100 L72 52 L86 100Z" fill="#3a2a1c"/><path d="M72 14 L72 4" stroke="#5a4630" stroke-width="3"/><path d="M72 5 L88 10 L72 15Z" fill="#e0b23c"/></svg>`;
 const fireSvg = `<svg class="tfire" width="46" height="50" viewBox="0 0 46 50"><ellipse cx="23" cy="42" rx="20" ry="6" fill="rgba(0,0,0,.3)"/><path d="M6 40 L40 36 M8 34 L38 42" stroke="#4a3626" stroke-width="6" stroke-linecap="round"/><path class="flame" d="M23 8 Q34 22 29 32 Q23 38 17 32 Q12 22 23 8Z" fill="#f0902a"/><path class="flame" d="M23 18 Q29 26 26 32 Q23 35 20 32 Q17 26 23 18Z" fill="#ffd86a"/></svg>`;
 
 function build() {
@@ -99,12 +135,14 @@ function build() {
   const ent = (cls, x, y, html, z) => { const el = document.createElement('div'); el.className = 'tent ' + cls; el.style.cssText = `left:${x}px;top:${y}px;z-index:${Math.round(z == null ? y : z)}`; el.innerHTML = html; world.appendChild(el); return el; };
   world.innerHTML = groundSvg();
   T.beams.forEach(b => { b.el = ent('tbeam', b.x, b.y, '<i></i><b></b>', 2); });
-  ent('tcamp', CAMP.x, CAMP.y, tentSvg, CAMP.y);
+  ent('tcamp', CAMP.x, CAMP.y, tentSvg(), CAMP.y);
   ent('tcampfire', CAMP.x + 96, CAMP.y + 54, fireSvg, CAMP.y + 60);
   T.spots.forEach(s => { const cfg = SITES[s.type], w = cfg.wide ? 150 : 104, h = Math.round(w * (cfg.wide ? .38 : .56));
     s.el = s.rec.el = ent('tspot fresh' + (s.habitat === 'creek' ? ' wet' : ''), s.x, s.y, `<span class="tsh"></span>${coverArt(cfg, w, h)}<span class="thint"></span>`, s.y - 8);
     s.el.dataset.type = s.type; });
-  T.trees.forEach(t => { ent('ttrunk', t.x, t.y, '<i></i>', t.y); t.el = ent('ttree', t.x, t.y - t.r * .55, treeSvg(t), t.y + 2);
+  T.trees.forEach(t => { const up = WD.trees === 'desert' || (WD.trees === 'baobab' && t.tone === 0);     // drawn standing, not seen from above
+    if (!up) ent('ttrunk', t.x, t.y, '<i></i>', t.y);
+    t.el = ent('ttree' + (up ? ' up' : ''), t.x, t.y - t.r * .55, treeSvg(t), t.y + 2);
     if (T.spots.some(s => under(t, s)) || T.beams.some(b => under(t, b))) t.el.classList.add('thin'); });
   meEl = ent('tme', T.me.x, T.me.y, `<span class="tsh"></span><span class="tbody">${avatar(S.profile.look, S, 82)}</span><span class="tbubble"></span>`, T.me.y);
   meEl.style.left = meEl.style.top = '0';
@@ -116,7 +154,7 @@ function build() {
   const flies = document.createElement('div'); flies.className = 'tflies';
   flies.innerHTML = [...Array(16)].map((_, i) => `<i style="left:${(i * 61 + 13) % 100}%;top:${(i * 37 + 29) % 100}%;animation-delay:${-(i * .53).toFixed(2)}s;animation-duration:${3 + (i % 5)}s"></i>`).join('');
   patchEl.appendChild(flies);
-  patchEl.classList.add('trail');
+  patchEl.classList.add('trail'); patchEl.dataset.region = T.region; patchEl.dataset.night = WD.night;
 }
 
 /* ---------- the day is the light ---------- */
@@ -152,7 +190,7 @@ function tick(now) {
       if (inCreek(nx, ny) && !hasWaders()) {                     // the water's edge stops him until he has earned waders
         nx = me.x; if (inCreek(nx, ny)) ny = me.y;
         if (now - bumpT > 2600) { bumpT = now; T.target = null; SFX.nope(); meEl.classList.add('shake'); setTimeout(() => meEl.classList.remove('shake'), 500);
-          const lock = lockOf('creek'); F.say(lock ? 'The creek is too deep for shoes. ' + lock.text : 'The creek is too deep for shoes.'); }
+          const lock = lockOf(WD.water); F.say(lock ? 'The creek is too deep for shoes. ' + lock.text : 'The creek is too deep for shoes.'); }
       }
       const moved = Math.hypot(nx - me.x, ny - me.y);
       if (moved > .2) { walking = true; if (Math.abs(dx) > 2) me.face = dx < 0 ? -1 : 1; D.t = Math.min(1.2, D.t + moved * TRAIL_TUNE.dayPerPx);
@@ -184,7 +222,7 @@ function tick(now) {
   }
   if (D.t >= 1 && !D.dark) { D.dark = true; SFX.yawn(); bubble('z z z', 2600); F.say('It is getting dark. Time to walk back to camp.'); }
   if (D.t > .6) { cricketT -= dt; if (cricketT <= 0) { cricketT = .5 + Math.random() * 1.6; SFX.cricket(); } }
-  ambient('water', Math.max(0, 1 - Math.abs(me.x - creekX(me.y)) / 430) * .13);
+  if (WD.water) ambient('water', Math.max(0, 1 - Math.abs(me.x - creekX(me.y)) / 430) * .13);
   light(D.t);
 
   const vw = patchEl.clientWidth, vh = patchEl.clientHeight;
@@ -224,7 +262,7 @@ function endDay() {
   SFX.chime();
   openSheet(`<h3>Back at camp</h3>
    ${all.length ? `<div class="measure">What ${esc(S.profile.name)} found today</div>
-   <div class="haul">${all.map(s => `<div>${art(s, .42)}<div class="n">${known(s) ? s.name : '?'}</div></div>`).join('')}</div>`
+   <div class="haul">${all.map(s => `<div>${artFit(s, 60)}<div class="n">${known(s) ? s.name : '?'}</div></div>`).join('')}</div>`
      : `<div class="fact">A quiet day. Tomorrow there will be new visitors under the logs.</div>`}
    ${line ? `<div class="fact">${spk(line)}${line}</div>` : ''}
    <div class="btnrow"><button class="ghost" id="stay">Keep exploring</button><button id="newday">Sleep until morning</button></div>`);
@@ -243,7 +281,7 @@ function newDay() {
 /* the first time, a hand shows where to touch */
 function teach() {
   try { if (localStorage.getItem('cc-trail-taught')) return; } catch (e) {}
-  const s = T.spots.filter(x => x.habitat === 'forest').sort((a, b) => dist(a, T.me) - dist(b, T.me))[0];
+  const s = T.spots.filter(x => x.habitat === WD.land).sort((a, b) => dist(a, T.me) - dist(b, T.me))[0];
   if (!s) return;
   const h = document.createElement('div'); h.className = 'tent thand'; h.style.cssText = `left:${s.x}px;top:${s.y - 6}px;z-index:9000`;
   h.innerHTML = '<svg width="46" height="54" viewBox="0 0 46 54"><path d="M17 26 L17 8 Q17 3 21.500 3 Q26 3 26 8 L26 22 Q34 22 38 25 Q42 28 40 38 L37 50 L16 50 L6 34 Q4 30 8 28 Q11 27 14 31Z" fill="#fff" stroke="#2b2620" stroke-width="2.4" stroke-linejoin="round"/></svg>';
@@ -251,8 +289,17 @@ function teach() {
 }
 
 export const trailFor = habitatId => { const r = REGIONS.find(x => x.id === HABITATS[habitatId].region); return r && r.trail ? r : null; };
+/** which world is being walked, read from the region's data */
+export function worldOf(region) {
+  const t = typeof region.trail === 'object' ? region.trail : {};
+  const land = region.habitats.find(h => HABITATS[h].encounter !== 'drift') || region.habitats[0];
+  return { land, water: t.water && region.habitats.includes(t.water) ? t.water : null, trees: t.trees || 'deciduous', decor: t.decor || 'woods',
+    ground: t.ground || '#5b4a31', path: t.path || '#c9b283', tent: t.tent || '#c9783a', night: t.night || 'fireflies' };
+}
 export function enterTrail(region) {
-  T.on = true; T.region = region.id; F.trail = true;
+  T.on = true; F.trail = true;
+  if (T.region !== region.id) { T.region = region.id; world = null; T.day = { t: 0, left: false, dark: false, caught: new Set() }; T.me = { x: CAMP.x + 70, y: CAMP.y + 30, face: 1 }; }
+  WD = worldOf(region);
   if (!world || T.built !== region.id) { layout(); build(); T.built = region.id; teach(); }
   else { layout(); build(); }                     // a change of clothes or companion since last time
   light(T.day.t); last = performance.now();

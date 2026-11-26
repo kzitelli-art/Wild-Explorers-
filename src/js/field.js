@@ -5,7 +5,7 @@
    What happens in the close-up belongs to the habitat's encounter type
    (see encounters/). This file owns everything around it. */
 import { TUNING } from './config.js';
-import { SITES, HABITATS, REGIONS, art, byId as SPECIES_BY } from './data.js';
+import { SITES, HABITATS, REGIONS, art, artFit, byId as SPECIES_BY } from './data.js';
 import { S, save } from './state.js';
 import { rOf, weightOf } from './research.js';
 import { pickSpawn } from './spawn.js';
@@ -13,7 +13,7 @@ import { COARSE, perf, perfReset, dbg, prewarm } from './render.js';
 import { $, openSheet, closeSheet, toast, show, spk } from './ui.js';
 import { renderMap } from './map.js';
 import { SFX } from './sound.js';
-import { trailFor, enterTrail, leaveTrail, resumeTrail } from './trail.js';
+import { trailFor, enterTrail, leaveTrail, resumeTrail, worldOf } from './trail.js';
 import { QS } from './render.js';
 
 export const TRAIL_ON = QS.get('trail') !== '0';
@@ -79,7 +79,7 @@ export function scenery() {
 export function enterHabitat(id) {
   if (!HABITATS[id]) return;
   const tr = TRAIL_ON && trailFor(id);
-  F.habitat = tr ? 'forest' : id; F.visit = new Set();
+  F.habitat = tr ? worldOf(tr).land : id; F.visit = new Set();
   $('map').hidden = true; $('play').hidden = false;
   $('movealong').hidden = !!tr; $('litter').style.display = tr ? 'none' : '';
   if (tr) {                                   // a region he walks through
@@ -265,7 +265,7 @@ function reading() {
   const line = streamLine(all);
   openSheet(`<h3>Stream reading</h3>
    <div class="measure">From what was in your net this visit</div>
-   <div class="haul">${all.map(s => `<div class="${s.water === 'sensitive' ? 'cleanmark' : ''}">${art(s, .42)}<div class="n">${known(s) ? s.name : '?'}${s.water === 'sensitive' ? '<br>needs clean water' : ''}</div></div>`).join('')}</div>
+   <div class="haul">${all.map(s => `<div class="${s.water === 'sensitive' ? 'cleanmark' : ''}">${artFit(s, 60)}<div class="n">${known(s) ? s.name : '?'}${s.water === 'sensitive' ? '<br>needs clean water' : ''}</div></div>`).join('')}</div>
    <div class="fact">${spk(line)}${line}</div>
    <div class="morefact">${spk(rd.why)}${rd.why}</div>
    <div class="measure">Real stream monitors count many more animals than this. Three spots is a first look.</div>
@@ -285,7 +285,7 @@ function haul(got) {
     $('ok').onclick = after; return;
   }
   openSheet(`<h3>Under the ${siteCfg().name}</h3>
-  <div class="haul">${uniq.map(c => `<div>${art(c.s, .4 * c.mul)}<div class="n">${c.mm} mm</div></div>`).join('')}</div>
+  <div class="haul">${uniq.map(c => `<div>${artFit(c.s, 64 * Math.min(1.15, c.mul))}<div class="n">${c.mm} mm</div></div>`).join('')}</div>
   <div class="missed">${missed ? `${missed} got away.` : 'Nothing escaped.'}</div>
   <button id="ok" style="margin-top:14px">Look at them</button>`);
   $('ok').onclick = () => {

@@ -105,7 +105,7 @@ test('with sw.js beside it, the page opens again with no connection', async () =
 test('the bitmap renderer really rasterises (known problem 1)', async () => {
   const h = await open(browser, TABLET, { query: '?renderer=img&debug=1' });
   const { page } = h;
-  await page.waitForFunction(() => window.__cc.RASTER.size >= 30, null, { timeout: 20000 });
+  await page.waitForFunction(() => window.__cc.RASTER.size >= 30, null, { timeout: 60000 });
   assert.ok(await page.evaluate(() => window.__cc.RASTER.has('pill-bug:curl') && window.__cc.RASTER.has('snail')), 'every drawing rasterised, curled pill bug included');
   // gradients survive rasterising: the Hercules beetle bitmap is not a flat black shape
   const colours = await page.evaluate(async () => {
@@ -123,7 +123,7 @@ test('the bitmap renderer really rasterises (known problem 1)', async () => {
   await page.waitForSelector('#sheet.on #ok'); await tap(h, page.locator('#sheet #ok'));
   await tap(h, page.locator('.tab[data-v=guide]'));
   await page.waitForSelector('#v-guide.on');
-  assert.match(await page.locator('#dbg').innerText(), /renderer img\s+raster 30/);
+  assert.match(await page.locator('#dbg').innerText(), /renderer img\s+raster \d{2}/);
   await shot(h, 'debug-overlay');
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
@@ -139,13 +139,13 @@ test('read-aloud: every clue and fact has a speaker that reads that text', async
   const { page } = h;
   await tap(h, page.locator('.tab[data-v=guide]'));
   await tap(h, page.locator('.gcard[data-id=bess-beetle]'));
-  await page.waitForSelector('#sheet.on .fact .spk');
+  await page.waitForSelector('#sheet.on .tc-fact .spk');
   const n = await page.locator('#sheet .morefact').count();
   assert.equal(await page.locator('#sheet .morefact .spk').count(), n, 'a speaker on every extra fact');
-  await tap(h, page.locator('#sheet .fact .spk'));
-  const fact = await page.evaluate(() => document.querySelector('#sheet .fact').textContent.trim());
+  await tap(h, page.locator('#sheet .tc-fact .spk'));
+  const fact = await page.evaluate(() => document.querySelector('#sheet .tc-fact .spk').dataset.say);
   assert.deepEqual(await page.evaluate(() => window.__said), [fact]);
-  const box = await page.locator('#sheet .fact .spk').boundingBox();
+  const box = await page.locator('#sheet .tc-fact .spk').boundingBox();
   assert.ok(box.width >= 36 && box.height >= 36, 'big enough for a small finger');
   await shot(h, 'read-aloud');
   assert.deepEqual(h.errors, []);

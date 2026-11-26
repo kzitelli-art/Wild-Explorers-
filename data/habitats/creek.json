@@ -49,7 +49,11 @@
     "water-penny": 3,
     "crayfish": 3,
     "stream-snail": 3,
-    "dobsonfly": 1
+    "dobsonfly": 1,
+    "eastern-hellbender": 1,
+    "riffle-beetle": 3,
+    "crane-fly-larva": 2,
+    "fishfly-larva": 2
    },
    "cover": "stone"
   },
@@ -63,7 +67,9 @@
    "pool": {
     "stonefly": 3,
     "caddisfly": 3,
-    "dragonhunter": 1
+    "dragonhunter": 1,
+    "crane-fly-larva": 3,
+    "fishfly-larva": 2
    },
    "cover": "leaves"
   },
@@ -76,7 +82,12 @@
    ],
    "pool": {
     "crayfish": 3,
-    "stream-snail": 3
+    "stream-snail": 3,
+    "eastern-hellbender": 1,
+    "northern-two-lined-salamander": 2,
+    "northern-dusky-salamander": 2,
+    "predaceous-diving-beetle": 2,
+    "damselfly-nymph": 2
    },
    "cover": "stone"
   },
@@ -90,7 +101,11 @@
    "pool": {
     "ebony-jewelwing": 3,
     "fishing-spider": 3,
-    "dragonhunter": 1
+    "dragonhunter": 1,
+    "northern-two-lined-salamander": 2,
+    "northern-dusky-salamander": 3,
+    "damselfly-nymph": 3,
+    "northern-water-snake": 2
    },
    "cover": "root"
   },
@@ -105,7 +120,9 @@
     "water-strider": 3,
     "whirligig-beetle": 3,
     "ebony-jewelwing": 3,
-    "fishing-spider": 3
+    "fishing-spider": 3,
+    "predaceous-diving-beetle": 2,
+    "northern-water-snake": 2
    },
    "cover": "ripple"
   }

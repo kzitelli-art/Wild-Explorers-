@@ -982,3 +982,27 @@ Blurb: Madagascar is a big island off the coast of Africa. Most of its millipede
 - Kit text: "Desert animals come out after dark, when it is cool." From memory.
 - Stream reading wording in `src/js/field.js` ("That is a good sign", "Stream monitors look under many rocks before they decide"). It follows the Save Our Streams method described above but the sentences are mine.
 - Creek water groups were set conservatively: the hellgrammite is `moderate` and the gilled snail is unscored, because the current tally sheet could not be read.
+
+---
+
+# New animals, November 2026 (65)
+
+Added by five research helpers. As before, no source page could be opened from the build
+environment; every claim rests on search-result extracts and is marked `checked: "search-extract"`.
+Each world's file lists every claim beside its source, what was estimated, and what was swapped out:
+
+- `research/FACTS-forest-new.md` (14)
+- `research/FACTS-creek-new.md` (9; the eastern elliptio mussel was dropped because no source placed it in western Pennsylvania's Ohio basin)
+- `research/FACTS-amazon-new.md` (14)
+- `research/FACTS-sonoran-new.md` (14)
+- `research/FACTS-madagascar-new.md` (14)
+
+Removed after review: the cherry millipede's "enough poison to kill six mice" (Wikipedia only).
+
+Card bullets (`bits`, 10 words or fewer) on the original 71 animals restate claims already in each
+record; no new claims were added for them.
+
+The "about the size of" comparisons on cards use everyday objects: sesame seed (about 3 to 4 mm),
+grain of rice (about 7 mm), pea (about 8 to 10 mm), US penny (19.05 mm, US Mint), paper clip
+(about 33 mm for a standard No. 1), AA battery (50.5 mm, IEC LR6), crayon (about 92 mm),
+unsharpened pencil (about 190 mm). These are general values, not checked against a source page.

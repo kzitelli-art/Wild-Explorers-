@@ -1,0 +1,645 @@
+[
+ {
+  "id": "eastern-hellbender",
+  "name": "Eastern Hellbender",
+  "sci": "Cryptobranchus alleganiensis alleganiensis",
+  "rank": "subspecies",
+  "mount": "photo",
+  "mm": 450,
+  "rare": true,
+  "water": null,
+  "move": {
+   "dash": 45,
+   "startle": 1.8,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "drift": {
+   "style": "cling",
+   "speed": 0.45,
+   "sway": 0.1,
+   "hold": 1
+  },
+  "quick": {
+   "Group": "Amphibian (giant salamander)",
+   "Eats": "Mostly crayfish, also small fish, insects and worms",
+   "Job": "Night hunter",
+   "Young": "Hatch with outside gills; the father guards the nest"
+  },
+  "chips": {
+   "eats": "Crayfish",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It is the biggest amphibian in North America.",
+   "It breathes mostly through its wrinkly skin.",
+   "Its wrinkles help it soak up more oxygen.",
+   "It is Pennsylvania's state amphibian.",
+   "School students got it chosen as state amphibian.",
+   "Its funny nickname is snot otter, from its slime."
+  ],
+  "fact": "The biggest salamander in North America hides under big flat rocks in clean, fast creeks. It breathes mostly through its baggy, wrinkly skin.",
+  "more": [
+   "It can grow more than two feet long.",
+   "It hunts crayfish at night and goes back under its rock before dawn.",
+   "The father digs a nest under a big flat rock and guards the eggs and babies.",
+   "It needs clean, fast water full of oxygen, so finding one is a sign of a healthy creek.",
+   "Pennsylvania high school students worked for years to make it the state amphibian. It happened in 2019."
+  ],
+  "clues": [
+   "It hardly uses its lungs. Its baggy, wrinkly skin does most of the breathing.",
+   "Its father guarded the eggs in a nest under a big flat rock.",
+   "It creeps out at night to hunt crayfish in clean, fast water.",
+   "A huge, flat, slimy salamander: Pennsylvania's state amphibian."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a protected animal, so we look, never touch, and leave its rock alone.",
+  "sources": [
+   "https://www.smithsonianmag.com/blogs/national-zoo-conservation-biology-institute/2026/08/06/11-fascinating-facts-about-the-hellbender-north-americas-largest-amphibian/",
+   "https://nwf.org/Educational-Resources/Wildlife-Guide/Amphibians/Hellbender",
+   "https://aquariumofpacific.org/onlinelearningcenter/species/eastern_hellbender",
+   "https://cincinnatizoo.org/animals-archive/hellbender/",
+   "https://dwr.virginia.gov/wildlife/information/eastern-hellbender/",
+   "https://www.ncwildlife.gov/species/eastern-hellbender",
+   "https://arboretum.psu.edu/wp-content/uploads/2020/07/Creature-Feature-Eastern-Hellbender.pdf",
+   "https://ag.purdue.edu/department/extension/hellbender/hellbender-2/what-is-a-hellbender.html",
+   "https://srbc.gov/our-work/pamphlets/eastern-hellbender.html",
+   "https://www.cbf.org/news-media/newsroom/2019/pennsylvania/pa-gets-a-hellbender-of-an-official-state-amphibian.html",
+   "https://whyy.org/articles/eastern-hellbender-voted-pennsylvanias-official-amphibian",
+   "https://www.frenchcreekconservancy.org/wp-content/uploads/2022/10/Hellbender-revision-2022-web-version.pdf",
+   "https://extension.psu.edu/eastern-hellbender-proposed-as-endangered-species-addition",
+   "https://archive.triblive.com/local/valley-news-dispatch/students-push-state-recognition-for-snot-otters",
+   "https://waterlandlife.org/wildlife-pnhp/species-at-risk-in-pennsylvania/eastern-hellbender-salamander/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including the tail, a typical adult; the Smithsonian's National Zoo gives 'more than two feet (74 cm)' as the top size. Rank is subspecies because the eastern hellbender is C. a. alleganiensis. Protection: a French Creek Conservancy fact sheet says it is a Pennsylvania Species of Special Concern and that disturbing, harming or harassing one without a permit is unlawful; the Fish and Boat Commission page itself would not open, so I could not read the regulation. The US Fish and Wildlife Service proposed listing it as endangered in Dec 2024 (Penn State Extension); a May 2026 news item says the decision is still pending. Range: I found no record for Loyalhanna Creek itself; a Valley News Dispatch article says the Western Pennsylvania Conservancy surveyed for hellbenders in Westmoreland County, and another reports one in the Kiski River just downstream of the Loyalhanna. Hellbenders are absent from New Jersey as far as I know (no source checked); only the Pennsylvania half of the world fits. Lifespan (up to about 30 years) is left out because sources disagree. 'Biggest amphibian in North America' is the Smithsonian's wording. No page opened in full (WebFetch blocked for fishandboat.com and srbc.gov); all claims from search-result extracts. water is null: Save Our Streams scores only invertebrates."
+ },
+ {
+  "id": "northern-two-lined-salamander",
+  "name": "Northern Two-lined Salamander",
+  "sci": "Eurycea bislineata",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 85,
+  "water": null,
+  "move": {
+   "dash": 95,
+   "startle": 0.6,
+   "jitter": 0.8,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Amphibian (lungless salamander)",
+   "Eats": "Insects, worms, spiders and sow bugs",
+   "Job": "Hunter",
+   "Young": "Larvae live in the stream for 1 to 3 years"
+  },
+  "chips": {
+   "eats": "Tiny bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It has no lungs at all.",
+   "It breathes through its damp skin.",
+   "Two dark lines run from its eyes to its tail.",
+   "Its babies live in the creek up to three years.",
+   "The mother sticks her eggs under a stream rock.",
+   "It can drop its tail to escape a snake."
+  ],
+  "fact": "A small yellow salamander with two dark lines down its back. It has no lungs and breathes through its damp skin.",
+  "more": [
+   "Grown-ups hide under rocks beside swift, rocky streams, springs and seeps.",
+   "The mother attaches her eggs to the underside of a rock in the water.",
+   "Its young live under water in the stream for one to three years before they change into grown-ups.",
+   "If a snake grabs it, it can let its tail break off and get away."
+  ],
+  "confuse": {
+   "who": "northern-dusky-salamander",
+   "how": "The two-lined salamander is slim and yellow with two dark lines down its back. The dusky salamander is brown, with thick back legs and a pale line from its eye to its jaw."
+  },
+  "clues": [
+   "Its young spend up to three years living under water in the creek.",
+   "If a snake grabs it, it can leave its tail behind.",
+   "It has no lungs and breathes through its skin.",
+   "A small yellow salamander with two dark lines down its back."
+  ],
+  "legs": 4,
+  "releaseNote": "It breathes through its damp skin, so it goes straight back under its wet rock.",
+  "sources": [
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/northern-two-lined-salamander",
+   "https://portal.ct.gov/-/media/deep/wildlife/pdf_files/outreach/fact_sheets/twolinedsalpdf.pdf",
+   "https://amphibiaweb.org/species/4049",
+   "https://www.fairfaxcounty.gov/publicworks/sites/publicworks/files/assets/fieldguide/files/basic-html/page112.html",
+   "https://www.herpconbio.org/Volume_14/Issue_1/Pierson_Miele_2019.pdf",
+   "https://en.wikipedia.org/wiki/Northern_two-lined_salamander"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including tail; Connecticut DEEP gives adults 2.75 to 4.5 inches (70 to 115 mm), 85 is a middle value. Larval period 1 to 3 years per Connecticut DEEP; other sources say 1 to 2, so 'up to three years' is the top of the range. Tail loss when attacked by snakes is from AmphibiaWeb. Diet list (insects, worms, spiders, sow bugs) came from a state wildlife extract that I believe is Connecticut DEEP. Range: Connecticut DEEP's range text covers northern and central Pennsylvania; it is also found in New Jersey and western Pennsylvania as far as I know, but I did not see a source naming western Pennsylvania (the southern two-lined salamander replaces it to the south). No page opened in full. water is null: Save Our Streams scores only invertebrates."
+ },
+ {
+  "id": "northern-dusky-salamander",
+  "name": "Northern Dusky Salamander",
+  "sci": "Desmognathus fuscus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 100,
+  "water": null,
+  "move": {
+   "dash": 105,
+   "startle": 0.5,
+   "jitter": 0.9,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Amphibian (lungless salamander)",
+   "Eats": "Insects, spiders, worms, snails and millipedes",
+   "Job": "Hunter",
+   "Young": "Eggs under rocks by the stream; babies hatch with gills"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It has no lungs and breathes through its skin.",
+   "Its back legs are much thicker than its front legs.",
+   "Its tail has a sharp ridge on top for swimming.",
+   "Its tail can twist off so it can escape.",
+   "The mother guards her eggs until they hatch.",
+   "A pale line runs from its eye to its jaw."
+  ],
+  "fact": "A brown salamander of muddy, rocky creek edges. It has no lungs, and its back legs are thick and strong.",
+  "more": [
+   "The mother stays with her eggs under a rock or log by the stream until they hatch.",
+   "The babies hatch with gills, stay near their mother for about two weeks, then go into the water.",
+   "If a hunter grabs its tail, the tail twists off and it escapes. A new tail grows.",
+   "Young ones show a pale line from the eye to the jaw. It fades as they get older."
+  ],
+  "confuse": {
+   "who": "northern-two-lined-salamander",
+   "how": "The dusky salamander is brown, with thick back legs and a pale line from its eye to its jaw. The two-lined salamander is slim and yellow with two dark lines down its back."
+  },
+  "clues": [
+   "Its mother stayed with her eggs until they hatched.",
+   "Its tail has a raised ridge on top that helps it swim.",
+   "Its back legs are much thicker than its front legs.",
+   "A brown salamander from the muddy edge of the creek."
+  ],
+  "legs": 4,
+  "releaseNote": "It breathes through its damp skin and belongs under its streamside rock.",
+  "sources": [
+   "https://www.maine.gov/ifw/fish-wildlife/wildlife/species-information/reptiles-amphibians/northern-dusky-salamander.html",
+   "https://www.vtherpatlas.org/species-in-vermont/desmognathus-fuscus/",
+   "https://dwr.virginia.gov/wildlife/information/northern-dusky-salamander/",
+   "https://biokids.umich.edu/critters/Desmognathus_fuscus",
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/dusky-salamander",
+   "https://wikipedia.com/wiki/Desmognathus_fuscus"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including tail; sources give adults about 2.5 to 5.5 inches (64 to 140 mm), 100 is a middle value. The pale eye-to-jaw line is shared by all dusky salamanders and fades with age (Vermont Herp Atlas), so it is a 'young ones' detail in more. Egg guarding 'until they hatch' and tail twisting off come from search extracts of BioKIDS / general Desmognathus accounts; the wiggling-tail detail I saw was for the related mountain dusky salamander, so it is left out. 'About two weeks near the female' is from an extract attributed to the species account (Wikipedia/CT). In western Pennsylvania it overlaps and hybridises with the Allegheny Mountain dusky salamander, which looks very similar. No page opened in full. water is null."
+ },
+ {
+  "id": "riffle-beetle",
+  "name": "Riffle Beetle",
+  "sci": "Elmidae",
+  "rank": "family",
+  "mount": "pin",
+  "mm": 4,
+  "water": "sensitive",
+  "move": {
+   "dash": 28,
+   "startle": 2.2,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 2
+  },
+  "drift": {
+   "style": "cling",
+   "speed": 0.45,
+   "sway": 0.1,
+   "hold": 1
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Algae and bits of dead plants on rocks",
+   "Job": "Grazer",
+   "Young": "Larvae that live in the creek and breathe with tail gills"
+  },
+  "chips": {
+   "eats": "Algae",
+   "job": "Grazer"
+  },
+  "bits": [
+   "It is only about as big as an ant.",
+   "It wears a thin silver coat of air.",
+   "That air coat lets it breathe under water.",
+   "It crawls slowly and does not swim.",
+   "Long hooked claws hold it onto rocks.",
+   "It needs clean, fast water full of oxygen."
+  ],
+  "fact": "An ant-sized beetle that lives on rocks in fast water. A thin silvery coat of air on its body works like a gill.",
+  "more": [
+   "Oxygen from the water seeps into its air coat as the beetle uses it up.",
+   "The air coat only works in water rich in oxygen, so it lives in cool, fast, splashing riffles.",
+   "Its larva lives in the creek too and breathes through tiny hairlike gills at the tip of its tail.",
+   "When the larva is ready to change, it crawls out of the water to do it."
+  ],
+  "clues": [
+   "Its larva breathes with tiny hairlike gills at the tip of its tail.",
+   "A thin, silvery coat of air covers its body like a diving suit.",
+   "It crawls slowly on rocks in fast water and never swims.",
+   "A tiny ant-sized beetle with long legs and hooked claws."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/riffle-beetles",
+   "https://mdc.mo.gov/discover-nature/field-guide/riffle-beetle-larvae",
+   "https://animaldiversity.org/accounts/Elmidae/",
+   "https://www.biokids.umich.edu/critters/Elmidae",
+   "https://genent.cals.ncsu.edu/bug-bytes/aquatic-respiration/",
+   "https://cfb.unh.edu/StreamKey/html/organisms/OColeoptera/FAco_adult/FAElmidae/Elmidae.html",
+   "https://www.sonomawater.org/media/PDF/Community/Water%20Education/5th%20grade/missouristreamteamguidetoaquaticmacroinverts.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "The record is the adult beetle; mm is adult body length (Animal Diversity Web: adults 1 to 8 mm; MDC: 'ant-sized'). water 'sensitive': the Save Our Streams survey form lists riffle beetles in the sensitive group (search extract of the form via archive.epa.gov). DIET IS NOT SOURCED: my search budget ran out before I could check it; 'algae and bits of dead plants' is general knowledge for the family (scrapers and gatherers) and should be checked (MDC riffle beetle page). Sources disagree on whether adults stay underwater for good (MDC says yes, a 2026 Missouri Stream Team guide says adults are not aquatic), so the record only says it crawls on rocks. 'Does not swim' is MDC. Larval tail gills: Animal Diversity Web extract. Larvae leave the water to pupate: Animal Diversity Web / BioKIDS extract. No page opened in full."
+ },
+ {
+  "id": "crane-fly-larva",
+  "name": "Crane Fly Larva",
+  "sci": "Tipulidae",
+  "rank": "family",
+  "mount": "jar",
+  "mm": 25,
+  "stage": "young",
+  "water": "tolerant",
+  "move": {
+   "dash": 30,
+   "startle": 2.0,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "drift": {
+   "style": "tumble",
+   "speed": 1,
+   "sway": 0.25
+  },
+  "quick": {
+   "Group": "Insect, young (true fly)",
+   "Eats": "Dead leaves and the fungus on them",
+   "Job": "Shredder",
+   "Young": "This is the young stage"
+  },
+  "chips": {
+   "eats": "Dead leaves",
+   "job": "Shredder"
+  },
+  "bits": [
+   "It has no legs at all.",
+   "It can pull its head inside its body.",
+   "It breathes through two holes at its tail end.",
+   "It shreds dead leaves in the creek.",
+   "Its grown-up looks like a giant mosquito.",
+   "Grown-up crane flies do not bite."
+  ],
+  "fact": "A plump, legless grub that burrows in piles of wet dead leaves. It grows up into a crane fly, which looks like a giant mosquito but never bites.",
+  "more": [
+   "It breathes through two holes at its back end, ringed by short fleshy lobes with a fringe of hair.",
+   "It can pull its small head back inside its body.",
+   "Most kinds shred dead leaves. A few hunt other small animals instead.",
+   "Fish like to eat it."
+  ],
+  "clues": [
+   "It breathes through two holes at its tail, ringed by fleshy lobes.",
+   "It can pull its tiny head back inside its body.",
+   "A plump, legless grub hiding in a pile of wet dead leaves.",
+   "It grows up into something that looks like a giant mosquito."
+  ],
+  "legs": 0,
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/crane-fly-larvae",
+   "https://mdc.mo.gov/discover-nature/field-guide/large-crane-flies",
+   "https://macroinvertebrates.org/taxa-info/diptera-larva/tipulidae/tipula",
+   "https://extension.usu.edu/waterquality/resources/macrokey/worm-like",
+   "https://www.michigan.gov/documents/dnr/Aquatic_insect_guide_692087_7.pdf",
+   "https://en.wikipedia.org/wiki/Tipula_abdominalis",
+   "https://iwla.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is larval body length; MDC gives about 1/2 to 1 inch (13 to 25 mm) varying by kind, the USU key 10 to 100 mm; 25 is a common size for the aquatic Tipula in leaf packs. 'Fungus on dead leaves' follows a study of the stream crane fly Tipula abdominalis, which cannot digest plant cell walls and probably lives off fungi on the leaves (search extract of the study and Wikipedia). WATER GROUP: an extract of the current Izaak Walton League chart lists crane flies as 'tolerant of impairment', so water is 'tolerant'; older Save Our Streams sheets put crane flies in the middle (Less Sensitive) group, in which case use 'moderate'. Head pulling in: USU key says the head capsule is retracted into the thorax. 'Do not bite': MDC. Fish food: Michigan DNR guide. No page opened in full."
+ },
+ {
+  "id": "predaceous-diving-beetle",
+  "name": "Predaceous Diving Beetle",
+  "sci": "Dytiscidae",
+  "rank": "family",
+  "mount": "pin",
+  "mm": 15,
+  "water": null,
+  "move": {
+   "dash": 100,
+   "startle": 0.6,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "drift": {
+   "style": "burst",
+   "speed": 1.25,
+   "sway": 0.9,
+   "burst": 1
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Water insects, sometimes tadpoles and small fish",
+   "Job": "Predator",
+   "Young": "Fierce hunting larvae called water tigers"
+  },
+  "chips": {
+   "eats": "Water insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It carries its air under its wing covers.",
+   "Its back legs are hairy oars.",
+   "It gets air by poking its tail end up.",
+   "Its babies are called water tigers.",
+   "It flies to new water, sometimes toward lights.",
+   "It can bite, so keep it in the net."
+  ],
+  "fact": "A smooth, shiny beetle that rows through quiet water with its hairy back legs. It takes a supply of air down with it under its wing covers.",
+  "more": [
+   "It comes up tail first and breathes through little holes under its wing covers.",
+   "It tucks its front legs into grooves along its sides to slip through the water faster.",
+   "Its larvae are such hungry hunters that they are called water tigers.",
+   "It is a strong flier. If its pool dries up, it flies off to new water.",
+   "Different kinds range from smaller than a grain of rice to about one and a half inches long."
+  ],
+  "confuse": {
+   "who": "whirligig-beetle",
+   "how": "Both are shiny water beetles. A whirligig spins in circles on top of the water. A diving beetle rows down under the water with two long, hairy back legs."
+  },
+  "clues": [
+   "It breathes through holes on its back, under the tips of its wing covers.",
+   "Its babies are such fierce hunters they are called water tigers.",
+   "It rows under the water with two long, hairy back legs.",
+   "A smooth, shiny, oval beetle diving in the quiet pools."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "It can bite if held; the bite is not dangerous, so watch it in the net or a cup.",
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/predaceous-diving-beetles-water-tigers",
+   "https://www.britannica.com/animal/predaceous-diving-beetle",
+   "https://texasinsects.tamu.edu/diving-beetle/",
+   "https://uwm.edu/field-station/bug-of-the-week/predaceous-diving-beetle/",
+   "https://www.ento.csiro.au/education/insects/coleoptera_families/dytiscidae.html",
+   "https://faculty.ucr.edu/~legneref/identify/dytiscid.htm"
+  ],
+  "checked": "search-extract",
+  "notes": "Family level on purpose: many kinds live in Pennsylvania and New Jersey and a child cannot tell them apart. mm is adult body length of a mid-size kind; Britannica gives 1.5 mm to over 35 mm for the family. MDC says they live in quiet water at the edges of ponds and streams, so pools only. Bite: Texas A&M says adults and larvae can bite but are generally medically harmless; I did not find a source calling it painful. The drawing's yellow rim follows MDC's 'sometimes with yellowish marks' (as in the big Dytiscus); many kinds are plain dark. water is null: diving beetles breathe air from the surface and are not on the Save Our Streams survey sheets I saw. The UC Riverside key URL is my cleaned-up form of a garbled search-result link. No page opened in full."
+ },
+ {
+  "id": "damselfly-nymph",
+  "name": "Damselfly Nymph",
+  "sci": "Coenagrionidae",
+  "rank": "family",
+  "mount": "jar",
+  "mm": 18,
+  "stage": "young",
+  "water": "moderate",
+  "move": {
+   "dash": 55,
+   "startle": 1.2,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "drift": {
+   "style": "burst",
+   "speed": 1.25,
+   "sway": 0.9,
+   "burst": 1
+  },
+  "quick": {
+   "Group": "Insect, young",
+   "Eats": "Small water animals it ambushes",
+   "Job": "Predator",
+   "Young": "This is the young stage"
+  },
+  "chips": {
+   "eats": "Small water bugs",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "Its three tail flaps are its gills.",
+   "It swims by waving its gill tail like a fish.",
+   "Its lower lip shoots out to grab food.",
+   "It sits still and waits for prey.",
+   "It grows up into a slim damselfly.",
+   "A dragonfly nymph hides its gills inside instead."
+  ],
+  "fact": "A slim hunter with three leaf-shaped gills at the end of its tail. It waits on plants and rocks, then shoots out its long lower lip to grab food.",
+  "more": [
+   "Its scoop-like lower lip folds under its head and flashes out to snatch any water animal smaller than itself.",
+   "It swims by wiggling its body, and the three leafy gills work like a fish's tail.",
+   "Dragonfly nymphs hide their gills inside their bodies. A damselfly's gills are outside, easy to see.",
+   "Some narrow-winged damselflies, called dancers, grow up in shallow streams with rocks."
+  ],
+  "confuse": {
+   "who": "mayfly",
+   "how": "A mayfly nymph has three thin tails and gills along the sides of its belly. A damselfly nymph has three flat, leaf-shaped gills at the end of its tail and a long scooping lower lip."
+  },
+  "clues": [
+   "Its long lower lip folds under its head and shoots out to grab food.",
+   "It swims by wiggling, using its tail gills like a fish's tail.",
+   "It waits quietly on a plant or rock for something smaller to pass.",
+   "A slim nymph with three leaf-shaped flaps at the end of its tail."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/damselfly-larvae",
+   "https://www.macroinvertebrates.org/taxa-info/odonata-larva/coenagrionidae",
+   "https://lifeinfreshwater.net/?p=958",
+   "https://www.britannica.com/animal/Odonata/Form-and-function",
+   "https://gfp.sd.gov/userdocs/docs/odonata_field_guide_sdgfp_2025.pdf",
+   "https://texasinsects.tamu.edu/damselfly",
+   "https://dnr.illinois.gov/education/wildaboutpages/wildaboutinvertebrates/wildaboutdamselflies/family-coenagrionidae/wadfspringwaterdancer.html",
+   "https://www.austincc.edu/sziser/txaqinverts/species%20pages/Insecta%20Odonata%20sp/Argia%20fumipennis.html",
+   "https://adoptastream.georgia.gov/media/4836/download",
+   "https://www.srbc.gov/our-work/pamphlets/docs/benthic-macroinvertebrates-stream-messengers.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is body length without the three gills or antennae; MDC gives 1/4 to 2 1/2 inches for damselfly larvae of all kinds and ages; narrow-winged damselflies are on the small side, 18 is my estimate, not a sourced figure. Narrow-winged damselflies (Coenagrionidae) include the dancers (Argia), whose nymphs live in shallow rocky streams (Texas and Illinois species accounts); most others prefer still water and weedy edges, so the pools are bank roots and the quiet pool. WATER GROUP: I could not see the current Save Our Streams placement of damselflies; a Georgia Adopt-A-Stream guide rates damselflies 'somewhat sensitive' (middle group) and the Susquehanna 'Stream Messengers' pamphlet says dragonflies are more sensitive than damselflies, so 'moderate' is used. 'Lie-in-wait predator' and 'crawl among plants and rocks': MDC. No page opened in full."
+ },
+ {
+  "id": "fishfly-larva",
+  "name": "Fishfly Larva",
+  "sci": "Chauliodinae",
+  "rank": "subfamily",
+  "mount": "jar",
+  "mm": 30,
+  "stage": "young",
+  "water": "moderate",
+  "move": {
+   "dash": 50,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "drift": {
+   "style": "cling",
+   "speed": 0.45,
+   "sway": 0.1,
+   "hold": 1
+  },
+  "quick": {
+   "Group": "Insect, young",
+   "Eats": "Small water insects",
+   "Job": "Predator",
+   "Young": "This is the young stage"
+  },
+  "chips": {
+   "eats": "Water insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It looks like a small hellgrammite.",
+   "It has no fluffy gill tufts underneath.",
+   "It has two short breathing tubes near its tail.",
+   "Hooks at its tail end grip the rocks.",
+   "Its strong jaws can pinch.",
+   "The winged grown-up may live less than a week."
+  ],
+  "fact": "A smaller cousin of the hellgrammite that hides under stones, in leaf packs and in sunken wood. Two short breathing tubes stick out near its back end.",
+  "more": [
+   "It is often lighter than a hellgrammite, reddish-tan, sometimes with yellowish streaks.",
+   "Unlike a hellgrammite, it has no fluffy gill tufts under its belly.",
+   "Two short fleshy tails with hooks at its back end hold on in fast water.",
+   "The winged fishfly lives only a short time, sometimes not even a week. Males have feathery antennae."
+  ],
+  "confuse": {
+   "who": "dobsonfly",
+   "how": "Both have pointed feelers down their sides and pinching jaws. A hellgrammite is bigger and has fluffy gill tufts under its belly. A fishfly larva has none, and has two short breathing tubes near its tail."
+  },
+  "clues": [
+   "Two short breathing tubes stick out near its back end.",
+   "It has pointed feelers down its sides but no fluffy gill tufts.",
+   "It hides under stones, in leaf packs and in sunken wood.",
+   "It looks like a small, reddish hellgrammite with pinching jaws."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "It can pinch with its stout jaws, so let it crawl in a cup instead of on your fingers.",
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/fishfly-larvae",
+   "https://mdc.mo.gov/discover-nature/field-guide/fishflies",
+   "https://efg.cs.umb.edu/keys/html/StreamsKey_html/LEVELIIIN107AD.html",
+   "https://macroinvertebrates.org/taxa-info/megaloptera-larva/corydalidae/nigronia",
+   "https://bugswithmike.com/guide/arthropoda/hexapoda/insecta/megaloptera/corydalidae/chauliodinae/nigronia/serricornis",
+   "https://workinglandsforwildlife.org/landscapes-wildlife/eastern-hellbender/partner-workspace/hellbender-sqt-materials/macros-by-tolerance/app-download-file/file/SVAP2%20Stream%20Macroinverts.pdf",
+   "https://aquaticinsectsofcentralvirginia.blogspot.com/2012/11/one-strange-looking-hellgrammite-but.html"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is larval body length; MDC gives usually 3/4 to 1 1/2 inches (19 to 38 mm), some kinds to 4 inches. Subfamily level: fishflies are Chauliodinae; the dark fishfly Nigronia serricornis is widespread in eastern streams (reported from 25 states), and its larvae shelter under stones, in leaf packs and in submerged wood in moderate to strong current (macroinvertebrates.org / bugswithmike extracts); I did not see a source naming Pennsylvania or New Jersey. DIET NOT SOURCED: quick.Eats and Job assume it hunts like its hellgrammite relatives; my search budget ran out before I could confirm. 'No gill tufts' and 'two short fleshy tails with hooks' are MDC (another MDC page calls them hooked leglike appendages). Breathing tubes: Massachusetts stream key (long in Chauliodes, short in Nigronia). Water group: Save Our Streams guide (third-party copy) puts fishfly larvae in Group Two, somewhat tolerant, so 'moderate'. Pinch: MDC. Adult lifespan 'sometimes not even a week' and feathery male antennae: MDC fishflies page. No page opened in full."
+ },
+ {
+  "id": "northern-water-snake",
+  "name": "Northern Water Snake",
+  "sci": "Nerodia sipedon",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 800,
+  "water": null,
+  "move": {
+   "dash": 110,
+   "startle": 0.6,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Reptile (snake)",
+   "Eats": "Fish and frogs, sometimes other small animals",
+   "Job": "Predator",
+   "Young": "Born alive in late summer, often many at once"
+  },
+  "chips": {
+   "eats": "Fish and frogs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is not venomous.",
+   "It basks on rocks and logs by the water.",
+   "Its babies are born alive, not from eggs.",
+   "A mother may have dozens of babies at once.",
+   "People often mistake it for a venomous snake.",
+   "It may stay on one short stretch of creek."
+  ],
+  "fact": "A big, harmless brown snake with dark bands that hunts fish and frogs along the creek. It basks on rocks, logs and branches near the water.",
+  "more": [
+   "People kill it by mistake, thinking it is a cottonmouth. Cottonmouths do not live in Pennsylvania.",
+   "A copperhead has a broad triangle head and thin neck. A water snake's head is narrower.",
+   "If it is grabbed it bites hard, often chews, and gives off a strong musk.",
+   "Its young are born alive from July to September, from a few to almost a hundred.",
+   "A grown-up is usually two to three and a half feet long."
+  ],
+  "clues": [
+   "Its babies are born alive in late summer, sometimes dozens at once.",
+   "If it is grabbed, it bites and gives off a strong musk.",
+   "It lies on sunny rocks and logs at the edge of the water.",
+   "A thick brown snake with dark bands, swimming in the creek."
+  ],
+  "legs": 0,
+  "safety": "observe",
+  "safetyNote": "It is not venomous, but it bites hard and gives off a strong musk if grabbed, so just watch it.",
+  "releaseNote": "It is a wild snake that bites if handled, so we watch it and let it go about its day.",
+  "sources": [
+   "https://extension.psu.edu/pond-and-lake-wildlife-northern-water-snakes",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/snakes",
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/northern-watersnake",
+   "https://animaldiversity.org/accounts/Nerodia_sipedon",
+   "https://biokids.umich.edu/critters/Nerodia_sipedon/",
+   "https://mdc.mo.gov/discover-nature/field-guide/northern-watersnake-midland-watersnake",
+   "https://virginiaherpetologicalsociety.com/reptiles/snakes/northern-watersnake",
+   "https://www.nj.gov/dep/fgw/ensp/pdf/snake_id-avoid_confusion.pdf",
+   "https://www.chesapeakebay.net/discover/field-guide/entry/northern_water_snake"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length of a typical adult (the snake has no separate 'body without tail' a child would measure); the Virginia Herpetological Society gives an average of 24 to 42 inches, Connecticut 25 to 52; 800 mm is about 31 inches. The art is clamped to 150. Not venomous, mistaken for cottonmouth (absent from Pennsylvania) and copperhead, head-shape difference, and 'lives throughout Pennsylvania in ponds, marshes and the edges of streams, basking on rocks, logs and limbs': Penn State Extension and the Fish and Boat Commission snakes page (search extracts). Bite, chewing and musk: Connecticut DEEP. Home range under 400 feet of stream: Connecticut DEEP. Live birth July to September: BioKIDS / Animal Diversity Web; litter size 4 to 99 (BioKIDS) or 6 to 99, average about 27 (MDC). Diet of fish and amphibians: Animal Diversity Web. Pattern: Connecticut describes tan to gray with brown or reddish crossbands alternating with dark side blotches, which the drawing follows. Mount photo because it is a vertebrate that bites. No page opened in full. water is null."
+ }
+]

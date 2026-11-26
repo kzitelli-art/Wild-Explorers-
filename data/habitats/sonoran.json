@@ -34,7 +34,12 @@
     "giant-desert-centipede": 3,
     "desert-millipede": 3,
     "vinegaroon": 1,
-    "sun-spider": 3
+    "sun-spider": 3,
+    "regal-horned-lizard": 1,
+    "western-banded-gecko": 3,
+    "desert-spiny-lizard": 2,
+    "desert-blister-beetle": 2,
+    "blue-death-feigning-beetle": 3
    },
    "cover": "stone"
   },
@@ -47,7 +52,9 @@
    ],
    "pool": {
     "arizona-bark-scorpion": 3,
-    "giant-desert-centipede": 3
+    "giant-desert-centipede": 3,
+    "cactus-longhorn-beetle": 3,
+    "giant-agave-bug": 2
    },
    "cover": "cactus",
    "wide": true
@@ -66,7 +73,12 @@
     "desert-millipede": 3,
     "vinegaroon": 1,
     "sun-spider": 3,
-    "palo-verde-beetle": 3
+    "palo-verde-beetle": 3,
+    "western-banded-gecko": 2,
+    "desert-spiny-lizard": 2,
+    "giant-mesquite-bug": 3,
+    "blue-death-feigning-beetle": 2,
+    "apache-cicada": 2
    },
    "cover": "log",
    "wide": true
@@ -84,7 +96,14 @@
     "pinacate-beetle": 3,
     "desert-millipede": 3,
     "sun-spider": 3,
-    "palo-verde-beetle": 3
+    "palo-verde-beetle": 3,
+    "gila-monster": 1,
+    "regal-horned-lizard": 1,
+    "sonoran-desert-toad": 2,
+    "desert-blister-beetle": 2,
+    "harvester-ant": 3,
+    "thistledown-velvet-ant": 1,
+    "antlion-larva": 3
    },
    "cover": "sand"
   },
@@ -100,7 +119,11 @@
     "desert-blonde-tarantula": 3,
     "tarantula-hawk": 3,
     "vinegaroon": 1,
-    "palo-verde-beetle": 3
+    "palo-verde-beetle": 3,
+    "gila-monster": 1,
+    "sonoran-desert-toad": 2,
+    "harvester-ant": 3,
+    "thistledown-velvet-ant": 1
    },
    "cover": "burrow"
   }

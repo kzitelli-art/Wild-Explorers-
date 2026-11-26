@@ -23,7 +23,8 @@ export function initExplorers() {
   try { saved = JSON.parse(store.get(INDEX)); } catch (e) {}
   if (saved && Array.isArray(saved.list)) ix = { current: saved.current || null, list: saved.list.filter(e => e && typeof e.id === 'string') };
   if (!ix.list.some(e => e.id === 'p1') && store.get(KEY)) ix.list.unshift({ id: 'p1' });     // the collection from before explorers existed
-  ix.list = ix.list.filter(e => e.id === 'p1' ? true : store.get(keyFor(e.id)) != null);
+  // An explorer whose save cannot be read right now stays listed: dropping them here would make a
+  // passing read glitch permanent. Only removing an explorer on purpose takes them off the list.
   if (!ix.list.some(e => e.id === ix.current)) ix.current = ix.list.length === 1 ? ix.list[0].id : null;
   write();
   if (ix.current) useKey(keyFor(ix.current));

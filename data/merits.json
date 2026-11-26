@@ -1,0 +1,25 @@
+{
+ "_about": "Merit badges: scout-style patches for things an explorer does. Each is earned when its rule is met, worked out from the save every time, never stored. Rules use the same keys as data/wardrobe.json, plus: group (a word in the animal's Group, e.g. Beetle), water (clean-water creek animals caught), rare (rare animals caught), sites (kinds of cover searched), wild (real-world finds recorded), physical (animals mounted in the real case). 'icon' is one of the drawings in src/js/merits.js. Add new badges at the end.",
+ "merits": [
+  {"id": "first-catch", "name": "First Catch", "how": "Catch your first animal.", "earn": {"badges": 1}, "icon": "cup", "color": "#5a7a3e"},
+  {"id": "rock-roller", "name": "Rock Roller", "how": "Search under 6 different kinds of cover.", "earn": {"sites": 6}, "icon": "rock", "color": "#7a6a58"},
+  {"id": "beetle-buff", "name": "Beetle Buff", "how": "Find 8 different beetles.", "earn": {"group": "Beetle", "n": 8}, "icon": "beetle", "color": "#3f5a8a"},
+  {"id": "spider-spotter", "name": "Spider Spotter", "how": "Find 3 spiders, scorpions or their cousins.", "earn": {"group": "Arachnid", "n": 3}, "icon": "spider", "color": "#6b4a8a"},
+  {"id": "many-legs", "name": "Many Legs", "how": "Find 3 centipedes or millipedes.", "earn": {"group": "Myriapod", "n": 3}, "icon": "legs", "color": "#a8452e"},
+  {"id": "sharp-eyes", "name": "Sharp Eyes", "how": "Name 5 animals with no clues at all.", "earn": {"onsight": 5}, "icon": "eye", "color": "#2f7a74"},
+  {"id": "scholar", "name": "Scholar", "how": "Study 10 animals: name them with one clue or none.", "earn": {"studied": 10}, "icon": "book", "color": "#8a5a34"},
+  {"id": "gentle-hands", "name": "Gentle Hands", "how": "Let 10 animals go.", "earn": {"released": 10}, "icon": "heart", "color": "#c0506a"},
+  {"id": "creek-keeper", "name": "Creek Keeper", "how": "Net 3 animals that only live in clean water.", "earn": {"water": 3}, "icon": "drop", "color": "#2f6a9a"},
+  {"id": "rare-find", "name": "Rare Find", "how": "Catch a rare animal.", "earn": {"rare": 1}, "icon": "gem", "color": "#a8842c"},
+  {"id": "treasure-hunter", "name": "Treasure Hunter", "how": "Catch 4 different rare animals.", "earn": {"rare": 4}, "icon": "chest", "color": "#a8742c"},
+  {"id": "ridge-ranger", "name": "Ridge Ranger", "how": "Find 15 animals on Chestnut Ridge.", "earn": {"region": "chestnut-ridge", "n": 15}, "icon": "tree", "color": "#3d6b3e"},
+  {"id": "jungle-explorer", "name": "Jungle Explorer", "how": "Find 5 animals in the Amazon.", "earn": {"region": "amazon", "n": 5}, "icon": "palm", "color": "#2f7a4a"},
+  {"id": "desert-explorer", "name": "Desert Explorer", "how": "Find 5 animals in the Sonoran Desert.", "earn": {"region": "sonoran", "n": 5}, "icon": "cactus", "color": "#c86a3a"},
+  {"id": "island-explorer", "name": "Island Explorer", "how": "Find 5 animals in Madagascar.", "earn": {"region": "madagascar", "n": 5}, "icon": "baobab", "color": "#b8742c"},
+  {"id": "world-traveller", "name": "World Traveller", "how": "Find an animal in all four places on the map.", "earn": {"regions": 4}, "icon": "globe", "color": "#3f6a8a"},
+  {"id": "master", "name": "Master", "how": "Master an animal: finish all its research.", "earn": {"mastered": 1}, "icon": "star", "color": "#c8a020"},
+  {"id": "grand-master", "name": "Grand Master", "how": "Master 5 animals.", "earn": {"mastered": 5}, "icon": "crown", "color": "#b08a10"},
+  {"id": "real-naturalist", "name": "Real Naturalist", "how": "Find an animal outside, for real, and record it in the Guide.", "earn": {"wild": 1}, "icon": "boot", "color": "#5a7a3e"},
+  {"id": "real-collector", "name": "Real Collector", "how": "Put an animal in your real museum case at home and mark it in the Guide.", "earn": {"physical": 1}, "icon": "case", "color": "#6b4e35"}
+ ]
+}

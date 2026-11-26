@@ -1,0 +1,844 @@
+[
+ {
+  "id": "gila-monster",
+  "name": "Gila Monster",
+  "sci": "Heloderma suspectum",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 460,
+  "rare": true,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Lizard",
+   "Eats": "Bird eggs and baby birds",
+   "Job": "Nest raider",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Bird eggs",
+   "job": "Nest raider"
+  },
+  "bits": [
+   "It is one of only two venomous lizards.",
+   "It can eat a third of its weight at once.",
+   "It spends almost all its life underground.",
+   "Its fat tail is a store of food.",
+   "It raids bird nests for eggs.",
+   "Its spit helped make a medicine for diabetes."
+  ],
+  "fact": "It is one of only two venomous lizards in the world. It can eat a third of its own weight in one meal and keep fat in its tail for later.",
+  "more": [
+   "It spends about 95 percent of its life in burrows underground.",
+   "Its venom runs along grooves in its teeth while it chews; it does not inject it like a snake.",
+   "In 1952 it became the first venomous reptile protected by law in the United States.",
+   "A diabetes medicine, exenatide, copies a substance found in its venom."
+  ],
+  "clues": [
+   "It was resting just inside a burrow.",
+   "It can eat a third of its own weight in one meal.",
+   "Its venom drips along grooves in its teeth as it chews.",
+   "A big, heavy lizard with a fat tail: one of only two venomous lizards."
+  ],
+  "legs": 4,
+  "safety": "observe",
+  "safetyNote": "Its bite is rarely deadly to a healthy adult, but it is very painful and always needs a hospital, so never touch it.",
+  "releaseNote": "It is protected by law in Arizona: it is illegal to collect one.",
+  "sources": [
+   "https://www.nationalzoo.si.edu/animals/gila-monster",
+   "https://kids.nationalgeographic.com/animals/reptiles/facts/gila-monster",
+   "https://desertmuseum.org/books/nhsd_gila.php",
+   "https://www.nps.gov/sagu/learn/nature/gila-monster.htm",
+   "https://lazoo.org/?p=4271",
+   "https://nautil.us/how-the-gila-monster-gave-the-world-ozempic-1266814/",
+   "https://globalnews.ca/news/9793403/ozempic-canada-scientist-venomous-lizard-weight-loss",
+   "https://www.desertmuseum.org/kids/oz/long-fact-sheets/Gila%20Monster.php"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is TOTAL length including the tail (18 to 22.5 inches, Desert Museum fact sheet); no snout-vent length was found. \"One of only two venomous lizards\" is the Desert Museum wording (Gila monster and beaded lizard). Colours in the drawing (pink-orange net on black, beaded scales) follow the real animal but were not confirmed in a search summary. How it raises young was not searched."
+ },
+ {
+  "id": "regal-horned-lizard",
+  "name": "Regal Horned Lizard",
+  "sci": "Phrynosoma solare",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 100,
+  "rare": true,
+  "move": {
+   "dash": 40,
+   "startle": 2.4,
+   "jitter": 0.3,
+   "burst": true,
+   "curl": true,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Lizard",
+   "Eats": "Mostly harvester ants",
+   "Job": "Ant eater",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Harvester ants",
+   "job": "Ant eater"
+  },
+  "bits": [
+   "It can squirt blood from its eyes.",
+   "Coyotes and dogs hate the taste of that blood.",
+   "It eats mostly harvester ants.",
+   "Its horns spread out like a crown.",
+   "It puffs up so it is hard to swallow.",
+   "It shimmies into the soil to hide."
+  ],
+  "fact": "When a coyote or dog grabs it, it can squirt a jet of blood from its eyes. The blood tastes horrible to them.",
+  "more": [
+   "Harvester ants can make up about 90 percent of its food.",
+   "Its crown of horns spreads around its head like the rays of the sun.",
+   "It is a slow runner, so it relies on blending in with the ground.",
+   "Scientists think a chemical from the ants it eats makes its blood taste bad."
+  ],
+  "clues": [
+   "It was lying flat and still on sandy ground.",
+   "Nearly all its food is one kind of stinging ant.",
+   "If a coyote grabs it, it squirts blood from its eyes.",
+   "A flat, round lizard with a crown of horns, like a tiny dragon."
+  ],
+  "legs": 4,
+  "releaseNote": "It depends on harvester ant colonies near where it lives, so it goes back right there.",
+  "sources": [
+   "https://desertmuseum.org/books/nhsd_horned_lizard.php",
+   "https://animaldiversity.org/accounts/Phrynosoma_solare",
+   "https://www.popsci.com/environment/why-horned-lizards-squirt-blood-from-eyes/",
+   "https://kids.nationalgeographic.com/animals/reptiles/facts/regal-horned-lizard",
+   "https://www.phoenixzoo.org/explore/animals/horned-lizards",
+   "https://arizonadailyindependent.com/?p=31534",
+   "https://en.wikipedia.org/wiki/Regal_horned_lizard"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is total length; sources disagree (about 5 inches total in Animal Diversity Web; another gives 117 mm). Blood-squirting for this species is from popular science pages (Popular Science, National Geographic Kids) summarising research, not from a primary paper I opened. Puffing up and burying are described for horned lizards in general, not this species by name."
+ },
+ {
+  "id": "sonoran-desert-toad",
+  "name": "Sonoran Desert Toad",
+  "sci": "Incilius alvarius",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 180,
+  "move": {
+   "dash": 45,
+   "startle": 1.8,
+   "jitter": 0.6,
+   "burst": true,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Mostly beetles",
+   "Job": "Hunter",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Beetles",
+   "job": "Hunter"
+  },
+  "bits": [
+   "One of the biggest toads in North America.",
+   "Its skin poison can kill a dog.",
+   "Big poison glands sit behind its eyes.",
+   "It comes out when the summer rains arrive.",
+   "It eats mostly beetles.",
+   "White warts sit at the corners of its mouth."
+  ],
+  "fact": "It is one of the biggest toads in North America. Its skin makes a poison strong enough to kill a dog.",
+  "more": [
+   "The poison comes mostly from big glands behind its eyes, and from lumps on its back legs.",
+   "It is active from late May to September, mostly in the summer rainy season.",
+   "Adults eat mostly beetles, and big ones sometimes eat other toads.",
+   "The male's call is weak, a bit like a ferryboat whistle."
+  ],
+  "clues": [
+   "It only came out after the summer rain.",
+   "Big ones sometimes eat other toads.",
+   "A dog that bites it can get very sick.",
+   "A huge, smooth, olive toad with white warts by its mouth."
+  ],
+  "legs": 4,
+  "safety": "observe",
+  "safetyNote": "Its skin poison is dangerous if it gets into a mouth and can kill a dog, so look but never touch, and keep pets away.",
+  "releaseNote": "Its skin is poisonous, so a photograph is the safe way to keep it.",
+  "sources": [
+   "https://desertmuseum.org/books/nhsd_desert_toad.php",
+   "https://www.nps.gov/sagu/learn/nature/amphibians.htm",
+   "https://www.fox10phoenix.com/news/sonoran-desert-toad-animal-that-secretes-deadly-toxin-emerge-as-monsoon-season-continues-on",
+   "https://reptilesofaz.org/?p=294",
+   "https://www.aquariumofpacific.org/onlinelearningcenter/species/sonoran_desert_toad"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length, about 7 inches (18 cm); NPS gives 10 to 19 cm. \"Largest native toad in the US\" (Fox 10 quoting the Tucson Herpetological Society) was softened to \"one of the biggest\". Tadpoles were not searched."
+ },
+ {
+  "id": "western-banded-gecko",
+  "name": "Western Banded Gecko",
+  "sci": "Coleonyx variegatus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 75,
+  "move": {
+   "dash": 70,
+   "startle": 0.9,
+   "jitter": 0.7,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Lizard",
+   "Eats": "Beetles, spiders, termites",
+   "Job": "Night hunter",
+   "Young": "Hatchlings about 2.5 centimetres long"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It squeaks when it is caught.",
+   "Unlike most geckos, it can blink.",
+   "Its tail can snap off and grow back.",
+   "It waves its tail to trick hunters.",
+   "Its belly skin is a bit see-through.",
+   "It may copy the walk of a scorpion."
+  ],
+  "fact": "Unlike most geckos it has eyelids and can blink. If it is grabbed it squeaks, and its tail can snap off and grow back.",
+  "more": [
+   "It hides under rocks and logs by day and hunts after sunset.",
+   "It eats beetles, spiders, grasshoppers, termites and even small sun spiders.",
+   "Its tail stores fat and water for hard times.",
+   "A regrown tail is shorter and has a different pattern.",
+   "Even without its tail it still catches crickets about as often."
+  ],
+  "clues": [
+   "It hid under a rock all day and came out after sunset.",
+   "A tail that grows back is shorter and a different pattern.",
+   "It squeaks if you catch it.",
+   "A soft, pale gecko with brown bands that can blink."
+  ],
+  "legs": 4,
+  "releaseNote": "Its tail breaks off very easily, so it is kept as a photograph.",
+  "sources": [
+   "https://desertmuseum.org/books/nhsd_banded_gecko.php",
+   "https://en.wikipedia.org/wiki/Western_banded_gecko",
+   "https://www.desertusa.com/reptiles/western-banded-gecko.html",
+   "https://news.ucr.edu/articles/2021/06/22/geckos-might-lose-their-tails-not-their-dinner",
+   "https://wildaboututah.org/?p=4388"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length without the tail (\"rarely past 3 inches\"); total length with tail is 10 to 15 cm. The scorpion-walk idea is \"suggested\" in the Desert Museum text, so the bit says \"may\"."
+ },
+ {
+  "id": "desert-spiny-lizard",
+  "name": "Desert Spiny Lizard",
+  "sci": "Sceloporus magister",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 120,
+  "move": {
+   "dash": 110,
+   "startle": 0.5,
+   "jitter": 0.6,
+   "burst": true,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Lizard",
+   "Eats": "Insects, spiders, centipedes, small lizards",
+   "Job": "Hunter",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its back is covered in pointy scales.",
+   "Males have bright blue-green belly patches.",
+   "Males do push-ups to warn other males.",
+   "It loves to climb trees and rock piles.",
+   "It even eats centipedes and small lizards."
+  ],
+  "fact": "It is covered in big, pointed scales. Males show off bright blue-green belly patches and do push-ups to warn other males away.",
+  "more": [
+   "A grown-up body can be up to about 14 centimetres long, not counting the tail.",
+   "It shelters under rocks and logs, in cracks and in woodrat nests.",
+   "It eats ants, beetles, caterpillars, spiders, centipedes and small lizards.",
+   "Females have only faint blue patches, or none at all."
+  ],
+  "clues": [
+   "It was near a woodpile, ready to climb.",
+   "It does push-ups to tell rivals to go away.",
+   "Males have blue-green patches on the belly.",
+   "A big desert lizard covered in sharp, pointed scales."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard with its own territory, so it goes back where it was found.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sceloporus_magister",
+   "https://reptilesofaz.org/lizards-subpages/h-s-magister/",
+   "https://cabezaprieta.org/reptile_page.php?id=1236",
+   "https://www.californiaherps.com/lizards/pages/s.uniformis.html"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is snout-vent length (3 to 5.5 inches, up to 5.6). Shelter under rocks, logs and woodrat nests is from a page on a closely related subspecies (californiaherps) plus Wikipedia. The black wedge on the side of the neck in the drawing is a known field mark but was not in a search summary. Habitat facts are mostly Wikipedia-derived."
+ },
+ {
+  "id": "giant-mesquite-bug",
+  "name": "Giant Mesquite Bug",
+  "sci": "Thasus neocalifornicus",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 35,
+  "move": {
+   "dash": 45,
+   "startle": 1.4,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "True bug",
+   "Eats": "Mesquite sap, stems and pods",
+   "Job": "Sap sipper",
+   "Young": "Bright nymphs that moult five times"
+  },
+  "chips": {
+   "eats": "Mesquite sap",
+   "job": "Sap sipper"
+  },
+  "bits": [
+   "Its antennae have orange tips and a little leaf.",
+   "It sucks sap from mesquite trees.",
+   "Its babies are red, yellow, white and black.",
+   "Babies change their pattern every time they moult.",
+   "Grown-ups and babies smell different."
+  ],
+  "fact": "Its antennae have orange-red tips with a flat, leaf-shaped part. Its babies are patterned in red, yellow, white and black.",
+  "more": [
+   "It feeds on the fresh green stems and pods of mesquite trees in early summer.",
+   "Babies moult five times, changing their pattern each time, before they grow up.",
+   "Grown-ups and babies make different defence smells.",
+   "Grown-ups are brown to black, with orange-red bands on the legs and wing veins.",
+   "Arizona museum specimens are about 31 to 35 millimetres long."
+  ],
+  "confuse": {
+   "who": "giant-agave-bug",
+   "how": "Both are big leaf-footed bugs. The mesquite bug has orange-red wing veins and a leaf on each antenna; the agave bug has orange feet."
+  },
+  "clues": [
+   "It was on a mesquite branch in early summer.",
+   "Grown-ups and babies give off different smells.",
+   "Its babies are red, yellow, white and black.",
+   "A big dark bug with a little orange leaf on each antenna."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://desertmuseum.org/books/nhsd_hemiptera.php",
+   "https://acis.cals.arizona.edu/community-ipm/home-and-school-ipm-newsletters/ipm-newsletter-view/ipm-newsletters/2019/06/25/giant-mesquite-bugs",
+   "https://experts.arizona.edu/en/publications/adults-and-nymphs-do-not-smell-the-same-the-different-defensive-c/",
+   "https://arizonadailyindependent.com/?p=73749",
+   "https://elp.tamu.edu/ipm/bugs/family-coreidae-leaf-footed-bugs/hemiptera-heteroptera-coreidae-thasus-neocalifornicus-giant-mesquite-bug-i/"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (museum specimens 31 and 35 mm; other sources say up to 1.5 or 2 inches). Some sources call it Thasus gigas. It lives on mesquite trees; its site is the fallen (mesquite) branch. The drawing shows the adult; adult colour differs between sources (brown-black with orange-red bands vs olive drab)."
+ },
+ {
+  "id": "desert-blister-beetle",
+  "name": "Desert Blister Beetle",
+  "sci": "Lytta magister",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 25,
+  "move": {
+   "dash": 55,
+   "startle": 1.2,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Not confirmed in sources",
+   "Job": "Chemical defender",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Not known yet",
+   "job": "Blister maker"
+  },
+  "bits": [
+   "It has a red head and a black back.",
+   "It oozes yellow blood from its knees.",
+   "Its blood holds a chemical that raises blisters.",
+   "A bird that bites it gets a nasty mouthful.",
+   "Crowds of them gather in spring."
+  ],
+  "fact": "When it is upset, it squeezes yellow blood out of its leg joints. The blood holds cantharidin, a chemical that raises blisters.",
+  "more": [
+   "It is about 16 to 33 millimetres long, with a red head and black wing covers.",
+   "Lots of them gather in the desert in spring to mate.",
+   "Holding one can leave a sticky, sharp-smelling yellow mark on your fingers.",
+   "A bird or mouse that bites one gets a mouthful of horrible blood."
+  ],
+  "clues": [
+   "Lots of them appeared at once in spring.",
+   "A bird that bites it gets a mouthful of nasty blood.",
+   "If upset, it leaks yellow blood from its knees.",
+   "A long beetle with a bright red head and a black back."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Its leg-joint fluid contains cantharidin, a blistering chemical, so do not hold it, and wash your hands if you touch one.",
+  "sources": [
+   "https://legacy.askabiologist.asu.edu/explore/big-bad-beetle",
+   "https://en.wikipedia.org/wiki/Lytta_magister",
+   "https://bugguide.net/node/view/9831",
+   "https://www.arizonahighways.com/archive/issues/chapter/Doc.952.Chapter.8",
+   "https://cabezaprieta.org/arthropod_page.php?id=1955"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (16 to 33 mm). What the adults eat was not found in search summaries, so Eats is left unconfirmed. No source found describes blisters on human skin from handling this species; the safety note says only that the fluid contains a blistering chemical. Sites (ground in washes and around rocks) are a judgement; sources only say it is common in spring."
+ },
+ {
+  "id": "cactus-longhorn-beetle",
+  "name": "Cactus Longhorn Beetle",
+  "sci": "Moneilema gigas",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 30,
+  "move": {
+   "dash": 35,
+   "startle": 1.8,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Cholla and prickly pear cactus",
+   "Job": "Cactus chewer",
+   "Young": "Grubs that bore into cactus"
+  },
+  "chips": {
+   "eats": "Cactus",
+   "job": "Cactus chewer"
+  },
+  "bits": [
+   "Its wing covers are joined, so it cannot fly.",
+   "It looks like a stink beetle to fool hunters.",
+   "It eats cholla and prickly pear cactus.",
+   "Its grubs tunnel inside cactus stems and roots.",
+   "It climbs cactus at dusk to feed.",
+   "Summer rains wake it up."
+  ],
+  "fact": "Its wing covers are joined together, so it cannot fly. It looks so much like a stink beetle that hunters may leave it alone.",
+  "more": [
+   "Grown-ups climb cactus plants at dusk and feed through the night.",
+   "Its grubs bore into cactus roots and stems, and can kill weak plants.",
+   "Grown-ups come out with the summer monsoon rains.",
+   "It even nibbles young saguaro cactus."
+  ],
+  "confuse": {
+   "who": "pinacate-beetle",
+   "how": "It copies the shiny black look of the pinacate (stink) beetle, but its long antennae give it away."
+  },
+  "clues": [
+   "It climbed a cholla at dusk to feed.",
+   "Its grubs tunnel inside cactus.",
+   "It cannot fly: its wing covers are stuck together.",
+   "A shiny black beetle with long feelers that looks like a stink beetle."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Moneilema_gigas",
+   "https://gardenerspath.com/plants/succulents/cactus-longhorn-beetle/",
+   "https://en.wikipedia.org/wiki/Moneilema"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. Sources are weak: mostly Wikipedia (which cites a USDA Forest Service paper), a gardening site and a Texas A&M specimen record (34 mm, Green Valley, Arizona). mm is body length. That the stink beetles it mimics are Eleodes (pinacate beetles) comes from the sources naming Eleodes."
+ },
+ {
+  "id": "blue-death-feigning-beetle",
+  "name": "Blue Death-feigning Beetle",
+  "sci": "Asbolus verrucosus",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 20,
+  "move": {
+   "dash": 30,
+   "startle": 2.4,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": true,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Not confirmed in sources",
+   "Job": "Play-dead expert",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Not known yet",
+   "job": "Plays dead"
+  },
+  "bits": [
+   "It plays dead when it is scared.",
+   "It can play dead for hours.",
+   "Its blue colour is a coat of wax.",
+   "When it gets wet, it turns black.",
+   "Unlike pinacate beetles, it has no stinky spray.",
+   "It can live for about eight years."
+  ],
+  "fact": "When it is scared it flips onto its back and plays dead, sometimes for hours. Its blue colour is a wax coat that turns black when wet.",
+  "more": [
+   "The wax coat helps protect it from the sun and from drying out.",
+   "It has no smelly spray, so playing dead is its best trick.",
+   "In zoos it can live about eight years.",
+   "It is about 2 centimetres long and lives from southern California to Utah, New Mexico and Mexico."
+  ],
+  "confuse": {
+   "who": "pinacate-beetle",
+   "how": "Both are desert darkling beetles. This one is warty and powder-blue, has no stink spray, and plays dead."
+  },
+  "clues": [
+   "It flipped onto its back and lay still.",
+   "Rain can turn it from blue to black.",
+   "Its colour is a coat of wax.",
+   "A warty, powder-blue beetle that plays dead."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://www.oregonzoo.org/animals/blue-death-feigning-beetle",
+   "https://niabizoo.com/wp-content/uploads/2023/01/Blue-Death-Feigning-Beetle.pdf",
+   "https://en.wikipedia.org/wiki/Asbolus_verrucosus",
+   "https://desertmuseum.org/books/nhsd_beetles.php"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. Also called the desert ironclad beetle (Desert Museum). mm is body length (18 to 21 mm). Lifespans differ between sources (8 to 10 years; one says 2); \"about eight\" follows two zoos. Food and the exact cover it hides under were not found in search summaries; the sites are a judgement for a ground-dwelling darkling beetle."
+ },
+ {
+  "id": "harvester-ant",
+  "name": "Harvester Ant",
+  "sci": "Pogonomyrmex",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 6,
+  "move": {
+   "dash": 85,
+   "startle": 0.5,
+   "jitter": 1.0,
+   "burst": false,
+   "curl": false,
+   "size": 2
+  },
+  "quick": {
+   "Group": "Insect",
+   "Eats": "Seeds, and some dead insects",
+   "Job": "Seed collector",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Seeds",
+   "job": "Seed collector"
+  },
+  "bits": [
+   "Its sting is very painful.",
+   "Its venom is among the strongest of any insect.",
+   "It stores seeds in its nest for months.",
+   "Workers clear every plant around the nest.",
+   "Horned lizards eat mostly harvester ants.",
+   "Winged ants swarm after summer rain."
+  ],
+  "fact": "It gathers seeds and stores them in its nest for months. Its venom is one of the most toxic known from any insect.",
+  "more": [
+   "Workers clear away all the plants around the nest, leaving a bare patch you can see from far off.",
+   "Seeds may be kept in the nest for months or even years.",
+   "In Arizona, winged queens and males swarm in spring or summer, usually after rain.",
+   "Workers are big for ants, about 5 to 7 millimetres long.",
+   "Regal horned lizards eat mostly harvester ants."
+  ],
+  "clues": [
+   "The ground around its home was bare of plants.",
+   "It keeps food in underground rooms for months.",
+   "Horned lizards love to eat it.",
+   "A big red-brown ant that collects seeds and stings."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Workers defend the nest and the sting is very painful, and for some people it causes a serious allergic reaction, so keep away from the nest.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Red_harvester_ant",
+   "https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/HarvesterAnts.pdf",
+   "https://texasinsects.tamu.edu/red-harvester-ant",
+   "https://urban.ucr.edu/media/631/download",
+   "https://mynpn.usanpn.org/npnapps/species/Pogonomyrmex/barbatus",
+   "https://desertmuseum.org/books/nhsd_horned_lizard.php",
+   "https://cales.arizona.edu/yavapai/anr/hort/byg/archive/harvesterants2019.html"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. Genus record because two very similar species live in Arizona: the red harvester ant (P. barbatus) and the rough or desert harvester ant (P. rugosus), which is the commoner one in Tucson. The \"most toxic venom\" finding is for the genus (most toxic tested: P. maricopa). mm is worker length (5 to 7 mm, Wikipedia)."
+ },
+ {
+  "id": "apache-cicada",
+  "name": "Apache Cicada",
+  "sci": "Diceroprocta apache",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 30,
+  "move": {
+   "dash": 70,
+   "startle": 0.8,
+   "jitter": 1.2,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect",
+   "Eats": "Plant sap",
+   "Job": "Singer",
+   "Young": "Nymphs underground; the whole life takes about 3 to 4 years"
+  },
+  "chips": {
+   "eats": "Plant sap",
+   "job": "Singer"
+  },
+  "bits": [
+   "It sweats to keep cool.",
+   "It sings in the hottest part of the day.",
+   "Great heat helps it avoid its hunters.",
+   "It drinks watery sap, so it can afford sweating.",
+   "Its babies grow up underground.",
+   "It has a pale collar behind its head."
+  ],
+  "fact": "It is one of the only insects known to sweat. Water seeps out of pores on its back and cools it in the desert heat.",
+  "more": [
+   "It is out in the hottest part of the day, when it can avoid the animals that hunt it.",
+   "While cooling it can lose up to a third of its body water an hour.",
+   "Its whole life takes about three or four years.",
+   "It is one of the most common cicadas around Tucson.",
+   "Nymphs climb up trees after they come out of the ground."
+  ],
+  "clues": [
+   "It was on a mesquite branch.",
+   "Its babies climb out of the ground and up trees.",
+   "It keeps cool by sweating.",
+   "A loud summer insect with clear wings that sings in the hottest sun."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://www.desertmuseum.org/members/sonorensis/week2.php",
+   "https://mynpn.usanpn.org/npnapps/species/Diceroprocta/apache",
+   "https://pubs.usgs.gov/publication/1015243",
+   "https://cob.silverchair.com/jeb/article/131/1/439/5303/Energy-Dependent-Facilitation-of-Transcuticular",
+   "https://news.arizona.edu/news/7-things-you-didnt-know-about-cicadas",
+   "https://archive.org/download/biostor-169953/biostor-169953.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. No reliable size was found (one informal photo record says over 50 mm long, probably with wings); mm 30 is an estimate of body length and should be checked. The sweating research (Toolson and Hadley) is on this species; \"no other insect had been shown to sweat\" in the Desert Museum article was softened to \"one of the only\". Colour varies (black to brown); the pale collar comes from the original 1921 description."
+ },
+ {
+  "id": "thistledown-velvet-ant",
+  "name": "Thistledown Velvet Ant",
+  "sci": "Dasymutilla gloriosa",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 15,
+  "rare": true,
+  "move": {
+   "dash": 80,
+   "startle": 0.6,
+   "jitter": 1.3,
+   "burst": false,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Wasp",
+   "Eats": "Not confirmed in sources",
+   "Job": "Nest invader",
+   "Young": "Grubs that grow in the nests of other bees and wasps"
+  },
+  "chips": {
+   "eats": "Not known yet",
+   "job": "Nest invader"
+  },
+  "bits": [
+   "It is a wasp, not an ant.",
+   "The females have no wings.",
+   "Its white fluff looks like creosote bush fruit.",
+   "White hair may help it keep cool.",
+   "Only the females can sting.",
+   "Velvet ants squeak when they are bothered."
+  ],
+  "fact": "It is a wingless wasp covered in fluffy white hair. It looks a lot like the fuzzy fruit of the creosote bush.",
+  "more": [
+   "A 2020 study found its white hair keeps it cooler than orange velvet ants nearby.",
+   "Only females sting, and only females have no wings.",
+   "Female velvet ants search the ground for the burrows of bees and wasps to lay eggs in.",
+   "Its sting is painful, and of middle strength for a velvet ant.",
+   "Like other velvet ants, it squeaks when it is bothered."
+  ],
+  "clues": [
+   "It was searching the sand for other insects' burrows.",
+   "It squeaks if it is bothered.",
+   "Only the females, like this one, have no wings.",
+   "A fluffy white \"ant\" that is really a wasp."
+  ],
+  "legs": 6,
+  "safety": "observe",
+  "safetyNote": "Its sting is painful, so watch it walk and never pick it up.",
+  "releaseNote": "It is a stinging wasp, so a photograph is the safe way to keep it.",
+  "sources": [
+   "https://desertmuseum.org/books/nhsd_wasps.php",
+   "https://en.wikipedia.org/wiki/Dasymutilla_gloriosa",
+   "https://www.desertusa.com/insects/velvet-ants.html",
+   "https://www.eurekalert.org/multimedia/873333",
+   "https://www.usu.edu/today/story/true-colors-usu-biologists-explore-evolution-of-white-coloration-of-velvet-ants",
+   "https://phys.org/news/2020-07-true-scientists-discuss-evolution-white.html",
+   "https://lancaster.unl.edu/sites/unl.edu.ianr.extension.lancaster/files/media/file/hles-abl-cow-killer-ant.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. Arizona record: USGS image of a female from Cochise County. Size was not found (described only as mid-sized for a velvet ant); mm 15 is an estimate. Creosote-fruit look-alike is long assumed but a 2020 study argues the white colour is mainly for keeping cool, so the bits give both without claiming mimicry. Squeaking and nest-host habits are sourced for velvet ants in general."
+ },
+ {
+  "id": "antlion-larva",
+  "name": "Antlion Larva",
+  "sci": "Myrmeleontidae (larva)",
+  "rank": "family",
+  "mount": "jar",
+  "mm": 10,
+  "move": {
+   "dash": 25,
+   "startle": 2.0,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": true,
+   "size": 2
+  },
+  "quick": {
+   "Group": "Insect",
+   "Eats": "Ants and other small insects",
+   "Job": "Trapper",
+   "Young": "This is the young stage; it later spins a cocoon"
+  },
+  "chips": {
+   "eats": "Ants",
+   "job": "Trapper"
+  },
+  "bits": [
+   "It digs a sand pit to trap ants.",
+   "It flicks sand at ants to knock them in.",
+   "It can only walk backwards.",
+   "It cannot poop until it grows up.",
+   "It grows up to look like a damselfly."
+  ],
+  "fact": "It digs a cone-shaped pit in the sand and waits buried at the bottom. When an ant slips in, it flicks sand to knock it down.",
+  "more": [
+   "It digs its pit by walking backwards in smaller and smaller circles.",
+   "Its gut has no exit, so it keeps its waste until it grows up.",
+   "The grown-up looks a bit like a damselfly, with four long, delicate wings.",
+   "Antlion pits in soft sand have been found near Tucson, about 2 centimetres across."
+  ],
+  "clues": [
+   "It lives at the bottom of a little cone in the sand.",
+   "It cannot walk forwards.",
+   "It throws sand at ants to make them slide in.",
+   "A plump, sandy-grey grub with huge curved jaws."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/antlion-larvae-doodlebug-larvae",
+   "https://yardandgarden.extension.iastate.edu/encyclopedia/antlions-and-doodlebugs",
+   "https://lacewings.myspecies.info/taxonomy/term/53/descriptions",
+   "https://kids.britannica.com/students/article/ant-lion/272906",
+   "https://agrilifetoday.tamu.edu/2025/06/10/pit-building-antlions-natures-sand-trap-killers",
+   "https://www.sciencenews.org/?p=16296",
+   "https://familyrvingmag.com/?p=1240",
+   "https://elp.tamu.edu/?p=34693"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. Family-level record: Myrmeleon larvae with pits are recorded from Pima and Cochise Counties, Arizona (Texas A&M collection). mm is a typical larva body length without jaws and was not sourced. \"Only walks backwards\" is from an entomology site (lacewings.myspecies.info) and Wikipedia; \"no anus until adult\" from Science News and the same site."
+ },
+ {
+  "id": "giant-agave-bug",
+  "name": "Giant Agave Bug",
+  "sci": "Acanthocephala thomasi",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 28,
+  "move": {
+   "dash": 40,
+   "startle": 1.5,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "True bug",
+   "Eats": "Agave plants",
+   "Job": "Sap sipper",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Agave",
+   "job": "Sap sipper"
+  },
+  "bits": [
+   "Its feet are bright orange.",
+   "Its antennae have orange tips.",
+   "It lives on agave plants.",
+   "People mix it up with kissing bugs.",
+   "It is nearly three centimetres long."
+  ],
+  "fact": "It is a big, dark bug with bright orange feet and orange tips on its antennae. In Arizona it lives on agave plants.",
+  "more": [
+   "In Arizona it lives on agaves such as Palmer's agave and Schott's agave.",
+   "People sometimes think it is a kissing bug, but kissing bugs are smaller and have no orange feet.",
+   "Arizona specimens measure about 26 to 29 millimetres long.",
+   "It belongs to the leaf-footed bugs, a family of big plant-sucking bugs."
+  ],
+  "confuse": {
+   "who": "giant-mesquite-bug",
+   "how": "Both are big leaf-footed bugs. The agave bug has orange feet; the mesquite bug has orange-red wing veins and a leaf on each antenna."
+  },
+  "clues": [
+   "It was sitting on an agave plant.",
+   "People sometimes mistake it for a kissing bug.",
+   "It is a leaf-footed bug, nearly three centimetres long.",
+   "A big dark bug with bright orange feet."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://tb.plazi.org/GgServer/html/FD756C7C925CE238FF14F88AFB8C9946",
+   "https://thisistucson.com/article_ea6500e8-9f8b-11e5-b598-2b6b9ed95f0c.html",
+   "https://elp.tamu.edu/?p=34397",
+   "https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/leaffooted-bugs.pdf",
+   "https://bugguide.net/node/view/1814879/bgpage"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. It lives on agaves, which are succulents, not cacti; its site is the dead cactus as the nearest match. mm from two Arizona specimens (26 and 29 mm). \"Sap sipper\" follows its being a plant-feeding leaf-footed bug on agave hosts; exactly which plant parts it feeds on was not found."
+ }
+]

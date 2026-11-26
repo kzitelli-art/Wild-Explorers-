@@ -1,2 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="96" height="110" viewBox="0 0 96 110">
-<path d="M40 30 Q8 20 4 70 Q4 92 14 104 M56 30 Q88 20 92 70 Q92 92 82 104" stroke="#1a1410" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 18 Q30 2 20 30 M54 18 Q66 2 76 30" stroke="#1a1410" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(26 14)"><path d="M18 41.4 Q7.831999999999999 37.4 1.759999999999998 48.4 M26 41.4 Q36.168 37.4 42.24 48.4" stroke="#120e0a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 53.36 Q7.831999999999999 49.36 1.759999999999998 60.36 M26 53.36 Q36.168 49.36 42.24 60.36" stroke="#120e0a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 65.32 Q7.831999999999999 61.31999999999999 1.759999999999998 72.32 M26 65.32 Q36.168 61.31999999999999 42.24 72.32" stroke="#120e0a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="22" cy="57.04" rx="14.96" ry="31.28" fill="#1a1410" /><path d="M22 27.599999999999998 L22 87.39999999999999" stroke="rgba(0,0,0,.45)" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.8 18.400000000000002 Q22 11.04 35.2 18.400000000000002 L36.08 31.28 Q22 24.840000000000003 7.92 31.28Z" fill="#1a1410"/><ellipse cx="22" cy="11.04" rx="7.48" ry="6.44" fill="#120e0a" /><path d="M12 40 Q22 34 22 50 Q12 56 10 66 M32 40 Q22 34 22 50 Q32 56 34 66" stroke="#d86a2a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 74 Q22 68 33 74 M14 30 L30 30" stroke="#e0c040" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<defs><radialGradient id="harlequin-beetle-blk" cx="0.3" cy="0.22" r="0.9" fx="0.3" fy="0.18"><stop offset="0" stop-color="#5c5a6a"/><stop offset="0.3" stop-color="#26252e"/><stop offset="0.75" stop-color="#0e0d12"/><stop offset="1" stop-color="#050506"/></radialGradient><linearGradient id="harlequin-beetle-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a3a"/><stop offset="0.5" stop-color="#f4501e"/><stop offset="1" stop-color="#c8300e"/></linearGradient><radialGradient id="harlequin-beetle-shine" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
+<path d="M41.5 62 L29 64 M54.5 62 L67 64 M42 72 L31 80 M54 72 L65 80" stroke="#020203" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<path d="M29 64 L21 76 M67 64 L75 76 M31 80 L25.5 94 M65 80 L70.5 94" stroke="#020203" stroke-width="2.9" fill="none" stroke-linecap="round"/>
+<path d="M21 76 L18 85 M75 76 L78 85 M25.5 94 L23.5 104 M70.5 94 L72.5 104" stroke="#020203" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M41.5 62 L29 64 M54.5 62 L67 64 M42 72 L31 80 M54 72 L65 80" stroke="#1c1b22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M29 64 L21 76 M67 64 L75 76 M31 80 L25.5 94 M65 80 L70.5 94" stroke="#1c1b22" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+<path d="M21 76 L18 85 M75 76 L78 85 M25.5 94 L23.5 104 M70.5 94 L72.5 104" stroke="#1c1b22" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M41.21 61.52 L28.71 63.52 M54.79 61.52 L67.29 63.52 M41.71 71.52 L30.71 79.52 M54.29 71.52 L65.29 79.52 M28.77 63.62 L20.77 75.62 M67.23 63.62 L75.23 75.62 M30.77 79.62 L25.27 93.62 M65.23 79.62 L70.73 93.62" stroke="#7a7890" stroke-width="0.6" fill="none" stroke-linecap="round" stroke-opacity="0.55"/>
+<path d="M21 76 L18 85 M25.5 94 L23.5 104 M75 76 L78 85 M70.5 94 L72.5 104" stroke="#c8c070" stroke-width="0.9" fill="none" stroke-dasharray="1.4 1" stroke-opacity="0.7"/>
+<path d="M18 85 L16.63 86.02 M18 85 L18.49 86.64 M23.5 104 L22.26 105.18 M23.5 104 L24.19 105.57 M78 85 L79.37 86.02 M78 85 L77.51 86.64 M72.5 104 L73.74 105.18 M72.5 104 L71.81 105.57" stroke="#020203" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+<path d="M41 47 L20 40.5 M55 47 L76 40.5" stroke="#020203" stroke-width="4.7" fill="none" stroke-linecap="round"/>
+<path d="M20 40.5 L7.5 15.5 M76 40.5 L88.5 15.5" stroke="#020203" stroke-width="3.9" fill="none" stroke-linecap="round"/>
+<path d="M7.5 15.5 L8.5 4 M88.5 15.5 L87.5 4" stroke="#020203" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M41 47 L20 40.5 M55 47 L76 40.5" stroke="#1c1b22" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+<path d="M20 40.5 L7.5 15.5 M76 40.5 L88.5 15.5" stroke="#1c1b22" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+<path d="M7.5 15.5 L8.5 4 M88.5 15.5 L87.5 4" stroke="#1c1b22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M40.57 46.28 L19.57 39.78 M55.43 46.28 L76.43 39.78 M19.66 39.94 L7.16 14.94 M76.34 39.94 L88.84 14.94" stroke="#8a88a0" stroke-width="0.96" fill="none" stroke-linecap="round" stroke-opacity="0.7"/>
+<path d="M37 46 L31 44.2 M22 41 L19.8 37 M13 26.6 L10.4 21.4 M59 46 L65 44.2 M74 41 L76.2 37 M83 26.6 L85.6 21.4" stroke="url(#harlequin-beetle-red)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M18 34 L16.2 34.8 M15.6 29 L13.8 29.8 M13.2 24 L11.4 24.8 M10.8 19 L9 19.8 M78 34 L79.8 34.8 M80.4 29 L82.2 29.8 M82.8 24 L84.6 24.8 M85.2 19 L87 19.8" stroke="#020203" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+<path d="M7.5 15.5 L8.5 4 M88.5 15.5 L87.5 4" stroke="#c8c070" stroke-width="1.4" fill="none" stroke-dasharray="1.6 1" stroke-opacity="0.7"/>
+<path d="M8.5 4 L9.75 2.5 M8.5 4 L7.52 2.31 M87.5 4 L86.25 2.5 M87.5 4 L88.48 2.31" stroke="#020203" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+<path d="M44.6 30 L39.4 21 M51.4 30 L56.6 21" stroke="#020203" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M39.4 21 L34.4 13 M56.6 21 L61.6 13" stroke="#020203" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M34.4 13 L29 7 M61.6 13 L67 7" stroke="#020203" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M29 7 L23 3.4 M67 7 L73 3.4" stroke="#020203" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M23 3.4 L17 2 M73 3.4 L79 2" stroke="#020203" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+<path d="M44.6 30 L39.4 21 M51.4 30 L56.6 21" stroke="#2a2a32" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M39.4 21 L34.4 13 M56.6 21 L61.6 13" stroke="#2a2a32" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M34.4 13 L29 7 M61.6 13 L67 7" stroke="#2a2a32" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+<path d="M29 7 L23 3.4 M67 7 L73 3.4" stroke="#2a2a32" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+<path d="M23 3.4 L17 2 M73 3.4 L79 2" stroke="#2a2a32" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M40.6 23 L39.4 21 M36.8 16.6 L35.6 14.8 M32.4 10.8 L30.8 9 M27.4 6 L25.4 4.8 M21.6 3 L19.6 2.6 M55.4 23 L56.6 21 M59.2 16.6 L60.4 14.8 M63.6 10.8 L65.2 9 M68.6 6 L70.6 4.8 M74.4 3 L76.4 2.6" stroke="#a8a8b4" stroke-width="1.2" fill="none"/>
+<path d="M48 51 Q36 50.4 30.6 53.4 Q28.6 58 29 70 Q29.4 92 33 100.6 Q39 107 48 107 Q57 107 63 100.6 Q66.6 92 67 70 Q67.4 58 65.4 53.4 Q60 50.4 48 51Z" fill="url(#harlequin-beetle-blk)" stroke="#020203" stroke-width="1"/>
+<path d="M31.4 57 Q38 52.6 46.4 57.4 L46.4 63.4 Q40 59.6 34.6 65.6 Q30.8 63 31.4 57Z M30.4 72.6 Q38.6 64.4 46.4 70.2 L46.4 78 Q39.4 72.4 32.6 82.6 Q29.8 78 30.4 72.6Z M31.6 89.6 Q39.4 82 46.4 87.6 L46.4 95 Q41 90.4 35.2 100.2 Q31.6 96.6 31.6 89.6Z M64.6 57 Q58 52.6 49.6 57.4 L49.6 63.4 Q56 59.6 61.4 65.6 Q65.2 63 64.6 57Z M65.6 72.6 Q57.4 64.4 49.6 70.2 L49.6 78 Q56.6 72.4 63.4 82.6 Q66.2 78 65.6 72.6Z M64.4 89.6 Q56.6 82 49.6 87.6 L49.6 95 Q55 90.4 60.8 100.2 Q64.4 96.6 64.4 89.6Z" fill="url(#harlequin-beetle-red)" stroke="#d6e84a" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M30.6 67.6 Q36 64 40.6 66.6 M30.6 85 Q36 80 41.6 82.6 M33 102 Q38 98 43 99.6 M65.4 67.6 Q60 64 55.4 66.6 M65.4 85 Q60 80 54.4 82.6 M63 102 Q58 98 53 99.6" stroke="#d6e84a" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M48 52 L48 106.6" stroke="#020203" stroke-width="1"/>
+<ellipse cx="37" cy="60" rx="3" ry="7" fill="url(#harlequin-beetle-shine)" transform="rotate(15 37 60)"/>
+<path d="M48 37.6 Q41.6 37.6 39.8 40.6 L35.2 42 L38.8 45.4 Q39.4 50 41.4 52 Q45 53.6 48 53.6 Q51 53.6 54.6 52 Q56.6 50 57.2 45.4 L60.8 42 L56.2 40.6 Q54.4 37.6 48 37.6Z" fill="url(#harlequin-beetle-blk)" stroke="#020203" stroke-width="0.9"/>
+<path d="M43 42 Q46 41 47 44 Q46 48 43.4 48.4 Q42 45 43 42Z M53 42 Q50 41 49 44 Q50 48 52.6 48.4 Q54 45 53 42Z" fill="url(#harlequin-beetle-red)" stroke="#d6e84a" stroke-width="0.9"/>
+<path d="M40.6 49.6 Q44 51.6 47 50.8 M55.4 49.6 Q52 51.6 49 50.8" stroke="#d6e84a" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M36 42 L35.2 42 M60 42 L60.8 42" stroke="#d6e84a" stroke-width="1.2" stroke-linecap="round"/>
+<ellipse cx="48" cy="33.4" rx="6.4" ry="5.2" fill="url(#harlequin-beetle-blk)" stroke="#020203" stroke-width="0.8"/>
+<path d="M48 29 L48 37" stroke="#d6e84a" stroke-width="1.1"/>
+<path d="M44.6 28.6 L45.6 27 M51.4 28.6 L50.4 27" stroke="#1c1b22" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M41.5 32.4 Q41.5 30.9 43 30.9 Q44.5 30.9 44.5 32.4 Q44.5 33.9 43 33.9 Q41.5 33.9 41.5 32.4Z M54.5 32.4 Q54.5 30.9 53 30.9 Q51.5 30.9 51.5 32.4 Q51.5 33.9 53 33.9 Q54.5 33.9 54.5 32.4Z" fill="#2a2418"/>
+<path d="M42.55 31.88 L42.63 31.8 M53.45 31.88 L53.37 31.8" stroke="#fff" stroke-width="0.83" stroke-linecap="round" stroke-opacity="0.9"/>
+<ellipse cx="45.4" cy="31.4" rx="1.6" ry="0.9" fill="url(#harlequin-beetle-shine)"/>
+</svg>

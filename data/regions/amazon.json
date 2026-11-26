@@ -22,5 +22,13 @@
  "colors": [
   "#2f7a4a",
   "#16402a"
- ]
+ ],
+ "trail": {
+  "trees": "canopy",
+  "decor": "jungle",
+  "ground": "#2a3a20",
+  "path": "#9a7a4a",
+  "tent": "#3f8a9a"
+ },
+ "trailBlurb": "Under the giant trees. Listen for rustling."
 }

@@ -10,6 +10,7 @@ import { mastered } from './research.js';
 import { currentId } from './explorers.js';
 import { $, esc, spk, speak } from './ui.js';
 import { SFX } from './sound.js';
+import { MERITS } from './data.js';
 
 const C = WARDROBE.colors;
 export const SLOTS = ['hatStyle', 'hairStyle', 'glasses', 'hold', 'pack', 'pet'];
@@ -18,7 +19,7 @@ const COLOR_ROWS = [['skin', 'Skin'], ['hair', 'Hair colour'], ['vest', 'Vest'],
 
 /* ---------- what has been earned ---------- */
 const got = (s, st) => { const f = st.found[s.id]; return !!f && f.state !== 'spotted'; };
-function meets(rule, st) {
+export function meets(rule, st = S) {
   if (!rule) return true;
   const caught = SPECIES.filter(s => got(s, st));
   if (rule.badges != null && caught.length < rule.badges) return false;
@@ -30,6 +31,12 @@ function meets(rule, st) {
   if (rule.mastered != null && SPECIES.filter(s => mastered(s, st)).length < rule.mastered) return false;
   if (rule.released != null && st.placed.filter(p => p.released).length < rule.released) return false;
   if (rule.regions != null && new Set(caught.map(regionOf)).size < rule.regions) return false;
+  if (rule.group && caught.filter(s => s.quick.Group.toLowerCase().includes(rule.group.toLowerCase())).length < (rule.n || 1)) return false;
+  if (rule.water != null && caught.filter(s => s.water === 'sensitive').length < rule.water) return false;
+  if (rule.rare != null && caught.filter(s => s.rare).length < rule.rare) return false;
+  if (rule.sites != null && new Set(Object.entries(st.research).filter(([id]) => SPECIES.some(s => s.id === id)).flatMap(([, r]) => r.sites || [])).size < rule.sites) return false;
+  if (rule.wild != null && SPECIES.filter(s => (st.found[s.id] || {}).wild).length < rule.wild) return false;
+  if (rule.physical != null && SPECIES.filter(s => (st.found[s.id] || {}).physical).length < rule.physical) return false;
   return true;
 }
 export const earned = (slot, i, st = S) => !!WARDROBE[slot][i] && meets(WARDROBE[slot][i].earn, st);
@@ -101,6 +108,7 @@ export function avatar(look = {}, st = S, size = 180, { pet = false, head = fals
   const boots = waders ? `<rect x="40" y="118" width="15" height="42" rx="5" fill="#4a6a4a"/><rect x="65" y="118" width="15" height="42" rx="5" fill="#4a6a4a"/><rect x="36" y="150" width="21" height="11" rx="5" fill="#34503a"/><rect x="63" y="150" width="21" height="11" rx="5" fill="#34503a"/>`
     : `<rect x="40" y="138" width="15" height="22" rx="5" fill="#5a4630"/><rect x="65" y="138" width="15" height="22" rx="5" fill="#5a4630"/><rect x="36" y="151" width="21" height="10" rx="5" fill="#3d2f20"/><rect x="63" y="151" width="21" height="10" rx="5" fill="#3d2f20"/>`;
   const pins = Math.min(3, SPECIES.filter(s => mastered(s, st)).length);
+  const patches = MERITS.filter(m => meets(m.earn, st)).slice(-4);          // the latest four, sewn on the right of the vest
   const H = head ? 88 : 178, W = head ? 88 : 120, w = size * W / H;
   const body = `<svg class="avatar${head ? ' head' : ''}" width="${w.toFixed(1)}" height="${size}" viewBox="${head ? '16 -14 88 88' : '0 -14 120 178'}" aria-hidden="true">
   ${(HAIR_BACK[L.hairStyle] || HAIR_BACK[0])(hr)}
@@ -110,6 +118,7 @@ export function avatar(look = {}, st = S, size = 180, { pet = false, head = fals
   <path d="M34 80 Q34 66 48 66 L52 66 L52 120 L34 120Z M86 80 Q86 66 72 66 L68 66 L68 120 L86 120Z" fill="${vs}"/>
   <rect x="38" y="96" width="11" height="9" rx="2" fill="rgba(0,0,0,.18)"/><rect x="71" y="96" width="11" height="9" rx="2" fill="rgba(0,0,0,.18)"/>
   ${[...Array(pins)].map((_, i) => `<circle cx="${42 + i * 0}" cy="${76 + i * 7}" r="3" fill="#e0b23c" stroke="#8a6a20" stroke-width="1"/>`).join('')}
+  ${patches.map((m, i) => `<circle cx="${78 - (i % 2) * 0}" cy="${77 + i * 9}" r="3.6" fill="${m.color}" stroke="#f2e7c0" stroke-width="1" stroke-dasharray="1.2 .8"/>`).join('')}
   ${L.pack === 1 ? PACKS[1]() : ''}
   <rect x="20" y="70" width="14" height="40" rx="7" fill="${vs}"/><rect x="86" y="70" width="14" height="40" rx="7" fill="${vs}"/>
   <circle cx="27" cy="112" r="7" fill="${sk}"/><circle cx="93" cy="112" r="7" fill="${sk}"/>
@@ -158,23 +167,52 @@ export const unseen = () => { const seen = readSeen() || []; return earnedKeys()
 export const markSeen = () => writeSeen(earnedKeys());
 
 let announced = null;
+const mSeenKey = () => 'cc-merits.' + currentId();
+const meritKeys = () => MERITS.filter(m => meets(m.earn)).map(m => 'merit:' + m.id);
+export function markMeritsSeen() { try { localStorage.setItem(mSeenKey(), JSON.stringify(meritKeys())); } catch (e) {} checkDot(); }
+const unseenMerits = () => { try { const v = JSON.parse(localStorage.getItem(mSeenKey())); return v == null ? [] : meritKeys().filter(k => !v.includes(k)); } catch (e) { return []; } };
+function checkDot() { document.querySelector('.tab[data-v=me]')?.classList.toggle('new', unseen().length > 0 || unseenMerits().length > 0); }
+let mAnnounced = null;
+function checkMerits() {
+  let seen = null; try { seen = JSON.parse(localStorage.getItem(mSeenKey())); } catch (e) {}
+  if (seen == null) { markMeritsSeen(); mAnnounced = new Set(meritKeys()); return; }       // first run: nothing to shout about
+  if (!mAnnounced) mAnnounced = new Set(seen);
+  const fresh = meritKeys().filter(k => !mAnnounced.has(k));
+  if (!fresh.length) return;
+  fresh.forEach(k => mAnnounced.add(k));
+  const m = MERITS.find(x => 'merit:' + x.id === fresh[0]);
+  import('./merits.js').then(({ patchSvg }) => showReward(patchSvg(m, 62), `New badge! ${esc(m.name)}`, `${fresh.length > 1 ? `and ${fresh.length - 1} more. ` : ''}See it in Me.`));
+}
+/* one notice at a time: if two things are earned together, the second waits its turn */
+const rewardQueue = [];
+function showReward(pic, title, line) {
+  rewardQueue.push([pic, title, line]);
+  if (rewardQueue.length === 1) nextReward();
+}
+function nextReward() {
+  if (!rewardQueue.length) return;
+  const [pic, title, line] = rewardQueue[0];
+  let el = $('reward');
+  if (!el) { el = document.createElement('div'); el.id = 'reward'; document.body.appendChild(el); }
+  el.innerHTML = `${pic}<div><b>${title}</b><span>${line}</span></div>`;
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  SFX.found(); setTimeout(() => SFX.chime(), 260);
+  setTimeout(() => { el.classList.remove('on'); setTimeout(() => { rewardQueue.shift(); nextReward(); }, 400); }, 4200);
+}
+
 /** called whenever the collection changes: a small, non-blocking "new!" with the item */
 export function checkRewards() {
   if (!currentId()) return;
+  checkMerits(); checkDot();
   if (readSeen() == null) { markSeen(); announced = new Set(earnedKeys()); return; }   // first run: nothing to shout about
   if (!announced) announced = new Set(readSeen());
   const fresh = earnedKeys().filter(k => !announced.has(k));
-  document.querySelector('.tab[data-v=me]')?.classList.toggle('new', unseen().length > 0);
+  checkDot();
   if (!fresh.length) return;
   fresh.forEach(k => announced.add(k));
   const [slot, i] = fresh[0].split(':'), o = WARDROBE[slot][+i];
   const pic = slot === 'pet' ? petSvg(+i, 54) : avatar({ ...S.profile.look, [slot]: +i, pet: 0 }, S, 70);
-  let el = $('reward');
-  if (!el) { el = document.createElement('div'); el.id = 'reward'; document.body.appendChild(el); }
-  el.innerHTML = `${pic}<div><b>New! ${esc(o.name)}</b><span>${fresh.length > 1 ? `and ${fresh.length - 1} more. ` : ''}Try it on in Me.</span></div>`;
-  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
-  SFX.found(); setTimeout(() => SFX.chime(), 260);
-  clearTimeout(checkRewards.t); checkRewards.t = setTimeout(() => el.classList.remove('on'), 5200);
+  showReward(pic, `New! ${esc(o.name)}`, `${fresh.length > 1 ? `and ${fresh.length - 1} more. ` : ''}Try it on in Me.`);
 }
 
 /** the wardrobe sheet */
@@ -194,5 +232,5 @@ export function wardrobe(openSheet, closeSheet, after) {
     $('d-ok').onclick = () => { S.profile.look = { ...look }; save(); closeSheet(); after && after(); };
   };
   paint(); markSeen();
-  document.querySelector('.tab[data-v=me]')?.classList.remove('new');
+  checkDot();
 }

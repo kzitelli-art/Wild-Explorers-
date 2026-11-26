@@ -31,24 +31,41 @@ function rasterise(svg) {
     im.src = url;
   });
 }
-/* Bitmaps are made for one place at a time, when he walks into it, and the
-   previous place's are dropped. Making all of them at start-up cost an older
-   iPad a lot of memory for animals that were not even on screen. */
-let warming = 0;
-export async function prewarm(habitat) {
+/* Bitmaps are made a little at a time, never all at once: first the animals
+   actually on screen, then the rest of the place he is in, one every few
+   frames so play never stutters. Leaving a place drops its bitmaps. */
+const queue = [], queued = new Set();
+let busy = false, warming = 0;
+function pump() {
+  if (busy || !queue.length) return;
+  busy = true;
+  const [key, svg, gen] = queue.shift();
+  rasterise(svg).then(r => { if (r && gen === warming) RASTER.set(key, r); })
+    .finally(() => { busy = false; queued.delete(key); setTimeout(pump, 60); if (!queue.length) window.dispatchEvent(new Event('cc-raster-ready')); });
+}
+function want(s, curled, first = false) {
   if (RENDERER !== 'img') return;
-  const mine = ++warming;
-  RASTER.clear();
-  for (const s of SPECIES) {
-    if (habitat && ![].concat(habitat).includes(s.habitat)) continue;
-    const r = await rasterise(art(s, RASTER_AT)); if (mine !== warming) return; if (r) RASTER.set(s.id, r);
-    if (s.curledArt) { const c = await rasterise(artCurled(s, RASTER_AT)); if (mine !== warming) return; if (c) RASTER.set(s.id + ':curl', c); }
-  }
-  window.dispatchEvent(new Event('cc-raster-ready'));
+  const key = curled ? s.id + ':curl' : s.id;
+  if (RASTER.has(key) || queued.has(key)) return;
+  queued.add(key);
+  const job = [key, curled ? artCurled(s, RASTER_AT) : art(s, RASTER_AT), warming];
+  first ? queue.unshift(job) : queue.push(job);
+  setTimeout(pump, 0);
+}
+export function prewarm(habitat) {
+  if (RENDERER !== 'img') return;
+  warming++; RASTER.clear(); queue.length = 0; queued.clear();
+  setTimeout(() => {
+    for (const s of SPECIES) {
+      if (habitat && ![].concat(habitat).includes(s.habitat)) continue;
+      want(s, false); if (s.curledArt) want(s, true);
+    }
+  }, 1500);
 }
 /** markup for one creature at a given scale: bitmap if we have one, else SVG */
 export function critArt(s, scale, curled) {
   const r = RASTER.get(curled && s.curledArt ? s.id + ':curl' : s.id);
+  if (!r) want(s, !!(curled && s.curledArt), true);      // drawn as SVG this time; a bitmap next time
   if (r) { const k = scale / RASTER_AT;
     return `<img class="art" src="${r.src}" width="${(r.w * k).toFixed(1)}" height="${(r.h * k).toFixed(1)}" alt="" draggable="false">`; }
   return curled ? artCurled(s, scale) : art(s, scale);

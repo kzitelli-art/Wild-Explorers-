@@ -20,6 +20,18 @@
    "Job": "Decomposer",
    "Young": "Born live, up to 60 at once"
   },
+  "chips": {
+   "eats": "Rotting plants",
+   "job": "Recycler"
+  },
+  "bits": [
+   "It hisses by pushing air out its sides.",
+   "Males ram each other with horns.",
+   "Its babies are born live.",
+   "It has no wings at all.",
+   "Just after shedding, it is white.",
+   "It lives in hollow logs, not houses."
+  ],
   "fact": "It hisses by pushing air out of breathing holes in its sides. No voice, no wings, only air.",
   "more": [
    "It has no wings at all, which is unusual for a cockroach.",
@@ -45,7 +57,8 @@
    "https://lawrencehallofscience.org/animals/madagascar-hissing-cockroach/"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (5 to 7.5 cm). It is a good climber (San Francisco Zoo). Lifespan 2 to 5 years (National Geographic)."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (5 to 7.5 cm). It is a good climber (San Francisco Zoo). Lifespan 2 to 5 years (National Geographic).",
+  "legs": 6
  },
  {
   "id": "giraffe-weevil",
@@ -68,6 +81,18 @@
    "Job": "Leaf eater",
    "Young": "One grub inside a rolled-up leaf"
   },
+  "chips": {
+   "eats": "One tree's leaves",
+   "job": "Leaf eater"
+  },
+  "bits": [
+   "Males wrestle with their long necks.",
+   "A male's neck is two or three times a female's.",
+   "Mom rolls a leaf into a tube for one egg.",
+   "She snips the leaf tube off the tree.",
+   "It spends almost its whole life on one tree.",
+   "A male is about 2.5 centimetres long."
+  ],
   "fact": "The male's neck is two or three times as long as the female's. Males use their necks to push and shove each other.",
   "more": [
    "The mother rolls a leaf into a tube, lays one egg inside, and then snips the tube off the tree.",
@@ -90,7 +115,8 @@
    "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/giraffe-necked-weevil-facts"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is total length of a male including the neck. 'Harmless' is not from a stated source. Red and black colouring in the last clue is well known but was not in the search snippets."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is total length of a male including the neck. 'Harmless' is not from a stated source. Red and black colouring in the last clue is well known but was not in the search snippets.",
+  "legs": 6
  },
  {
   "id": "giant-pill-millipede",
@@ -114,6 +140,18 @@
    "Job": "Decomposer",
    "Young": "Not confirmed in sources"
   },
+  "chips": {
+   "eats": "Dead leaves",
+   "job": "Recycler"
+  },
+  "bits": [
+   "The biggest females roll up as big as tennis balls.",
+   "One kind gathers in swarms of tens of thousands.",
+   "It lives only in Madagascar.",
+   "Females reach 9 centimetres long.",
+   "Males are about half as long as females.",
+   "Island animals sometimes grow much bigger than their relatives."
+  ],
   "fact": "It rolls into a ball. A female of the biggest kind rolls into a ball the size of a tennis ball.",
   "more": [
    "The biggest kind is the largest giant pill-millipede known. Females reach 9 centimetres long and males about half that.",
@@ -139,7 +177,8 @@
   ],
   "checked": "search-extract",
   "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length for the genus in general; the record species Zoosphaerium neptunus has females to 90 mm and males about 45 mm. Diet and 'harmless' are general pill-millipede knowledge, not in search snippets. mount is photo because giant pill-millipedes are restricted to shrinking forest (my judgement). Note the creek pill bug is a crustacean, not a millipede, so the 'cousin' clue means look-alike, see confuse.",
-  "curledArt": "giant-pill-millipede-curled"
+  "curledArt": "giant-pill-millipede-curled",
+  "legs": "many"
  },
  {
   "id": "fire-millipede",
@@ -163,6 +202,18 @@
    "Job": "Decomposer",
    "Young": "Not confirmed in sources"
   },
+  "chips": {
+   "eats": "Dead plants",
+   "job": "Recycler"
+  },
+  "bits": [
+   "Some have science names meaning devil and vampire.",
+   "It is bright red and black.",
+   "It grows about 11 centimetres long.",
+   "It lives only in Madagascar.",
+   "Each kind lives in its own forest patch.",
+   "It may give off a liquid that bothers skin."
+  ],
   "fact": "Scientists call these the fire millipedes because they are bright red and black.",
   "more": [
    "They are big, about 11 centimetres long.",
@@ -190,7 +241,8 @@
    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3232213"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (species range from about 105 to 146 mm; one source says up to 185 mm). Diet, coiling and defensive liquid are general millipede biology, NOT confirmed for this genus in search results. mount is photo because species have tiny ranges in threatened forest."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (species range from about 105 to 146 mm; one source says up to 185 mm). Diet, coiling and defensive liquid are general millipede biology, NOT confirmed for this genus in search results. mount is photo because species have tiny ranges in threatened forest.",
+  "legs": "many"
  },
  {
   "id": "flatid-leaf-bug",
@@ -213,6 +265,18 @@
    "Job": "Sap sucker",
    "Young": "White fluffy nymphs"
   },
+  "chips": {
+   "eats": "Sap",
+   "job": "Sap sucker"
+  },
+  "bits": [
+   "Together they look like a spike of pink flowers.",
+   "A group sits on a stem facing one way.",
+   "The young are covered in white wax.",
+   "A bird called a coua eats its honeydew.",
+   "It sucks sap through the bark.",
+   "Disturbed grown-ups jump away."
+  ],
   "fact": "A group of them sits on a stem all facing the same way. Together they look like a spike of pink flowers.",
   "more": [
    "The young have no wings. They are covered in white wax with a tail of waxy threads.",
@@ -236,7 +300,8 @@
    "https://photos.wildmadagascar.org/images/madagascar_ankarafantsika_0294.shtml"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. The name Phromnia rosea is a synonym; the current name is Flatida rosea. It lives in DRY forest in Madagascar on a liana, not rainforest floor. mm is NOT from a fetched source. 'Harmless' is not from a stated source."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. The name Phromnia rosea is a synonym; the current name is Flatida rosea. It lives in DRY forest in Madagascar on a liana, not rainforest floor. mm is NOT from a fetched source. 'Harmless' is not from a stated source.",
+  "legs": 6
  },
  {
   "id": "comet-moth",
@@ -261,6 +326,18 @@
    "Job": "Leaf eater as a caterpillar",
    "Young": "Caterpillars that spin a silk cocoon"
   },
+  "chips": {
+   "eats": "Nothing as adults",
+   "job": "Caterpillar eats leaves"
+  },
+  "bits": [
+   "The grown-up moth has no mouth.",
+   "It lives only four or five days.",
+   "Its tails are about 15 centimetres long.",
+   "Holes in its cocoon may let rain drain out.",
+   "It is one of the largest silk moths.",
+   "Males have big feathery antennae."
+  ],
   "fact": "The grown-up moth has no mouth. It cannot eat, and it lives for only about four or five days.",
   "more": [
    "Its tails are about 15 centimetres long.",
@@ -285,7 +362,8 @@
    "https://en.wikipedia.org/wiki/Comet_moth"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is FOREWING length and is an estimate (half of the roughly 20 cm wingspan); no forewing figure found. Lifespan varies by source (4 to 5 days, 4 to 6 days, about a week, under 12 days). All figures come from general fact sites and Wikipedia, no museum page was reached. Yellow with red tails is well known but was not in the snippets. curl=true means it sits still by day (not sourced)."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is FOREWING length and is an estimate (half of the roughly 20 cm wingspan); no forewing figure found. Lifespan varies by source (4 to 5 days, 4 to 6 days, about a week, under 12 days). All figures come from general fact sites and Wikipedia, no museum page was reached. Yellow with red tails is well known but was not in the snippets. curl=true means it sits still by day (not sourced).",
+  "legs": 6
  },
  {
   "id": "sunset-moth",
@@ -308,6 +386,18 @@
    "Job": "Leaf eater",
    "Young": "Caterpillars on one kind of plant"
   },
+  "chips": {
+   "eats": "A poisonous plant",
+   "job": "Leaf eater"
+  },
+  "bits": [
+   "It was first mistaken for a butterfly.",
+   "It keeps the plant's poison in its body.",
+   "Its shiny colours come from bending light.",
+   "Only the black on its wings is real colour.",
+   "It flies in the daytime.",
+   "Big groups fly across Madagascar for fresh plants."
+  ],
   "fact": "It is a moth that flies in the daytime. It is so colourful that the first scientist to describe it thought it was a butterfly.",
   "more": [
    "The shiny colours are not paint. They come from the way thin layers in the wing scales bend the light. Only the black is real colour.",
@@ -331,7 +421,8 @@
    "https://earthpedia.earth.com/animal-encyclopedia/undefined/uraniidae/chrysiridia-rhipheus"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is FOREWING length and is an estimate from the 7 to 9 cm wingspan. All claims rest on Wikipedia and a mirror-style encyclopedia page. It is a flier, not a ground or under-cover animal, so it is a weak fit for the turn-over-cover mechanic."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is FOREWING length and is an estimate from the 7 to 9 cm wingspan. All claims rest on Wikipedia and a mirror-style encyclopedia page. It is a flier, not a ground or under-cover animal, so it is a weak fit for the turn-over-cover mechanic.",
+  "legs": 6
  },
  {
   "id": "darwins-bark-spider",
@@ -355,6 +446,18 @@
    "Job": "Predator",
    "Young": "Not confirmed in sources"
   },
+  "chips": {
+   "eats": "Flying insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its silk is the toughest living stuff scientists have tested.",
+   "Its silk beats bulletproof vests ten times over.",
+   "It builds its web right across a river.",
+   "Its round web is the largest ever measured.",
+   "Scientists only found it in 2009.",
+   "The female is big and the male is tiny."
+  ],
   "fact": "Its silk is the toughest stuff made by any living thing that scientists have tested. It is more than ten times as tough as the material in bulletproof vests.",
   "more": [
    "It builds its web across a river. The lines that hold the web can be 25 metres long, from one bank to the other.",
@@ -382,7 +485,8 @@
    "https://www.bioone.org/doi/full/10.1636/B09-113.1"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is female body length and is NOT confirmed (commonly given as about 18 to 22 mm; search results gave only 3 to 4 cm with legs out). Source wording: 'toughest biological material' ever studied, 'over 10 times' Kevlar (Agnarsson, Kuntner and Blackledge 2010). 'Largest orb ever measured, to our knowledge' is the authors' wording. Bite severity is unknown from sources. curl=true means it sits tight on bark."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is female body length and is NOT confirmed (commonly given as about 18 to 22 mm; search results gave only 3 to 4 cm with legs out). Source wording: 'toughest biological material' ever studied, 'over 10 times' Kevlar (Agnarsson, Kuntner and Blackledge 2010). 'Largest orb ever measured, to our knowledge' is the authors' wording. Bite severity is unknown from sources. curl=true means it sits tight on bark.",
+  "legs": 8
  },
  {
   "id": "blue-stick-insect",
@@ -407,6 +511,18 @@
    "Job": "Leaf eater",
    "Young": "Not confirmed in sources"
   },
+  "chips": {
+   "eats": "Leaves",
+   "job": "Leaf eater"
+  },
+  "bits": [
+   "The male is bright blue, and nobody knows why.",
+   "Its name, manga, means blue in Madagascar.",
+   "It can grow up to 24 centimetres long.",
+   "It lives in just two small forests.",
+   "It was only named in 2019.",
+   "People once mixed it up with a green cousin."
+  ],
   "fact": "Most stick insects hide by looking like a twig. The male of this one is bright blue, and scientists do not know why.",
   "more": [
    "It was only named in 2019. Its name, manga, is the word for blue in the language of Madagascar.",
@@ -432,7 +548,8 @@
    "https://en.wikipedia.org/wiki/Achrioptera_manga"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length at the low end of the 15 to 24 cm range given for these giant species (males are the smaller sex; not confirmed). Female colour was not confirmed and is not mentioned. Diet 'leaves' and swaying are general stick-insect biology, not in snippets. It lives in dry northern forest, not eastern rainforest."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length at the low end of the 15 to 24 cm range given for these giant species (males are the smaller sex; not confirmed). Female colour was not confirmed and is not mentioned. Diet 'leaves' and swaying are general stick-insect biology, not in snippets. It lives in dry northern forest, not eastern rainforest.",
+  "legs": 6
  },
  {
   "id": "brown-leaf-chameleon",
@@ -456,6 +573,18 @@
    "Job": "Predator",
    "Young": "Hatch from eggs"
   },
+  "chips": {
+   "eats": "Small insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It looks just like a dead leaf.",
+   "When scared, it rolls over and plays dead.",
+   "It hunts among dead leaves on the forest floor.",
+   "It is small for a chameleon.",
+   "It is about 9 centimetres long with its tail.",
+   "It lives in eastern Madagascar's forests."
+  ],
   "fact": "It looks just like a dead leaf. If something scares it, it tucks its legs in, rolls onto its side and plays dead.",
   "more": [
    "It spends its days hunting among the dead leaves on the forest floor.",
@@ -480,6 +609,7 @@
    "https://madcham.de/en/brookesia-supercilliaris"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. My added tenth record. mm is TOTAL length including tail (85 to 95 mm). Diet and egg-laying are general chameleon biology, not in search snippets. 'Sleeps on low twigs at night' was not confirmed and is left out. Chameleons are protected in trade, so mount is photo."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. My added tenth record. mm is TOTAL length including tail (85 to 95 mm). Diet and egg-laying are general chameleon biology, not in search snippets. 'Sleeps on low twigs at night' was not confirmed and is left out. Chameleons are protected in trade, so mount is photo.",
+  "legs": 4
  }
 ]

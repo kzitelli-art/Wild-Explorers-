@@ -1,2 +1,75 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="30" height="62" viewBox="0 0 30 62">
-<path d="M11 9 Q6.600000000000001 5 3 16 M19 9 Q23.4 5 27 16" stroke="#3a2c1a" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 13 Q6.600000000000001 9 3 20 M19 13 Q23.4 9 27 20" stroke="#3a2c1a" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 17 Q6.600000000000001 13 3 24 M19 17 Q23.4 13 27 24" stroke="#3a2c1a" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="15" cy="8" rx="5" ry="5" fill="#3a2c1a" /><rect x="6" y="12" width="18" height="46" rx="7" fill="#7a7468"/><ellipse cx="10" cy="18" rx="4.4" ry="3.6" fill="#9a9488" /><ellipse cx="19" cy="20" rx="4.4" ry="3.6" fill="#5e5a52" /><ellipse cx="12" cy="27" rx="4.4" ry="3.6" fill="#6b5a44" /><ellipse cx="20" cy="30" rx="4.4" ry="3.6" fill="#a39c8c" /><ellipse cx="10" cy="36" rx="4.4" ry="3.6" fill="#5e5a52" /><ellipse cx="18" cy="40" rx="4.4" ry="3.6" fill="#8a7a5c" /><ellipse cx="11" cy="46" rx="4.4" ry="3.6" fill="#a39c8c" /><ellipse cx="19" cy="50" rx="4.4" ry="3.6" fill="#6b6458" /><ellipse cx="14" cy="54" rx="4.4" ry="3.6" fill="#5e5a52" /></svg>
+<defs><linearGradient id="caddisfly-case" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f8270"/><stop offset="0.5" stop-color="#6a5d4c"/><stop offset="1" stop-color="#3e352a"/></linearGradient><radialGradient id="caddisfly-p1" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#e9e4da"/><stop offset="0.6" stop-color="#b4aa9a"/><stop offset="1" stop-color="#6e6556"/></radialGradient><radialGradient id="caddisfly-p2" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#e8b98a"/><stop offset="0.6" stop-color="#b86f3a"/><stop offset="1" stop-color="#6e3a18"/></radialGradient><radialGradient id="caddisfly-p3" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#a4adb4"/><stop offset="0.6" stop-color="#66707a"/><stop offset="1" stop-color="#353c44"/></radialGradient><radialGradient id="caddisfly-p4" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#f4dc8c"/><stop offset="0.6" stop-color="#c9a248"/><stop offset="1" stop-color="#7a5e1e"/></radialGradient><radialGradient id="caddisfly-p5" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e4e0d8"/><stop offset="1" stop-color="#9c968a"/></radialGradient><radialGradient id="caddisfly-p6" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#8e8478"/><stop offset="0.6" stop-color="#544b42"/><stop offset="1" stop-color="#2c2620"/></radialGradient><radialGradient id="caddisfly-head" cx="0.38" cy="0.3" r="0.8"><stop offset="0" stop-color="#f2c870"/><stop offset="0.55" stop-color="#c8892c"/><stop offset="1" stop-color="#6a3e0e"/></radialGradient></defs>
+<path d="M12 9.5 L8 7.5 L5.5 4 L4.6 1.6 M18 9.5 L22 7.5 L24.5 4 L25.4 1.6" fill="none" stroke="#2c1c0c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 9.5 L8 7.5 L5.5 4 L4.6 1.6 M18 9.5 L22 7.5 L24.5 4 L25.4 1.6" fill="none" stroke="#d29a3e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 11.5 L6 11 L2.8 7.6 L1.6 5 M19 11.5 L24 11 L27.2 7.6 L28.4 5" fill="none" stroke="#2c1c0c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 11.5 L6 11 L2.8 7.6 L1.6 5 M19 11.5 L24 11 L27.2 7.6 L28.4 5" fill="none" stroke="#d29a3e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.5 13 L5 14 L1.6 11.6 L0.4 9.4 M19.5 13 L25 14 L28.4 11.6 L29.6 9.4" fill="none" stroke="#2c1c0c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.5 13 L5 14 L1.6 11.6 L0.4 9.4 M19.5 13 L25 14 L28.4 11.6 L29.6 9.4" fill="none" stroke="#d29a3e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.75 5.75 L5.5 4 M4.4 9.3 L2.8 7.6 M3.3 12.8 L1.6 11.6 M23.25 5.75 L24.5 4 M25.6 9.3 L27.2 7.6 M26.7 12.8 L28.4 11.6" fill="none" stroke="#6a3e0e" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M4.6 1.6 q-0.9 -.3 -0.6 -1.4 M1.6 5 q-0.9 -.3 -0.6 -1.4 M0.4 9.4 q-0.9 -.3 -0.6 -1.4 M25.4 1.6 q0.9 -.3 0.6 -1.4 M28.4 5 q0.9 -.3 0.6 -1.4 M29.6 9.4 q0.9 -.3 0.6 -1.4" fill="none" stroke="#2c1c0c" stroke-width="0.55" stroke-linecap="round"/>
+<path d="M15 12.5 C17.8 12.5 21.73 12.28 23.4 13.2 C25.07 14.12 24.7 15.2 25 18 C25.3 20.8 25.27 25.67 25.2 30 C25.13 34.33 24.9 40 24.6 44 C24.3 48 23.97 51.4 23.4 54 C22.83 56.6 22.6 58.43 21.2 59.6 C19.8 60.77 17.07 61 15 61 C12.93 61 10.2 60.77 8.8 59.6 C7.4 58.43 7.17 56.6 6.6 54 C6.03 51.4 5.7 48 5.4 44 C5.1 40 4.87 34.33 4.8 30 C4.73 25.67 4.7 20.8 5 18 C5.3 15.2 4.93 14.12 6.6 13.2 C8.27 12.28 12.2 12.5 15 12.5Z" fill="url(#caddisfly-case)" stroke="#2e2720" stroke-width="1"/>
+<ellipse cx="7.9" cy="16.19" rx="2.62" ry="1.97" fill="url(#caddisfly-p5)" stroke="#2e2720" stroke-width="0.45" transform="rotate(2 7.90 16.19)"/>
+<ellipse cx="14.83" cy="15.95" rx="3.13" ry="2.23" fill="url(#caddisfly-p5)" stroke="#2e2720" stroke-width="0.45" transform="rotate(10 14.83 15.95)"/>
+<ellipse cx="21.92" cy="15.24" rx="2.71" ry="2.37" fill="url(#caddisfly-p5)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-31 21.92 15.24)"/>
+<ellipse cx="7.58" cy="18.86" rx="3.31" ry="2.45" fill="url(#caddisfly-p1)" stroke="#2e2720" stroke-width="0.45" transform="rotate(1 7.58 18.86)"/>
+<ellipse cx="12.89" cy="19.16" rx="3.01" ry="2.26" fill="url(#caddisfly-p6)" stroke="#2e2720" stroke-width="0.45" transform="rotate(29 12.89 19.16)"/>
+<ellipse cx="17.41" cy="18.67" rx="3.22" ry="2.07" fill="url(#caddisfly-p1)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-14 17.41 18.67)"/>
+<ellipse cx="22.53" cy="18.61" rx="3.33" ry="2.25" fill="url(#caddisfly-p5)" stroke="#2e2720" stroke-width="0.45" transform="rotate(26 22.53 18.61)"/>
+<ellipse cx="6.96" cy="21.88" rx="2.92" ry="2.21" fill="url(#caddisfly-p3)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-21 6.96 21.88)"/>
+<ellipse cx="15.41" cy="21.58" rx="2.7" ry="2.08" fill="url(#caddisfly-p4)" stroke="#2e2720" stroke-width="0.45" transform="rotate(30 15.41 21.58)"/>
+<ellipse cx="22.61" cy="21.73" rx="2.75" ry="2.03" fill="url(#caddisfly-p3)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-5 22.61 21.73)"/>
+<ellipse cx="7.23" cy="25.54" rx="2.98" ry="1.99" fill="url(#caddisfly-p6)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-3 7.23 25.54)"/>
+<ellipse cx="12.83" cy="25.69" rx="3" ry="2.21" fill="url(#caddisfly-p4)" stroke="#2e2720" stroke-width="0.45" transform="rotate(13 12.83 25.69)"/>
+<ellipse cx="17.97" cy="25.36" rx="3.08" ry="2" fill="url(#caddisfly-p4)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-10 17.97 25.36)"/>
+<ellipse cx="22.43" cy="25.35" rx="3.17" ry="2.5" fill="url(#caddisfly-p1)" stroke="#2e2720" stroke-width="0.45" transform="rotate(22 22.43 25.35)"/>
+<ellipse cx="6.98" cy="28.67" rx="2.47" ry="1.86" fill="url(#caddisfly-p6)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-20 6.98 28.67)"/>
+<ellipse cx="15.13" cy="28.3" rx="2.8" ry="2.27" fill="url(#caddisfly-p1)" stroke="#2e2720" stroke-width="0.45" transform="rotate(30 15.13 28.30)"/>
+<ellipse cx="22.98" cy="29.35" rx="3.27" ry="2.53" fill="url(#caddisfly-p5)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-16 22.98 29.35)"/>
+<ellipse cx="6.91" cy="31.75" rx="2.38" ry="1.8" fill="url(#caddisfly-p4)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-19 6.91 31.75)"/>
+<ellipse cx="12.71" cy="32.09" rx="3.06" ry="1.99" fill="url(#caddisfly-p6)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-19 12.71 32.09)"/>
+<ellipse cx="17.41" cy="32.65" rx="2.43" ry="2.19" fill="url(#caddisfly-p1)" stroke="#2e2720" stroke-width="0.45" transform="rotate(29 17.41 32.65)"/>
+<ellipse cx="22.74" cy="32.69" rx="2.32" ry="2.52" fill="url(#caddisfly-p2)" stroke="#2e2720" stroke-width="0.45" transform="rotate(33 22.74 32.69)"/>
+<ellipse cx="7.47" cy="35.65" rx="2.59" ry="1.98" fill="url(#caddisfly-p2)" stroke="#2e2720" stroke-width="0.45" transform="rotate(5 7.47 35.65)"/>
+<ellipse cx="14.55" cy="35.78" rx="3.07" ry="2.37" fill="url(#caddisfly-p3)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-33 14.55 35.78)"/>
+<ellipse cx="22.21" cy="35.99" rx="2.44" ry="2.35" fill="url(#caddisfly-p6)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-32 22.21 35.99)"/>
+<ellipse cx="7.78" cy="39.21" rx="3.39" ry="2.56" fill="url(#caddisfly-p5)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-6 7.78 39.21)"/>
+<ellipse cx="12.21" cy="39.02" rx="3.27" ry="2.12" fill="url(#caddisfly-p2)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-7 12.21 39.02)"/>
+<ellipse cx="17.92" cy="38.78" rx="2.69" ry="2.3" fill="url(#caddisfly-p5)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-12 17.92 38.78)"/>
+<ellipse cx="22.83" cy="38.59" rx="2.52" ry="2.05" fill="url(#caddisfly-p6)" stroke="#2e2720" stroke-width="0.45" transform="rotate(35 22.83 38.59)"/>
+<ellipse cx="7.53" cy="42.52" rx="3.31" ry="1.96" fill="url(#caddisfly-p4)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-26 7.53 42.52)"/>
+<ellipse cx="15" cy="42.08" rx="3.15" ry="2.56" fill="url(#caddisfly-p3)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-22 15.00 42.08)"/>
+<ellipse cx="22.55" cy="41.53" rx="3.03" ry="2.22" fill="url(#caddisfly-p4)" stroke="#2e2720" stroke-width="0.45" transform="rotate(0 22.55 41.53)"/>
+<ellipse cx="7.92" cy="45.11" rx="3.13" ry="1.82" fill="url(#caddisfly-p2)" stroke="#2e2720" stroke-width="0.45" transform="rotate(3 7.92 45.11)"/>
+<ellipse cx="12.26" cy="45.61" rx="2.62" ry="1.99" fill="url(#caddisfly-p4)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-5 12.26 45.61)"/>
+<ellipse cx="17.02" cy="45.68" rx="3.21" ry="2.53" fill="url(#caddisfly-p6)" stroke="#2e2720" stroke-width="0.45" transform="rotate(13 17.02 45.68)"/>
+<ellipse cx="22.8" cy="44.64" rx="3.14" ry="2.28" fill="url(#caddisfly-p5)" stroke="#2e2720" stroke-width="0.45" transform="rotate(28 22.80 44.64)"/>
+<ellipse cx="7.86" cy="48.09" rx="2.39" ry="1.89" fill="url(#caddisfly-p1)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-34 7.86 48.09)"/>
+<ellipse cx="15.11" cy="49.22" rx="2.51" ry="1.91" fill="url(#caddisfly-p2)" stroke="#2e2720" stroke-width="0.45" transform="rotate(12 15.11 49.22)"/>
+<ellipse cx="21.42" cy="48.54" rx="3.39" ry="2.14" fill="url(#caddisfly-p5)" stroke="#2e2720" stroke-width="0.45" transform="rotate(19 21.42 48.54)"/>
+<ellipse cx="8.88" cy="51.78" rx="2.37" ry="1.98" fill="url(#caddisfly-p5)" stroke="#2e2720" stroke-width="0.45" transform="rotate(33 8.88 51.78)"/>
+<ellipse cx="12.65" cy="52.5" rx="2.86" ry="1.9" fill="url(#caddisfly-p2)" stroke="#2e2720" stroke-width="0.45" transform="rotate(7 12.65 52.50)"/>
+<ellipse cx="16.68" cy="51.31" rx="2.6" ry="2.32" fill="url(#caddisfly-p4)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-1 16.68 51.31)"/>
+<ellipse cx="21.51" cy="51.31" rx="2.75" ry="2.05" fill="url(#caddisfly-p1)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-35 21.51 51.31)"/>
+<ellipse cx="9.55" cy="54.63" rx="2.56" ry="2.54" fill="url(#caddisfly-p5)" stroke="#2e2720" stroke-width="0.45" transform="rotate(18 9.55 54.63)"/>
+<ellipse cx="20.3" cy="55.7" rx="3.36" ry="2.44" fill="url(#caddisfly-p4)" stroke="#2e2720" stroke-width="0.45" transform="rotate(5 20.30 55.70)"/>
+<ellipse cx="10.15" cy="58.37" rx="2.85" ry="2.2" fill="url(#caddisfly-p4)" stroke="#2e2720" stroke-width="0.45" transform="rotate(16 10.15 58.37)"/>
+<ellipse cx="15.17" cy="58.69" rx="3.1" ry="2.51" fill="url(#caddisfly-p6)" stroke="#2e2720" stroke-width="0.45" transform="rotate(34 15.17 58.69)"/>
+<ellipse cx="19.64" cy="58.48" rx="3.35" ry="2.58" fill="url(#caddisfly-p3)" stroke="#2e2720" stroke-width="0.45" transform="rotate(-29 19.64 58.48)"/>
+<path d="M6.72 15.3 l.01 0 M20.7 14.17 l.01 0 M11.54 18.15 l.01 0 M21.03 17.6 l.01 0 M14.19 20.64 l.01 0 M5.89 24.65 l.01 0 M16.59 24.46 l.01 0 M5.87 27.83 l.01 0 M21.51 28.21 l.01 0 M11.33 31.19 l.01 0 M21.69 31.56 l.01 0 M13.17 34.71 l.01 0 M6.26 38.05 l.01 0 M16.71 37.75 l.01 0 M6.04 41.64 l.01 0 M21.18 40.53 l.01 0 M11.08 44.72 l.01 0 M21.39 43.61 l.01 0 M13.97 48.37 l.01 0 M7.81 50.89 l.01 0 M15.51 50.27 l.01 0 M8.4 53.49 l.01 0 M8.87 57.38 l.01 0 M18.13 57.32 l.01 0" fill="none" stroke="#fff" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/>
+<path d="M6.6 13.4 Q15 16.4 23.4 13.4" fill="none" stroke="#3a3128" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M15 8 C16.2 8 17.63 7.93 18.6 8.3 C19.57 8.67 20.4 9.42 20.8 10.2 C21.2 10.98 21.97 12.3 21 13 C20.03 13.7 17 14.4 15 14.4 C13 14.4 9.97 13.7 9 13 C8.03 12.3 8.8 10.98 9.2 10.2 C9.6 9.42 10.43 8.67 11.4 8.3 C12.37 7.93 13.8 8 15 8Z" fill="url(#caddisfly-head)" stroke="#2c1c0c" stroke-width="0.7"/>
+<path d="M15 8.4 L15 14 M10.4 12.3 Q15 13.4 19.6 12.3" fill="none" stroke="#5a330c" stroke-width="0.5"/>
+<ellipse cx="12.5" cy="10.4" rx="0.7" ry="0.5" fill="#5a330c"/>
+<ellipse cx="17.5" cy="10.4" rx="0.7" ry="0.5" fill="#5a330c"/>
+<path d="M15 0.8 C15.87 0.8 16.9 0.83 17.6 1.3 C18.3 1.77 18.97 2.68 19.2 3.6 C19.43 4.52 19.27 5.97 19 6.8 C18.73 7.63 18.27 8.23 17.6 8.6 C16.93 8.97 15.87 9 15 9 C14.13 9 13.07 8.97 12.4 8.6 C11.73 8.23 11.27 7.63 11 6.8 C10.73 5.97 10.57 4.52 10.8 3.6 C11.03 2.68 11.7 1.77 12.4 1.3 C13.1 0.83 14.13 0.8 15 0.8Z" fill="url(#caddisfly-head)" stroke="#2c1c0c" stroke-width="0.7"/>
+<path d="M15 1.8 L15 7.8 M13.6 4.6 L14.6 7.4 M16.4 4.6 L15.4 7.4" fill="none" stroke="#6a3e0e" stroke-width="0.7" opacity="0.7"/>
+<ellipse cx="12.6" cy="6.4" rx="0.5" ry="0.5" fill="#6a3e0e" opacity="0.7"/>
+<ellipse cx="17.4" cy="6.4" rx="0.5" ry="0.5" fill="#6a3e0e" opacity="0.7"/>
+<ellipse cx="11.9" cy="3.3" rx="0.75" ry="0.8" fill="#120c06"/>
+<ellipse cx="18.1" cy="3.3" rx="0.75" ry="0.8" fill="#120c06"/>
+<ellipse cx="12.1" cy="3.05" rx="0.25" ry="0.25" fill="#fff"/>
+<ellipse cx="17.9" cy="3.05" rx="0.25" ry="0.25" fill="#fff"/>
+<path d="M13.6 .9 L14.4 -.1 M16.4 .9 L15.6 -.1" stroke="#3a2208" stroke-width="0.7" stroke-linecap="round" fill="none"/>
+<path d="M12.4 2.4 Q14 1.6 15.4 2" fill="none" stroke="#fff" stroke-width="0.6" opacity="0.5" stroke-linecap="round"/>
+</svg>

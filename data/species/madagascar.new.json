@@ -1,0 +1,897 @@
+[
+ {
+  "id": "satanic-leaf-tailed-gecko",
+  "name": "Satanic Leaf-tailed Gecko",
+  "sci": "Uroplatus phantasticus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 60,
+  "rare": true,
+  "move": {
+   "dash": 35,
+   "startle": 2.4,
+   "jitter": 0.3,
+   "burst": true,
+   "curl": true,
+   "size": 5,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects such as crickets and moths",
+   "Job": "Night hunter",
+   "Young": "Usually two eggs laid under dead leaves"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "Its tail looks like a chewed, rotting leaf.",
+   "It has spiky eyebrows that look like horns.",
+   "Scared, it opens a bright red mouth.",
+   "It can let its tail drop off.",
+   "It cannot blink. It has no eyelids.",
+   "It lays two eggs under dead leaves."
+  ],
+  "fact": "A gecko that looks exactly like a dead, half-eaten leaf, right down to the notches in its tail.",
+  "more": [
+   "The notches in its tail look like bites in a rotting leaf. Males often have more notches.",
+   "If found, it gapes to show a bright red mouth, and may drop its tail.",
+   "Spikes above its eyes look like little horns, which is how it got its spooky name.",
+   "It hunts insects at night with huge eyes, and lives only in Madagascar's forests."
+  ],
+  "confuse": {
+   "who": "brown-leaf-chameleon",
+   "how": "Both look like dead leaves. The chameleon has a curly tail and turret eyes. The gecko has a flat leaf tail and huge round eyes."
+  },
+  "clues": [
+   "It hunts at night with very big eyes.",
+   "It lays its two eggs hidden under dead leaves.",
+   "When it was found, it opened a bright red mouth.",
+   "A gecko with spiky eyebrows and a tail like a rotten leaf."
+  ],
+  "safetyNote": "It is harmless but small and fragile, so look and do not pick it up.",
+  "releaseNote": "It is a protected wild lizard. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Uroplatus_phantasticus",
+   "https://www.discoverwildlife.com/animal-facts/reptiles/satanic-leaf-tailed-gecko",
+   "https://reptilesmagazine.com/satanic-leaf-tailed-gecko-care-sheet/",
+   "https://www.reptifiles.com/uroplatus-leaf-tailed-gecko-care",
+   "https://animalia.bio/index.php/satanic-leaf-tailed-gecko",
+   "https://thekidshouldseethis.com/post/leaf-tailed-gecko-madagascar-video",
+   "https://earth.com/animal-encyclopedia/Chordata/Gekkonidae/uroplatus-phantasticus/en/"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is a rough body length without tail; sources give total length 6.5 to 9 cm (2.5 to 3.5 in) with tail, so body length is NOT confirmed. Red mouth and tail drop from the Wikipedia summary plus a National Zoo passage on leaf-tailed geckos quoted on thekidshouldseethis.com. Clutch usually two eggs (some say two to three). Lives low in the forest, closer to the ground than many tree lizards (earth.com). Rare because it is a celebrated, hard-to-spot find; IUCN status not checked.",
+  "legs": 4
+ },
+ {
+  "id": "mossy-leaf-tailed-gecko",
+  "name": "Mossy Leaf-tailed Gecko",
+  "sci": "Uroplatus sikorae",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 100,
+  "move": {
+   "dash": 45,
+   "startle": 2.2,
+   "jitter": 0.3,
+   "burst": true,
+   "curl": true,
+   "size": 7,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects, other small arthropods and snails",
+   "Job": "Night hunter",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Insects and snails",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It looks like moss and lichen on bark.",
+   "Skin flaps hide its shadow on the tree.",
+   "It rests head down on tree trunks.",
+   "It can change colour a little.",
+   "It has no eyelids and huge eyes.",
+   "Owls, snakes and rats hunt it."
+  ],
+  "fact": "A gecko that looks like a patch of moss on a tree trunk. Fringes of skin press against the bark so it casts no shadow.",
+  "more": [
+   "Flaps of skin along its head, body and legs lie flat against the bark and hide its outline.",
+   "It can change its colour a little to match the tree.",
+   "It rests head down, so it can grab insects climbing up the trunk.",
+   "Its big, lidless eyes have slit pupils for hunting at night."
+  ],
+  "confuse": {
+   "who": "satanic-leaf-tailed-gecko",
+   "how": "The satanic gecko is small and looks like a dead leaf. The mossy gecko is much bigger, flat, and looks like moss on bark."
+  },
+  "clues": [
+   "It hunts insects on the trunk at night.",
+   "It rests head down so prey walks up to it.",
+   "Skin fringes press against the bark so it casts no shadow.",
+   "A big flat gecko that looks like moss on a tree."
+  ],
+  "safetyNote": "It is harmless to people, but it is protected, so look only.",
+  "releaseNote": "It is a protected wild lizard. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Uroplatus_sikorae",
+   "https://earthpedia.earth.com/animal-encyclopedia/chordata/gekkonidae/uroplatus-sikorae",
+   "https://www.animalia.bio/uroplatus-sikorae",
+   "https://www.nationalgeographic.com/photo-of-the-day/media-spotlight/mossy-leaf-tailed-gecko-madagascar"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is an estimate of body length without tail: sources give 15 to 20 cm, and it is unclear whether that is total length or snout to tail base. CITES Appendix II. The species complex may hide undescribed species.",
+  "legs": 4
+ },
+ {
+  "id": "tomato-frog",
+  "name": "Tomato Frog",
+  "sci": "Dyscophus antongilii",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 95,
+  "move": {
+   "dash": 30,
+   "startle": 2.4,
+   "jitter": 0.4,
+   "burst": true,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Insects, worms and other small invertebrates",
+   "Job": "Ambush hunter",
+   "Young": "Tadpoles in pools"
+  },
+  "chips": {
+   "eats": "Insects and worms",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "It is red like a ripe tomato.",
+   "Grabbed, its skin oozes sticky glue.",
+   "The glue gums up a snake's mouth.",
+   "It puffs itself up like a balloon.",
+   "Females are redder and bigger than males.",
+   "It hides in soil to ambush insects."
+  ],
+  "fact": "A round, bright red frog. If a snake bites it, its skin oozes a sticky glue that gums up the snake's mouth so it lets go.",
+  "more": [
+   "When a predator grabs it, runny slime on its skin turns into a tough glue.",
+   "It also puffs up its body, which makes it very hard to swallow.",
+   "Females are bright red-orange and bigger; males are yellow-orange and smaller.",
+   "It digs into soil and leaves and waits there to ambush insects and worms."
+  ],
+  "confuse": {
+   "who": "golden-mantella",
+   "how": "Both are bright orange-red frogs. The mantella is tiny, about as long as your thumbnail. The tomato frog is round and fills your palm."
+  },
+  "clues": [
+   "It was half buried in the soil, waiting for insects.",
+   "When poked, it blew itself up bigger.",
+   "Its skin makes a sticky glue that snakes hate.",
+   "A fat, round frog as red as a tomato."
+  ],
+  "safety": "care",
+  "safetyNote": "Its sticky skin slime is not toxic to people but can irritate skin, so look and do not touch.",
+  "releaseNote": "Frogs absorb things through their skin and are hurt by handling. A photograph is the right way to keep it.",
+  "sources": [
+   "https://stlzoo.org/animals/amphibians/frogs-toads/tomato-frog",
+   "https://animaldiversity.org/accounts/Dyscophus_antongilii/",
+   "https://www.nationalzoo.si.edu/animals/tomato-frog",
+   "https://www.earth.com/news/some-frogs-secrete-glue-to-stop-predators-in-their-tracks",
+   "https://orbi.umons.ac.be/bitstream/20.500.12907/49816/1/2024%20Zaman%20et%20al%20Nat%20Comm.pdf",
+   "https://www.discoverwildlife.com/animal-facts/amphibians/tomato-frog-guide",
+   "https://en.wikipedia.org/wiki/Tomato_frog"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is female snout-vent length (ADW: females 8.5 to 10.5 cm, males 6 to 6.5 cm). Sources disagree whether the secretion numbs (Wikipedia, Discover Wildlife) or glues (earth.com, Nat Comm 2024); the card uses the glue description. IUCN and CITES status reported inconsistently, so left out. Native to north-eastern Madagascar.",
+  "legs": 4
+ },
+ {
+  "id": "golden-mantella",
+  "name": "Golden Mantella",
+  "sci": "Mantella aurantiaca",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 24,
+  "rare": true,
+  "move": {
+   "dash": 60,
+   "startle": 0.6,
+   "jitter": 1.1,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Ants, termites and fruit flies",
+   "Job": "Hunter",
+   "Young": "Eggs in damp leaves, tadpoles washed into pools"
+  },
+  "chips": {
+   "eats": "Ants and termites",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its bright orange says: I am poisonous.",
+   "It gets its poison from the ants it eats.",
+   "It is only as long as your thumbnail.",
+   "It hunts in the daytime, not at night.",
+   "Rain washes its tadpoles into pools.",
+   "It is critically endangered."
+  ],
+  "fact": "A tiny, glowing orange frog. Its colour warns that its skin is poisonous, and it makes that poison from the ants and termites it eats.",
+  "more": [
+   "It is about 2 to 3 centimetres long, smaller than a matchbox.",
+   "Frogs raised on non-poisonous food are not poisonous at all.",
+   "The female lays eggs in damp leaves or moss on land, next to water.",
+   "Heavy rain washes the tadpoles into small pools.",
+   "It lives in a tiny area of forest and is critically endangered."
+  ],
+  "confuse": {
+   "who": "tomato-frog",
+   "how": "The tomato frog is big, round and red. The golden mantella is tiny and bright golden orange."
+  },
+  "clues": [
+   "It hops about hunting in daylight.",
+   "Its tadpoles get washed into puddles by rain.",
+   "It gets its poison from the ants it eats.",
+   "A tiny frog, bright golden orange all over."
+  ],
+  "safety": "observe",
+  "safetyNote": "Its skin carries poison taken from its food, so do not touch it, and it is too rare to disturb.",
+  "releaseNote": "It is critically endangered and protected. A photograph is the right way to keep it.",
+  "sources": [
+   "https://www.amphibianark.org/?p=4774",
+   "https://CalAcademy.org/explore-science/golden-mantella",
+   "https://nationalzoo.si.edu/node/6868",
+   "https://animaldiversity.org/accounts/Mantella_aurantiaca",
+   "https://amphibiaweb.org/species/4559",
+   "https://en.wikipedia.org/wiki/Golden_mantella"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is snout-vent length (sources: 20 to 26 mm, up to 31 mm; National Zoo about 2.5 cm). Status: Amphibian Ark says IUCN Critically Endangered; the Wikipedia infobox says Endangered. Range about 10 square kilometres. Toxins (alkaloids) come from prey.",
+  "legs": 4
+ },
+ {
+  "id": "panther-chameleon",
+  "name": "Panther Chameleon",
+  "sci": "Furcifer pardalis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 200,
+  "move": {
+   "dash": 26,
+   "startle": 2.6,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": true,
+   "size": 8,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects",
+   "Job": "Hunter",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Tongue hunter"
+  },
+  "bits": [
+   "Its tongue shoots out longer than its body.",
+   "Each eye looks a different way.",
+   "Males glow blue, green, red or orange.",
+   "Tiny crystals in its skin change its colour.",
+   "Males are much bigger than females.",
+   "People also brought it to Florida."
+  ],
+  "fact": "A big, rainbow-coloured chameleon. Its sticky tongue shoots out up to twice the length of its body to catch insects.",
+  "more": [
+   "Each eye can swivel on its own, so it can look forwards and backwards at once.",
+   "Layers of skin cells with tiny crystals inside let it shift its colours.",
+   "Males are big and bright; females are smaller and mostly brown, peach or pink.",
+   "Male colours depend on where they come from; on the island of Nosy Be they are blue-green."
+  ],
+  "confuse": {
+   "who": "brown-leaf-chameleon",
+   "how": "The leaf chameleon is tiny, brown and lives in dead leaves. The panther chameleon is big, bright and lives in bushes."
+  },
+  "clues": [
+   "It moved very slowly along a branch, rocking back and forth.",
+   "Its two eyes looked in different directions.",
+   "It caught a fly with a tongue longer than its body.",
+   "A big chameleon striped in bright rainbow colours."
+  ],
+  "safetyNote": "It is a wild animal, so look and let it walk on by.",
+  "releaseNote": "It is a wild, protected lizard. A photograph is the right way to keep it.",
+  "sources": [
+   "https://www.sfzoo.org/?p=997",
+   "https://biologydictionary.net/?p=15146",
+   "https://fivesisterszoo.co.uk/our-zoo/animals-a-to-z/panther-chameleon/",
+   "https://www.lincolnzoo.org/animals/reptiles-and-amphibians/panther-chameleon.html",
+   "https://animaldiversity.org/accounts/Furcifer_pardalis/",
+   "https://en.wikipedia.org/wiki/Panther_chameleon"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is an estimate of male body length without tail; sources give total length up to about 50 cm for males and 20 to 35 cm for females. Tongue: 1.5 to 2 times body length (zoo), up to twice (Biology Dictionary). Native to northern and eastern Madagascar; introduced to Reunion, Mauritius and Florida.",
+  "legs": 4
+ },
+ {
+  "id": "giant-day-gecko",
+  "name": "Madagascar Giant Day Gecko",
+  "sci": "Phelsuma grandis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 120,
+  "move": {
+   "dash": 105,
+   "startle": 0.5,
+   "jitter": 0.7,
+   "burst": true,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects, spiders, nectar and soft fruit",
+   "Job": "Hunter and nectar drinker",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Insects and nectar",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is the biggest day gecko of all.",
+   "It is awake by day, unlike most geckos.",
+   "It licks nectar and sweet fruit.",
+   "It licks its eyes clean with its tongue.",
+   "Tiny hairs on its toes help it cling.",
+   "It is bright green with red spots."
+  ],
+  "fact": "A bright green gecko with red markings that is busy in the daytime. It eats insects, and it also licks nectar and ripe fruit.",
+  "more": [
+   "Most geckos come out at night, but this one is active during the day.",
+   "It is the largest living day gecko, up to about 28 to 30 centimetres with its tail.",
+   "It has no eyelids; it cleans the clear scale over each eye with its tongue.",
+   "Its toe pads are covered in tiny hairs that let it cling to smooth leaves."
+  ],
+  "confuse": {
+   "who": "mossy-leaf-tailed-gecko",
+   "how": "The mossy gecko is grey-brown and hides on bark at night. The day gecko is bright green and runs about in the sun."
+  },
+  "clues": [
+   "It was out in the daytime, which is unusual for a gecko.",
+   "It licked nectar from a flower.",
+   "It wiped its eye with its tongue.",
+   "A big bright green gecko with red spots."
+  ],
+  "safetyNote": "It is a wild animal with delicate skin, so watch it instead.",
+  "releaseNote": "It is a wild lizard with delicate skin. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Phelsuma_grandis",
+   "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/giant-day-gecko",
+   "https://reptilesmagazine.com/caring-for-giant-day-geckos/",
+   "https://nationalzoo.si.edu/animals/madagascar-giant-day-gecko-0",
+   "https://lazoo.org/explore-your-zoo/our-animals/reptiles/madagascar-giant-day-gecko/",
+   "https://dublinzoo.ie/animal/madagascar-giant-day-gecko"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is an estimate of body length without tail (about 40 percent of a 28 to 30 cm total length); no snout-vent figure was found. Some individuals lack red markings. Native to eastern Madagascar; introduced to Florida and Hawaii. National Zoo uses the name Phelsuma madagascariensis grandis.",
+  "legs": 4
+ },
+ {
+  "id": "malagasy-jewel-beetle",
+  "name": "Malagasy Jewel Beetle",
+  "sci": "Polybothris sumptuosa",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 36,
+  "move": {
+   "dash": 70,
+   "startle": 0.8,
+   "jitter": 0.4,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Larvae chew wood",
+   "Job": "Wood borer",
+   "Young": "Larvae that tunnel inside wood"
+  },
+  "chips": {
+   "eats": "Wood",
+   "job": "Wood borer"
+  },
+  "bits": [
+   "It shines like a blue or green jewel.",
+   "Its babies chew tunnels inside wood.",
+   "It comes in blue, green and black kinds.",
+   "Nearly all its cousins live only in Madagascar.",
+   "It grows to about 3.5 centimetres long."
+  ],
+  "fact": "A big, shiny jewel beetle found only in Madagascar. Some are bright metallic blue, others dark green or almost black.",
+  "more": [
+   "It grows to about 35 to 38 millimetres long.",
+   "It is a wood borer: its larvae feed inside trunks and branches.",
+   "There are many Polybothris jewel beetles, and almost all of them live in Madagascar.",
+   "In some of its cousins the underside shines in rainbow colours."
+  ],
+  "confuse": {
+   "who": "giraffe-weevil",
+   "how": "The giraffe weevil is red and black with a very long neck. The jewel beetle is flat, smooth and shines metallic blue or green."
+  },
+  "clues": [
+   "Its young grow up inside wood.",
+   "It came from a dead tree trunk.",
+   "It comes in blue, green or nearly black.",
+   "A flat beetle that shines like a metal jewel."
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Polybothris_sumptuosa",
+   "https://en.wikipedia.org/wiki/Polybothris",
+   "https://gbif.org/species/9481381",
+   "https://texasinsects.tamu.edu/woodborer-metallic-woodboring-beetle/",
+   "https://www.mdwiki.org/wiki/Polybothris_quadricollis"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is body length (35 to 38 mm). Colour forms: metallic blue (gemma), dark green (superba), dark green to black (sumptuosa). Larval habits (tunnels in wood) are stated for the jewel-beetle family by Texas A&M, not for this species; 'wood boring' for this species is from the Wikipedia summary. No host trees found. Wikipedia used for unsurprising facts with GBIF for the record.",
+  "legs": 6
+ },
+ {
+  "id": "golden-orb-weaver",
+  "name": "Red-legged Golden Orb-weaver",
+  "sci": "Trichonephila inaurata madagascariensis",
+  "rank": "subspecies",
+  "mount": "photo",
+  "mm": 35,
+  "move": {
+   "dash": 40,
+   "startle": 2.0,
+   "jitter": 0.3,
+   "burst": true,
+   "curl": true,
+   "size": 7,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Arachnid",
+   "Eats": "Flying insects caught in its web",
+   "Job": "Hunter",
+   "Young": "Egg sacs of 100 to 200 eggs"
+  },
+  "chips": {
+   "eats": "Flying insects",
+   "job": "Web hunter"
+  },
+  "bits": [
+   "Its silk shines golden yellow.",
+   "Its web can be wider than you are tall.",
+   "The female is huge; the male is tiny.",
+   "It mends its web instead of rebuilding it.",
+   "Its legs have bright red joints."
+  ],
+  "fact": "A big orb-weaver whose silk is golden yellow. Its webs can be more than a metre across.",
+  "more": [
+   "Golden orb-weavers are named for the yellow colour of their silk.",
+   "Their lopsided round webs can be up to 1.5 metres across.",
+   "Females can be ten times longer than males.",
+   "Adults often repair only part of the web instead of spinning a whole new one."
+  ],
+  "confuse": {
+   "who": "darwins-bark-spider",
+   "how": "Darwin's bark spider is bark-brown and spins over rivers. The golden orb-weaver has red-jointed legs and gold silk."
+  },
+  "clues": [
+   "It sat in the middle of a huge web between bushes.",
+   "The little spider near her was the male.",
+   "The silk of its web shone like gold.",
+   "A big spider with long black legs and red knees."
+  ],
+  "safety": "care",
+  "safetyNote": "No source says its bite is a danger to people, but it is a spider, so it is watched and not handled.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Trichonephila_inaurata",
+   "https://wsc.nmbe.ch/spec-data/29071",
+   "https://www.britannica.com/animal/silk-spider",
+   "https://ucanr.edu/node/102509",
+   "https://animalia.bio/trichonephila-inaurata",
+   "https://www.jungledragon.com/specie/26088/red-legged-golden-orb-weaver-spider.html"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is an estimate of female body length: no species-level figure found; Britannica gives 25 to 50 mm for Nephila females; Wikipedia gives about 100 mm female leg span for this species. Web size 1.5 m is for Trichonephila generally. 'Ten times longer' is from a UC Davis summary about golden orb-weavers in general (study species T. clavipes). Range: Wikipedia lists Madagascar for T. i. madagascariensis; the World Spider Catalog lists the subspecies record (29071). Red leg joints come from the common name and Wikipedia only. Egg-sac count from animalia.bio only.",
+  "legs": 8
+ },
+ {
+  "id": "rainbow-milkweed-locust",
+  "name": "Rainbow Milkweed Locust",
+  "sci": "Phymateus saxosus",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 60,
+  "move": {
+   "dash": 45,
+   "startle": 1.8,
+   "jitter": 0.5,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Grasshopper",
+   "Eats": "Poisonous plants such as milkweed",
+   "Job": "Leaf eater",
+   "Young": "Wingless hoppers that look like small adults"
+  },
+  "chips": {
+   "eats": "Poison plants",
+   "job": "Leaf eater"
+  },
+  "bits": [
+   "Its rainbow colours shout: do not eat me.",
+   "It eats poisonous milkweed and keeps the poison.",
+   "Scared, it oozes poisonous foam.",
+   "It has bright red wings underneath.",
+   "Big groups sit together like leaves."
+  ],
+  "fact": "A blue, yellow and red grasshopper that eats poisonous plants and stores the poison. Its colours warn birds away.",
+  "more": [
+   "When it is bothered it rustles its wings and pushes out a poisonous froth.",
+   "Its hind wings are fiery red, and it has red bumps on its back.",
+   "Many of them gather on trees and shrubs.",
+   "Grasshoppers in its genus have made birds and mammals sick or worse when eaten."
+  ],
+  "confuse": {
+   "who": "flatid-leaf-bug",
+   "how": "Flatid leaf bugs are small and pink and line up on stems. The locust is a big grasshopper painted blue, yellow and red."
+  },
+  "clues": [
+   "A crowd of them sat together on a bush.",
+   "It eats plants that would poison other animals.",
+   "When poked, it rattled and made a foam.",
+   "A big grasshopper with blue, yellow and red colours."
+  ],
+  "safety": "care",
+  "safetyNote": "Its foam is poisonous to eat, so do not put fingers in your mouth and wash your hands after.",
+  "sources": [
+   "https://artsandculture.google.com/asset/rainbow-milkweed-locust-california-academy-of-sciences/YgHdCV6KctWSOA",
+   "https://beta.grida.no/?p=2880",
+   "https://en.wikipedia.org/wiki/Phymateus",
+   "https://www.jungledragon.com/specie/1666/rainbow-bush-locust.html",
+   "https://photos.wildmadagascar.org/topics/grasshoppers1.shtml"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is an estimate: no species length found; the genus is 4 to 8.5 cm long as adults (Wikipedia, Phymateus). Swapped in for the requested Madagascar tortoise beetle, which could only be sourced as an unnamed Cassidinae photo (mobot.org). Colour description (blue body, yellow face stripes, red bumps, red hind wings) from a museum specimen description; colours vary. 'Young' line is general grasshopper biology, unverified for this species. The museum text says the toxin can kill animals and people; the card avoids that claim.",
+  "legs": 6
+ },
+ {
+  "id": "vibrant-hisser",
+  "name": "Vibrant Hisser",
+  "sci": "Princisia vanwaerebeki",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 75,
+  "move": {
+   "dash": 62,
+   "startle": 1.2,
+   "jitter": 0.25,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Cockroach",
+   "Eats": "Rotting plants",
+   "Job": "Decomposer",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Rotting plants",
+   "job": "Recycler"
+  },
+  "bits": [
+   "It is one of the world's biggest cockroaches.",
+   "It cannot fly. It has no wings.",
+   "It hisses when it is bothered.",
+   "It lives only in southeastern Madagascar.",
+   "The biggest ones are usually males.",
+   "It can live about three years."
+  ],
+  "fact": "A huge, wingless hissing cockroach, up to 10 centimetres long. It is the only species in its genus.",
+  "more": [
+   "It grows from about 5.5 to 10 centimetres long, and the largest are usually males.",
+   "It and the common hissing cockroach are among the largest cockroaches in the world.",
+   "Its tribe of hissers lives in wood, leaf litter and rock cracks in forests.",
+   "Females usually live up to three years."
+  ],
+  "confuse": {
+   "who": "hissing-cockroach",
+   "how": "Both are big wingless hissers. The vibrant hisser is darker and can be even longer."
+  },
+  "clues": [
+   "It lives in the forests of southeastern Madagascar.",
+   "It has no wings, so it can only walk.",
+   "It is as long as a grown-up's finger or longer.",
+   "It hissed when you lifted the log."
+  ],
+  "safetyNote": "It is harmless; it hisses but does not sting.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Princisia",
+   "https://cockroach.speciesfile.org/otus/858696",
+   "https://www.wikipedia.com/wiki/Gromphadorhini",
+   "https://bugsincyberspace.com/?p=1137"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is body length (sources: 5.5 to 10 cm). Habitat given for the tribe Gromphadorhini, not this species alone. 'Hisses' follows from it being a hissing cockroach (tribe of hissers); no species-specific hiss behaviour was read. Colour in the drawing (dark body with paler orange segment edges) is from general appearance in the trade and is not described in a source read; treat as approximate. 'Harmless' safety note mirrors the existing hissing-cockroach record.",
+  "legs": 6
+ },
+ {
+  "id": "spiny-stick-insect",
+  "name": "Spiny Stick Insect",
+  "sci": "Parectatosoma hystrix",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 75,
+  "move": {
+   "dash": 28,
+   "startle": 2.4,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": true,
+   "size": 6,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Stick insect",
+   "Eats": "Leaves",
+   "Job": "Leaf eater",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Leaves",
+   "job": "Leaf eater"
+  },
+  "bits": [
+   "It is covered in red and white spikes.",
+   "It has bright green eyes.",
+   "It is very hard to spot in the forest.",
+   "Females are bigger than males.",
+   "It was named in 1879."
+  ],
+  "fact": "A stick insect covered in red and white spines, with green eyes. It hides so well that people find it mostly on night walks.",
+  "more": [
+   "Females grow to about 75 millimetres and males to about 60.",
+   "It lives in the rainforests of Madagascar, such as Ranomafana and Andasibe.",
+   "Its name hystrix means porcupine.",
+   "It was first described by the scientist Wood-Mason in 1879."
+  ],
+  "confuse": {
+   "who": "blue-stick-insect",
+   "how": "The blue stick insect is very long, smooth and bright blue. The spiny stick insect is short, knobbly and covered in red and white spikes."
+  },
+  "clues": [
+   "It was found on a night walk in the rainforest.",
+   "It sat so still it looked like part of the twig.",
+   "It has bright green eyes.",
+   "A stick insect covered in red and white spikes."
+  ],
+  "releaseNote": "It is a wild rainforest insect from a protected park. A photograph is the right way to keep it.",
+  "sources": [
+   "https://phasmidstudygroup.org/phasmid-info/psg-culture-list/species-info?psg_no=133",
+   "https://www.jungledragon.com/specie/29193/parectatosoma-hystrix.html",
+   "https://phasmida.speciesfile.org/otus/852455/overview",
+   "https://phasmid-study-group.org/content/Parectatosoma-hystrix-Wood-Mason-1879",
+   "https://www.phasmatodea.com/parectatosoma-sp-moramanga"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. Replaces the requested 'giant Malagasy stick insect other than Achrioptera': the only giant Madagascan stick insects that could be sourced are Achrioptera, so a smaller but spectacular spiny species was chosen. mm is female body length (Phasmid Study Group: female 75, male 60). 'hystrix means porcupine' is the Latin/Greek genus name of porcupines (unsurprising; not separately sourced). Some cultured stock sold under this name may be a different species (phasmatodea.com).",
+  "legs": 6
+ },
+ {
+  "id": "millipede-assassin-bug",
+  "name": "Millipede Assassin Bug",
+  "sci": "Ectrichodiinae",
+  "rank": "subfamily",
+  "mount": "pin",
+  "mm": 15,
+  "move": {
+   "dash": 55,
+   "startle": 1.0,
+   "jitter": 0.5,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "True bug",
+   "Eats": "Millipedes",
+   "Job": "Hunter",
+   "Young": "Bright red nymphs that hunt in groups"
+  },
+  "chips": {
+   "eats": "Millipedes",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It hunts millipedes that other animals avoid.",
+   "It stabs between a millipede's armour plates.",
+   "Its babies hunt together in a gang.",
+   "Bright red and black means: leave me alone.",
+   "Madagascar has more than 70 kinds.",
+   "It hunts at night in the leaf litter."
+  ],
+  "fact": "A bug that hunts millipedes, even the stinky, poisonous ones that most animals leave alone.",
+  "more": [
+   "It pushes its sharp beak into the soft joints between a millipede's plates.",
+   "Young ones rarely hunt alone; they share a millipede together.",
+   "Many kinds are red, orange or yellow with black, warning colours.",
+   "All of Madagascar's species live nowhere else; scientists named 63 new ones in 2016."
+  ],
+  "confuse": {
+   "who": "fire-millipede",
+   "how": "The fire millipede has hundreds of legs. The assassin bug has six legs and hunts millipedes."
+  },
+  "clues": [
+   "It hunts at night under the leaves.",
+   "Its young share their food in a group.",
+   "It stabs its prey with a sharp beak.",
+   "A red and black bug that eats millipedes."
+  ],
+  "safety": "care",
+  "safetyNote": "Assassin bugs can give a painful jab with their beak if handled, so let it walk off a leaf, not your hand.",
+  "sources": [
+   "https://complete.bioone.org/journals/bulletin-of-the-american-museum-of-natural-history/volume-2016/issue-400/amnb-928-00-01.1/Taxonomic-Monograph-of-the-Endemic-Millipede-Assassin-Bug-Fauna-of/10.1206/amnb-928-00-01.1.full",
+   "https://escholarship.org/uc/item/01p4r9sc",
+   "https://en.wikipedia.org/wiki/Ectrichodiinae",
+   "https://www.eje.cz/doi/10.14411/eje.2012.019.html",
+   "https://tb.plazi.org/GgServer/html/8E3E87ADF76CFFEA52F0FF7BFB5E0DAB",
+   "https://extension.msstate.edu/newsletters/bugs-eye-view/2015/assassin-bug-no-18",
+   "https://www.britannica.com/animal/assassin-bug"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. Group record (subfamily) because Madagascar has about 73 species. mm is a typical length: Madagascan species measured 9 to 17 mm (Toxopus politus about 11 to 12 mm, Tanindrazanus anjozorobeus 16 to 17 mm). Night hunting and leaf-litter life from Wikipedia. Communal feeding of immatures from the Ectrichodiinae literature summary. Bite note is for assassin bugs in general (MSU extension, Britannica), not this subfamily specifically. Drawing uses red and black, one of the documented warning patterns.",
+  "legs": 6
+ },
+ {
+  "id": "giant-helicophanta-snail",
+  "name": "Giant Helicophanta Snail",
+  "sci": "Helicophanta",
+  "rank": "genus",
+  "mount": "jar",
+  "mm": 80,
+  "move": {
+   "dash": 18,
+   "startle": 2.8,
+   "jitter": 0.1,
+   "burst": false,
+   "curl": true,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Snail",
+   "Eats": "Not confirmed in sources",
+   "Job": "Forest floor grazer",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Plants",
+   "job": "Recycler"
+  },
+  "bits": [
+   "Its shell can be as big as your fist.",
+   "It feeds on the ground, then climbs trees.",
+   "It may rest up a tree for a week.",
+   "Nine in ten Madagascar snails live nowhere else.",
+   "It breathes air with a lung."
+  ],
+  "fact": "One of Madagascar's biggest native snails, with a wide, flattish shell up to about 9 centimetres long.",
+  "more": [
+   "It feeds on the forest floor, then rests about three metres up a tree for a week.",
+   "The shell of Helicophanta magnifica grows to 75 to 85 millimetres.",
+   "In Ranomafana National Park, a Helicophanta is the largest native snail.",
+   "About 91 percent of Madagascar's land snails live nowhere else on Earth."
+  ],
+  "confuse": {
+   "who": "snail",
+   "how": "A garden snail is small. A Helicophanta shell can be as big as your fist."
+  },
+  "clues": [
+   "It moved very, very slowly over wet leaves.",
+   "It sometimes climbs high into trees to rest.",
+   "It is one of the biggest snails in Madagascar.",
+   "A huge snail with a wide brown shell."
+  ],
+  "sources": [
+   "https://researcharchive.calacademy.org/research/MAD/",
+   "https://researcharchive.calacademy.org/research/MAD/MAD_GUIDE_3.htm",
+   "https://researcharchive.calacademy.org/research/MAD/MAD_GUIDE_6.htm",
+   "https://researcharchive.calacademy.org/research/MAD/MAD_GUIDE_9.htm",
+   "https://en.wikipedia.org/wiki/Helicophanta_magnifica"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. Genus record (several Helicophanta species, all Madagascar endemics). mm is shell length (H. magnifica 75 to 85 mm; H. farafanga 92 mm). Diet not found in sources, so 'Eats' is left unconfirmed; chips.eats 'Plants' is general land-snail diet, unverified. 'Breathes air with a lung' rests on Wikipedia's 'air-breathing land snail' (unsurprising). Shell colour in the drawing (glossy chestnut brown) is not described in a source read; treat as approximate. Swapped in for the requested 'Helicophanta? check': confirmed.",
+  "legs": 0
+ },
+ {
+  "id": "leaf-nosed-snake",
+  "name": "Madagascar Leaf-nosed Snake",
+  "sci": "Langaha madagascariensis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 900,
+  "rare": true,
+  "move": {
+   "dash": 40,
+   "startle": 2.4,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": true,
+   "size": 8,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Frogs and small lizards",
+   "Job": "Ambush hunter",
+   "Young": "Hatch from 5 to 11 eggs"
+  },
+  "chips": {
+   "eats": "Frogs and lizards",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "Its nose ends in a long pointy flap.",
+   "Females have a leaf-shaped nose, males a spear.",
+   "It hangs straight down from branches.",
+   "It sways like a vine in the wind.",
+   "Nobody knows exactly what its nose is for.",
+   "It waits very still to ambush lizards."
+  ],
+  "fact": "A thin tree snake with a strange flap on the end of its nose: a long spear in males and a jagged leaf in females.",
+  "more": [
+   "Babies are born with the nose already in place, so it is not only for finding a mate.",
+   "It can rest with its body hanging straight down from a branch.",
+   "Its swaying may make it look like a vine moving in the wind.",
+   "It sits and waits for frogs and small lizards, often 1.5 to 2 metres above the ground.",
+   "Males are brown on top and yellow below; females are mottled grey-brown."
+  ],
+  "confuse": {
+   "who": "spiny-stick-insect",
+   "how": "Both look like twigs. The stick insect has six legs. The snake has no legs and a pointed nose flap."
+  },
+  "clues": [
+   "It hung straight down from a branch like a vine.",
+   "It waits very still for frogs and lizards.",
+   "Males and females have different noses.",
+   "A thin snake with a long pointy flap on its nose."
+  ],
+  "safety": "observe",
+  "safetyNote": "Its bite is not deadly but can be very painful, so look from a distance and never touch.",
+  "releaseNote": "It is a wild snake with a painful bite. A photograph is the right way to keep it.",
+  "sources": [
+   "https://www.inaturalist.org/guide_taxa/566827",
+   "https://www.eol.org/pages/794161/articles",
+   "https://en.wikipedia.org/wiki/Langaha_madagascariensis",
+   "https://www.draytonmanor.co.uk/animal-details/malagasy-leaf-nose-snake",
+   "https://www.jungledragon.com/specie/1663/madagascar_leaf-nosed_snake.html",
+   "https://snakesarelong.blogspot.com/2013/02/malagasy-leaf-nosed-snakes.html?m=1"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is total length (snakes are measured whole); sources say up to about 1 m, usually shorter. Drawing is coiled to fit the 150 cap. Nose shapes: sources describe males spear-like, females leaf-like or serrated. Colours: sources differ slightly (males brown above, yellow below; females mottled grey or dull brown). Rear-fanged; envenomation causes severe pain in humans but is not deadly. Chosen in place of a Madagascar dung or stag beetle: candidate beetles (Helictopleurus, Ganelius) had no sourced size or appearance at species level.",
+  "legs": 0
+ }
+]

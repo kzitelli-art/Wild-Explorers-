@@ -1,0 +1,833 @@
+[
+ {
+  "id": "velvet-worm",
+  "name": "Velvet Worm",
+  "sci": "Peripatidae",
+  "rank": "family",
+  "mount": "photo",
+  "mm": 50,
+  "rare": true,
+  "move": {
+   "dash": 28,
+   "startle": 2.2,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Velvet worm (onychophoran)",
+   "Eats": "Small invertebrates such as insects",
+   "Job": "Slime hunter",
+   "Young": "Born alive, like tiny adults"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Slime hunter"
+  },
+  "bits": [
+   "It shoots sticky slime from two tubes on its head.",
+   "The slime traps bugs like a sticky net.",
+   "It bites with jaws shaped like little sickles.",
+   "Its babies are born alive, not hatched from eggs.",
+   "It hides from light and comes out at night.",
+   "It dries out easily, so it needs damp places."
+  ],
+  "fact": "It catches its food with glue. Two jets of sticky slime shoot from its head and tangle a bug so it cannot get away.",
+  "more": [
+   "The slime squirts out at about three to five metres per second.",
+   "After the bug is stuck, it bites with sickle-shaped jaws and sucks out the softened insides.",
+   "It also squirts slime to defend itself.",
+   "In the eastern Amazon, velvet worms were found in rotten trunks, leaf litter and among tree roots."
+  ],
+  "clues": [
+   "It only comes out in the dark, damp night.",
+   "It breathes through tiny holes along its sides, so dry air is a danger.",
+   "Its babies are born alive, as tiny copies of the adult.",
+   "A soft, velvety animal with stumpy legs that squirts sticky slime."
+  ],
+  "legs": "many",
+  "releaseNote": "It is rare and dries out quickly, so it goes straight back into the damp wood.",
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5409768",
+   "https://australian.museum/learn/animals/worms/velvet-worm/",
+   "https://news.harvard.edu/gazette/story/2015/03/keys-to-a-split-second-slime-attack",
+   "https://animaldiversity.org/accounts/Onychophora",
+   "https://www.scielo.br/j/zool/a/VbMwr83kzKcSrkMnQfnLFNp/?lang=en"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. Record is at family level: the Amazon velvet worms studied in Para (2017) are undescribed lineages of Peripatidae. mm is an ESTIMATE of body length; no size for an Amazon species was found. Slime speed and jaws come from the Australian Museum (general velvet worm biology). Live birth: ADW says all Peripatidae are viviparous. Rare: the 2017 paper notes no new Amazon species had been described for over 50 years."
+ },
+ {
+  "id": "ringed-caecilian",
+  "name": "Ringed Caecilian",
+  "sci": "Siphonops annulatus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 350,
+  "rare": true,
+  "move": {
+   "dash": 30,
+   "startle": 1.8,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Amphibian (caecilian)",
+   "Eats": "Probably earthworms, termites and other soil animals",
+   "Job": "Underground hunter",
+   "Young": "Hatch from eggs and feed on their mother's skin"
+  },
+  "chips": {
+   "eats": "Worms, termites",
+   "job": "Digger"
+  },
+  "bits": [
+   "It is an amphibian with no legs at all.",
+   "Babies peel and eat their mother's outer skin.",
+   "Its mother also makes a kind of milk.",
+   "Babies squeak to ask their mother for milk.",
+   "It spends most of its life underground.",
+   "It is nearly blind."
+  ],
+  "fact": "It is not a worm or a snake. It is an amphibian, like a frog, but it has no legs and lives underground.",
+  "more": [
+   "It can be about 29 to 45 centimetres long, bluish-black with pale rings.",
+   "The mother stays with her babies, and they feed on a special outer layer of her skin.",
+   "In 2024 scientists found that the mother also feeds the babies a fatty, milk-like liquid.",
+   "It may have the widest range of any caecilian that lives on land."
+  ],
+  "clues": [
+   "It was in damp soil under a rotting log.",
+   "It burrows most of its life and can hardly see.",
+   "Its babies feed on their mother's skin and squeak for milk.",
+   "A legless, blue-black amphibian with pale rings around its body."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a rare amphibian with soft skin, so it goes back onto the damp soil.",
+  "sources": [
+   "https://amphibiaweb.org/species/1939",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2610157",
+   "https://www.sciencenews.org/article/caecilian-egg-laying-amphibian-feed-milk-animal",
+   "https://www.snexplores.org/article/egg-laying-amphibian-feeds-babies-milk",
+   "https://amphibiansoftheworld.amnh.org/Amphibia/Gymnophiona/Siphonopidae/Siphonops/Siphonops-annulatus"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. mm is TOTAL length (AmphibiaWeb: 286 to 450 mm); the drawing is clamped to 150 units. Diet is AmphibiaWeb's inference, hence 'Probably'. Range: AmphibiaWeb lists Brazil and the other Amazon countries; Maciel and Hoogmoed (2011) review it for Brazilian Amazonia, but that paper was not read. AmphibiaWeb mentions records under decomposing palm trunks. 'Rare' here means rarely seen (it lives underground), not threatened."
+ },
+ {
+  "id": "three-striped-poison-frog",
+  "name": "Three-striped Poison Frog",
+  "sci": "Ameerega trivittata",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 45,
+  "rare": false,
+  "move": {
+   "dash": 70,
+   "startle": 0.8,
+   "jitter": 0.9,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Amphibian (poison frog)",
+   "Eats": "Small insects and other tiny animals",
+   "Job": "Hunter",
+   "Young": "Tadpoles carried to water on dad's back"
+  },
+  "chips": {
+   "eats": "Tiny bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Dad carries the tadpoles on his back.",
+   "He takes them to pools of water.",
+   "Its eggs hide under fallen leaves.",
+   "Dad guards the eggs until they hatch.",
+   "Yellow-green stripes run from its nose to its legs.",
+   "It calls from the top of fallen logs."
+  ],
+  "fact": "The father does the babysitting. He guards the eggs under the leaves, then carries the tadpoles on his back to water.",
+  "more": [
+   "It lives on the leaf litter of the forest floor.",
+   "When it is calling, it often sits on a fallen tree trunk.",
+   "Two yellow-green stripes run along its sides from the snout to the back legs.",
+   "A tracking study found fathers carried tadpoles farther, and to more pools, than scientists expected."
+  ],
+  "clues": [
+   "It hops on the leaf litter of the forest floor.",
+   "It calls from fallen logs.",
+   "The father carries the tadpoles on his back to water.",
+   "A small dark frog with yellow-green stripes, from the poison frog family."
+  ],
+  "legs": 4,
+  "safety": "observe",
+  "safetyNote": "It belongs to the poison frog family, so look at it but do not touch it.",
+  "releaseNote": "It is a wild frog with delicate skin, so it stays on the forest floor.",
+  "sources": [
+   "https://amphibiaweb.org/species/1675",
+   "https://en.wikipedia.org/wiki/Ameerega_trivittata",
+   "https://scielo.br/j/aa/a/qytGBrB4yTFqMHPknjcZPHQ/?lang=en",
+   "https://eol.org/pt-BR/pages/1048191/articles"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. mm (snout-vent) is an ESTIMATE; no size was found before the search budget ran out. quick.Eats is general frog diet, not sourced for this species. The toxicity of this species' skin was not sourced; the safety note only says it is in the poison frog family. Stripe colour is from Wikipedia (yellowish-green lateral stripes); colour varies by population. A scielo study in eastern Amazonia (Brazil) covers its breeding."
+ },
+ {
+  "id": "lantern-bug",
+  "name": "Lantern Bug",
+  "sci": "Fulgora laternaria",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 88,
+  "rare": true,
+  "move": {
+   "dash": 45,
+   "startle": 2.0,
+   "jitter": 0.6,
+   "burst": true,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "True bug (planthopper)",
+   "Eats": "Tree sap",
+   "Job": "Sap drinker",
+   "Young": "Nymphs that hatch from eggs"
+  },
+  "chips": {
+   "eats": "Tree sap",
+   "job": "Sap drinker"
+  },
+  "bits": [
+   "Its head looks like a big peanut.",
+   "The peanut head has fake lizard eyes.",
+   "It flashes big fake eyes on its wings.",
+   "It can make a stinky smell when attacked.",
+   "Its name says lantern, but it does not glow.",
+   "It hides on tree trunks in the daytime."
+  ],
+  "fact": "Its huge peanut-shaped head has markings like a lizard's eyes. If that does not scare a hunter, it flashes big eyespots on its back wings.",
+  "more": [
+   "People once believed its head glowed like a lantern at night. It does not.",
+   "It drinks sap from trees such as courbaril and simarouba.",
+   "During the day it sits still and camouflaged on tree trunks.",
+   "It is harmless to people, even though there are scary stories about it."
+  ],
+  "clues": [
+   "It sat still on a tree trunk, hard to see.",
+   "It drinks tree sap.",
+   "When scared it flashes eyespots and makes a bad smell.",
+   "A big bug with a head shaped like a peanut."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Fulgora_laternaria",
+   "https://www.iflscience.com/bizarre-insect-filmed-in-the-amazon-is-strangely-beautiful-69116",
+   "https://canr.udel.edu/planthoppers/north-america/north-american-fulgoridae/",
+   "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/lantern-bug-guide",
+   "https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/documents/ogatt/Fulgora_laternaria%20-%20Alligator%20Bug.pdf",
+   "https://www.espacepourlavie.ca/blogue/les-fulgores-porte-lanterne?language=en"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. mm is body length (85 to 90 mm), a figure found only on Wikipedia-derived pages. Sap host trees are from Wikipedia only. Sources differ on what the peanut head is for (IFLScience: defence; Discover Wildlife: nobody really knows), so the card only says what it looks like. Called jequitiranaboia in the Brazilian Amazon. 'Harmless' is from Wikipedia. 'Young' is general true-bug biology, not sourced. Drawing shows the startle display with hind-wing eyespots open. Marked rare as a spectacular, seldom-seen trophy; no abundance data was found."
+ },
+ {
+  "id": "owl-butterfly",
+  "name": "Owl Butterfly",
+  "sci": "Caligo",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 70,
+  "rare": false,
+  "move": {
+   "dash": 70,
+   "startle": 1.4,
+   "jitter": 1.1,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Butterfly",
+   "Eats": "Juice of rotting fruit",
+   "Job": "Fruit feeder",
+   "Young": "Caterpillars that eat leaves"
+  },
+  "chips": {
+   "eats": "Rotting fruit",
+   "job": "Fruit feeder"
+  },
+  "bits": [
+   "Its name means darkness in Latin.",
+   "It flies at dusk, when few birds hunt.",
+   "It drinks juice from rotting fruit.",
+   "Huge eyespots under its wings look like owl eyes.",
+   "Its wings can be 12 to 15 centimetres across."
+  ],
+  "fact": "Under its wings are two huge round eyespots. Some scientists think they steer attacks away from its body; others are not sure what they do.",
+  "more": [
+   "It flies mostly at dusk, when few birds are hunting.",
+   "It drinks the juice of fermenting fruit, such as plantains fallen on the forest floor.",
+   "The Illioneus owl, widespread in Brazil, has wings 12 to 15 centimetres across.",
+   "Its science name, Caligo, means darkness."
+  ],
+  "confuse": {
+   "who": "blue-morpho",
+   "how": "Both drink from rotting fruit. The owl butterfly has huge round eyespots under its wings and flies at dusk."
+  },
+  "clues": [
+   "It is most active at dusk.",
+   "It was drinking from rotting fruit on the ground.",
+   "Its science name means darkness.",
+   "A big butterfly with huge owl-like eyespots under its wings."
+  ],
+  "legs": 6,
+  "safetyNote": "It is harmless; its wings are delicate, so do not hold it by them.",
+  "sources": [
+   "https://www.chicagobotanic.org/butterflies/species/giant-owl",
+   "https://en.wikipedia.org/wiki/Owl_butterfly",
+   "https://wikipedia.com/wiki/Caligo_illioneus",
+   "https://blog.hmns.org/?p=18934"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. Genus record for the Amazon owl butterflies (e.g. Caligo illioneus, widespread in Brazil). mm is FOREWING length, an ESTIMATE from wingspan 12 to 15 cm. The drawing shows the UPPER side (wings open, top-down, like the blue morpho); the owl eyespots are on the underside, so the drawing does not show them. Upper-side colours follow common Amazon Caligo (blue-violet base, cream forewing band) and vary by species. Caterpillar diet not sourced."
+ },
+ {
+  "id": "blushing-phantom",
+  "name": "Blushing Phantom",
+  "sci": "Cithaerias",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 27,
+  "rare": false,
+  "move": {
+   "dash": 55,
+   "startle": 1.0,
+   "jitter": 1.4,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Butterfly (glasswing satyr)",
+   "Eats": "Juice of rotting fruit and fungi",
+   "Job": "Fruit feeder",
+   "Young": "Caterpillars"
+  },
+  "chips": {
+   "eats": "Rotting fruit",
+   "job": "Fruit feeder"
+  },
+  "bits": [
+   "Its wings are clear, like glass.",
+   "The wings are clear because they have no scales.",
+   "It has a pink blush on its back wings.",
+   "It flies just above the forest floor.",
+   "It flies slowly, but zigzags.",
+   "It drinks from rotting fruit and fungi."
+  ],
+  "fact": "Its wings are see-through because they have no coloured scales. Only a pink patch and one small eyespot show on the back wings.",
+  "more": [
+   "It glides just above the forest floor in the shady understorey.",
+   "It flies mostly at dawn and dusk.",
+   "A close relative drinks from rotting palm fruits and decaying fungi.",
+   "Several kinds live in the Brazilian Amazon, in Amazonas and Para."
+  ],
+  "clues": [
+   "It flies low in deep shade at dawn and dusk.",
+   "Its flight is slow but zigzag.",
+   "Its wings have no scales, so you can see through them.",
+   "A see-through butterfly with a pink blush on its back wings."
+  ],
+  "legs": 6,
+  "safetyNote": "It is harmless; its wings are very delicate.",
+  "sources": [
+   "https://thebiofiles.com/info/12586",
+   "https://canopytower.com/rusted-clearwing-satyr/",
+   "https://publication.plazi.org/GgServer/html/03FC922ECD41FF95FF1DFDF8505542BA",
+   "https://gbif.org/species/181761497",
+   "https://tb.plazi.org/GgServer/html/03FC922ECD40FF96FF1DFCF454B44470"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. Genus record. 'Blushing phantom' is the common name of C. pireta; Brazilian Amazon species include C. bandusia (Amazonas, Para, Mato Grosso), C. andromeda and C. esmeralda (Para). The 'glides just above the forest floor' observation is for C. bandusia; feeding on rotting palm fruit and fungi is for C. pireta (Canopy Tower, Panama), hence 'a close relative'. mm is FOREWING length, an ESTIMATE. Caterpillar biology not sourced."
+ },
+ {
+  "id": "giant-jewel-beetle",
+  "name": "Giant Jewel Beetle",
+  "sci": "Euchroma gigantea",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 65,
+  "rare": false,
+  "move": {
+   "dash": 40,
+   "startle": 1.6,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Beetle (jewel beetle)",
+   "Eats": "Grubs eat rotting wood",
+   "Job": "Wood recycler",
+   "Young": "Grubs in dead kapok and ceiba trees, for up to 2 years"
+  },
+  "chips": {
+   "eats": "Rotting wood",
+   "job": "Wood recycler"
+  },
+  "bits": [
+   "It is the largest jewel beetle in the Americas.",
+   "Its shell shines green, red and purple.",
+   "New adults are dusted with yellow powder.",
+   "Its grubs grow inside rotting kapok trees.",
+   "A grub can grow 12 to 15 centimetres long.",
+   "Males may click their wing covers to call females."
+  ],
+  "fact": "Its wing covers shine like metal, green with red and purple. A fresh beetle is dusted with yellow powder that wears off as it ages.",
+  "more": [
+   "Adults are about 5 to 8 centimetres long.",
+   "Its grubs eat the rotting wood of kapok and ceiba trees and take up to two years to grow.",
+   "Males seem to call females with a clicking sound made by their wing covers.",
+   "Some Indigenous people use its shiny wing covers as jewellery."
+  ],
+  "clues": [
+   "Its grub grew for two years inside a rotting kapok tree.",
+   "A fresh one is dusted with yellow powder.",
+   "Males may click their wing covers to call females.",
+   "A big beetle that shines green, red and purple like metal."
+  ],
+  "legs": 6,
+  "safetyNote": "It is harmless to people.",
+  "sources": [
+   "https://www.guinnessworldrecords.com/world-records/779717-largest-jewel-beetle",
+   "https://biokids.umich.edu/critters/Euchroma_giganteum",
+   "https://www.animaldiversity.org/accounts/Euchroma_giganteum/",
+   "https://canopytower.com/giant-ceiba-borer/",
+   "https://en.wikipedia.org/wiki/Euchroma_giganteum"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. mm is body length (5 to 8 cm). Guinness calls it the New World's largest jewel beetle and native to Brazil. Clicking is described as 'apparently' by Wikipedia, hence 'may'. 'Harmless' is not stated by a source; it has no sting. Adult diet was not found, so Eats describes the grub. The two dark spots on the pronotum in the drawing are from memory of photos, not a source."
+ },
+ {
+  "id": "wandering-spider",
+  "name": "Wandering Spider",
+  "sci": "Phoneutria",
+  "rank": "genus",
+  "mount": "photo",
+  "mm": 35,
+  "rare": false,
+  "move": {
+   "dash": 100,
+   "startle": 0.6,
+   "jitter": 0.7,
+   "burst": true,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Spider",
+   "Eats": "Insects and other small animals",
+   "Job": "Night hunter",
+   "Young": "Spiderlings"
+  },
+  "chips": {
+   "eats": "Bugs",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It hunts at night and builds no web.",
+   "It wanders instead of keeping a home.",
+   "When scared, it takes a fighting pose.",
+   "Its venom is very strong: never touch it.",
+   "Doctors have medicine that treats its bite.",
+   "Its legs can spread 18 centimetres across."
+  ],
+  "fact": "It is a night hunter that wanders the forest floor and builds no web. It catches its prey with fast-acting venom.",
+  "more": [
+   "Guinness World Records once listed Brazilian wandering spiders as the most venomous spiders.",
+   "Most bites are mild, and an antivenom made in Brazil treats the serious ones.",
+   "Its body is about 2 to 5 centimetres long, and its legs can spread up to about 18 centimetres.",
+   "Near Manaus, one kind is found more often on the ground and another climbs small palms."
+  ],
+  "clues": [
+   "It was out hunting at night, not sitting in a web.",
+   "It never keeps one home; it wanders.",
+   "In Brazil it is called the armed spider because of its fighting pose.",
+   "A big brown hunting spider with very strong venom."
+  ],
+  "legs": 8,
+  "safety": "observe",
+  "safetyNote": "Its bite can be dangerous and needs a doctor; most bites are mild, but never touch it.",
+  "releaseNote": "It is dangerous to handle, so take a photo from a distance and leave it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Phoneutria",
+   "https://bioone.org/journals/the-journal-of-arachnology/volume-38/issue-3/P08-93.1/Patterns-of-abundance-habitat-use-and-body-size-structure-of/10.1636/P08-93.1.full",
+   "https://www.wandering-spiders.net/uploads/tx_psbpublication/Bucaretchi_et_al_2008_ClinTox_Systemic_envenomation_caused_by_the_wandering_spider_P_nigriventer.pdf",
+   "https://www.antivenoms.toxinfo.med.tum.de/indication/PHONEUTRIA_FERA.html",
+   "https://www.researchgate.net/profile/Maria_Lima4/publication/279455974_Phoneutria_nigriventer_Venom_and_Toxins_A_Review/links/55934d2e08aed7453d465cd9.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. Genus record; the Amazon species near Manaus are P. fera (more often on the ground) and P. reidyi (more on small palms), per Torres-Sanchez et al. 2010. mm is body length, middle of the genus range 17 to 48 mm; legspan up to 180 mm. 'Most bites mild, 0.5 to 1% severe, mainly in children' is from clinical reviews. The Guinness 2010 listing came from a search summary. Prey and young are general spider biology, not sourced. Red hairs on the chelicerae in the drawing are from memory of photos."
+ },
+ {
+  "id": "trap-jaw-ant",
+  "name": "Trap-jaw Ant",
+  "sci": "Odontomachus",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 12,
+  "rare": false,
+  "move": {
+   "dash": 85,
+   "startle": 0.5,
+   "jitter": 1.0,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Ant",
+   "Eats": "Small insects and other arthropods",
+   "Job": "Hunter",
+   "Young": "Larvae raised in the nest"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its jaws snap shut in under a millisecond.",
+   "Its jaw snap is one of the fastest known.",
+   "It can snap its jaws to jump away.",
+   "It can jump out of an antlion's trap.",
+   "It holds its jaws wide open like a trap.",
+   "Its sting hurts, but not for long."
+  ],
+  "fact": "It cocks its long jaws wide open like a trap. When a bug touches them, they snap shut in less than a thousandth of a second.",
+  "more": [
+   "Scientists measured the jaws closing at 35 to 64 metres per second.",
+   "By snapping its jaws against the ground, it can throw itself into the air to escape.",
+   "It nests in leaf litter and rotting wood.",
+   "It hunts by day and at night."
+  ],
+  "clues": [
+   "Its nest was in the leaf litter.",
+   "It can jump by snapping its jaws.",
+   "It has one of the fastest strikes of any animal.",
+   "An ant with long, straight jaws held wide open."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "It can give a painful sting that does not last long, so let it walk off on a leaf.",
+  "sources": [
+   "https://newsarchive.berkeley.edu/news/media/releases/2006/08/21_ant_video.shtml",
+   "https://news.illinois.edu/rapid-fire-jaws-propel-ants-to-safety/",
+   "https://mississippientomologicalmuseum.org.msstate.edu/Researchtaxapages/Formicidaepages/genericpages/Odontomachus.haematodus.htm",
+   "https://antwiki.org/wiki/Odontomachus_bauri",
+   "https://publication.plazi.org/GgServer/html/903287F4FF0BFF48C71AFD98FE1B16A9"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. Genus record. The speed and jumping studies used O. bauri (collected in Costa Rica). Amazon presence: Odontomachus specimens from Reserva Ducke near Manaus are in the 2024 revision (Plazi, O. xeta); the old 'O. haematodus' of Brazil is being split. Nesting and sting are from the Mississippi Entomological Museum page on O. haematodus. mm is an ESTIMATE of worker body length. 'Young' is general ant biology."
+ },
+ {
+  "id": "resin-bug",
+  "name": "Resin Bug",
+  "sci": "Apiomerus",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 15,
+  "rare": false,
+  "move": {
+   "dash": 35,
+   "startle": 1.8,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "True bug (assassin bug)",
+   "Eats": "Insects, especially bees",
+   "Job": "Ambush hunter",
+   "Young": "Nymphs that hatch from resin-coated eggs"
+  },
+  "chips": {
+   "eats": "Bees",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "It paints its front legs with sticky tree resin.",
+   "Sticky legs catch bees like flypaper.",
+   "It stabs prey with a short, sharp beak.",
+   "Mum coats her eggs with resin.",
+   "Resin keeps eggs from drying and from ants.",
+   "Babies use the egg resin for their first trap."
+  ],
+  "fact": "It is an assassin bug that uses glue. It coats its front legs with sticky plant resin and waits for bees to land near it.",
+  "more": [
+   "The resin holds a bee fast while the bug stabs it with its beak.",
+   "Females store resin on their bodies and put it on their eggs.",
+   "The resin protects the eggs from drying out and from ants. Babies reuse it for traps.",
+   "Young resin bugs were seen again and again in a forest reserve near Manaus."
+  ],
+  "clues": [
+   "It waits very still for an insect to come close.",
+   "Its eggs are coated in resin.",
+   "It waits with sticky front legs for bees.",
+   "An assassin bug with plant glue on its front legs."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Assassin bugs can bite if they are handled, so let it walk onto a leaf.",
+  "sources": [
+   "https://pubmed.ncbi.nlm.nih.gov/21210491/",
+   "https://en.wikipedia.org/wiki/Apiomerus",
+   "https://www.britannica.com/animal/assassin-bug",
+   "https://tropicalstudies.org/rbt/attachments/volumes/vol32-1/21_Adis_Amazonas.pdf",
+   "https://tb.plazi.org/GgServer/html/9A0E8787FFA7FF83FF151736FBFFB06A"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. Genus record. Amazon presence: Apiomerus nymphs in the Ducke reserve near Manaus (Adis 1984) and species described from Amazonas (Rio Negro, Borba). The bee-catching study named in the summary was on a related resin bug (Manicoris rufipes); egg-coating is from Wikipedia. The bite to people is NOT sourced (only that assassin bugs pierce prey with a short beak); the care note is a precaution. mm is an ESTIMATE. Colours in the drawing (black with a red-and-black banded edge) are typical of the genus but not checked for an Amazon species. Pool: tree trunk, where resin oozes; weak fit for a turn-over-cover game."
+ },
+ {
+  "id": "orchid-bee",
+  "name": "Orchid Bee",
+  "sci": "Euglossa",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 12,
+  "rare": false,
+  "move": {
+   "dash": 80,
+   "startle": 0.6,
+   "jitter": 1.3,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Bee",
+   "Eats": "Flower nectar",
+   "Job": "Pollinator",
+   "Young": "Larvae in the nest"
+  },
+  "chips": {
+   "eats": "Nectar",
+   "job": "Pollinator"
+  },
+  "bits": [
+   "It shines metallic green, like a jewel.",
+   "It sucks nectar through a very long tongue.",
+   "Males collect perfumes and keep them in their legs.",
+   "Males also find perfume in rotting wood.",
+   "Females may choose males by their perfume.",
+   "Males fan their wings to spread the perfume."
+  ],
+  "fact": "Male orchid bees are perfume collectors. They gather scents from orchids and other places and store them in pockets on their back legs.",
+  "more": [
+   "Each kind of orchid bee mixes its own perfume from many sources.",
+   "Males have been seen collecting scent from rotting wood, rotten fruit, leaf litter and tree roots.",
+   "During courtship the male fans his wings to send the perfume into the air.",
+   "One study in the Brazilian Amazon caught 36 kinds of orchid bee."
+  ],
+  "clues": [
+   "It was hovering over rotting wood, collecting a smell.",
+   "It keeps perfume in pockets on its back legs.",
+   "It drinks nectar with a very long tongue.",
+   "A shiny metallic green bee."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Female bees can sting, so watch it but do not grab it.",
+  "sources": [
+   "https://www.life.illinois.edu/scameron/Euglossini/index.html",
+   "https://edis.ifas.ufl.edu/publication/IN1013/pdf",
+   "https://www.biorxiv.org/content/10.1101/2024.07.22.604569.full.pdf",
+   "https://doaj.org/article/f53a5899a0a44c6584cca6d55e0dea64",
+   "https://en.wikipedia.org/wiki/Euglossini"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. Genus record for the metallic green orchid bees (Eulaema, the other big Amazon genus, is not metallic). Green colour, long tongue and enlarged hind legs are from the UF/IFAS page on Euglossa dilemma. Non-floral scent sources (rotting wood etc.) are from a 2024 bioRxiv preprint. 'Pollinator' rests on the group's role with orchids (search summaries), not a single sentence. The sting note is general bee biology, not sourced. mm is an ESTIMATE."
+ },
+ {
+  "id": "purple-warrior-scarab",
+  "name": "Purple Warrior Scarab",
+  "sci": "Coprophanaeus lancifer",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 40,
+  "rare": false,
+  "move": {
+   "dash": 40,
+   "startle": 1.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Beetle (dung beetle)",
+   "Eats": "Dead animals, dung and sometimes fallen fruit",
+   "Job": "Recycler",
+   "Young": "Grubs"
+  },
+  "chips": {
+   "eats": "Dead animals",
+   "job": "Recycler"
+  },
+  "bits": [
+   "It is one of the biggest dung beetles.",
+   "It mostly eats dead animals, not dung.",
+   "It also eats dung and fallen fruit.",
+   "Its body is blue, but its horn is black.",
+   "Males have bigger horns than females.",
+   "It is busiest at dusk."
+  ],
+  "fact": "It is a dung beetle that mostly eats dead animals. It helps clean up the forest floor.",
+  "more": [
+   "It is one of the largest dung beetles in the world, about 3 to 5 centimetres long.",
+   "Its blue colour is partly made by the tiny structure of its shell.",
+   "At dusk its black horn stands out against its blue body, which may help beetles recognise each other.",
+   "It lives in rainforest, second-growth forest and bamboo."
+  ],
+  "clues": [
+   "It came to a dead animal on the forest floor.",
+   "It is busiest at dusk.",
+   "It is a dung beetle, but it mostly eats dead animals.",
+   "A big shiny blue beetle with a black horn."
+  ],
+  "legs": 6,
+  "safetyNote": "It is harmless to people.",
+  "sources": [
+   "https://oumnh.ox.ac.uk/amazonian-purple-warrior-scarab",
+   "https://scarabaeinae.myspecies.info/node/198",
+   "https://treatment.plazi.org/GgServer/html/3A7F7B2C7F6F8868FF34FA922335EEB2",
+   "https://en.wikipedia.org/wiki/Coprophanaeus_lancifer"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. Name from the Oxford University Museum of Natural History page ('Amazonian Purple Warrior Scarab'). mm is body length (27 to 56, mean 40 mm). Range includes Brazil. Some individuals look more blue-green or purple; the drawing uses blue-violet. 'Harmless' is not stated by a source. Young not sourced. Drawn as a male, horn lying back over the head."
+ },
+ {
+  "id": "headlight-beetle",
+  "name": "Headlight Beetle",
+  "sci": "Pyrophorus",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 30,
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Beetle (click beetle)",
+   "Eats": "Rotting plant matter and plant juices",
+   "Job": "Recycler",
+   "Young": "Glowing larvae that hunt"
+  },
+  "chips": {
+   "eats": "Rotting plants",
+   "job": "Recycler"
+  },
+  "bits": [
+   "Two green lights shine on its back.",
+   "It also glows from a patch underneath.",
+   "In flight it leaves a blue-green streak.",
+   "Its larvae glow to lure in their prey.",
+   "Glowing larvae light up Amazon termite mounds.",
+   "Lights attract the adults at night."
+  ],
+  "fact": "It has two round lights on its back, like a car's headlights. When it flies, it leaves a streak of blue-green light.",
+  "more": [
+   "It also has a glowing patch on its underside.",
+   "Its larvae are hunters, and their glow lures prey to them.",
+   "In the Amazon, scientists found termite mounds lit up by glowing click beetle larvae.",
+   "The adults eat rotting plant matter and plant juices."
+  ],
+  "clues": [
+   "It comes to lights at night.",
+   "Its young hunt by glowing inside termite mounds.",
+   "In flight it leaves a blue-green streak.",
+   "A brown click beetle with two glowing spots on its back."
+  ],
+  "legs": 6,
+  "safetyNote": "It is harmless to people.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pyrophorus_nyctophanus",
+   "https://agencia.fapesp.br/fireflies-light-up-caves-and-termite-mounds-in-amazon-rainforest-to-attract-prey/23640",
+   "https://en.wikipedia.org/wiki/Pyrophorus_noctilucus",
+   "https://scielo.br/j/aabc/a/JwZws63c3NHX49hsvqBSmRx/?lang=en"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. Genus record. Light organs, flight streak and adult diet are from Wikipedia on P. nyctophanus (a cerrado species). Amazon link: FAPESP reports glowing termite mounds with larvae of P. fragilis and P. termitilluminans and P. pumilus larvae in Carajas caves (Para); the summary also says some of those larvae may belong to the related genus Pyrearinus, so the card says 'click beetle larvae'. Rotting wood as larval habitat is only a hypothesis and is left out. mm is an ESTIMATE. 'Harmless' not stated by a source."
+ },
+ {
+  "id": "amazon-horned-frog",
+  "name": "Amazon Horned Frog",
+  "sci": "Ceratophrys cornuta",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 100,
+  "rare": false,
+  "move": {
+   "dash": 40,
+   "startle": 2.4,
+   "jitter": 0.3,
+   "burst": true,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Amphibian (frog)",
+   "Eats": "Insects, frogs, small reptiles and small mammals",
+   "Job": "Ambush hunter",
+   "Young": "Tadpoles"
+  },
+  "chips": {
+   "eats": "Frogs and bugs",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "Its mouth is huge for its size.",
+   "It sits still and waits for food.",
+   "It can eat other frogs.",
+   "Females grow much bigger than males.",
+   "Big prey can fill over half its stomach."
+  ],
+  "fact": "It is a sit-and-wait hunter with an enormous mouth. It stays still until something comes close, then gulps it down.",
+  "more": [
+   "Females grow to about 12 centimetres, much bigger than the males.",
+   "It eats insects and also frogs, small reptiles and small mammals.",
+   "Big prey can make up more than half of what is in its stomach.",
+   "It lives across the Amazon Basin, including Brazil."
+  ],
+  "clues": [
+   "It sat without moving among the dead leaves.",
+   "It waits for its food to come to it.",
+   "It can eat other frogs.",
+   "A wide, round frog with an enormous mouth."
+  ],
+  "legs": 4,
+  "safety": "care",
+  "safetyNote": "It may bite if it is picked up, so watch it without handling it.",
+  "releaseNote": "It is a wild frog, so take a photo and leave it where it waits.",
+  "sources": [
+   "https://amphibiaweb.org/species/5720",
+   "https://animaldiversity.org/accounts/Ceratophrys_cornuta",
+   "https://www.nationalgeographic.com/animals/amphibians/facts/surinam-horned-frog"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session, so facts come from WebSearch result summaries. mm is snout-vent length, between the male (about 72 mm) and female (up to 120 mm) sizes on AmphibiaWeb. Sit-and-wait hunting is from the title of Duellman and Lizana (1994), Herpetologica (not read). Leaf-litter ambush is not directly confirmed by a source read in this session. The bite is NOT sourced; the care note is a precaution. AmphibiaWeb also mentions tadpoles in the diet, which conflicts with other sources, so it is left out. Horn-like eyelids in the drawing are from memory of photos."
+ }
+]

@@ -1,0 +1,880 @@
+[
+ {
+  "id": "red-eft",
+  "name": "Red Eft",
+  "sci": "Notophthalmus viridescens",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 65,
+  "move": {
+   "dash": 40,
+   "startle": 1.8,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Small animals of the forest floor",
+   "Job": "Hunter",
+   "Young": "Swimming larvae in ponds, then efts on land"
+  },
+  "chips": {
+   "eats": "Tiny animals",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is a young newt living on land.",
+   "Bright orange warns hungry animals: do not eat me.",
+   "Its skin holds a strong poison.",
+   "It stays on land for two to three years.",
+   "Then it turns green and goes back to water.",
+   "It walks about on the forest floor in daytime."
+  ],
+  "fact": "The land-living young stage of the eastern newt. Its bright orange skin warns that it is poisonous.",
+  "more": [
+   "It has a triple life: swimming larva, red eft on land, then green adult in water.",
+   "Its skin makes tetrodotoxin. The poison is strongest in the eft stage.",
+   "It shelters under logs and leaf litter and often walks in the open in daytime.",
+   "The red spots on its back have black rims, and the adult keeps them.",
+   "Eastern newts can live 12 to 15 years."
+  ],
+  "clues": [
+   "It lives a triple life: water, then land, then water again.",
+   "It was walking on the forest floor after rain, in daylight.",
+   "Bright orange, with black-rimmed red spots on its back.",
+   "A young newt, and its orange skin says: poison."
+  ],
+  "legs": 4,
+  "safety": "care",
+  "safetyNote": "Its skin carries a poison, so do not hold it, and wash your hands if you touched it.",
+  "releaseNote": "It is poisonous to hold and needs its damp forest floor.",
+  "sources": [
+   "https://www.chesapeakebay.net/news/blog/exploring-the-unique-triple-life-of-an-eastern-newt",
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/red-spotted-newt",
+   "https://natureworks.nhpbs.org/animals/eastern-newt/",
+   "https://www.nps.gov/chat/learn/nature/eastern-newt.htm",
+   "https://mynpn.usanpn.org/npnapps/species/Notophthalmus/viridescens",
+   "https://northernwoodlands.org/outside_story/article/newts-too-close-for-comfort",
+   "https://animaldiversity.org/accounts/Notophthalmus_viridescens"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including the tail, matching redback-salamander (efts about 1 to 3 inches; one source 3.4 to 4.5 cm). Time on land varies by source (1 to 7 years); bits use the Chesapeake Bay Program figure of 2 to 3 years. quick.Eats was not confirmed by any extract in this session and is kept general."
+ },
+ {
+  "id": "spotted-salamander",
+  "name": "Spotted Salamander",
+  "sci": "Ambystoma maculatum",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 170,
+  "rare": true,
+  "move": {
+   "dash": 45,
+   "startle": 2,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Small animals in the soil and leaf litter",
+   "Job": "Hunter",
+   "Young": "Eggs in spring pools, turned green by algae"
+  },
+  "chips": {
+   "eats": "Small animals",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It hides underground most of the year.",
+   "Each spring hundreds walk to pools to lay eggs.",
+   "Green algae grow inside its eggs.",
+   "The algae even get inside the growing baby.",
+   "Its back oozes a sticky white poison when attacked.",
+   "It may live for about 20 years."
+  ],
+  "fact": "A big blue-black salamander with two rows of yellow spots. It spends most of its life underground and is seldom seen.",
+  "more": [
+   "It is the most common mole salamander in Pennsylvania, yet it is rarely seen.",
+   "Each spring hundreds, even thousands, travel to vernal pools to lay eggs.",
+   "A green alga lives in the egg jelly and adds oxygen. It even gets inside the embryo’s cells.",
+   "Poison glands on its back and tail release a sticky white liquid when it is threatened.",
+   "Outside spring it lives in the soil, often in old mouse burrows, or under logs and rocks."
+  ],
+  "clues": [
+   "It spends most of the year underground, in burrows.",
+   "Its eggs turn green because algae live inside them.",
+   "In early spring it walks to a vernal pool to breed.",
+   "Blue-black, with two rows of bright yellow spots."
+  ],
+  "legs": 4,
+  "safety": "care",
+  "safetyNote": "It can ooze a sticky poison from its back, so look but do not hold it, and wash hands if you touch it.",
+  "releaseNote": "It is a rare find and needs its cool, damp hiding place.",
+  "sources": [
+   "https://naturalheritage.dcnr.pa.gov/VernalPool_Salamanders.aspx",
+   "https://arboretum.psu.edu/wp-content/uploads/2023/03/Arboretum_Creature-Feature-Spotted-Salamander_ACCESSIBLE.pdf",
+   "https://www.amnh.org/explore/news-blogs/salamander-algae-symbiosis",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3080989",
+   "https://www.tn.gov/twra/wildlife/amphibians/salamanders/spotted.html",
+   "https://mdc.mo.gov/discover-nature/field-guide/spotted-salamander",
+   "https://www.nps.gov/chat/learn/nature/spotted-salamander.htm",
+   "https://dnr.wisconsin.gov/topic/WildlifeHabitat/Herps/6117"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including tail (sources: 4 to 7.75 in typical, up to about 9.75 in). Marked rare: most of the year underground, so finding one under a log is a trophy. Lifespan 20 years is from one Penn State Arboretum sheet. quick.Eats not confirmed by an extract in this session and kept general."
+ },
+ {
+  "id": "ring-necked-snake",
+  "name": "Ring-necked Snake",
+  "sci": "Diadophis punctatus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 300,
+  "move": {
+   "dash": 90,
+   "startle": 0.8,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Redback salamanders and earthworms",
+   "Job": "Hunter",
+   "Young": "Small copies of the adults"
+  },
+  "chips": {
+   "eats": "Salamanders, worms",
+   "job": "Hunter"
+  },
+  "bits": [
+   "A gold ring goes all the way round its neck.",
+   "Its belly is bright yellow, orange or red.",
+   "Scared, it twists its tail to flash the red.",
+   "It can make a stinky smell to say go away.",
+   "It hunts mostly at night.",
+   "It is harmless to people and pets."
+  ],
+  "fact": "A small, shy, slate-grey snake with a bright ring around its neck. It hides under logs, bark and stones by day.",
+  "more": [
+   "In Pennsylvania it is so secretive that even people outdoors a lot rarely see one.",
+   "When scared it corkscrews its tail and flashes its orange-red belly, as if to say it tastes bad.",
+   "If picked up it gives off a smelly musk from glands near its tail.",
+   "In Michigan some eat almost nothing but redback salamanders. Others mostly eat earthworms.",
+   "Adults are about 10 to 24 inches long."
+  ],
+  "clues": [
+   "It hunts at night and hides under logs and bark by day.",
+   "Some of them eat almost only redback salamanders.",
+   "When scared it twists its tail to show a red belly.",
+   "A small grey snake with a gold ring around its neck."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a wild snake that needs its log, and it is happier left alone.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/snakes",
+   "https://paherps.com/?p=1182",
+   "https://www.nps.gov/JECA/learn/nature/ring-necked-snake.htm",
+   "https://www.floridamuseum.ufl.edu/florida-snake-id/snake/ring-necked-snake/",
+   "https://mdc.mo.gov/discover-nature/field-guide/prairie-ring-necked-snake",
+   "https://herpetology.inhs.illinois.edu/resources/species-lists/ilspecies/ring-necked-snake/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length (PA Fish and Boat: 10 to 24 in; paherps: 12 to 15 in), the whole snake. Pennsylvania subspecies is the northern ring-necked snake, D. p. edwardsii. Belly colour in the north is yellow to orange; the tail-twist display flashes it. quick.Young (small copies of adults, from eggs) was not confirmed by an extract in this session. No safety field: sources say it is not dangerous to people."
+ },
+ {
+  "id": "six-spotted-tiger-beetle",
+  "name": "Six-spotted Tiger Beetle",
+  "sci": "Cicindela sexguttata",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 12,
+  "move": {
+   "dash": 200,
+   "startle": 0.4,
+   "jitter": 0.8,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Insect (beetle)",
+   "Eats": "Small insects and spiders",
+   "Job": "Hunter",
+   "Young": "Larvae wait in burrows to grab prey"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "It shines bright metallic green.",
+   "Most have six white spots, but some have none.",
+   "It waits in a sunny spot, then pounces.",
+   "It needs sunshine to stay warm enough to hunt.",
+   "Its babies lunge out of burrows to catch food.",
+   "It takes off fast when you come close."
+  ],
+  "fact": "A shining green beetle that sits in sunny patches on forest trails and pounces on small animals that come near.",
+  "more": [
+   "Most tiger beetles live in open sandy places. This one lives on the forest floor.",
+   "It waits in a patch of sunlight instead of chasing prey a long way.",
+   "Its larva lives in a burrow by a woodland trail and lunges out at passing prey.",
+   "It has big jaws and bulging eyes. Some have up to eight spots, others none.",
+   "The life cycle takes about two years."
+  ],
+  "clues": [
+   "Its babies live in burrows beside woodland trails.",
+   "It waits in a sunny patch and pounces on prey.",
+   "Big jaws, bulging eyes, and very fast to fly off.",
+   "Bright metallic green, usually with six white spots."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "It can give a sharp nip with its big jaws if you hold it.",
+  "sources": [
+   "https://www.inaturalist.org/guide_taxa/367395",
+   "https://mynpn.usanpn.org/npnapps/species/Cicindela/sexguttata",
+   "https://apps.extension.umn.edu/garden/diagnose/insect/general-curiosity-insects/beetles/medium/sixspotted-tiger-beetle.html",
+   "https://mdc.mo.gov/discover-nature/field-guide/six-spotted-tiger-beetle",
+   "https://www.reconnectwithnature.org/headlines/news/six-spotted-tiger-beetles-flashes-on-the-forest-floor",
+   "https://www.glenstone.org/flora-fauna/six-spotted-tiger-beetle",
+   "https://extension.sdstate.edu/tiger-beetles-beneficial-predators-and-ecosystem-health-indicators",
+   "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/publications/wild-species-2005/chapter-6.html"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is body length (USA-NPN 10 to 14 mm). Sources disagree on biting; the safety note says only that it can nip if held. No source in this session named Pennsylvania or New Jersey directly; sources describe deciduous forests of eastern North America. quick.Eats kept to \"small insects and spiders\" from \"predators of small arthropods\"."
+ },
+ {
+  "id": "eastern-box-turtle",
+  "name": "Eastern Box Turtle",
+  "sci": "Terrapene carolina carolina",
+  "rank": "subspecies",
+  "mount": "photo",
+  "mm": 130,
+  "rare": true,
+  "move": {
+   "dash": 25,
+   "startle": 2.6,
+   "jitter": 0.1,
+   "burst": false,
+   "curl": true,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Slugs, worms, berries, mushrooms",
+   "Job": "Omnivore",
+   "Young": "Hatchlings eat more bugs and worms"
+  },
+  "chips": {
+   "eats": "Slugs, berries",
+   "job": "Omnivore"
+  },
+  "bits": [
+   "A hinge lets it shut its shell tight.",
+   "It can eat mushrooms that would poison people.",
+   "Some box turtles have lived over 100 years.",
+   "It spends its whole life in one small patch.",
+   "Its brown and orange shell hides it in leaves.",
+   "In winter it digs into the leaf litter."
+  ],
+  "fact": "A small land turtle with a high, patterned shell. A hinge under the shell lets it close up completely.",
+  "more": [
+   "Its brown shell with orange and yellow marks blends into fallen leaves on the forest floor.",
+   "It eats slugs, worms, berries, roots, flowers and even poisonous mushrooms.",
+   "Most live 25 to 35 years, but some have lived past 100.",
+   "It keeps the same small home range for life. A moved turtle tries to walk home.",
+   "It is a species of special concern in Pennsylvania, and it is illegal to keep one."
+  ],
+  "clues": [
+   "It stays in the same small patch of woods for decades.",
+   "In winter it buries itself in the leaf litter.",
+   "It can pull in its head and legs and shut its shell.",
+   "A turtle that lives on land, with a high orange-marked shell."
+  ],
+  "legs": 4,
+  "releaseNote": "It is protected and must stay in the exact patch of woods where it lives.",
+  "sources": [
+   "https://nationalzoo.si.edu/animals/eastern-box-turtle",
+   "https://www.natlands.org/news/thinking-outside-the-box/",
+   "https://www.statecollege.com/natures-ways-the-long-lived-eastern-box-turtle/",
+   "https://dwr.virginia.gov/?p=6199",
+   "https://www.nps.gov/articles/species-spotlight-box-turtle.htm",
+   "https://dncr.nc.gov/learn/haw-river-state-park-eastern-box-turtle",
+   "https://ncwildlife.org/eastern-box-turtle-species-profile/open",
+   "https://fishandboat.com/Education/ActivitiesAndEducationPortal/AmphibiansReptiles/Documents/ColoringPages.May2022revisions/colorAR-EastBxTrtle.pdf",
+   "https://www.heraldstandard.com/news/2010/aug/31/eastern-box-turtles-are-a-rare-find-today-2/",
+   "https://www.osti.gov/pages/servlets/purl/1812490"
+  ],
+  "checked": "search-extract",
+  "notes": "Swapped in for the rainbow scarab (see FACTS). mm is shell length (PA Fish and Boat: 4 to 6 in). Marked rare: species of special concern in PA; a Fayette County paper (Chestnut Ridge area) calls it a rare find today. The 100-year figure is from the Smithsonian National Zoo; the 138-year record is for the species, not this subspecies, and is not used. The claim that eating a turtle that ate poisonous mushrooms can harm people came from a zoo page only and is not used. move.curl true because it shuts its shell."
+ },
+ {
+  "id": "red-velvet-mite",
+  "name": "Red Velvet Mite",
+  "sci": "Trombidiidae",
+  "rank": "family",
+  "mount": "jar",
+  "mm": 4,
+  "move": {
+   "dash": 40,
+   "startle": 1.4,
+   "jitter": 0.7,
+   "burst": false,
+   "curl": false,
+   "size": 2
+  },
+  "quick": {
+   "Group": "Arachnid (mite)",
+   "Eats": "Insect eggs and tiny animals",
+   "Job": "Hunter",
+   "Young": "Larvae ride on insects and suck their juices"
+  },
+  "chips": {
+   "eats": "Insect eggs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is a mite, a tiny cousin of spiders.",
+   "It has eight legs, like a spider.",
+   "Its babies ride on insects and sip their juices.",
+   "Grown-ups eat insect eggs and tiny animals.",
+   "It often pops up on damp ground after rain.",
+   "Few animals eat it, probably because it tastes bad."
+  ],
+  "fact": "A tiny, bright red, velvety mite. It is one of the giants among mites.",
+  "more": [
+   "Its velvet look comes from dense tiny hairs.",
+   "The young are parasites. They cling to insects or spiders and suck their body fluids, then drop off.",
+   "Adults hunt insect eggs and very small animals in the soil and leaf litter.",
+   "The red comes from carotenoids, the same kind of colour as in carrots. It probably warns predators.",
+   "People sometimes call them rain bugs, because they appear after rain."
+  ],
+  "clues": [
+   "Its babies ride on other insects and sip their juices.",
+   "It showed up on the damp ground after rain.",
+   "Eight short legs and a tiny, fat, velvety body.",
+   "Bright red, like a tiny walking cushion."
+  ],
+  "legs": 8,
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/true-velvet-mites-red-velvet-mites",
+   "https://apps.extension.umn.edu/garden/diagnose/insect/garden/relatives/small/velvetmite.html",
+   "https://uwm.edu/field-station/bug-of-the-week/red-velvet-mite-again/",
+   "https://uwm.edu/field-station/bug-of-the-week/red-velvet-mite/",
+   "https://wythamwoods.site.ox.ac.uk/article/velvet-mite",
+   "https://fieldofmar-e.schools.nsw.gov.au/fact-sheets/invertebrates/red-velvet-mite-fact-sheet"
+  ],
+  "checked": "search-extract",
+  "notes": "Family level, because several look-alike velvet mites live here. mm is body length: sources give 1.6 to 3.2 mm (Minnesota) and about 5 mm (UW-Milwaukee); 4 mm chosen between. The warning-colour idea is called speculation by UW-Milwaukee, so the bit says \"probably\". The carotenoid source is about the European Trombidium holosericeum. No Pennsylvania-specific source in this session; Minnesota, Wisconsin and Missouri pages cover the eastern US family."
+ },
+ {
+  "id": "european-earwig",
+  "name": "European Earwig",
+  "sci": "Forficula auricularia",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 15,
+  "move": {
+   "dash": 130,
+   "startle": 0.5,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Insect",
+   "Eats": "Rotting plants, fungi, aphids and other small insects",
+   "Job": "Recycler and hunter",
+   "Young": "The mother guards and cleans her eggs"
+  },
+  "chips": {
+   "eats": "Almost anything",
+   "job": "Recycler"
+  },
+  "bits": [
+   "It does not crawl into ears. That is a myth.",
+   "Curvy pincers mean a boy, straighter ones a girl.",
+   "The mother guards her eggs and keeps them clean.",
+   "It came here from Europe.",
+   "It hides by day and comes out at night.",
+   "It eats aphids, fungi and rotting plants."
+  ],
+  "fact": "A brown insect with pincers on its tail. It hides under bark and stones by day and comes out at night.",
+  "more": [
+   "The name comes from an old story that it crawls into ears. That is not true.",
+   "A male has strongly curved pincers; a female’s are almost straight.",
+   "The mother stays with her eggs, moves them around and keeps mould off them.",
+   "It came from Europe and first appeared in North America in Seattle in 1907.",
+   "Penn State says it is the most common earwig in Pennsylvania."
+  ],
+  "clues": [
+   "A mother stays with her eggs and cleans them.",
+   "It came from Europe and hides by day under bark.",
+   "It has short wing covers and a long bendy body.",
+   "Pincers at the tail end, and a name about ears."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "If you handle it roughly it can give a slight pinch with its pincers, but it is harmless.",
+  "sources": [
+   "https://extension.psu.edu/european-earwigs",
+   "https://edis.ifas.ufl.edu/publication/IN875",
+   "https://extension.usu.edu/pests/research/european-earwig",
+   "https://www.maine.gov/DACF/php/gotpests/bugs/earwigs.htm",
+   "https://hort.extension.wisc.edu/articles/earwigs/",
+   "https://yardandgarden.extension.iastate.edu/article/2007/6-6/earwig.html",
+   "https://extension.illinois.edu/insects/earwig"
+  ],
+  "checked": "search-extract",
+  "notes": "Introduced from Europe. mm is body length without the pincers; not confirmed by an extract in this session (forceps alone 5 to 9.5 mm in males, from UF/IFAS). Drawing shows a male with curved forceps."
+ },
+ {
+  "id": "bold-jumping-spider",
+  "name": "Bold Jumping Spider",
+  "sci": "Phidippus audax",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 13,
+  "move": {
+   "dash": 160,
+   "startle": 0.5,
+   "jitter": 1.4,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Arachnid (spider)",
+   "Eats": "Insects it spots and pounces on",
+   "Job": "Hunter",
+   "Young": "Eggs kept in a silk room under bark or stones"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Pouncer"
+  },
+  "bits": [
+   "It has some of the best eyes of any spider.",
+   "It sees in colour with its two big front eyes.",
+   "It builds no web. It stalks and pounces.",
+   "It ties on a silk safety line before jumping.",
+   "Its jaws shine metallic green or blue.",
+   "It sleeps in a silk tent under bark or stones."
+  ],
+  "fact": "A fuzzy black spider with white spots and shiny green jaws. It hunts by sight and jumps on its prey.",
+  "more": [
+   "Its two big front eyes see sharp detail in colour; the side eyes see in black and white.",
+   "It turns to face its prey, creeps closer, then jumps.",
+   "Before it jumps it lays a silk line, so a missed leap does not mean a fall.",
+   "It sleeps and spends the winter in a silk sac under stones and bark.",
+   "Hungry bold jumpers lose some of their eyesight, one study found."
+  ],
+  "clues": [
+   "It spends the winter in a silk sac under bark.",
+   "It builds no web; it stalks, then leaps.",
+   "Big front eyes, and jaws that shine green.",
+   "A fuzzy black spider with a white triangle on its back."
+  ],
+  "legs": 8,
+  "safety": "care",
+  "safetyNote": "It can bite if squeezed; the bite is mildly painful but not dangerous.",
+  "releaseNote": "It is a hunter that helps the forest, and it may bite if held.",
+  "sources": [
+   "https://extension.psu.edu/bold-jumper-spider",
+   "https://mdc.mo.gov/discover-nature/field-guide/bold-jumper",
+   "https://animaldiversity.org/accounts/Phidippus_audax",
+   "https://apps.extension.umn.edu/garden/diagnose/insect/general-curiosity-insects/relatives/medium/boldjumper.html",
+   "https://www.sciencenews.org/article/jumping-spider-vision-eyes-color-senses-hearing-mating-courtship",
+   "https://www.livescience.com/animals/spiders/bold-jumping-spiders-can-literally-go-blind-with-hunger",
+   "https://animalia.bio/phidippus-audax",
+   "https://spiderid.com/spider/salticidae/phidippus/audax/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is body length (UMN 3/8 to 5/8 in, about 8 to 19 mm). Jump distance in body lengths was not confirmed and is left out. The bite note comes from a hobby ID site plus MDC; low risk. Spots can be orange in young ones; drawing shows white adult spots."
+ },
+ {
+  "id": "woolly-bear",
+  "name": "Woolly Bear",
+  "sci": "Pyrrharctia isabella",
+  "rank": "species",
+  "mount": "jar",
+  "mm": 50,
+  "move": {
+   "dash": 45,
+   "startle": 1.6,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": true,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect (caterpillar)",
+   "Eats": "Dandelion, plantain, clover and other low plants",
+   "Job": "Plant eater",
+   "Young": "It turns into the Isabella tiger moth"
+  },
+  "chips": {
+   "eats": "Dandelions, clover",
+   "job": "Plant eater"
+  },
+  "bits": [
+   "It can freeze in winter and still wake up.",
+   "It can freeze and thaw many times.",
+   "It makes its own antifreeze.",
+   "Its bands do not tell the coming winter.",
+   "In spring it builds a cocoon from its hairs.",
+   "It grows up into the Isabella tiger moth."
+  ],
+  "fact": "A fuzzy caterpillar, black at both ends with a rusty band in the middle. It hides for winter under logs and bark.",
+  "more": [
+   "In autumn it wanders, then hides under logs, bark, rocks or leaf litter for winter.",
+   "It can survive being frozen, and can freeze and thaw several times.",
+   "An old story says its bands predict the winter. Scientists say they show its age instead.",
+   "In spring it eats a bit more, then spins a cocoon from its bristles and becomes a moth.",
+   "It eats low plants such as dandelion, plantain and clover."
+  ],
+  "clues": [
+   "It can freeze in winter and wake up in spring.",
+   "Its cocoon is made from its own bristles.",
+   "People once thought it could predict the winter.",
+   "Fuzzy, black at both ends, rusty orange in the middle."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Its bristles can give some people with sensitive skin a mild rash, so wash your hands after holding it.",
+  "sources": [
+   "https://extension.entm.purdue.edu/newsletters/pestandcrop/article/woolly-bear-wanderlust-and-winter-weather-2/",
+   "https://www.nationalgeographic.com/animals/article/woolly-bear-caterpillar-winter-weather",
+   "https://arthropod.uark.edu/?p=27725",
+   "https://dnr.state.mn.us/mcvmagazine/issues/2024/sep-oct/profile.html",
+   "https://mdc.mo.gov/discover-nature/field-guide/isabella-tiger-moth-woolly-bear-woolly-worm",
+   "https://ask.ifas.ufl.edu/publication/IN1043",
+   "https://content.ces.ncsu.edu/publication/banded-woollybear",
+   "https://extension.sdstate.edu/are-those-woolly-bear-caterpillars-i-see-crawling",
+   "https://www.reconnectwithnature.org/News-Events/The-Buzz/Why-Woolly-Bear-Caterpillars-Do-Not-Freeze-Death",
+   "https://bioone.org/journals/the-american-midland-naturalist/volume-141/issue-2/0003-0031(1999)141[0293:CHOTWB]2.0.CO;2/Cold-Hardiness-of-the-Woolly-Bear-Caterpillar-Pyrrharctia-isabella-Lepidoptera/10.1674/0003-0031(1999)141[0293:CHOTWB]2.0.CO;2.full"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is caterpillar length (about 2 in). Legs counted as 6 true legs (prolegs not counted). The \"frozen and alive\" bit rests on sources calling it freeze-tolerant; one search summary cautioned that \"freezes solid\" was not confirmed, so the longer text says \"survive being frozen\". move.curl true: the curling-up defence is well known but was not confirmed by an extract in this session, so it is not stated in the text."
+ },
+ {
+  "id": "hickory-horned-devil",
+  "name": "Hickory Horned Devil",
+  "sci": "Citheronia regalis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 130,
+  "rare": true,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Insect (caterpillar)",
+   "Eats": "Leaves of trees",
+   "Job": "Plant eater",
+   "Young": "It turns into the regal moth"
+  },
+  "chips": {
+   "eats": "Tree leaves",
+   "job": "Plant eater"
+  },
+  "bits": [
+   "It can grow as long as a grown-up’s hand.",
+   "Its scary horns are harmless.",
+   "It crawls down its tree to dig into soil.",
+   "It turns into the huge regal moth.",
+   "Near the end it can turn bright turquoise.",
+   "Some stay underground an extra whole year."
+  ],
+  "fact": "One of the biggest caterpillars in North America, with long orange horns. It looks fierce but is completely harmless.",
+  "more": [
+   "Full grown, it can reach about 5.5 inches (14 cm).",
+   "It is usually seen after climbing down its tree, wandering to find soil to dig into.",
+   "Underground it becomes a pupa, and later the regal moth, with wings up to about 15 cm across.",
+   "Ready to pupate, it can turn a striking turquoise green.",
+   "It is more common in the south. In the northeast it has become scarce in places."
+  ],
+  "clues": [
+   "Sometimes it waits underground an extra year before turning into a moth.",
+   "It was wandering on the ground, looking for soil to dig into.",
+   "It looks fierce, but its horns cannot hurt you.",
+   "A huge blue-green caterpillar with long orange horns."
+  ],
+  "legs": 6,
+  "releaseNote": "It is a rare giant that needs to dig in and become a moth.",
+  "sources": [
+   "https://pubs.ext.vt.edu/ENTO/ENTO-20/ENTO-20.html",
+   "https://ask.ifas.ufl.edu/publication/IN209",
+   "https://content.ces.ncsu.edu/hickory-horned-devil",
+   "https://tfsweb.tamu.edu/?p=9693",
+   "https://mdc.mo.gov/discover-nature/field-guide/regal-moth-royal-walnut-moth-hickory-horned-devil",
+   "https://extension.msstate.edu/newsletters/bugs-eye-view/2023/hickory-horned-devil-vol-9-no-25",
+   "https://extapps.dec.ny.gov/fs/programs/dfw/SWAP2025/Butterflies%20and%20Moths/Citheronia%20regalis.pdf",
+   "https://www.butterfliesandmoths.org/species/Citheronia-regalis"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is caterpillar length (UF/IFAS 12.5 to 14 cm), not counting horns. Marked rare: NY DEC says northeastern populations declined or vanished; BAMONA has verified records from western PA counties (Westmoreland, Allegheny, Washington, Beaver, Butler, Armstrong). NC State calls it \"our largest caterpillar\"; the card says \"one of the biggest\". Food plants (hickory, walnut and others) were not confirmed by an extract in this session, so quick.Eats says only \"leaves of trees\". \"Hand-long\" bit assumes an adult hand of about 14 cm."
+ },
+ {
+  "id": "luna-moth",
+  "name": "Luna Moth",
+  "sci": "Actias luna",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 40,
+  "rare": true,
+  "move": {
+   "dash": 60,
+   "startle": 2,
+   "jitter": 1.2,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Insect (moth)",
+   "Eats": "Nothing as an adult; the caterpillar eats walnut, hickory and sweet gum leaves",
+   "Job": "Plant eater as a caterpillar",
+   "Young": "Caterpillars spin cocoons in the leaf litter"
+  },
+  "chips": {
+   "eats": "Nothing!",
+   "job": "Moth"
+  },
+  "bits": [
+   "A grown-up luna moth has no working mouth.",
+   "It lives only about a week.",
+   "Its long tails confuse bats hunting by sound.",
+   "Its cocoon hides in the leaf litter.",
+   "Eyespots on its wings may fool hungry animals.",
+   "Males find females by smell."
+  ],
+  "fact": "A big pale-green moth with long tails. It does not eat at all and lives only about a week.",
+  "more": [
+   "Adults have tiny mouthparts that do not work. They live on fat stored when they were caterpillars.",
+   "The long, twisting hindwing tails seem to scramble the sonar of hunting bats.",
+   "The caterpillar spins a thin silk cocoon among fallen leaves on the ground.",
+   "Its wings span about 8 to 11.5 cm, and each wing has a see-through eyespot.",
+   "Bright lights at night can harm them by disrupting mating."
+  ],
+  "clues": [
+   "It never eats once it has wings.",
+   "Its cocoon was hidden in the leaf litter.",
+   "Long tails on its wings trick hunting bats.",
+   "A big pale-green moth with long tails."
+  ],
+  "legs": 6,
+  "releaseNote": "It has only about a week to live and find a mate.",
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/luna-moth",
+   "https://www.chesapeakebay.net/news/blog/with_only_a_week_to_live_luna_moths_are_a_rare_sight",
+   "https://en.wikipedia.org/wiki/Luna_moth",
+   "https://www.inaturalist.org/guide_taxa/365831",
+   "https://www.butterfliesandmoths.org/species/actias-luna",
+   "https://extension.msstate.edu/taxonomy/term/4171/2024/luna-moth-vol-10-no-12"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is body length, estimated (not from a source); the drawing is sized by wingspan (8 to 11.5 cm) like the other spread moths. Marked rare as a spectacular, seldom-seen find: Chesapeake Bay Program calls luna moths \"a rare sight\". Found on the forest floor as a cocoon in leaf litter or a newly hatched moth resting low; resting on trunks in the morning was not confirmed by an extract. BAMONA lists PA records; the PA-area account notes broods in southern PA and central NJ."
+ },
+ {
+  "id": "spotted-lanternfly",
+  "name": "Spotted Lanternfly",
+  "sci": "Lycorma delicatula",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 25,
+  "move": {
+   "dash": 120,
+   "startle": 0.5,
+   "jitter": 1.4,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect (planthopper)",
+   "Eats": "Sap from trees and vines",
+   "Job": "Newcomer that harms plants",
+   "Young": "Egg masses on bark and stones hatch in spring"
+  },
+  "chips": {
+   "eats": "Tree sap",
+   "job": "Newcomer"
+  },
+  "bits": [
+   "It is a newcomer from Asia, first seen in 2014.",
+   "It is not a fly. It is a planthopper.",
+   "It sips sap and can make trees weak.",
+   "Its sticky droppings let black mould grow on leaves.",
+   "Red back wings flash when it opens them.",
+   "Its egg masses look like smears of grey mud."
+  ],
+  "fact": "A newcomer from Asia that sucks sap from trees and grapevines. It is not the insect’s fault, but here it harms plants.",
+  "more": [
+   "It is native to China and nearby countries and was first found in Berks County, Pennsylvania, in 2014.",
+   "It feeds through a piercing, sucking beak. Large numbers can stress trees and sometimes kill them.",
+   "Its sugary droppings, called honeydew, grow sooty mould that blocks light from leaves.",
+   "In autumn it lays egg masses on bark and smooth surfaces such as rocks. They hatch in spring.",
+   "Fayette and Westmoreland counties, where Chestnut Ridge runs, are in Pennsylvania’s lanternfly quarantine."
+  ],
+  "clues": [
+   "It came from Asia and was first found here in 2014.",
+   "It sucks sap, and its sticky droppings grow black mould.",
+   "Grey spotted wings hide bright red back wings.",
+   "A spotted planthopper that people are trying to stop."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://extension.psu.edu/spotted-lanternfly",
+   "https://extension.psu.edu/spotted-lanternfly-management-guide",
+   "https://extension.psu.edu/have-you-seen-a-spotted-lanternfly",
+   "https://ask.ifas.ufl.edu/publication/IN1220/pdf",
+   "https://ipm.ces.ncsu.edu/wp-content/uploads/2018/10/lanternfly.pdf?fwd=no",
+   "https://web.uri.edu/biocontrol/spotted-lanternfly/slf-distribution-identification-life-cycle/",
+   "https://www.pubs.ext.vt.edu/ENTO/ENTO-180/ENTO-180.html",
+   "https://extension.oregonstate.edu/catalog/pub/em-9312-pest-alert-spotted-lanternfly-invasive-insect-may-impact-oregon",
+   "https://www.pa.gov/agencies/pda/plants-land-water/spotted-lanternfly/spotted-lanternfly-quarantine-and-permitting",
+   "https://www.nj.gov/agriculture/divisions/pi/prog/pests-diseases/spotted-lanternfly/about/"
+  ],
+  "checked": "search-extract",
+  "notes": "Invasive. mm is adult body length to wing tips, estimated (about 1 in); not confirmed by an extract. The \"quarantine\" line rests on Penn State listing Allegheny, Fayette and Westmoreland in the quarantine; Chestnut Ridge runs through Fayette and Westmoreland. NJ presence: the NJ Department of Agriculture page was in results but no county list was read, so Mercer County is not claimed. Text deliberately avoids telling a child to kill it; the lead may want to add the state advice to report it."
+ },
+ {
+  "id": "wheel-bug",
+  "name": "Wheel Bug",
+  "sci": "Arilus cristatus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 32,
+  "move": {
+   "dash": 50,
+   "startle": 1.6,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect (assassin bug)",
+   "Eats": "Caterpillars and other insects",
+   "Job": "Hunter",
+   "Young": "Red and black babies hatch from eggs glued to bark"
+  },
+  "chips": {
+   "eats": "Caterpillars",
+   "job": "Hunter"
+  },
+  "bits": [
+   "A spiky crest on its back looks like a gear.",
+   "It eats hairy caterpillars that strip trees.",
+   "Its bite hurts more than a bee sting.",
+   "Its babies are red and black, with no crest.",
+   "Its eggs spend the winter glued to bark.",
+   "It only bites if grabbed or squashed."
+  ],
+  "fact": "A big grey assassin bug with a cog-wheel crest on its back. It hunts caterpillars and is a helper, but its bite is very painful.",
+  "more": [
+   "The crest on its back looks like half of a gear wheel. Young ones do not have it yet.",
+   "It is especially good at eating the hairy caterpillars that strip leaves from trees.",
+   "Its bite has been compared to a wasp or hornet sting, and the spot can stay numb for days.",
+   "It is not aggressive. It bites when someone grabs it or slaps at it.",
+   "It spends the winter as eggs, glued in a honeycomb-like patch on bark."
+  ],
+  "clues": [
+   "Its eggs spend the winter glued to bark.",
+   "It hunts caterpillars that eat tree leaves.",
+   "A long thin head, long legs and a grey body.",
+   "A crest like a cog wheel sits on its back."
+  ],
+  "legs": 6,
+  "safety": "observe",
+  "safetyNote": "Do not touch it: its bite is very painful, worse than a bee sting, though it is not aggressive.",
+  "releaseNote": "Its bite is very painful, and it is a helpful hunter.",
+  "sources": [
+   "https://edis.ifas.ufl.edu/publication/IN243/pdf",
+   "https://extension.illinois.edu/blogs/good-growing/2022-10-07-wheel-bugs-good-bugs-painful-bite",
+   "https://mdc.mo.gov/discover-nature/field-guide/wheel-bug",
+   "https://citybugs.tamu.edu/factsheets/landscape/others/ent-1003/",
+   "https://carnegiemnh.org/so-just-what-is-a-wheel-bug/",
+   "https://content.ces.ncsu.edu/publication/wheel-bug-1",
+   "https://pubs.ext.vt.edu/3104/3104-1585.html",
+   "https://www.kysu.edu/documents/college-of-agriculture-communities-the-sciences/The%20Wheel%20Bug.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is adult body length (1.0 to 1.25 in). Lives mostly on trunks and shrubs; placed only in the \"loose bark\" pool, weight 1, for adults on low trunks and egg masses on bark. Western PA presence rests on the Carnegie Museum of Natural History (Pittsburgh) article title and a 1945 York County PA paper cited by UF; no county list was read."
+ },
+ {
+  "id": "cherry-millipede",
+  "name": "Cherry Millipede",
+  "sci": "Apheloria corrugata",
+  "rank": "species",
+  "mount": "jar",
+  "mm": 50,
+  "move": {
+   "dash": 50,
+   "startle": 1.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": true,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Myriapod",
+   "Eats": "Rotting leaves",
+   "Job": "Recycler",
+   "Young": "Hatch from eggs as tiny millipedes"
+  },
+  "chips": {
+   "eats": "Dead leaves",
+   "job": "Recycler"
+  },
+  "bits": [
+   "It smells like cherries or almonds.",
+   "That smell comes from a poison called cyanide.",
+   "Bright yellow edges warn hungry animals away.",
+   "It is far too little to hurt people.",
+   "Its back is flat, not round like most millipedes."
+  ],
+  "fact": "A flat-backed black millipede with yellow edges. When bothered it oozes a liquid that smells of cherries and contains cyanide.",
+  "more": [
+   "Its defence liquid contains hydrogen cyanide and benzaldehyde. The benzaldehyde is what smells like cherry or almond.",
+   "Its bright black-and-yellow colours warn animals to leave it alone.",
+   "It eats rotting leaves and helps turn the forest floor into soil.",
+   "Adults are 4 to 6 cm long. Females are usually bigger than males."
+  ],
+  "clues": [
+   "It ranges from Virginia up to Connecticut and Montreal.",
+   "Bothered, it gives off a smell like cherries.",
+   "Its back is flat, with keels sticking out at the sides.",
+   "A black millipede with bright yellow edges."
+  ],
+  "legs": "many",
+  "safety": "care",
+  "safetyNote": "Its liquid has cyanide in it; the amount is too small to harm people, but wash your hands after holding it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Apheloria_corrugata",
+   "https://cavac.at/cavacopedia/Apheloria%20corrugata",
+   "https://content.ces.ncsu.edu/yellow-spotted-millipede",
+   "https://millipedes.ento.vt.edu/the-cherry-millipede/",
+   "https://bugswithmike.com/guide/arthropoda/myriapoda/diplopoda/polydesmida/xystodesmidae/apheloriini/apheloria/virginiensis",
+   "https://tb.plazi.org/GgServer/html/03AB87FFFFC9FFA1FF7AC0D5FD31D65B",
+   "https://bioone.org/journals/western-north-american-naturalist/volume-67/issue-2/1527-0904(2007)67[258:DOTMGA]2.0.CO;2/DISTRIBUTION-OF-THE-MILLIPED-GENUS-APHELORIA-CHAMBERLIN-1921-SUMMARIES-OF/10.3398/1527-0904(2007)67[258:DOTMGA]2.0.CO;2.full",
+   "https://birdwatchinghq.com/centipedes-and-millipedes-in-pennsylvania"
+  ],
+  "checked": "search-extract",
+  "notes": "WEAKEST SOURCING OF THE SET. Range \"Virginia to western Connecticut and Montreal\" (cavac.at, a Wikipedia mirror) spans PA and NJ, and a popular site lists the black-and-gold flat millipede in PA, but no county record for PA or NJ was read. Also listed as Apheloria virginiensis corrugata; a 2025 study treats corrugata as its own species. The six-mice figure is from Wikipedia only. quick.Young (hatch from eggs as tiny millipedes) not confirmed by an extract. Colour pattern (yellow, sometimes orange or pink, on black) from bugswithmike.com. mm is body length."
+ }
+]

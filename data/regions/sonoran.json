@@ -21,5 +21,14 @@
  "colors": [
   "#c98a4a",
   "#7a4a2a"
- ]
+ ],
+ "trail": {
+  "trees": "desert",
+  "decor": "desert",
+  "ground": "#b0805a",
+  "path": "#e0c090",
+  "tent": "#c84a3a",
+  "night": "stars"
+ },
+ "trailBlurb": "Rocks, cactus and sandy washes. Look under things."
 }

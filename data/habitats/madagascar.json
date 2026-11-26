@@ -29,7 +29,10 @@
    "pool": {
     "hissing-cockroach": 3,
     "giant-pill-millipede": 3,
-    "fire-millipede": 3
+    "fire-millipede": 3,
+    "malagasy-jewel-beetle": 2,
+    "vibrant-hisser": 3,
+    "millipede-assassin-bug": 2
    },
    "cover": "log",
    "wide": true
@@ -45,7 +48,13 @@
     "hissing-cockroach": 3,
     "giant-pill-millipede": 3,
     "fire-millipede": 3,
-    "brown-leaf-chameleon": 3
+    "brown-leaf-chameleon": 3,
+    "tomato-frog": 2,
+    "golden-mantella": 1,
+    "vibrant-hisser": 3,
+    "millipede-assassin-bug": 3,
+    "giant-helicophanta-snail": 2,
+    "satanic-leaf-tailed-gecko": 1
    },
    "cover": "leaves"
   },
@@ -61,7 +70,12 @@
     "comet-moth": 1,
     "sunset-moth": 3,
     "darwins-bark-spider": 3,
-    "blue-stick-insect": 1
+    "blue-stick-insect": 1,
+    "satanic-leaf-tailed-gecko": 1,
+    "mossy-leaf-tailed-gecko": 3,
+    "giant-day-gecko": 3,
+    "malagasy-jewel-beetle": 3,
+    "giant-helicophanta-snail": 2
    },
    "cover": "bark"
   },
@@ -74,7 +88,10 @@
    ],
    "pool": {
     "giant-pill-millipede": 3,
-    "brown-leaf-chameleon": 3
+    "brown-leaf-chameleon": 3,
+    "golden-mantella": 1,
+    "tomato-frog": 2,
+    "giant-helicophanta-snail": 3
    },
    "cover": "moss"
   },
@@ -92,7 +109,13 @@
     "sunset-moth": 3,
     "darwins-bark-spider": 3,
     "blue-stick-insect": 1,
-    "brown-leaf-chameleon": 3
+    "brown-leaf-chameleon": 3,
+    "panther-chameleon": 3,
+    "giant-day-gecko": 2,
+    "golden-orb-weaver": 3,
+    "rainbow-milkweed-locust": 3,
+    "spiny-stick-insect": 2,
+    "leaf-nosed-snake": 1
    },
    "cover": "branch",
    "wide": true

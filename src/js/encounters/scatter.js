@@ -94,6 +94,8 @@ export const scatter = {
         const e = 40;
         if (c.x < -e || c.x > W + e || c.y < -e || c.y > H + e) F.spotted(c);
       }
+      const moving = F.phase === 'run' && c.t > m.startle && !c.curled && c.running;
+      if (moving !== c.moving) { c.moving = moving; c.el.classList.toggle('run', moving); }      // legs going
       c.el.style.transform = `translate(${c.x}px,${c.y}px) translate(-50%,-50%) rotate(${c.dir * 180 / Math.PI + 90}deg)`;
     });
     return alive;

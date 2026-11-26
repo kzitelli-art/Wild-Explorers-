@@ -1,13 +1,15 @@
 /* ============ NAME IT ============
    The game never says what it is. He does. Clues come out one at a time,
    and the fewer he needs, the better the record. */
-import { SPECIES, art } from './data.js';
+import { SPECIES, art, artFit } from './data.js';
 import { S, save, player } from './state.js';
 import { rOf } from './research.js';
 import { $, card, openSheet, toast, spk, esc } from './ui.js';
 import { renderGuide, tally } from './guide.js';
 import { siteCfg, stampPlace } from './field.js';
 import { museum } from './museum.js';
+import { cardHtml, learned, factsOf } from './cards.js';
+import { lookCloser } from './guide.js';
 import { SFX } from './sound.js';
 
 const RANK = ['Knew it on sight', 'Named it from one clue', 'Worked it out', 'Took some help', 'Got there in the end'];
@@ -33,7 +35,7 @@ function observe(c, done) {
   const paint = () => {
     card.innerHTML = `
    <div class="measure">In the jar &middot; ${c.mm} mm &middot; under the ${siteCfg().name}</div>
-   <div class="jarview">${art(s, 1.05 * Math.min(1.15, c.mul))}</div>
+   <div class="jarview">${artFit(s, 170)}</div>
    <div class="q">What have you got?</div>
    <div class="cluelist">${bank.slice(0, shown).map(t => `<div class="clue">${spk(t)}${t}</div>`).join('')}</div>
    <div class="opts">${opts.map((o, k) => `<button class="opt" data-k="${k}">${o.name}</button>`).join('')}</div>
@@ -67,19 +69,17 @@ function reveal(c, used, done) {
   save(); tally(); renderGuide(); SFX.chime();
   const studied = S.found[s.id].state === 'studied';
   const onlyRelease = s.mount === 'photo';   // salamanders and spiders are never pinned
-  card.innerHTML = `${art(s, 1.15)}
-  <div class="rank">${RANK[Math.min(used, RANK.length - 1)]}</div>
-  <h3>${s.name}</h3>
-  <div class="sci">${studied ? s.sci + ' <span style="opacity:.6">(' + s.rank + ')</span>'
-    : 'Name it with one clue or none to unlock the scientific name'}</div>
-  <div class="measure">${c.mm} mm &middot; under the ${siteCfg().name}</div>
-  <div class="fact">${spk(s.fact)}${s.fact}</div>
-  <div class="found">Found by ${esc(player())}</div>
+  // the card teaches the next fact each time this animal is caught
+  const nf = learned(s) - 1, fresh = (rOf(s.id).n || 0) > 1 && (rOf(s.id).n || 0) <= factsOf(s).length;
+  card.innerHTML = `<div class="rank">${RANK[Math.min(used, RANK.length - 1)]}</div>
+  ${cardHtml(s, { fact: nf, isNew: fresh, mm: c.mm, studied })}
+  <div class="found">Found by ${esc(player())} &middot; under the ${siteCfg().name}</div>
   ${onlyRelease ? `<div class="release">This one goes back. ${s.releaseNote || 'A photograph is the right way to keep it.'}</div>` : ''}
   <div class="btnrow">
    ${onlyRelease ? '' : '<button class="ghost" id="pinit">Pin it in the case</button>'}
    <button id="letgo">${onlyRelease ? 'Photograph it and put it back' : 'Let it go'}</button>
   </div>`;
+  card.querySelector('.tc-art').onclick = () => lookCloser(s);
   $('letgo').onclick = () => { addSpecimen(s, c.mm, c.mul, true); toast('You put it back where you found it.'); done(); };
   const pi = $('pinit');
   if (pi) pi.onclick = () => { addSpecimen(s, c.mm, c.mul, false); done(); };

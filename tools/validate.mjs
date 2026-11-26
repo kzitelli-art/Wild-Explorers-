@@ -86,7 +86,17 @@ export function validate(d, { needSources = true } = {}) {
     const n = (a.body.match(/<[a-zA-Z]/g) || []).length; if (n > 260) err(who, `${n} elements: keep it under 260 so an older iPad can draw a screenful`);
   }
   for (const id of pooled) if (!ids.has(id)) err('pools', `"${id}" is in a spawn pool but is not a species`);
-  const RULES = ['badges', 'region', 'n', 'habitat', 'species', 'studied', 'onsight', 'mastered', 'released', 'regions'];
+  const RULES = ['badges', 'region', 'n', 'habitat', 'species', 'studied', 'onsight', 'mastered', 'released', 'regions', 'group', 'water', 'rare', 'sites', 'wild', 'physical'];
+  const ICONS = ['cup', 'rock', 'beetle', 'spider', 'legs', 'eye', 'book', 'heart', 'drop', 'gem', 'chest', 'tree', 'palm', 'cactus', 'baobab', 'globe', 'star', 'crown', 'boot', 'case'];
+  const mids = new Set();
+  for (const m of d.merits || []) { const who = `merit ${m.id}`;
+    if (!isStr(m.id) || mids.has(m.id)) err(who, 'needs a unique id'); mids.add(m.id);
+    if (!isStr(m.name) || !isStr(m.how) || !m.earn) err(who, 'needs name, how and earn');
+    if (!ICONS.includes(m.icon)) err(who, `icon must be one of ${ICONS}`);
+    if (!/^#[0-9a-f]{6}$/i.test(m.color || '')) err(who, 'color must be #rrggbb');
+    for (const k of Object.keys(m.earn || {})) if (!RULES.includes(k)) err(who, `unknown rule "${k}"`);
+    if (m.earn && m.earn.region && !(d.regions || []).some(r => r.id === m.earn.region)) err(who, `region "${m.earn.region}" does not exist`);
+    if (m.earn && m.earn.group && !d.species.some(s => s.quick.Group.toLowerCase().includes(m.earn.group.toLowerCase()))) err(who, `no animal has group "${m.earn.group}"`); }
   for (const [slot, opts] of Object.entries(d.wardrobe || {})) {
     if (slot === 'colors') continue;
     if (!Array.isArray(opts) || !opts.length || opts[0].earn) err(`wardrobe ${slot}`, 'needs options, and the first must be free');

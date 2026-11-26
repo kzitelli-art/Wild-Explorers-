@@ -106,7 +106,7 @@ for (const vp of [PHONE, TABLET]) test(`Me page at ${vp.name}: rank, kit, skills
   await page.waitForSelector('#me .mecard');
   assert.match(await page.locator('.merank').innerText(), /Level 4 · Field Naturalist/);
   assert.match(await page.locator('.menext').innerText(), /3 more badges to become a Senior Naturalist/);
-  assert.equal(await page.locator('#me .kitem.have').count(), 5, 'cup, waders, boots, torch, pack');
+  assert.equal(await page.locator('#me .merit.got').count(), 10, 'ten merit badges from his collection');
   assert.equal(await page.locator('#me .skill').count(), 5);
   assert.equal(await page.locator('#me .badges').count(), 4);
   for (let i = 0; i < 4; i++) assert.equal(await page.locator('#me .badges').nth(i).locator('.bdg').count(), 100, 'a hundred slots in every book');
@@ -131,9 +131,9 @@ test('guide: one badge book per region', async () => {
   const { page } = h;
   await tap(h, page.locator('.tab[data-v=guide]'));
   assert.equal(await page.locator('#guidechips .chip').count(), 4);
-  assert.equal(await page.locator('.gcard').count(), 41, 'Chestnut Ridge: 29 forest and 12 creek');
+  assert.equal(await page.locator('.gcard').count(), 64, 'Chestnut Ridge: 43 forest and 21 creek');
   await tap(h, page.locator('.chip[data-r=madagascar]'));
-  assert.equal(await page.locator('.gcard').count(), 10);
+  assert.equal(await page.locator('.gcard').count(), 24);
   await shot(h, 'guide-madagascar');
   await h.ctx.close();
 });

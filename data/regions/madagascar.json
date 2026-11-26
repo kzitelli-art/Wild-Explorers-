@@ -21,5 +21,13 @@
  "colors": [
   "#a8743c",
   "#4a5a34"
- ]
+ ],
+ "trail": {
+  "trees": "baobab",
+  "decor": "mada",
+  "ground": "#6a3e28",
+  "path": "#d09060",
+  "tent": "#e0a030"
+ },
+ "trailBlurb": "Baobabs, moss and fallen logs. Listen for rustling."
 }

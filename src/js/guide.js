@@ -1,5 +1,5 @@
 /* ============ GUIDE, RESEARCH, FIELD RECORD ============ */
-import { SPECIES, REGIONS, HABITATS, byId, art } from './data.js';
+import { SPECIES, REGIONS, HABITATS, byId, art, artFit } from './data.js';
 import { F } from './field.js';
 import { badgeBook } from './progress.js';
 import { S, save, player, possessive } from './state.js';
@@ -8,6 +8,7 @@ import { photoGet, photoPut, photoDel, shrink } from './photos.js';
 import { $, card, openSheet, closeSheet, toast, spk, esc } from './ui.js';
 import { renderCase } from './museum.js';
 import { checkRewards } from './character.js';
+import { cardHtml, factList } from './cards.js';
 
 let guideRegion = null;
 function renderTray() {
@@ -31,7 +32,7 @@ export function renderGuide(region) {
     const cls = mast ? 'mastered' : st === 'hidden' ? 'hidden-state' : st;
     const sub = mast ? 'Mastered' : { hidden: 'Not yet seen', spotted: 'Seen — it got away', caught: 'Caught', studied: 'Studied' }[st];
     return `<div class="gcard ${cls}${s.rare ? ' rare' : ''}" data-id="${s.id}">${s.rare && st !== 'hidden' ? '<div class="raretag">Rare</div>' : ''}${
-      (f && (f.wild || f.physical)) ? `<div class="wildtag">${f.physical ? '&#10003;' : '&#9873;'}</div>` : ''}${art(s, .5)}
+      (f && (f.wild || f.physical)) ? `<div class="wildtag">${f.physical ? '&#10003;' : '&#9873;'}</div>` : ''}${artFit(s, 88)}
    <div class="gn">${st === 'hidden' ? '?????' : s.name}</div><div class="gs">${sub}</div>
    <div class="dots">${RESEARCH.map((_, k) => `<span class="dot ${k < n ? 'on' : ''}"></span>`).join('')}</div></div>`; }).join('');
   document.querySelectorAll('.gcard').forEach(el => el.onclick = () => {
@@ -114,22 +115,31 @@ async function recBlock(s, kind) {
   <button class="tiny" data-add="${kind}">Edit</button></div>`;
 }
 
+/** the drawing as big as the screen allows. Tap anywhere to close. */
+export function lookCloser(s) {
+  const z = document.createElement('div'); z.className = 'lookcloser';
+  const px = Math.min(innerWidth, innerHeight) * .86;
+  z.innerHTML = `${artFit(s, px)}<span>${s.name}</span>`;
+  z.onclick = () => z.remove();
+  document.body.appendChild(z);
+}
 export async function detail(s) {
   const r = rOf(s.id), st = S.found[s.id].state, studied = st === 'studied', mast = mastered(s);
   const q = s.quick || {};
   const who = s.confuse && (s.confuse.who ? (byId(s.confuse.who) || {}).name : s.confuse.name);
-  openSheet(`${art(s, 1.1)}
-  <h3>${mast ? '&#9733; ' : ''}${s.name}</h3>
-  <div class="sci">${studied ? s.sci + ' (' + s.rank + ')' : 'Name not yet recorded'}</div>
-  ${st === 'spotted'
-    ? '<div class="fact">You have seen it, but it reached cover before you got a proper look.</div>'
-    : `<div class="fact">${spk(s.fact)}${s.fact}</div>
-     <dl class="quick">${Object.entries(q).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-     ${s.mount === 'photo' ? '<div class="release">Photographed and released. This one is never pinned.</div>' : ''}
+  openSheet(`${st === 'spotted'
+    ? `<button class="bigart zoomable" id="zoomart" aria-label="Look closer">${artFit(s, 230)}<span class="zoomhint">Look closer</span></button>
+       <h3>${s.name}</h3><div class="fact">You have seen it, but it reached cover before you got a proper look.</div>`
+    : `${cardHtml(s, { fact: 0, studied })}
+     <div class="morehead">Facts</div>${factList(s)}
      ${s.safetyNote ? `<div class="mixup">${spk(s.safetyNote)}<b>${s.safety === 'observe' ? 'Look, do not touch' : 'Handle with care'}</b>${s.safetyNote}</div>` : ''}
-     <div class="moreblock"><div class="morehead">More about it</div>
-      ${(s.more || []).map(t => `<div class="morefact">${spk(t)}${t}</div>`).join('')}</div>
-     ${who ? `<div class="mixup">${spk('Often mixed up with the ' + who + '. ' + s.confuse.how)}<b>Often mixed up with the ${who}</b>${s.confuse.how}</div>` : ''}`}
+     ${who ? `<div class="mixup">${spk('Often mixed up with the ' + who + '. ' + s.confuse.how)}<b>Not the same as the ${who}</b>${s.confuse.how}</div>` : ''}
+     <details class="readmore"><summary>Read more</summary>
+      <div class="fact">${spk(s.fact)}${s.fact}</div>
+      ${(s.more || []).map(t => `<div class="morefact">${spk(t)}${t}</div>`).join('')}
+      <dl class="quick">${Object.entries(q).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      ${s.mount === 'photo' ? '<div class="release">Photographed and released. This one is never pinned.</div>' : ''}
+     </details>`}
   <div class="morehead" style="margin-top:20px">${esc(possessive())} field record</div>
   <div class="fieldrec" id="fieldrec"><span class="measure">loading…</span></div>
   <div class="morehead" style="margin-top:20px">Research</div>
@@ -138,6 +148,7 @@ export async function detail(s) {
   <div class="measure">Caught ${r.n} &middot; best ${r.best || 0} mm &middot; ${(r.sites || []).length} kind${(r.sites || []).length === 1 ? '' : 's'} of cover</div>
   <button id="ok" style="margin-top:16px">Close</button>`);
   $('ok').onclick = closeSheet;
+  const za = $('zoomart') || card.querySelector('.tc-art'); if (za) za.onclick = () => lookCloser(s);
   const holder = $('fieldrec');
   if (holder) {
     const html = (await recBlock(s, 'wild')) + (await recBlock(s, 'physical'));
