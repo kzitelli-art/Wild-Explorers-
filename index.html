@@ -1,0 +1,1984 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171310">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Creek Catcher</title>
+<!-- build 2026-07-25e -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--walnut:#3b2a1e;--walnut-lit:#6b4e35;--walnut-dk:#241811;
+ --foam:#f2efe6;--foam-shade:#e2ded1;--steel:#b9bcc0;--steel-dk:#7c8085;
+ --paper:#fbf6e9;--brass:#a8842c;--ink:#1f2942;
+ --read:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ --dim:#6b6252;--dimd:#b8ad97;--go:#6f9a5a;--warn:#c9a13a;--bad:#c4553c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;
+ /* kills double-tap-to-zoom everywhere, keeps pinch and scrolling */
+ touch-action:manipulation}
+/* One bounded app root. Nothing is position:fixed, so a zoomed page can still
+   be panned — that is what previously made a stray pinch a dead end. */
+body{overflow-x:clip;max-width:100vw;min-height:100svh}
+button{touch-action:manipulation}
+body{background:radial-gradient(120% 80% at 50% 0%,#2a221b,#171310 70%);color:#f0e8da;
+ font:16px/1.55 var(--read);padding:14px;min-height:100vh;
+ display:flex;flex-direction:column;gap:11px;-webkit-user-select:none;user-select:none}
+h1{font:600 20px/1 'Caveat',cursive}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tab{font:600 12px/1 var(--read);letter-spacing:.04em;padding:11px 14px;
+ border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--dimd);cursor:pointer}
+.tab.on{border-color:rgba(168,132,44,.55);color:var(--brass);background:rgba(168,132,44,.08)}
+.tally{margin-left:auto;font:12px/1.4 var(--read);color:#c4b9a3}
+.view{display:none}.view.on{display:block}
+button{font:600 12px/1 var(--read);letter-spacing:.03em;padding:12px 15px;white-space:nowrap;
+ border:1px solid rgba(168,132,44,.45);background:transparent;color:var(--brass);cursor:pointer;transition:.15s}
+button:hover{background:var(--brass);color:#1a1510}
+button:focus-visible{outline:2px solid #f0e7d6;outline-offset:2px}
+button.ghost{border-color:rgba(255,255,255,.24);color:#c4b9a3}
+button.ghost:hover{background:rgba(255,255,255,.08);color:#e8e0d2}
+
+/* FIELD */
+.field{position:relative;width:100%;height:min(62vh,540px);border-radius:3px;overflow:hidden;cursor:pointer;
+ background:radial-gradient(90% 70% at 50% 25%,#7a6242,#5b4830 45%,#382c1d);
+ box-shadow:0 30px 60px -30px #000,inset 0 0 60px rgba(20,14,8,.55);touch-action:none}
+.litter{position:absolute;inset:0;pointer-events:none}
+.closeup{cursor:none;background:radial-gradient(85% 65% at 50% 42%,#8a6f49,#5f4a30 52%,#33281a);
+ animation:zoomin .34s cubic-bezier(.2,.9,.3,1) both}
+@keyframes zoomin{from{transform:scale(.78);opacity:0}to{transform:scale(1);opacity:1}}
+.leave{position:absolute;right:10px;top:10px;z-index:55;
+ background:rgba(20,15,10,.72);border:1px solid rgba(255,255,255,.28);color:#f0e8da;
+ font:600 13px/1 var(--read);padding:12px 15px;border-radius:5px}
+.leave:hover{background:rgba(20,15,10,.9);color:#fff}
+.underside{position:absolute;pointer-events:none;z-index:2}
+.cover{position:absolute;pointer-events:none;z-index:6;touch-action:none}
+.site{position:absolute;z-index:8;cursor:none;touch-action:none;transform-origin:50% 92%;transition:transform .55s cubic-bezier(.4,1.4,.5,1),opacity .4s}
+.site.flipped{transform:rotate(-102deg) translateY(-6px)}
+.site.spent{opacity:.42}
+.site .prompt{position:absolute;left:50%;top:-26px;transform:translateX(-50%);white-space:nowrap;
+ font:600 13px/1 var(--read);letter-spacing:.03em;color:#fff4dc;
+ text-shadow:0 2px 6px #000;animation:pulse 1.7s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.crit{position:absolute;left:0;top:0;z-index:20;pointer-events:none;touch-action:none}
+.crit.hot{will-change:transform}   /* only while a round is actually running */
+.crit .art{display:block}
+.crit.gone{opacity:0;transition:opacity .25s}
+.cup{position:absolute;left:0;top:0;z-index:40;pointer-events:none;will-change:transform}
+.cup .rim{transition:stroke .12s}
+.cup.cooling .rim{stroke:rgba(245,235,210,.25)}
+.shadow{position:absolute;left:0;top:0;z-index:19;pointer-events:none;will-change:transform;
+ border-radius:50%;background:radial-gradient(circle,rgba(30,20,10,.30) 45%,rgba(30,20,10,0) 72%)}
+.timer{position:absolute;left:0;top:0;right:0;height:4px;z-index:50;background:rgba(0,0,0,.25);display:none}
+.timer i{display:block;height:100%;width:100%;background:var(--go)}
+.notes{position:absolute;left:12px;right:12px;bottom:12px;z-index:50;text-align:center;min-height:22px;
+ font:600 15px/1.5 var(--read);color:#fff6e2;text-shadow:0 1px 5px #000,0 0 14px rgba(0,0,0,.7);transition:opacity .25s}
+.catchpop{position:absolute;z-index:56;pointer-events:none;font:600 21px/1 'Caveat',cursive;color:#fff6e2;
+ text-shadow:0 2px 8px #000;animation:pop .9s ease-out forwards;white-space:nowrap}
+.catchpop.big{color:#ffe08a;font-size:26px}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.7);opacity:0}
+ 20%{transform:translate(-50%,-70%) scale(1);opacity:1}100%{transform:translate(-50%,-130%) scale(1);opacity:0}}
+.tray{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;min-height:44px}
+.slot{width:42px;height:42px;border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;background:#1d1811;cursor:pointer}
+.slot.mastered{border-color:var(--brass)}
+.slot svg{max-width:32px;max-height:32px}
+.mbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.tip{font:13px/1.5 var(--read);color:#a2977f}
+.spacer{flex:1}
+.rowlab{font:600 11px/1 var(--read);letter-spacing:.04em;color:#b0a48f;text-transform:uppercase}
+input[type=range]{accent-color:var(--brass);width:140px}
+
+/* MUSEUM */
+.case{position:relative;background:linear-gradient(160deg,var(--walnut-lit),var(--walnut) 38%,var(--walnut-dk));
+ padding:16px;border-radius:3px;box-shadow:0 2px 0 rgba(255,255,255,.07) inset,0 40px 70px -30px rgba(0,0,0,.9)}
+.foam{position:relative;min-height:min(58vh,500px);overflow:hidden;touch-action:none;
+ background:radial-gradient(120% 100% at 30% 0%,#fbf9f3,var(--foam) 45%,var(--foam-shade));
+ box-shadow:inset 0 0 40px rgba(90,75,55,.18)}
+.glass{position:absolute;inset:0;pointer-events:none;z-index:60;background:linear-gradient(112deg,
+ rgba(255,255,255,.2) 0,rgba(255,255,255,.04) 18%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 66%,rgba(255,255,255,.07) 82%,rgba(255,255,255,.02) 100%)}
+.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;
+ color:#8a8272;font:15px/1.7 var(--read)}
+.spec{position:absolute;cursor:grab;z-index:10}
+.spec.pinned{cursor:pointer}
+.spec.sel{outline:1px dashed rgba(58,44,32,.5);outline-offset:8px}
+.spec .art{display:block;filter:drop-shadow(4px 7px 5px rgba(70,55,40,.42))}
+.pinhead{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5px 0 0 -5px;border-radius:50%;z-index:5;
+ background:radial-gradient(circle at 32% 30%,#fff,var(--steel) 45%,var(--steel-dk));
+ box-shadow:0 1px 2px rgba(0,0,0,.45);animation:drive .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drive{0%{transform:scale(2.4) translateY(-14px);opacity:.4}70%{transform:scale(.9)}100%{transform:scale(1)}}
+.label{position:absolute;left:50%;transform:translateX(-50%);background:var(--paper);color:var(--ink);
+ padding:4px 7px 5px;border:1px solid rgba(120,100,70,.35);box-shadow:1px 2px 3px rgba(70,55,40,.3);
+ text-align:center;white-space:nowrap;pointer-events:none}
+.label.gold{border:1px solid var(--brass);box-shadow:0 0 0 2px rgba(168,132,44,.28),1px 2px 3px rgba(70,55,40,.3)}
+.label b{display:block;font:11px/1.3 'Special Elite',monospace;letter-spacing:.02em;font-weight:400;color:#1f2942}
+.label i{display:block;font:10px/1.35 'Special Elite',monospace;opacity:.8}
+.label em{display:block;font:600 15px/1.15 'Caveat',cursive;font-style:normal;color:#33452a;margin-top:2px}
+.label .star{color:var(--brass)}
+.jarmount,.cardmount{background:var(--paper);padding:7px 7px 5px;border:1px solid rgba(120,100,70,.3);
+ box-shadow:2px 4px 6px rgba(70,55,40,.35)}
+.jarmount{background:linear-gradient(100deg,rgba(210,225,225,.55),rgba(180,200,200,.35));
+ border:1px solid rgba(140,165,165,.6);border-radius:5px}
+.cardmount{transform:rotate(-1.2deg)}
+.mountcap{font:10px/1.35 'Special Elite',monospace;color:#4a4437;text-align:center;padding-top:5px;letter-spacing:.03em}
+
+/* GUIDE */
+.guidegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.gcard{background:#1d1811;border:1px solid rgba(255,255,255,.07);padding:12px 10px;text-align:center;min-height:178px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+.gcard.hidden-state svg{filter:brightness(0) opacity(.28)}
+.gcard.hidden-state{cursor:default}
+.gcard .gn{font:600 12px/1.35 var(--read);letter-spacing:.01em;color:#e0d5bf}
+.gcard .gs{font:11px/1.35 var(--read);color:#a2977f}
+.gcard.studied{border-color:rgba(168,132,44,.35)}
+.gcard.mastered{border-color:var(--brass);background:#241d12}
+.gcard.mastered .gs{color:var(--brass)}
+.gcard.rare{position:relative}
+.raretag{position:absolute;top:5px;right:6px;font:700 9px/1 var(--read);letter-spacing:.08em;
+ text-transform:uppercase;color:#d4a93c;border:1px solid rgba(212,169,60,.6);padding:3px 5px}
+.dots{display:flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.13)}
+.dot.on{background:var(--brass)}
+
+/* SHEETS */
+.sheet{position:fixed;inset:0;background:rgba(10,8,6,.78);z-index:200;display:none;
+ place-items:center;padding:18px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y pinch-zoom}
+.sheet.on{display:grid}
+.card{background:var(--paper);color:#2b2620;max-width:440px;width:100%;padding:26px;text-align:center;
+ box-shadow:0 30px 60px -20px #000;max-height:none;margin:auto;overscroll-behavior:contain}
+.card h3{font:400 24px/1.15 'Special Elite',monospace}
+.card .sci{font:italic 12px/1.4 'Special Elite',monospace;color:#8a8070;margin-top:2px}
+.card .q{font:600 19px/1.4 var(--read);color:#241f19;margin:18px 0 13px}
+.opts{display:grid;gap:7px}
+.opt{font:500 17px/1.25 var(--read);text-transform:none;letter-spacing:0;padding:16px 13px;
+ border:1px solid rgba(120,100,70,.55);color:#241f19;background:transparent;width:100%}
+.opt:hover{background:#2b2620;color:var(--paper)}
+.opt.wrong{border-color:#c4553c;color:#a8402a;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fact{border-left:3px solid var(--brass);padding-left:13px;text-align:left;font:16px/1.62 var(--read);color:#2f2922;margin:17px 0}
+.found{font:600 19px/1.25 'Caveat',cursive;color:#33452a;margin-bottom:15px}
+.say{font:600 18px/1.45 'Caveat',cursive;color:#4a4237;min-height:24px;margin-top:11px}
+.haul{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0;align-items:flex-end}
+.haul div{width:68px;text-align:center}
+.haul .n{font:600 11px/1.35 var(--read);color:#4a4237;margin-top:5px}
+.missed{font:14px/1.5 var(--read);color:#6b6252;margin-top:9px}
+.pips{display:flex;gap:5px;justify-content:center;margin-bottom:6px}
+.pip{width:20px;height:2px;background:rgba(120,100,70,.28)}.pip.on{background:var(--brass)}
+.rlist{text-align:left;margin:14px 0}
+.rline{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(120,100,70,.22);
+ font:15px/1.5 var(--read);color:#5f5748}
+.rline.done{color:#2c3d22;font-weight:500}
+.rbox{width:14px;height:14px;border:1px solid rgba(120,100,70,.5);flex:none;margin-top:2px;display:grid;place-items:center;font-size:10px}
+.rline.done .rbox{background:var(--brass);border-color:var(--brass);color:var(--paper)}
+.jarview{margin:14px auto 4px;padding:16px 20px;display:inline-block;
+ background:linear-gradient(100deg,rgba(205,222,222,.5),rgba(178,198,198,.3));
+ border:1px solid rgba(140,165,165,.55);border-radius:7px}
+.cluelist{margin:12px 0 4px;text-align:left}
+.clue{border-left:3px solid var(--brass);padding:9px 0 9px 13px;margin-bottom:8px;
+ font:16px/1.55 var(--read);color:#2f2922;animation:slidein .28s ease both}
+@keyframes slidein{from{opacity:0;transform:translateY(-5px)}}
+.ghostclue{margin-top:12px;width:100%;border-color:rgba(120,100,70,.35);color:#8a8070;background:transparent}
+.ghostclue:hover{background:#2b2620;color:var(--paper)}
+.opt:disabled{opacity:.45;cursor:default}
+.rank{font:600 19px/1.2 'Caveat',cursive;color:#8a6a20;margin-top:7px}
+
+/* ============ small screens ============ */
+@media (max-width:760px){
+ body{padding:7px;gap:6px;min-height:100svh;overscroll-behavior-y:none;
+  padding-top:max(7px,env(safe-area-inset-top));
+  padding-bottom:calc(env(safe-area-inset-bottom) + 22px);
+  padding-left:max(7px,env(safe-area-inset-left));padding-right:max(7px,env(safe-area-inset-right))}
+
+ /* Bounded, not stretched. Sized to fit a phone comfortably — and if it is a
+    little off, the page scrolls instead of hiding whatever did not fit. */
+ .field{height:clamp(300px,56svh,560px)!important;aspect-ratio:auto!important;
+   min-height:300px!important;max-height:none!important}
+ .foam{height:clamp(320px,54svh,540px)!important;aspect-ratio:auto!important;
+   min-height:320px!important;max-height:none!important}
+ .tray{display:none}
+ .mbar{margin-top:7px;gap:6px;flex-wrap:wrap}
+ .mbar button{flex:0 0 auto}
+ .mbar .rowlab{white-space:nowrap}
+
+ nav{gap:6px;flex-wrap:nowrap;width:100%;align-items:center}
+ nav h1{display:none}
+ .tab{flex:0 0 auto;white-space:nowrap;padding:10px 13px;font-size:12px}
+ .tally{flex:1 1 auto;min-width:0;width:auto;margin:0;order:0;font-size:11px;
+   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+ .notes{font-size:15px;bottom:8px}
+ .case{padding:10px}
+ .label b{font-size:12px}
+ .label i{font-size:10px}
+ .label em{font-size:16px}
+ .mountcap{font-size:11px}
+ .guidegrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}
+ .gcard{min-height:158px;padding:10px 7px}
+ .sheet{padding:10px}
+ .card{padding:18px 16px}
+ .card h3{font-size:22px}
+ .card .q{font-size:19px;margin:15px 0 11px}
+ .clue{font-size:16px}
+ .opt{padding:17px 12px;font-size:17px}
+ .haul div{width:58px}
+ .rline{font-size:15px}
+ input[type=range]{width:100px}
+}
+/* a little breathing room under Safari's floating toolbar; not load-bearing,
+   since the page scrolls if it is not enough */
+@media (max-width:760px){
+ html.inbrowser body{padding-bottom:calc(env(safe-area-inset-bottom) + 46px)}
+}
+/* tablets: between the phone rules and the desktop cap, with room to spare */
+@media (min-width:761px) and (max-width:1180px){
+ .field{height:clamp(420px,64svh,760px)}
+ .foam{min-height:clamp(420px,62svh,720px)}
+ .guidegrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+@media (max-width:760px) and (orientation:landscape){
+ .field{height:clamp(260px,72svh,520px)!important;min-height:260px!important}
+ .foam{height:clamp(260px,70svh,500px)!important;min-height:260px!important}
+ .tab{padding:8px 10px}
+}
+.quick{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;text-align:left;margin:14px 0}
+.quick dt{font:600 11px/1.75 var(--read);letter-spacing:.05em;text-transform:uppercase;color:#6b6252}
+.quick dd{font-size:15px;color:#2f2922;line-height:1.55}
+.morehead{font:700 11px/1 var(--read);letter-spacing:.11em;text-transform:uppercase;
+ color:#6b6252;text-align:left;margin-bottom:10px}
+.moreblock{margin-top:18px;text-align:left}
+.morefact{font-size:15px;line-height:1.62;color:#2f2922;padding:8px 0 8px 14px;
+ border-left:2px solid rgba(120,100,70,.35);margin-bottom:6px}
+.mixup{margin-top:17px;text-align:left;background:rgba(168,132,44,.14);border:1px solid rgba(168,132,44,.45);
+ padding:13px;font-size:15px;line-height:1.62;color:#2f2922}
+.mixup b{display:block;font:700 12px/1.6 var(--read);letter-spacing:.02em;color:#7a5d18;margin-bottom:5px}
+.release{text-align:left;font:15px/1.6 var(--read);color:#2c3d22;background:rgba(110,150,90,.13);
+ border:1px solid rgba(90,120,70,.55);padding:12px 13px;margin:14px 0}
+.mbar .selonly{display:none}
+.mbar.has-sel .selonly{display:inline-block}
+.mbar.has-sel input[type=range]{display:inline-block}
+.stack{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.stack button{width:100%;padding:15px}
+button.danger{border-color:#c4553c;color:#e07a63}
+button.danger:hover{background:#c4553c;color:#fff}
+.btnrow{display:flex;gap:8px;margin-top:16px}
+.btnrow button{flex:1}
+#hshint{position:fixed;left:8px;right:8px;bottom:8px;z-index:350;display:flex;gap:12px;
+ align-items:center;background:#2a2217;border:1px solid rgba(168,132,44,.6);padding:14px;
+ box-shadow:0 10px 30px rgba(0,0,0,.6);font:14px/1.5 var(--read);color:#f0e8da}
+#hshint b{color:var(--brass);font-weight:600}
+#hshint > div{flex:1}
+#hshint button{flex:none;font-size:12px;padding:11px 13px}
+#dbg{position:fixed;left:6px;top:6px;z-index:500;margin:0;pointer-events:auto;
+ background:rgba(8,6,4,.82);color:#8ce07a;border:1px solid rgba(140,224,122,.35);
+ font:10px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;padding:7px 9px;white-space:pre;
+ border-radius:3px;letter-spacing:.02em}
+#fitbtn{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:400;display:none;
+ background:#e0b23c;color:#1a1510;border:0;font:700 15px/1 var(--read);
+ letter-spacing:.01em;padding:15px 22px;border-radius:6px;
+ box-shadow:0 8px 26px rgba(0,0,0,.7),0 0 0 3px rgba(255,255,255,.25)}
+#fitbtn.on{display:block}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:300;
+ background:#2a2217;border:1px solid rgba(168,132,44,.6);color:#f5eddd;
+ font:14px/1.5 var(--read);padding:13px 18px;
+ opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.drop{position:absolute;z-index:41;pointer-events:none;border-radius:50%;
+ border:3px solid rgba(245,235,210,.85);background:rgba(255,255,255,.1);
+ transform:translate(-50%,-50%) scale(1.7);animation:dropdown .19s ease-in forwards}
+@keyframes dropdown{to{transform:translate(-50%,-50%) scale(1)}}
+.land{position:absolute;z-index:38;pointer-events:none;transform:translate(-50%,-50%);
+ border-radius:50%;border:2px solid rgba(245,235,210,.55);animation:landfade .6s ease-out forwards}
+@keyframes landfade{0%{opacity:.9;transform:translate(-50%,-50%) scale(1.15)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
+.stampw,.stampr{display:block;font:700 9px/1.5 var(--read);letter-spacing:.06em;margin-top:4px}
+.stampw{color:#2f5122}
+.stampr{color:#8a6a20;border-top:1px solid rgba(168,132,44,.4);padding-top:2px}
+.fieldrec{text-align:left;margin-top:4px}
+.addrec{width:100%;margin-bottom:9px;border-style:dashed;border-color:rgba(120,100,70,.55);
+ color:#5f5748;font-size:14px;padding:15px;letter-spacing:0;text-transform:none;background:transparent}
+.addrec:hover{background:#2b2620;color:var(--paper);border-style:solid}
+.rec{border:1px solid rgba(120,100,70,.3);padding:13px;margin-bottom:9px;background:rgba(255,255,255,.4)}
+.rec.wild{border-left:3px solid #5a7a3e}
+.rec.physical{border-left:3px solid var(--brass)}
+.rechead{font:700 11px/1.6 var(--read);letter-spacing:.1em;color:#6b6252}
+.recmeta{font:15px/1.5 var(--read);color:#2f2922;margin-top:3px}
+.recphoto{display:block;width:100%;max-height:230px;object-fit:cover;margin:10px 0 0;
+ border:1px solid rgba(120,100,70,.35)}
+.recnote{font:600 19px/1.4 'Caveat',cursive;color:#33452a;margin-top:9px}
+.tiny{font-size:11px;padding:8px 11px;margin-top:11px;border-color:rgba(120,100,70,.5);color:#5f5748}
+.tiny:hover{background:#2b2620;color:var(--paper)}
+.recform{text-align:left;margin:14px 0 4px}
+.recform label{display:block;font:700 11px/1.9 var(--read);letter-spacing:.07em;
+ text-transform:uppercase;color:#6b6252;margin-bottom:12px}
+.recform input[type=text],.recform input[type=date],.recform textarea,.recform input[type=file]{
+ display:block;width:100%;margin-top:5px;padding:12px;background:#fff;color:#2b2620;
+ border:1px solid rgba(120,100,70,.4);
+ /* 16px minimum: Safari zooms into any smaller field on focus and never zooms back */
+ font:16px/1.4 ui-sans-serif,system-ui,sans-serif;
+ text-transform:none;letter-spacing:0;border-radius:0;-webkit-appearance:none}
+.recform textarea{font-family:'Caveat',cursive;font-size:20px;resize:vertical}
+.recform input[type=file]{background:transparent;border-style:dashed;color:#5a5348}
+.photoprev{border:1px dashed rgba(120,100,70,.5);padding:11px;text-align:center;
+ font:13px/1.5 var(--read);color:#6b6252}
+.photoprev img{display:block;width:100%;max-height:220px;object-fit:cover}
+.wildtag{position:absolute;top:5px;left:6px;font:13px/1 var(--read);color:#9dc47c}
+.measure{font:13px/1.5 var(--read);color:#5f5748}
+</style>
+
+<nav>
+  <h1>Creek Catcher</h1>
+  <button class="tab on" data-v="field">Trail</button>
+  <button class="tab" data-v="museum">Museum</button>
+  <button class="tab" data-v="guide">Guide</button>
+  <span class="tally" id="tally"></span>
+</nav>
+
+<section class="view on" id="v-field">
+  <div class="field" id="field">
+    <svg class="litter" id="litter"></svg>
+    <div class="notes" id="notes"></div>
+  </div>
+  <div class="field closeup" id="closeup" hidden>
+    <svg class="litter" id="litter2"></svg>
+    <div class="timer" id="timer"><i id="timerbar"></i></div>
+    <div class="notes" id="notes2"></div>
+    <button class="leave" id="leave">Leave the rest</button>
+  </div>
+  <div class="tray" id="tray"></div>
+  <div class="mbar" id="fieldbar">
+    <span class="tip">Grab where it is going, not where it is.</span>
+    <span class="spacer"></span>
+    <button class="ghost" id="movealong">Move along the trail</button>
+  </div>
+</section>
+
+<section class="view" id="v-museum">
+  <div class="case"><div class="foam" id="foam">
+    <div class="empty" id="empty">Nothing mounted yet.<br>Go turn something over.</div>
+    <div class="glass"></div>
+  </div></div>
+  <div class="mbar" id="mtools">
+    <span class="selonly rowlab" id="mwho"></span>
+    <span class="selonly rowlab">Angle</span>
+    <input class="selonly" type="range" id="rot" min="-30" max="30" value="0">
+    <button class="selonly" id="pin">Pin it</button>
+    <button class="selonly ghost" id="unpin">Move it</button>
+    <button class="selonly ghost" id="swap">Let it go</button>
+    <span class="spacer"></span>
+    <button class="ghost" id="backup">Backup</button>
+    <input type="file" id="impfile" accept="application/json,.json" hidden>
+  </div>
+</section>
+
+<section class="view" id="v-guide"><div class="guidegrid" id="guidegrid"></div></section>
+<div class="sheet" id="sheet"><div class="card" id="card"></div></div>
+
+<script>
+/* ============ ART ============ */
+const legs=(c,w=1,W=44,cy=56,n=3,sp=22)=>[...Array(n)].map((_,i)=>{
+ const o=(i-(n-1)/2)*13,x=W/2;return`
+ <path d="M${x-4} ${cy+o} Q${x-sp*.7*w} ${cy+o-4} ${x-sp*w} ${cy+o+7}" stroke="${c}" stroke-width="${1.7*w}" fill="none" stroke-linecap="round"/>
+ <path d="M${x+4} ${cy+o} Q${x+sp*.7*w} ${cy+o-4} ${x+sp*w} ${cy+o+7}" stroke="${c}" stroke-width="${1.7*w}" fill="none" stroke-linecap="round"/>`}).join('');
+
+const ART={
+ bess:(s=1)=>`<svg class="art" width="${44*s}" height="${92*s}" viewBox="0 0 44 92">
+  <ellipse cx="22" cy="56" rx="15" ry="30" fill="#16130f"/>
+  ${[...Array(7)].map((_,i)=>`<line x1="${10+i*4}" y1="28" x2="${10+i*4}" y2="84" stroke="#3a332c" stroke-width=".8"/>`).join('')}
+  <rect x="8" y="16" width="28" height="20" rx="5" fill="#1c1815"/><ellipse cx="22" cy="9" rx="9" ry="7" fill="#141110"/>
+  <path d="M15 7 Q9 3 6 5 M29 7 Q35 3 38 5" stroke="#141110" stroke-width="1.6" fill="none"/>
+  <circle cx="6" cy="5" r="2.2" fill="#141110"/><circle cx="38" cy="5" r="2.2" fill="#141110"/>${legs('#171310')}</svg>`,
+ borer:(s=1)=>`<svg class="art" width="${58*s}" height="${132*s}" viewBox="0 0 58 132">
+  <path d="M29 44 Q13 12 6 2 M29 44 Q45 12 52 2" stroke="#2b1d12" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="29" cy="82" rx="20" ry="42" fill="#3a2617"/><line x1="29" y1="42" x2="29" y2="123" stroke="#1a1109" stroke-width="1.4"/>
+  <path d="M9 40 Q29 30 49 40 Q52 54 49 62 Q29 54 9 62 Q6 54 9 40Z" fill="#33220f"/>
+  <path d="M9 44 L3 47 M49 44 L55 47 M9 58 L3 55 M49 58 L55 55" stroke="#33220f" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="29" cy="28" rx="11" ry="9" fill="#291a0e"/>${legs('#2b1c11',1.35,58,82)}</svg>`,
+ click:(s=1)=>`<svg class="art" width="${28*s}" height="${62*s}" viewBox="0 0 28 62">
+  <ellipse cx="14" cy="40" rx="9" ry="19" fill="#4a3524"/><line x1="14" y1="22" x2="14" y2="58" stroke="#2a1c10" stroke-width="1"/>
+  <path d="M5 12 Q14 6 23 12 L23 24 Q14 19 5 24Z" fill="#3a2919"/>
+  <path d="M5 22 L2 28 M23 22 L26 28" stroke="#3a2919" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="14" cy="8" rx="6" ry="4.5" fill="#2e2013"/>
+  <path d="M10 6 Q5 2 3 4 M18 6 Q23 2 25 4" stroke="#2e2013" stroke-width="1.2" fill="none"/>${legs('#2e2013',.7,28,40,3,15)}</svg>`,
+ ground:(s=1)=>`<svg class="art" width="${38*s}" height="${76*s}" viewBox="0 0 38 76">
+  <ellipse cx="19" cy="47" rx="13" ry="24" fill="#1a1a20"/><ellipse cx="19" cy="47" rx="9" ry="20" fill="#26262e"/>
+  <line x1="19" y1="25" x2="19" y2="70" stroke="#0d0d11" stroke-width="1.2"/>
+  <path d="M7 16 Q19 9 31 16 Q32 22 31 25 Q19 19 7 25 Q6 22 7 16Z" fill="#1a1a20"/>
+  <ellipse cx="19" cy="9" rx="7.5" ry="6" fill="#141418"/>
+  <path d="M13 7 Q7 2 4 4 M25 7 Q31 2 34 4" stroke="#141418" stroke-width="1.4" fill="none"/>${legs('#141418',.95,38,47,3,20)}</svg>`,
+ rove:(s=1)=>`<svg class="art" width="${30*s}" height="${74*s}" viewBox="0 0 30 74">
+  <path d="M15 30 Q23 44 15 68 Q7 44 15 30Z" fill="#241f19"/>
+  ${[...Array(6)].map((_,i)=>`<line x1="8" y1="${36+i*5.4}" x2="22" y2="${36+i*5.4}" stroke="#0f0c09" stroke-width="1.2"/>`).join('')}
+  <rect x="6" y="18" width="18" height="14" rx="3" fill="#3a322a"/>
+  <line x1="15" y1="18" x2="15" y2="32" stroke="#15110d" stroke-width="1.2"/>
+  <rect x="6" y="8" width="18" height="11" rx="3" fill="#2a241d"/>
+  <ellipse cx="15" cy="5" rx="7" ry="4.5" fill="#1c1712"/>
+  <path d="M11 3 Q6 0 3 2 M19 3 Q24 0 27 2" stroke="#1c1712" stroke-width="1.3" fill="none"/>
+  ${legs('#1c1712',.7,30,26,3,14)}</svg>`,
+ stag:(s=1)=>`<svg class="art" width="${52*s}" height="${104*s}" viewBox="0 0 52 104">
+  <path d="M20 20 Q10 6 6 2 Q12 6 14 12 M20 20 Q14 10 10 8" stroke="#2e1f12" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <path d="M32 20 Q42 6 46 2 Q40 6 38 12 M32 20 Q38 10 42 8" stroke="#2e1f12" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="26" cy="66" rx="17" ry="32" fill="#2b1d12"/>
+  <ellipse cx="26" cy="66" rx="12" ry="27" fill="#3d2a1a"/>
+  <line x1="26" y1="36" x2="26" y2="96" stroke="#1a1109" stroke-width="1.4"/>
+  <path d="M10 32 Q26 24 42 32 Q44 42 42 48 Q26 40 10 48 Q8 42 10 32Z" fill="#241809"/>
+  <ellipse cx="26" cy="24" rx="10" ry="7" fill="#1e1408"/>
+  ${legs('#241809',1.1,52,66,3,19)}</svg>`,
+ carrion:(s=1)=>`<svg class="art" width="${40*s}" height="${80*s}" viewBox="0 0 40 80">
+  <ellipse cx="20" cy="50" rx="14" ry="25" fill="#1b1815"/>
+  ${[...Array(5)].map((_,i)=>`<line x1="${9+i*5.5}" y1="28" x2="${9+i*5.5}" y2="72" stroke="#3a352e" stroke-width=".9"/>`).join('')}
+  <path d="M7 14 Q20 7 33 14 Q35 22 33 26 Q20 19 7 26 Q5 22 7 14Z" fill="#c8a13a"/>
+  <ellipse cx="20" cy="19" rx="6" ry="5" fill="#1b1815"/>
+  <ellipse cx="20" cy="8" rx="7" ry="5" fill="#151310"/>
+  <path d="M15 6 Q10 2 7 3 M25 6 Q30 2 33 3" stroke="#151310" stroke-width="1.4" fill="none"/>
+  ${legs('#151310',.9,40,50,3,18)}</svg>`,
+ millipede:(s=1)=>`<svg class="art" width="${34*s}" height="${86*s}" viewBox="0 0 34 86">
+  <path d="M17 8 Q27 22 17 40 Q7 58 17 78" stroke="#3a2418" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M17 8 Q27 22 17 40 Q7 58 17 78" stroke="#54331f" stroke-width="8" fill="none" stroke-linecap="round"/>
+  ${[...Array(16)].map((_,i)=>{const t=i/15,y=8+t*70,x=17+Math.sin(t*Math.PI*2)*9;
+   return`<line x1="${x-6}" y1="${y}" x2="${x-11}" y2="${y+2}" stroke="#8a6a3a" stroke-width="1.1"/><line x1="${x+6}" y1="${y}" x2="${x+11}" y2="${y+2}" stroke="#8a6a3a" stroke-width="1.1"/>`}).join('')}
+  <circle cx="17" cy="8" r="6" fill="#2e1c11"/></svg>`,
+ centipede:(s=1)=>`<svg class="art" width="${52*s}" height="${88*s}" viewBox="0 0 52 88">
+  ${[...Array(15)].map((_,i)=>{const t=i/14,y=14+t*66,x=26+Math.sin(t*Math.PI*2.2)*7;
+   return`<path d="M${x-5} ${y} Q${x-16} ${y+1} ${x-23} ${y+9}" stroke="#a8642c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+   <path d="M${x+5} ${y} Q${x+16} ${y+1} ${x+23} ${y+9}" stroke="#a8642c" stroke-width="1.5" fill="none" stroke-linecap="round"/>`}).join('')}
+  <path d="M26 12 Q34 30 26 48 Q18 66 26 82" stroke="#7d3f18" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <ellipse cx="26" cy="10" rx="7" ry="5.5" fill="#8f4a1c"/>
+  <path d="M21 7 Q14 1 10 3 M31 7 Q38 1 42 3" stroke="#8f4a1c" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
+ spider:(s=1)=>`<svg class="art" width="${72*s}" height="${72*s}" viewBox="0 0 72 72">
+  ${[[-26,-34],[-8,-38],[10,-34],[26,-24]].flatMap(([ox,oy])=>[
+   `<path d="M32 38 Q${36+ox*.7} ${40+oy*.5} ${36+ox} ${38+oy}" stroke="#4a3a26" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+   `<path d="M40 38 Q${36-ox*.7} ${40+oy*.5} ${36-ox} ${38+oy}" stroke="#4a3a26" stroke-width="2.4" fill="none" stroke-linecap="round"/>`]).join('')}
+  ${[[-24,18],[-10,26],[8,26],[22,18]].map(([ox,oy])=>
+   `<path d="M32 40 Q${36+ox*.6} ${44+oy*.5} ${36+ox} ${42+oy}" stroke="#4a3a26" stroke-width="2.4" fill="none" stroke-linecap="round"/>`).join('')}
+  <ellipse cx="36" cy="46" rx="12" ry="15" fill="#5b4830"/>
+  <path d="M30 38 Q36 52 42 38" stroke="#3a2c1a" stroke-width="2" fill="none"/>
+  <ellipse cx="36" cy="30" rx="9" ry="9" fill="#4a3a26"/>
+  <circle cx="32" cy="25" r="2.4" fill="#0f0a05"/><circle cx="40" cy="25" r="2.4" fill="#0f0a05"/></svg>`,
+ harvestman:(s=1)=>`<svg class="art" width="${88*s}" height="${88*s}" viewBox="0 0 88 88">
+  ${[[-40,-36],[-30,-6],[-34,22],[-24,36],[40,-36],[30,-6],[34,22],[24,36]].map(([ox,oy])=>
+   `<path d="M44 44 Q${44+ox*.35} ${44+oy*.85} ${44+ox} ${44+oy}" stroke="#4a3f30" stroke-width="1.4" fill="none" stroke-linecap="round"/>`).join('')}
+  <ellipse cx="44" cy="44" rx="9" ry="7.5" fill="#6b5a42"/>
+  <ellipse cx="44" cy="42" rx="6" ry="4.5" fill="#837054"/>
+  <circle cx="41.5" cy="41" r="1.6" fill="#15100a"/><circle cx="46.5" cy="41" r="1.6" fill="#15100a"/></svg>`,
+ pseudo:(s=1)=>`<svg class="art" width="${44*s}" height="${40*s}" viewBox="0 0 44 40">
+  <path d="M17 14 Q7 6 2 10 Q6 14 10 13 Q6 17 9 20Z" fill="#6b4a2a"/>
+  <path d="M27 14 Q37 6 42 10 Q38 14 34 13 Q38 17 35 20Z" fill="#6b4a2a"/>
+  <ellipse cx="22" cy="26" rx="9" ry="12" fill="#5a3d22"/>
+  ${[...Array(5)].map((_,i)=>`<path d="M13 ${18+i*4} Q22 ${16+i*4} 31 ${18+i*4}" stroke="#3d2814" stroke-width="1" fill="none"/>`).join('')}
+  <ellipse cx="22" cy="14" rx="7" ry="5" fill="#6b4a2a"/>
+  ${legs('#4a3218',.5,44,26,3,10)}</svg>`,
+ pillbug:(s=1)=>`<svg class="art" width="${30*s}" height="${44*s}" viewBox="0 0 30 44">
+  <ellipse cx="15" cy="23" rx="11" ry="17" fill="#4a4a52"/>
+  ${[...Array(7)].map((_,i)=>`<path d="M4.5 ${10+i*4.6} Q15 ${6+i*4.6} 25.5 ${10+i*4.6}" stroke="#2c2c33" stroke-width="1.3" fill="none"/>`).join('')}
+  <ellipse cx="15" cy="8" rx="7" ry="5" fill="#3a3a42"/>${legs('#3a3a42',.55,30,24,3,11)}</svg>`,
+ pillcurl:(s=1)=>`<svg class="art" width="${30*s}" height="${30*s}" viewBox="0 0 30 30">
+  <circle cx="15" cy="15" r="13" fill="#4a4a52"/>
+  ${[...Array(6)].map((_,i)=>`<path d="M${3+i*.6} 15 A ${12-i*1.8} ${12-i*1.8} 0 0 1 ${27-i*.6} 15" stroke="#2c2c33" stroke-width="1.2" fill="none"/>`).join('')}
+  <circle cx="15" cy="15" r="13" fill="none" stroke="#2c2c33" stroke-width="1.5"/></svg>`,
+ sowbug:(s=1)=>`<svg class="art" width="${32*s}" height="${46*s}" viewBox="0 0 32 46">
+  <ellipse cx="16" cy="23" rx="10" ry="17" fill="#6a6a66"/>
+  ${[...Array(7)].map((_,i)=>`<path d="M6 ${10+i*4.6} Q16 ${7+i*4.6} 26 ${10+i*4.6}" stroke="#45453f" stroke-width="1.2" fill="none"/>`).join('')}
+  <path d="M13 40 L11 46 M19 40 L21 46" stroke="#45453f" stroke-width="1.6" stroke-linecap="round"/>
+  <ellipse cx="16" cy="8" rx="6.5" ry="4.5" fill="#57574f"/>
+  <path d="M12 6 Q8 3 6 4 M20 6 Q24 3 26 4" stroke="#57574f" stroke-width="1.2" fill="none"/>
+  ${legs('#57574f',.6,32,24,3,12)}</svg>`,
+ springtail:(s=1)=>`<svg class="art" width="${24*s}" height="${34*s}" viewBox="0 0 24 34">
+  <ellipse cx="12" cy="18" rx="7" ry="11" fill="#5c5a78"/>
+  <ellipse cx="12" cy="15" rx="5" ry="7" fill="#75729a"/>
+  <path d="M9 28 Q12 34 15 28" stroke="#3e3c55" stroke-width="1.6" fill="none"/>
+  <ellipse cx="12" cy="7" rx="5" ry="4" fill="#4a4864"/>
+  <path d="M9 5 Q5 1 3 2 M15 5 Q19 1 21 2" stroke="#4a4864" stroke-width="1.2" fill="none"/>
+  ${legs('#4a4864',.45,24,18,3,8)}</svg>`,
+ woodroach:(s=1)=>`<svg class="art" width="${44*s}" height="${76*s}" viewBox="0 0 44 76">
+  <path d="M22 22 Q6 4 2 1 M22 22 Q38 4 42 1" stroke="#5a3f24" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="22" cy="46" rx="15" ry="26" fill="#6b4a28"/>
+  <ellipse cx="22" cy="46" rx="11" ry="23" fill="#7d5930"/>
+  <line x1="22" y1="24" x2="22" y2="70" stroke="#4a3018" stroke-width="1.2"/>
+  <path d="M9 20 Q22 14 35 20 Q36 28 35 32 Q22 26 9 32 Q8 28 9 20Z" fill="#54381d"/>
+  <ellipse cx="22" cy="24" rx="7" ry="4.5" fill="#3d2713"/>
+  ${legs('#4a3018',.9,44,46,3,19)}</svg>`,
+ termite:(s=1)=>`<svg class="art" width="${26*s}" height="${52*s}" viewBox="0 0 26 52">
+  <ellipse cx="13" cy="33" rx="9" ry="15" fill="#e0d3b8"/>
+  ${[...Array(5)].map((_,i)=>`<path d="M5 ${24+i*5} Q13 ${22+i*5} 21 ${24+i*5}" stroke="#c3b192" stroke-width="1" fill="none"/>`).join('')}
+  <ellipse cx="13" cy="18" rx="7" ry="6" fill="#d8c9ab"/>
+  <ellipse cx="13" cy="8" rx="7" ry="6" fill="#b8945f"/>
+  <path d="M9 5 Q5 1 3 2 M17 5 Q21 1 23 2" stroke="#b8945f" stroke-width="1.4" fill="none"/>
+  ${legs('#c3b192',.55,26,32,3,10)}</svg>`,
+ ant:(s=1)=>`<svg class="art" width="${30*s}" height="${62*s}" viewBox="0 0 30 62">
+  <ellipse cx="15" cy="46" rx="9" ry="13" fill="#1c1712"/>
+  <circle cx="15" cy="32" r="3.5" fill="#1c1712"/>
+  <ellipse cx="15" cy="22" rx="6" ry="8" fill="#241d16"/>
+  <ellipse cx="15" cy="9" rx="7" ry="6" fill="#181310"/>
+  <path d="M11 7 Q6 5 4 1 M19 7 Q24 5 26 1" stroke="#181310" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <path d="M11 12 L7 15 M19 12 L23 15" stroke="#181310" stroke-width="1.6" stroke-linecap="round"/>
+  ${legs('#181310',.7,30,26,3,13)}</svg>`,
+ camel:(s=1)=>`<svg class="art" width="${58*s}" height="${74*s}" viewBox="0 0 58 74">
+  <path d="M29 26 Q5 6 1 2 M29 26 Q53 6 57 2" stroke="#6b5334" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <path d="M20 40 Q8 54 4 70 Q14 68 22 52Z" fill="#6a5230"/>
+  <path d="M38 40 Q50 54 54 70 Q44 68 36 52Z" fill="#6a5230"/>
+  <path d="M29 24 Q45 30 42 46 Q38 62 29 64 Q20 62 16 46 Q13 30 29 24Z" fill="#8a6c40"/>
+  <path d="M29 26 Q41 32 39 44" stroke="#a5854f" stroke-width="2" fill="none"/>
+  <ellipse cx="29" cy="24" rx="8" ry="6.5" fill="#6b5334"/>
+  <circle cx="26" cy="22" r="1.7" fill="#1a1207"/><circle cx="32" cy="22" r="1.7" fill="#1a1207"/>
+  ${legs('#6b5334',.75,58,44,2,17)}</svg>`,
+ salamander:(s=1)=>`<svg class="art" width="${46*s}" height="${112*s}" viewBox="0 0 46 112">
+  <path d="M23 20 Q31 46 27 74 Q25 96 23 108 Q21 96 19 74 Q15 46 23 20Z" fill="#2b2b30"/>
+  <path d="M23 24 Q28 46 25 72 Q24 88 23 98 Q22 88 21 72 Q18 46 23 24Z" fill="#a8563a"/>
+  <path d="M16 34 Q6 40 2 48 M30 34 Q40 40 44 48" stroke="#2b2b30" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <path d="M17 62 Q8 68 5 76 M29 62 Q38 68 41 76" stroke="#2b2b30" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <path d="M2 48 L0 52 M2 48 L1 45 M44 48 L46 52 M44 48 L45 45" stroke="#2b2b30" stroke-width="1.6" stroke-linecap="round"/>
+  <ellipse cx="23" cy="14" rx="9" ry="8" fill="#33333a"/>
+  <circle cx="19" cy="11" r="2.4" fill="#0d0d10"/><circle cx="27" cy="11" r="2.4" fill="#0d0d10"/>
+  <circle cx="19" cy="11" r="1" fill="#c8c2b2"/><circle cx="27" cy="11" r="1" fill="#c8c2b2"/></svg>`,
+ slug:(s=1)=>`<svg class="art" width="${36*s}" height="${74*s}" viewBox="0 0 36 74">
+  <path d="M18 6 Q31 16 29 40 Q28 66 18 70 Q8 66 7 40 Q5 16 18 6Z" fill="#6b6152"/>
+  <path d="M18 6 Q28 15 27 38 Q26 60 18 66 Q11 60 9 38 Q8 15 18 6Z" fill="#827866"/>
+  <path d="M10 18 Q18 12 26 18 Q27 30 26 34 Q18 28 10 34 Q9 30 10 18Z" fill="#5c5346"/>
+  <path d="M14 10 Q11 2 9 1 M22 10 Q25 2 27 1" stroke="#6b6152" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <circle cx="9" cy="1.5" r="2" fill="#3a342c"/><circle cx="27" cy="1.5" r="2" fill="#3a342c"/></svg>`,
+ snail:(s=1)=>`<svg class="art" width="${46*s}" height="${58*s}" viewBox="0 0 46 58">
+  <path d="M8 44 Q4 52 14 54 L34 54 Q42 52 38 44Z" fill="#9a8f77"/>
+  <path d="M12 46 Q10 36 14 30 M32 46 Q34 36 30 30" stroke="#8a7f68" stroke-width="1" fill="none"/>
+  <circle cx="23" cy="26" r="19" fill="#8a6a3c"/>
+  <path d="M23 7 A19 19 0 0 1 23 45 A14 14 0 0 1 23 17 A9 9 0 0 0 23 35 A5 5 0 0 0 23 25"
+   fill="none" stroke="#5f4826" stroke-width="2.2"/>
+  <circle cx="23" cy="26" r="19" fill="none" stroke="#5f4826" stroke-width="1.5"/>
+  <path d="M15 48 Q11 40 9 34 M31 48 Q35 40 37 34" stroke="#9a8f77" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="9" cy="33" r="2" fill="#4a4238"/><circle cx="37" cy="33" r="2" fill="#4a4238"/></svg>`,
+ worm:(s=1)=>`<svg class="art" width="${30*s}" height="${96*s}" viewBox="0 0 30 96">
+  <path d="M15 6 Q25 24 15 44 Q5 64 15 90" stroke="#a06a63" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <path d="M15 6 Q25 24 15 44 Q5 64 15 90" stroke="#b8807a" stroke-width="7" fill="none" stroke-linecap="round"/>
+  ${[...Array(17)].map((_,i)=>{const t=i/16,y=8+t*80,x=15+Math.sin(t*Math.PI*2)*9.4;
+   return`<line x1="${x-5}" y1="${y}" x2="${x+5}" y2="${y}" stroke="#8a5852" stroke-width="1"/>`}).join('')}
+  <ellipse cx="21" cy="28" rx="6.5" ry="7" fill="#c99a8e"/></svg>`,
+ grub:(s=1)=>`<svg class="art" width="${56*s}" height="${58*s}" viewBox="0 0 56 58">
+  <path d="M18 8 Q46 10 46 30 Q46 50 22 50 Q34 44 34 30 Q34 16 18 8Z" fill="#efe4cc"/>
+  <path d="M20 10 Q42 14 42 30 Q42 46 24 47" stroke="#d8c8a8" stroke-width="1.2" fill="none"/>
+  ${[...Array(6)].map((_,i)=>{const a=-.5+i*.42;const cx=32+Math.cos(a)*13,cy=30+Math.sin(a)*17;
+   return`<path d="M${cx} ${cy} q6 2 8 5" stroke="#d8c8a8" stroke-width="1.4" fill="none"/>`}).join('')}
+  <ellipse cx="16" cy="9" rx="8" ry="7" fill="#8a6033"/>
+  <path d="M11 6 L6 3 M13 14 L8 16" stroke="#6b4826" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M22 44 q-6 3 -9 6 M26 48 q-5 4 -7 7" stroke="#d8c8a8" stroke-width="1.4" fill="none"/></svg>`,
+ hercules:(s=1)=>`<svg class="art" width="${72*s}" height="${146*s}" viewBox="0 0 72 146">
+  <path d="M36 44 Q34 22 22 10 Q30 16 33 26" fill="none" stroke="#2a2416" stroke-width="6" stroke-linecap="round"/>
+  <path d="M36 40 Q40 26 52 18 Q44 26 40 34" fill="none" stroke="#1e1a10" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="36" cy="96" rx="27" ry="44" fill="#8a8a4a"/>
+  <ellipse cx="36" cy="96" rx="27" ry="44" fill="url(#hg)"/>
+  <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="0">
+   <stop offset="0" stop-color="#a8a862"/><stop offset=".45" stop-color="#7d7d3f"/><stop offset="1" stop-color="#96964f"/>
+  </linearGradient></defs>
+  ${[[24,74],[48,80],[30,104],[52,110],[38,128],[20,116]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="4" fill="#2b2a14"/>`).join('')}
+  <line x1="36" y1="52" x2="36" y2="138" stroke="#2b2a14" stroke-width="1.8"/>
+  <path d="M12 44 Q36 32 60 44 Q64 58 60 68 Q36 56 12 68 Q8 58 12 44Z" fill="#2a2416"/>
+  <ellipse cx="36" cy="34" rx="12" ry="9" fill="#211c11"/>
+  ${legs('#2a2416',1.5,72,96,3,22)}</svg>`,
+ eyedclick:(s=1)=>`<svg class="art" width="${44*s}" height="${104*s}" viewBox="0 0 44 104">
+  <ellipse cx="22" cy="66" rx="15" ry="32" fill="#4a4a48"/>
+  ${[...Array(38)].map(()=>{const x=8+Math.random()*28,y=38+Math.random()*56;
+   return`<circle cx="${x}" cy="${y}" r="${.9+Math.random()*1.5}" fill="${Math.random()>.5?'#e8e6de':'#1c1c1a'}"/>`}).join('')}
+  <line x1="22" y1="36" x2="22" y2="96" stroke="#232321" stroke-width="1.4"/>
+  <path d="M7 16 Q22 9 37 16 L37 36 Q22 30 7 36Z" fill="#3a3a38"/>
+  <circle cx="14" cy="24" r="6.5" fill="#111110"/><circle cx="30" cy="24" r="6.5" fill="#111110"/>
+  <circle cx="14" cy="24" r="4" fill="#f0eee6"/><circle cx="30" cy="24" r="4" fill="#f0eee6"/>
+  <circle cx="14" cy="24" r="2.4" fill="#111110"/><circle cx="30" cy="24" r="2.4" fill="#111110"/>
+  <path d="M7 33 L3 40 M37 33 L41 40" stroke="#3a3a38" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="22" cy="10" rx="7" ry="5" fill="#2a2a28"/>
+  ${legs('#2a2a28',.95,44,66,3,19)}</svg>`,
+ searcher:(s=1)=>`<svg class="art" width="${46*s}" height="${92*s}" viewBox="0 0 46 92">
+  <ellipse cx="23" cy="56" rx="17" ry="29" fill="#1e5a34"/>
+  <ellipse cx="23" cy="56" rx="17" ry="29" fill="url(#sg)"/>
+  <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0">
+   <stop offset="0" stop-color="#b8912a"/><stop offset=".18" stop-color="#2e7a42"/>
+   <stop offset=".55" stop-color="#15522c"/><stop offset=".85" stop-color="#2e7a42"/><stop offset="1" stop-color="#b8912a"/>
+  </linearGradient></defs>
+  ${[...Array(9)].map((_,i)=>`<line x1="${8+i*3.8}" y1="30" x2="${8+i*3.8}" y2="82" stroke="#0e3d20" stroke-width=".8"/>`).join('')}
+  <path d="M8 14 Q23 7 38 14 Q41 22 38 27 Q23 20 8 27 Q5 22 8 14Z" fill="#1a6b38"/>
+  <path d="M8 14 Q23 7 38 14 Q41 22 38 27 Q23 20 8 27 Q5 22 8 14Z" fill="none" stroke="#c8a03a" stroke-width="2"/>
+  <ellipse cx="23" cy="8" rx="7.5" ry="5.5" fill="#123f22"/>
+  <path d="M18 6 Q12 1 9 2 M28 6 Q34 1 37 2" stroke="#123f22" stroke-width="1.5" fill="none"/>
+  ${legs('#123f22',1,46,56,3,20)}</svg>`,
+ elephantstag:(s=1)=>`<svg class="art" width="${68*s}" height="${132*s}" viewBox="0 0 68 132">
+  <path d="M24 34 Q10 8 3 1 Q11 8 15 18 M24 34 Q17 16 12 10 M18 20 Q13 17 9 18" stroke="#5a2f14" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M44 34 Q58 8 65 1 Q57 8 53 18 M44 34 Q51 16 56 10 M50 20 Q55 17 59 18" stroke="#5a2f14" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="34" cy="88" rx="21" ry="38" fill="#43230f"/>
+  <ellipse cx="34" cy="88" rx="15" ry="32" fill="#5c3216"/>
+  <line x1="34" y1="52" x2="34" y2="124" stroke="#2b1608" stroke-width="1.6"/>
+  <path d="M15 46 Q34 37 53 46 Q56 58 53 66 Q34 56 15 66 Q12 58 15 46Z" fill="#3a1e0c"/>
+  <ellipse cx="34" cy="38" rx="12" ry="8" fill="#2e1809"/>
+  ${legs('#3a1e0c',1.25,68,88,3,21)}</svg>`,
+ glowworm:(s=1)=>`<svg class="art" width="${34*s}" height="${102*s}" viewBox="0 0 34 102">
+  <path d="M17 12 Q25 34 17 56 Q9 78 17 96" stroke="#3a3226" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <path d="M17 12 Q25 34 17 56 Q9 78 17 96" stroke="#4d4232" stroke-width="9" fill="none" stroke-linecap="round"/>
+  ${[...Array(11)].map((_,i)=>{const t=i/10,y=14+t*80,x=17+Math.sin(t*Math.PI*2)*7.6;
+   return`<circle cx="${x-7}" cy="${y}" r="3.4" fill="#d8f07a" opacity=".9"/>
+          <circle cx="${x+7}" cy="${y}" r="3.4" fill="#d8f07a" opacity=".9"/>
+          <circle cx="${x-7}" cy="${y}" r="1.6" fill="#f6ffd0"/><circle cx="${x+7}" cy="${y}" r="1.6" fill="#f6ffd0"/>
+          <line x1="${x-6}" y1="${y}" x2="${x+6}" y2="${y}" stroke="#2b2419" stroke-width="1"/>`}).join('')}
+  <ellipse cx="17" cy="10" rx="6.5" ry="5" fill="#2b2419"/>
+  <path d="M13 8 Q9 4 7 5 M21 8 Q25 4 27 5" stroke="#2b2419" stroke-width="1.3" fill="none"/></svg>`
+
+};
+
+/* ============ SPECIES ============
+   mm      typical body length, used for the size record
+   mount   pin | jar | photo   (photo = released, never pinned)
+   quick   the fields the field guide shows as a table
+   more    the extra facts, read after the first one
+   confuse the look-alike and how to tell them apart
+=================================== */
+const SPECIES=[
+ {id:'pillbug',name:'Pill Bug',sci:'Armadillidiidae',rank:'family',art:ART.pillbug,curled:ART.pillcurl,mount:'jar',mm:12,
+  dash:46,startle:1.9,jitter:.2,burst:false,curl:true,size:8,
+  quick:{Group:'Crustacean',Eats:'Rotting leaves and wood',Job:'Decomposer',Young:'Carried in a pouch under the mother'},
+  fact:'A crustacean, not an insect. It breathes with gills, so it dies if the wood dries out.',
+  more:['Its closest relatives are crabs, shrimp and lobsters. It is the only crustacean that spends its whole life on land.',
+   'It eats its own droppings to get back copper it needs. Its blood is blue because of that copper, not iron like ours.',
+   'It can drink through its back end as well as its mouth.',
+   'Rolling into a ball is called conglobation, and it protects the soft belly and slows down drying out.'],
+  confuse:{who:'Sowbug',how:'A sowbug cannot roll into a ball, and it has two little tails at the back. A pill bug has none.'}},
+
+ {id:'sowbug',name:'Sowbug',sci:'Oniscidae',rank:'family',art:ART.sowbug,mount:'jar',mm:11,
+  dash:52,startle:1.6,jitter:.35,burst:false,curl:false,size:6,
+  quick:{Group:'Crustacean',Eats:'Rotting leaves and wood',Job:'Decomposer',Young:'Carried in a pouch under the mother'},
+  fact:'The pill bug\u2019s cousin that cannot roll up. When you scare it, all it can do is run.',
+  more:['Look at the back end. A sowbug has two short pointed tails sticking out. A pill bug has a smooth curve.',
+   'It is flatter than a pill bug, which lets it squeeze further into cracks in bark.',
+   'Both are crustaceans that left the water, and both still need damp air to breathe.'],
+  confuse:{who:'Pill Bug',how:'Poke it. A pill bug rolls into a perfect ball. A sowbug runs for cover.'}},
+
+ {id:'springtail',name:'Springtail',sci:'Collembola',rank:'class',art:ART.springtail,mount:'jar',mm:3,
+  dash:96,startle:.4,jitter:1.8,burst:false,curl:false,size:2,
+  quick:{Group:'Hexapod, not an insect',Eats:'Fungus and rotting matter',Job:'Decomposer',Young:'Miniature adults'},
+  fact:'It has a folded spring under its belly. Let go of it and the springtail is a foot away.',
+  more:['The spring is called a furcula. It is latched under the body, and releasing the latch flings the animal into the air.',
+   'It has six legs, but it is not an insect. Its mouthparts are tucked inside its head, which puts it in its own group.',
+   'There can be a hundred thousand of them in a single square metre of forest soil.',
+   'Some kinds live on snow and get called snow fleas, though they are not fleas either.'],
+  confuse:{who:'Flea',how:'Both jump, but a springtail jumps with a spring on its belly and cannot bite anything.'}},
+
+ {id:'slug',name:'Slug',sci:'Gastropoda',rank:'class',art:ART.slug,mount:'jar',mm:45,
+  dash:26,startle:2.6,jitter:.1,burst:false,curl:true,size:6,
+  quick:{Group:'Mollusk',Eats:'Fungus, leaves, rotting plants',Job:'Decomposer',Young:'Tiny slugs from jelly eggs'},
+  fact:'A snail that gave up its shell. That slime is what it walks on.',
+  more:['The slime is two kinds at once: thin and slippery for gliding, thick and sticky if something tries to grab it.',
+   'It has thousands of tiny teeth on a ribbon called a radula, which it uses like a file.',
+   'The top pair of tentacles are eyes. The bottom pair are for smelling.',
+   'It still has a shell, shrunk to a small plate hidden under the skin of its back.']},
+
+ {id:'snail',name:'Snail',sci:'Gastropoda',rank:'class',art:ART.snail,mount:'jar',mm:20,
+  dash:18,startle:2.8,jitter:.1,burst:false,curl:true,size:6,
+  quick:{Group:'Mollusk',Eats:'Fungus, leaves, rotting plants',Job:'Decomposer',Young:'Hatch with a soft shell already on'},
+  fact:'It grew that shell itself, adding a little more to the opening as it got bigger.',
+  more:['The shell coils in the same direction for almost every snail of a kind. A shell that coils the wrong way is a rare find.',
+   'It needs calcium to build the shell, which is why snails are common where the soil is limey.',
+   'In dry weather it seals the shell opening with dried slime and waits, sometimes for months.',
+   'A snail and a slug are the same kind of animal. One kept the shell and one did not.']},
+
+ {id:'worm',name:'Earthworm',sci:'Lumbricina',rank:'suborder',art:ART.worm,mount:'jar',mm:90,
+  dash:40,startle:1.3,jitter:.3,burst:false,curl:true,size:6,
+  quick:{Group:'Segmented worm',Eats:'Soil and dead leaves',Job:'Ecosystem builder',Young:'Hatch from a tiny lemon-shaped cocoon'},
+  fact:'It eats its way through the ground and rebuilds the soil behind it.',
+  more:['The thick band around its middle is the clitellum. It makes the cocoon the eggs go into.',
+   'It has no lungs. It breathes straight through its damp skin, which is why it drowns on the surface after heavy rain.',
+   'Its burrows let air and water down into the soil. A field of worms can turn over tonnes of earth in a year.',
+   'Cut in half it does not become two worms. That is a story, and usually both halves die.']},
+
+ {id:'millipede',name:'Millipede',sci:'Diplopoda',rank:'class',art:ART.millipede,mount:'jar',mm:55,
+  dash:62,startle:1.2,jitter:.5,burst:false,curl:true,size:6,
+  quick:{Group:'Myriapod',Eats:'Dead leaves and rotten wood',Job:'Decomposer',Young:'Hatch with six legs and add more'},
+  fact:'Two pairs of legs on every segment, and it eats dead leaves. It never hunts anything.',
+  more:['It adds segments and legs every time it moults, so an old millipede has far more legs than a young one.',
+   'No millipede has a thousand legs. The record holder has about 1,300, but most have under 200.',
+   'Instead of running it curls into a spiral, protecting the soft underside.',
+   'Many can release a bad-smelling liquid. Some kinds smell like almonds, and it stains your fingers.'],
+  confuse:{who:'Centipede',how:'Count the legs on one segment. Two pairs means millipede and it eats leaves. One pair means centipede and it hunts.'}},
+
+ {id:'centipede',name:'Centipede',sci:'Chilopoda',rank:'class',art:ART.centipede,mount:'jar',mm:60,
+  dash:186,startle:.35,jitter:1.6,burst:false,curl:false,size:2,
+  quick:{Group:'Myriapod',Eats:'Insects, spiders, worms',Job:'Predator',Young:'Guarded by the mother in a curled coil'},
+  fact:'One pair of legs per segment, and it hunts. A millipede has two pairs and eats dead leaves.',
+  more:['The front pair of legs are not for walking. They are hollow fangs that inject venom.',
+   'It is flat so it can slip into cracks, and it always has an odd number of leg pairs.',
+   'It has no waxy waterproof layer, so it must stay under damp cover or dry out.',
+   'The mother curls her whole body around the eggs and cleans them until they hatch.'],
+  confuse:{who:'Millipede',how:'A centipede is flat, fast and orange-brown. A millipede is round, slow and curls up.'}},
+
+ {id:'harvestman',name:'Harvestman',sci:'Opiliones',rank:'order',art:ART.harvestman,mount:'photo',mm:45,
+  dash:120,startle:.7,jitter:.5,burst:false,curl:false,size:6,
+  quick:{Group:'Arachnid, not a spider',Eats:'Dead insects, fungus, droppings',Job:'Scavenger',Young:'Hatch looking like tiny adults'},
+  fact:'Everybody calls it a daddy longlegs, but it is not a spider. It has no silk and no venom at all.',
+  more:['A spider\u2019s body is two parts joined by a waist. A harvestman\u2019s is one single oval, with no waist.',
+   'It has two eyes on a little turret. Most spiders have eight.',
+   'If something grabs a leg, the leg comes off and keeps twitching to distract the attacker. It never grows back.',
+   'The story that it is the most venomous spider but cannot bite is completely made up. It has no venom glands.'],
+  confuse:{who:'Spider',how:'Look for a waist. A spider has one, a harvestman does not. And a harvestman never builds a web.'}},
+
+ {id:'spider',name:'Wolf Spider',sci:'Lycosidae',rank:'family',art:ART.spider,mount:'photo',mm:22,
+  dash:250,startle:.5,jitter:.4,burst:true,curl:false,size:4,
+  quick:{Group:'Arachnid',Eats:'Insects it runs down',Job:'Predator',Young:'Ride on the mother\u2019s back'},
+  fact:'The mother carries her egg sac behind her, then the spiderlings ride on her back for a week.',
+  more:['It does not build a web. It has excellent eyes and chases its food down on foot.',
+   'Two of its eight eyes are large and face forward, which is why it can judge a pounce.',
+   'Shine a light across the ground at night and its eyes glow back at you like green sparks.',
+   'It runs in bursts and freezes, which makes it very hard to follow with your eye.']},
+
+ {id:'pseudo',name:'Pseudoscorpion',sci:'Pseudoscorpiones',rank:'order',art:ART.pseudo,mount:'jar',mm:4,
+  dash:44,startle:1.5,jitter:.8,burst:false,curl:false,size:2,
+  quick:{Group:'Arachnid',Eats:'Mites, springtails, tiny larvae',Job:'Predator',Young:'Carried in a silk sac by the mother'},
+  fact:'A scorpion the size of a grain of rice, with the pincers and none of the tail.',
+  more:['It has no sting. The venom is in the pincers instead.',
+   'It spins silk, but from glands in its jaws rather than its back end, and uses it to build a hibernation chamber.',
+   'To travel it grabs the leg of a passing beetle or fly and hitches a ride. That is called phoresy.',
+   'Finding one means the log is in good condition. They only live in undisturbed leaf litter and bark.']},
+
+ {id:'bess',name:'Bess Beetle',sci:'Odontotaenius disjunctus',rank:'species',art:ART.bess,mount:'pin',mm:35,
+  dash:88,startle:.9,jitter:.25,burst:false,curl:false,size:4,
+  quick:{Group:'Beetle',Eats:'Rotten wood, softened by fungus',Job:'Decomposer',Young:'Pale grubs fed by both parents'},
+  fact:'Parents stay in the log and feed their grubs chewed wood. Almost no other beetle does this.',
+  more:['It makes at least fourteen different squeaking sounds by rubbing its wings against its back.',
+   'The grubs squeak too, by rubbing a stubby back leg against a rough patch, and the adults answer.',
+   'It cannot actually digest wood on its own. It eats wood that has been chewed and left to rot first.',
+   'A whole family, parents and young together, lives in one log gallery. That is nearly unheard of in beetles.']},
+
+ {id:'stag',name:'Stag Beetle',sci:'Lucanidae',rank:'family',art:ART.stag,mount:'pin',mm:30,
+  dash:80,startle:1,jitter:.25,burst:false,curl:false,size:6,
+  quick:{Group:'Beetle',Eats:'Sap and rotting wood',Job:'Decomposer',Young:'Grubs that live years in dead wood'},
+  fact:'Those antlers are jaws. Males wrestle with them and try to flip each other over.',
+  more:['The big jaws belong to males only. Females have small ordinary jaws, and can bite harder.',
+   'A male\u2019s jaws are often too large to be useful for eating. They are for fighting rivals.',
+   'The grub can spend three to six years inside a rotting log before it becomes an adult.',
+   'Adults live only a few weeks. Almost the whole life of a stag beetle happens inside dead wood.']},
+
+ {id:'borer',name:'Broad-necked Root Borer',sci:'Prionus laticollis',rank:'species',art:ART.borer,mount:'pin',mm:40,
+  dash:96,startle:.8,jitter:.2,burst:false,curl:false,size:6,
+  quick:{Group:'Beetle',Eats:'Grubs chew living roots',Job:'Plant eater',Young:'Fat grubs deep under a stump'},
+  fact:'The grubs spend three years underground chewing roots before one summer above it.',
+  more:['It is one of the largest beetles in the northeast, and the females are heavier than the males.',
+   'The antennae are made of overlapping plates, like a stack of coins seen edge-on.',
+   'Adults come out on warm nights in midsummer and are often found at porch lights.',
+   'Because the grubs eat roots, an old stump is the best place to look for the adults.']},
+
+ {id:'click',name:'Click Beetle',sci:'Elateridae',rank:'family',art:ART.click,mount:'pin',mm:15,
+  dash:104,startle:.7,jitter:.8,burst:false,curl:false,size:2,
+  quick:{Group:'Beetle',Eats:'Grubs eat roots and other grubs',Job:'Plant eater and predator',Young:'Hard shiny wireworms'},
+  fact:'On its back it snaps a hinge in its body and launches into the air with a click.',
+  more:['The hinge is a spine that clicks into a notch. Releasing it flips the beetle several inches up.',
+   'The jump is not aimed. It is a way to startle a predator and land somewhere else.',
+   'The grubs are called wireworms and are tough, shiny and orange, nothing like a soft white grub.',
+   'A click beetle can jump many times in a row without tiring, since the energy comes from a spring, not muscle in the moment.']},
+
+ {id:'ground',name:'Ground Beetle',sci:'Carabidae',rank:'family',art:ART.ground,mount:'pin',mm:20,
+  dash:172,startle:.4,jitter:.35,burst:false,curl:false,size:2,
+  quick:{Group:'Beetle',Eats:'Caterpillars, slugs, insect eggs',Job:'Predator',Young:'Long dark larvae that also hunt'},
+  fact:'Hides under cover all day and hunts across the forest floor at night.',
+  more:['In many kinds the wing covers are fused shut. They cannot fly at all, so they run instead.',
+   'A single ground beetle can eat its own body weight in caterpillars and slugs in a night.',
+   'Some can spray a hot, stinging chemical from the back end when handled.',
+   'It is one of the largest beetle families on earth, with tens of thousands of kinds.']},
+
+ {id:'rove',name:'Rove Beetle',sci:'Staphylinidae',rank:'family',art:ART.rove,mount:'pin',mm:12,
+  dash:150,startle:.5,jitter:.7,burst:false,curl:false,size:2,
+  quick:{Group:'Beetle',Eats:'Maggots, mites, small insects',Job:'Predator',Young:'Slim larvae in the same damp litter'},
+  fact:'Its wing covers are far too short, so most of its body is left bare. It curls its tail up like a scorpion.',
+  more:['Underneath those stubby covers is a full pair of flying wings, folded up like origami. It can still fly.',
+   'The raised tail is a bluff. It has no sting at all.',
+   'It is one of the biggest families of living things known, with over sixty thousand kinds described.',
+   'Some kinds live inside ant nests, smelling enough like ants that the colony never notices.']},
+
+ {id:'carrion',name:'American Carrion Beetle',sci:'Necrophila americana',rank:'species',art:ART.carrion,mount:'pin',mm:18,
+  dash:92,startle:.8,jitter:.4,burst:false,curl:false,size:4,
+  quick:{Group:'Beetle',Eats:'Dead animals, and the maggots on them',Job:'Scavenger',Young:'Larvae feeding in the same place'},
+  fact:'It finds dead animals and cleans them up. The yellow patch on its back is how you know it.',
+  more:['It can smell a dead animal from a long way off and is often the first thing to arrive.',
+   'It eats fly maggots as well as the carcass, so it competes with flies while it feeds.',
+   'It carries tiny mites on its back. The mites ride along and eat fly eggs when they arrive.',
+   'Without carrion beetles and their relatives, dead animals would take far longer to disappear.']},
+
+ {id:'woodroach',name:'Wood Cockroach',sci:'Parcoblatta',rank:'genus',art:ART.woodroach,mount:'pin',mm:25,
+  dash:200,startle:.3,jitter:.5,burst:false,curl:false,size:3,
+  quick:{Group:'Cockroach',Eats:'Rotting wood and leaf litter',Job:'Decomposer',Young:'Nymphs under the same bark'},
+  fact:'A woodland cockroach, not a house one. It cannot live indoors and it does not want to.',
+  more:['It needs damp rotting wood. Put one in a dry house and it dies within days.',
+   'Males can fly and are often the ones that wander onto porches at night. Females have short wings and stay put.',
+   'It is a genuine part of the forest, breaking down dead wood alongside the beetles and millipedes.',
+   'Cockroaches are among the oldest insect groups, older than the dinosaurs by a long way.'],
+  confuse:{who:'German cockroach',how:'A wood roach is found under bark in the forest and cannot survive in a house.'}},
+
+ {id:'termite',name:'Termite',sci:'Reticulitermes',rank:'genus',art:ART.termite,mount:'jar',mm:6,
+  dash:44,startle:1.4,jitter:.4,burst:false,curl:false,size:3,
+  quick:{Group:'Insect',Eats:'Wood',Job:'Decomposer',Young:'Raised by the whole colony'},
+  fact:'It actually eats wood, which almost nothing can. Tiny helpers in its gut do the digesting for it.',
+  more:['The helpers are microbes that break cellulose down into sugar. Without them the termite would starve on a full stomach.',
+   'A newly hatched termite has no microbes yet and must get them from another termite in the colony.',
+   'Termites are more closely related to cockroaches than to ants, despite looking like pale ants.',
+   'In the forest they are recyclers, turning fallen trees back into soil.'],
+  confuse:{who:'Ant',how:'A termite is pale, soft, with a thick waist and straight antennae. An ant is hard, dark, with a pinched waist and bent antennae.'}},
+
+ {id:'ant',name:'Black Carpenter Ant',sci:'Camponotus pennsylvanicus',rank:'species',art:ART.ant,mount:'pin',mm:10,
+  dash:110,startle:.6,jitter:.9,burst:false,curl:false,size:3,
+  quick:{Group:'Insect',Eats:'Insects, honeydew, sweet things',Job:'Predator and scavenger',Young:'Grubs tended in nest chambers'},
+  fact:'It hollows out damp wood to nest in, but it does not eat the wood. It throws the sawdust out.',
+  more:['Look for a small pile of what looks like pencil shavings under a log. That is the doorway to a nest.',
+   'It cannot eat wood at all. It hunts insects and drinks honeydew from aphids.',
+   'A colony can have several thousand workers, all daughters of one queen.',
+   'Workers come in different sizes in the same nest, and the big ones do the heavy jobs.'],
+  confuse:{who:'Termite',how:'Look at the waist. An ant is pinched in the middle like a wasp. A termite is straight-sided.'}},
+
+ {id:'camel',name:'Camel Cricket',sci:'Rhaphidophoridae',rank:'family',art:ART.camel,mount:'pin',mm:25,
+  dash:150,startle:.6,jitter:1.2,burst:false,curl:false,size:5,
+  quick:{Group:'Insect',Eats:'Fungus, plant matter, dead insects',Job:'Scavenger',Young:'Nymphs like small wingless adults'},
+  fact:'It has no ears and it makes no sound at all. Its only trick is to jump straight at whatever scared it.',
+  more:['Almost every other cricket sings. This one has no wings to rub together, so it is silent.',
+   'The jump-toward-you thing is not an attack. It cannot hear or see well and simply jumps blind.',
+   'Those long antennae are how it feels its way around in total darkness.',
+   'It is also called a cave cricket, because caves and dark damp cellars suit it perfectly.']},
+
+ {id:'grub',name:'Beetle Grub',sci:'Coleoptera larva',rank:'larva',art:ART.grub,mount:'jar',mm:25,
+  dash:22,startle:2.2,jitter:.2,burst:false,curl:true,size:6,
+  quick:{Group:'Beetle, young',Eats:'Rotting wood or roots',Job:'Decomposer',Young:'This is the young stage'},
+  fact:'This is a beetle before it is a beetle. It will spend years like this and a few weeks as an adult.',
+  more:['It lies in a C shape, has a hard brown head and six small legs at the front end.',
+   'Which beetle it becomes depends on where you found it. In rotten wood it is likely a stag or bess beetle. Under a stump it may be a root borer.',
+   'Between grub and adult it becomes a pupa, and rebuilds almost its entire body inside the skin.',
+   'For most beetles the grub stage is the long part of life. The adult exists mainly to find a mate.']},
+
+ {id:'salamander',name:'Redback Salamander',sci:'Plethodon cinereus',rank:'species',art:ART.salamander,mount:'photo',mm:90,
+  dash:130,startle:.8,jitter:.6,burst:false,curl:false,size:6,
+  quick:{Group:'Amphibian',Eats:'Springtails, mites, tiny insects',Job:'Predator',Young:'Hatch as tiny salamanders, no tadpole stage'},
+  fact:'It has no lungs. It breathes entirely through its skin, so it must stay damp and must be put straight back.',
+  more:['It never goes near a pond. The eggs are laid in rotting wood and hatch as miniature adults.',
+   'In some forests the total weight of redback salamanders is greater than all the birds and mammals combined.',
+   'If a predator grabs the tail, the tail drops off and wriggles. A new one grows back shorter.',
+   'One salamander may defend the same small patch of forest floor for years.',
+   'Warm dry hands can hurt it. Wet your hands first, look quickly, and put the log back exactly as it was.']}
+,
+
+ {id:'hercules',name:'Eastern Hercules Beetle',sci:'Dynastes tityus',rank:'species',art:ART.hercules,mount:'pin',mm:55,rare:true,
+  dash:70,startle:1.2,jitter:.2,burst:false,curl:false,size:8,
+  quick:{Group:'Beetle',Eats:'Adults sip tree sap and fruit',Job:'Decomposer',Young:'Enormous grubs in rotting wood'},
+  fact:'The rhinoceros beetle. Males carry a horn on the head and another on the back, and use them to pry rivals off a branch.',
+  more:['It is the heaviest beetle in the United States. A big male can be as long as your palm is wide.',
+   'For its size it is one of the strongest animals alive, able to shift many times its own weight.',
+   'The horns are males only, and they are not weapons for hurting. Two males grip each other and try to throw the other off.',
+   'The greenish wing covers change colour with damp. In dry air they are pale olive with black spots; in humid air they darken almost to black.',
+   'The grub is the size of your thumb and takes a year or two in rotten wood before it becomes an adult.'],
+  confuse:{who:'Elephant Stag Beetle',how:'A Hercules has horns growing from the head and thorax. A stag beetle\u2019s antlers are its jaws, at the front of the face.'}},
+
+ {id:'elephantstag',name:'Elephant Stag Beetle',sci:'Lucanus elaphus',rank:'species',art:ART.elephantstag,mount:'pin',mm:45,rare:true,
+  dash:78,startle:1.1,jitter:.25,burst:false,curl:false,size:8,
+  quick:{Group:'Beetle',Eats:'Sap and rotting wood',Job:'Decomposer',Young:'Grubs in old hardwood stumps'},
+  fact:'The biggest stag beetle in North America. A big male\u2019s jaws are almost as long as the rest of him.',
+  more:['Those antlers are jaws, and on a large male they are so oversized he can barely feed with them.',
+   'Females are far smaller with ordinary jaws, and they bite much harder than the males do.',
+   'It needs old rotting hardwood, so it disappears from woods that get tidied up. Finding one means the forest is in good shape.',
+   'The grubs can take several years in a stump before the adult emerges for a few short weeks.'],
+  confuse:{who:'Stag Beetle',how:'Same idea, much bigger. An elephant stag\u2019s jaws are branched and nearly half its body length.'}},
+
+ {id:'eyedclick',name:'Eyed Click Beetle',sci:'Alaus oculatus',rank:'species',art:ART.eyedclick,mount:'pin',mm:42,rare:true,
+  dash:96,startle:.8,jitter:.5,burst:false,curl:false,size:6,
+  quick:{Group:'Beetle',Eats:'Larvae hunt wood-boring grubs',Job:'Predator',Young:'Tough larvae inside rotting logs'},
+  fact:'Two huge false eyes stare off its back. They are not eyes at all, and its real ones are small and underneath.',
+  more:['The fake eyes make a bird think it is facing something much larger. The real eyes are tiny, near the mouth.',
+   'It is a click beetle like the little brown ones, but four times the size, and the click is loud enough to startle you.',
+   'Its larva is a predator that hunts the grubs of other beetles inside dead wood.',
+   'The speckled grey and black pattern is thousands of tiny scales, and it makes the beetle nearly invisible on bark.'],
+  confuse:{who:'Click Beetle',how:'Same family, same trick, but this one is huge and has two staring false eyes on its back.'}},
+
+ {id:'searcher',name:'Fiery Searcher',sci:'Calosoma scrutator',rank:'species',art:ART.searcher,mount:'pin',mm:32,rare:true,
+  dash:190,startle:.4,jitter:.4,burst:false,curl:false,size:4,
+  quick:{Group:'Beetle',Eats:'Caterpillars, by the hundred',Job:'Predator',Young:'Larvae that also hunt caterpillars'},
+  fact:'Also called the caterpillar hunter. Green and gold, and it will climb trees at night to hunt.',
+  more:['One beetle can eat several hundred caterpillars in its life, which is why farmers and foresters like it.',
+   'Unlike most ground beetles it can fly, and it climbs into the canopy after prey.',
+   'It lives two or three years, which is a long life for a beetle.',
+   'Handle it carefully. It sprays a strong-smelling chemical that lingers on your fingers for hours.'],
+  confuse:{who:'Ground Beetle',how:'Same family, but this one is big and brilliant metallic green with a gold rim.'}},
+
+ {id:'glowworm',name:'Glowworm',sci:'Phengodidae',rank:'family',art:ART.glowworm,mount:'jar',mm:50,rare:true,
+  dash:52,startle:1.4,jitter:.3,burst:false,curl:true,size:6,
+  quick:{Group:'Beetle',Eats:'Millipedes',Job:'Predator',Young:'Look much like the adult female'},
+  fact:'A row of glowing green lights runs down each side. This is a female beetle that never grows wings and stays looking like a larva her whole life.',
+  more:['Males are ordinary winged beetles and look nothing like her. Nobody worked out they were the same animal for a long time.',
+   'Some kinds also glow red at the head, which is why they get called railroad worms, like a train at night.',
+   'She hunts millipedes, which are far bigger than she is, and follows their trails to find them.',
+   'The glow is the same cold chemical light a firefly makes, and gives off almost no heat at all.'],
+  confuse:{who:'Firefly',how:'A firefly flashes on and off in the air. A glowworm shines steadily and never leaves the ground.'}}
+];
+const byId=id=>SPECIES.find(s=>s.id===id);
+
+/* ============ CLUES — behaviour and facts, never the picture ============ */
+const CLUES={
+ pillbug:["When you got close, it rolled itself into a ball.","Not an insect at all. Its cousins are crabs and shrimp.","It breathes with gills, so it dies if the wood dries out.","Some people call it a roly-poly."],
+ sowbug:["You tried to scare it and it ran instead of rolling up.","Two little pointed tails stick out of the back end.","It is flatter and greyer than its rounder cousin.","It is the one that cannot roll into a ball."],
+ springtail:["Something tiny pinged away from your hand like a spark.","It is barely bigger than a speck of pepper.","It jumps using a folded spring under its belly.","There may be a hundred thousand of them in a square metre of this soil."],
+ slug:["It left a shiny wet trail behind it.","No legs, no shell, and in no hurry at all.","It moves along on one big muscular foot.","It is a snail that gave up its shell."],
+ snail:["It pulled itself inside and waited.","It carries its own house on its back.","It grew that house itself, a little at a time.","Same animal as a slug, except this one kept the shell."],
+ worm:["Long, soft, pink, and it tried to get back into the soil.","It has no legs, no eyes and no lungs.","It breathes through its skin, which is why rain drives it up.","It eats its way through the ground and rebuilds the soil behind it."],
+ millipede:["It curled up like a watch spring instead of running.","Two pairs of legs on every single segment.","It eats dead leaves and never hunts anything.","Its name means a thousand feet, though it never has that many."],
+ centipede:["It went fast, and it did not run in a straight line.","Flat, orange-brown, and one pair of legs per segment.","Its front legs are hollow fangs full of venom.","Its name means a hundred feet, and it is a hunter, not a leaf eater."],
+ harvestman:["Very long thin legs and a body no bigger than a pea.","No web anywhere, and it did not spin any silk.","Its body is one single piece, with no waist.","Everyone calls it a daddy longlegs, but it is not a spider."],
+ spider:["It ran in bursts. Sprint, freeze, sprint again.","Eight legs, hairy, and there was no web anywhere.","It chases its food down instead of trapping it.","The mother carries her babies around on her back."],
+ pseudo:["Something the size of a grain of rice, with pincers.","It looks like a scorpion that lost its tail.","It travels by grabbing the leg of a passing beetle.","A tiny arachnid with the pincers and no sting."],
+ bess:["A wide flat black beetle, about as long as your thumb.","Pick one up and it squeaks at you.","It spends its whole life inside one rotting log.","The parents feed their grubs chewed wood. Almost no beetle does that."],
+ stag:["A dark heavy beetle with something like antlers on its head.","Those antlers are actually its jaws.","The males wrestle with them and try to flip each other over.","Named after the deer, because of the antlers."],
+ borer:["A big heavy brown beetle with very long antennae.","Its antennae look like a stack of coins seen edge-on.","Its grubs live underground chewing on tree roots.","Three years under the ground, then one summer above it."],
+ click:["A small stiff brown beetle with a pointed back end.","Put it on its back and it will not use its legs to get up.","It snaps its body and flips itself into the air.","It makes a sharp click when it jumps."],
+ ground:["A shiny black beetle that ran flat out for the leaves.","It has wing covers but it does not fly. It runs.","It hides under cover all day and hunts across the ground at night.","Fast, dark, and always found under something."],
+ rove:["A slim dark beetle that curled its tail up at you.","Its wing covers are far too short to cover its body.","The raised tail is a bluff. There is no sting.","Folded under those stubby covers is a full pair of flying wings."],
+ carrion:["A black beetle with a yellow-orange patch on its back.","It arrives at dead animals before almost anything else.","It eats the carcass and the fly maggots on it.","It carries tiny mites around on its back."],
+ woodroach:["Flat, chestnut brown, very fast, with long antennae.","It looks like the ones people hate, but it lives under bark.","Put it in a house and it would die within days.","A cockroach that belongs in the forest, breaking down dead wood."],
+ termite:["Pale, soft-bodied, and it looked almost see-through.","Straight antennae and a thick waist, not a pinched one.","It actually eats wood, which almost nothing can do.","Microbes in its gut do the digesting for it."],
+ ant:["Dark, hard, hurrying, with a pinched-in waist.","Its antennae are bent, like a bent elbow.","There was a pile of sawdust like pencil shavings nearby.","It hollows out wood to nest in but never eats it."],
+ camel:["Humpbacked, long back legs, and it jumped right at you.","It has enormous antennae for feeling in the dark.","It has no ears and it never makes a sound.","Also called a cave cricket, because caves suit it."],
+ grub:["Soft, pale and curled into a C shape.","A hard brown head and six little legs at one end.","It is not finished yet. This is a beetle before it is a beetle.","It will spend years like this and a few weeks as an adult."],
+ salamander:["Not an insect at all. It had four legs and a long tail.","Damp skin, a dark body and a reddish stripe down its back.","It has no lungs and breathes entirely through its skin.","Put it straight back. It needs that log to stay wet."],
+
+ hercules:["Something under there was far bigger than everything else.","A huge beetle with a horn curving up from its head.","Another horn comes off its back, and the two work like pincers.","It is the heaviest beetle in the country. People call it the rhinoceros beetle."],
+ elephantstag:["A big reddish-brown beetle with enormous branched antlers.","Those antlers are its jaws, not horns on its head.","They are nearly half the length of its whole body.","The largest stag beetle in North America."],
+ eyedclick:["A big speckled grey beetle with two eyes staring off its back.","Those eyes are fake. The real ones are small and underneath.","Put it on its back and it snaps into the air with a loud click.","A click beetle four times the size of the little brown ones."],
+ searcher:["It was brilliant metallic green and it moved fast.","Green wing covers with a gold rim all the way round.","It hunts caterpillars, hundreds of them, and climbs trees to do it.","Its other name is the caterpillar hunter."],
+ glowworm:["Long and soft, with a row of green lights down each side.","It glows steadily instead of flashing.","It is a female beetle that never grows wings.","It hunts millipedes much bigger than itself."]
+
+};
+
+/* ============ SITES — different cover, different residents ============ */
+const SITES={
+ log:  {name:'rotting log', verb:'Roll it over', n:[4,6],
+   pool:{bess:4,ground:3,click:3,millipede:3,slug:2,spider:2,rove:2,termite:2,grub:2,salamander:2,stag:1,carrion:1,borer:1,hercules:1,eyedclick:1,glowworm:1}},
+ bark: {name:'loose bark',  verb:'Lift it',      n:[3,5],
+   pool:{click:4,centipede:3,woodroach:3,rove:3,millipede:2,ground:2,ant:2,spider:1,pseudo:1,springtail:2,searcher:1,eyedclick:1}},
+ stone:{name:'flat stone',  verb:'Roll it back', n:[3,5],
+   pool:{pillbug:4,sowbug:4,millipede:3,centipede:2,worm:2,ant:2,slug:2,snail:2,ground:1}},
+ stump:{name:'old stump',   verb:'Look inside',  n:[3,5],
+   pool:{bess:3,borer:3,stag:2,grub:3,click:2,termite:2,ant:2,spider:1,carrion:1,elephantstag:1,hercules:1,eyedclick:1}},
+ leaves:{name:'leaf litter',verb:'Sweep it aside',n:[4,6],
+   pool:{springtail:4,pillbug:3,sowbug:3,harvestman:3,camel:3,salamander:2,snail:2,worm:2,woodroach:2,carrion:1,searcher:1,glowworm:1}}
+};
+const SITEKEYS=Object.keys(SITES);
+
+/* ============ RESEARCH ============ */
+const RESEARCH=[
+ {t:()=>'Catch one',                        ok:r=>r.n>=1},
+ {t:()=>'Catch a second one',               ok:r=>r.n>=2},
+ {t:()=>'Find it under two kinds of cover', ok:r=>(r.sites||[]).length>=2},
+ {t:()=>'Name it with no clues at all',     ok:r=>!!r.onsight},
+ {t:s=>`Find a big one — over ${Math.round(s.mm*1.15)} mm`, ok:(r,s)=>r.best>=s.mm*1.15}
+];
+const rOf=id=>S.research[id]||(S.research[id]={n:0,sites:[],clean:false,best:0});
+const mastered=s=>{const r=rOf(s.id);const f=S.found[s.id];
+ return !!f&&f.state==='studied'&&RESEARCH.every(x=>x.ok(r,s))};
+
+
+/* ============ RENDERER ============
+   ?renderer=img  creatures are rasterised once and shown as bitmaps
+   ?renderer=svg  creatures are live inline SVG (original behaviour)
+   Default is img on touch devices, svg on desktop. This is the A/B test:
+   if img is smooth on the iPad, the SVG subtrees were the problem. */
+const QS=new URLSearchParams(location.search);
+const RENDERER=QS.get('renderer')||(matchMedia('(pointer:coarse)').matches?'img':'svg');
+const RASTER=new Map();          // species id -> {src,w,h}
+// Rasterise above the largest size actually drawn, so bitmaps only ever scale
+// DOWN. The closeup draws at ARTS*1.5*mul, which peaks near 2.3 on a phone.
+const RASTER_AT=matchMedia('(pointer:coarse)').matches?2.4:1.6;
+
+function rasterise(s){
+ return new Promise(res=>{
+  const svg=s.art(RASTER_AT);
+  const m=svg.match(/width="([\d.]+)"\s+height="([\d.]+)"/);
+  if(!m)return res(null);
+  const w=+m[1],h=+m[2];
+  const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const im=new Image();
+  im.onerror=()=>{URL.revokeObjectURL(url);res(null)};
+  im.onload=()=>{
+   const dpr=Math.min(2,window.devicePixelRatio||1);   // 2 is plenty once RASTER_AT is high
+   const cv=document.createElement('canvas');
+   cv.width=Math.ceil(w*dpr);cv.height=Math.ceil(h*dpr);
+   const cx=cv.getContext('2d');cx.scale(dpr,dpr);cx.drawImage(im,0,0,w,h);
+   URL.revokeObjectURL(url);
+   try{res({src:cv.toDataURL('image/png'),w,h})}catch(e){res(null)}
+  };
+  im.src=url;
+ });
+}
+async function prewarm(){
+ if(RENDERER!=='img')return;
+ for(const s of SPECIES){
+  const r=await rasterise(s); if(r)RASTER.set(s.id,r);
+  if(s.curled){const c=await rasterise({art:s.curled}); if(c)RASTER.set(s.id+':curl',c)}
+ }
+}
+/* markup for one creature at a given scale — bitmap if we have one, else SVG */
+function critArt(s,scale,curled){
+ const key=curled&&s.curled?s.id+':curl':s.id;
+ const r=RASTER.get(key);
+ if(r){const k=scale/RASTER_AT;
+  return`<img class="art" src="${r.src}" width="${(r.w*k).toFixed(1)}" height="${(r.h*k).toFixed(1)}" alt="" draggable="false">`}
+ return (curled&&s.curled?s.curled:s.art)(scale);
+}
+
+
+/* ============ ?debug=1 ============
+   Frame timings and viewport state, so a bad round can be screenshotted and
+   read rather than described. Costs nothing when the flag is absent. */
+const DEBUG=QS.get('debug')==='1';
+let fr={n:0,sum:0,worst:0,slow:0,bad:0,t0:performance.now(),lastPtr:0,pps:0};
+let dbgEl=null;
+function perf(now){
+ if(!DEBUG)return;
+ const d=now-(fr.prev||now);fr.prev=now;
+ if(d>0&&d<2000){fr.n++;fr.sum+=d;if(d>fr.worst)fr.worst=d;
+  if(d>34)fr.slow++;if(d>100)fr.bad++}
+ if(now-fr.t0>500){
+  fr.pps=Math.round(ptrCount/((now-fr.t0)/1000));ptrCount=0;fr.t0=now;
+  const vv=window.visualViewport;
+  dbgEl.textContent=[
+   `renderer ${RENDERER}   raster ${RASTER.size}`,
+   `fps ${(1000/(fr.sum/Math.max(1,fr.n))).toFixed(0)}  worst ${fr.worst.toFixed(0)}ms`,
+   `>34ms ${fr.slow}   >100ms ${fr.bad}   frames ${fr.n}`,
+   `pointer ${fr.pps}/s   creatures ${crits.filter(c=>c.state==='live').length}`,
+   `scale ${(vv?vv.scale:1).toFixed(2)}  dpr ${(devicePixelRatio||1).toFixed(1)}`,
+   `layout ${innerWidth}x${innerHeight}  visual ${vv?Math.round(vv.width)+'x'+Math.round(vv.height):'-'}`,
+   `stage ${Math.round(stage.clientWidth)}x${Math.round(stage.clientHeight)}  SCALE ${SCALE.toFixed(2)}`,
+   `${matchMedia('(orientation:portrait)').matches?'portrait':'landscape'}  ${(navigator.userAgent.match(/(?:iPhone|iPad|CPU) OS ([\d_]+)/)||[,'?'])[1].replace(/_/g,'.')}`
+  ].join('\n');
+ }
+}
+if(DEBUG){
+ dbgEl=document.createElement('pre');dbgEl.id='dbg';
+ dbgEl.addEventListener('click',()=>{fr={n:0,sum:0,worst:0,slow:0,bad:0,t0:performance.now()};ptrCount=0});
+ document.body.appendChild(dbgEl);
+}
+
+/* ============ STATE ============ */
+let S={found:{},placed:[],research:{}};
+const KEY='creek-catcher-v2';
+const SAVE_VERSION=3;
+
+/* A record can eventually carry three separate accomplishments:
+     state     — caught and named in the game        (earns the specimen)
+     wild      — actually seen outside               {date,place,note,photo}
+     physical  — actually mounted in the real case   {date,place,photo}
+   Only the first is produced by the game today. The other two are reserved
+   so that a save exported now still imports once field records exist. */
+function blank(){return{found:{},placed:[],research:{},meta:{version:SAVE_VERSION}}}
+
+function normalise(d){
+ const out=blank();
+ if(!d||typeof d!=='object')return out;
+ const known=new Set(SPECIES.map(s=>s.id));
+ const states=new Set(['spotted','caught','studied']);
+ Object.entries(d.found||{}).forEach(([id,f])=>{
+  if(!known.has(id)||!f||typeof f!=='object')return;
+  out.found[id]={state:states.has(f.state)?f.state:'caught',
+   place:typeof f.place==='string'?f.place:'',
+   wild:f.wild&&typeof f.wild==='object'?f.wild:null,
+   physical:f.physical&&typeof f.physical==='object'?f.physical:null};
+ });
+ (Array.isArray(d.placed)?d.placed:[]).forEach(p=>{
+  if(!p||!known.has(p.id)||out.placed.some(x=>x.id===p.id))return;
+  const sp=byId(p.id);
+  out.placed.push({id:p.id,
+   mm:Number.isFinite(+p.mm)?+p.mm:sp.mm,
+   mul:Number.isFinite(+p.mul)?Math.min(1.6,Math.max(.5,+p.mul)):1,
+   x:Number.isFinite(+p.x)?+p.x:null, y:Number.isFinite(+p.y)?+p.y:null,
+   rot:Number.isFinite(+p.rot)?Math.max(-40,Math.min(40,+p.rot)):0,
+   pinned:!!p.pinned, released:!!p.released||sp.mount==='photo'});
+ });
+ Object.entries(d.research||{}).forEach(([id,r])=>{
+  if(!known.has(id)||!r||typeof r!=='object')return;
+  out.research[id]={n:Math.max(0,+r.n||0),
+   sites:Array.isArray(r.sites)?r.sites.filter(x=>SITEKEYS.includes(x)):[],
+   onsight:!!r.onsight, best:Math.max(0,+r.best||0)};
+ });
+ out.meta={version:SAVE_VERSION,saved:d.meta&&d.meta.saved||null};
+ return out;
+}
+
+function save(){try{S.meta={version:SAVE_VERSION,saved:new Date().toISOString()};
+ localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){
+ try{const r=localStorage.getItem(KEY);if(r)S=normalise(JSON.parse(r))}catch(e){S=blank()}
+ metrics();scenery();newPatch();renderCase();renderGuide();tally()}
+
+
+/* ============ PHOTOS ============
+   Field photos live in IndexedDB. localStorage has about 5MB total and a
+   handful of photos would fill it and take the whole collection down with
+   it. The save file only records that a photo exists; the bytes live here. */
+const PDB={db:null};
+function pdb(){
+ if(PDB.db)return Promise.resolve(PDB.db);
+ return new Promise((res,rej)=>{
+  const r=indexedDB.open('creek-catcher-photos',1);
+  r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('p'))r.result.createObjectStore('p')};
+  r.onsuccess=()=>{PDB.db=r.result;res(r.result)};
+  r.onerror=()=>rej(r.error);
+ });
+}
+async function photoPut(key,dataUrl){
+ try{const d=await pdb();return new Promise((res,rej)=>{
+  const t=d.transaction('p','readwrite');t.objectStore('p').put(dataUrl,key);
+  t.oncomplete=()=>res(true);t.onerror=()=>rej(t.error)})}catch(e){return false}
+}
+async function photoGet(key){
+ try{const d=await pdb();return new Promise(res=>{
+  const q=d.transaction('p','readonly').objectStore('p').get(key);
+  q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}
+}
+async function photoDel(key){
+ try{const d=await pdb();return new Promise(res=>{
+  const t=d.transaction('p','readwrite');t.objectStore('p').delete(key);
+  t.oncomplete=()=>res(true);t.onerror=()=>res(false)})}catch(e){return false}
+}
+async function photoAll(){
+ const out={};
+ for(const s of SPECIES) for(const k of ['wild','physical']){
+  const f=S.found[s.id]; if(!f||!f[k]||!f[k].photo)continue;
+  const v=await photoGet(s.id+':'+k); if(v)out[s.id+':'+k]=v;
+ }
+ return out;
+}
+/* shrink before storing — a phone photo is 4MB and we need none of that */
+function shrink(file,max=900,q=.72){
+ return new Promise((res,rej)=>{
+  const fr=new FileReader();
+  fr.onerror=()=>rej();
+  fr.onload=()=>{
+   const im=new Image();
+   im.onerror=()=>rej();
+   im.onload=()=>{
+    let{width:w,height:h}=im;
+    if(w>max||h>max){const k=max/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    cv.getContext('2d').drawImage(im,0,0,w,h);
+    res(cv.toDataURL('image/jpeg',q));
+   };
+   im.src=fr.result;
+  };
+  fr.readAsDataURL(file);
+ });
+}
+
+/* ---------- export ---------- */
+function stamp(){const d=new Date();
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+async function exportSave(){
+ toast('Packing up the collection…');
+ const photos=await photoAll();
+ const payload={app:'creek-catcher',version:SAVE_VERSION,exported:new Date().toISOString(),
+  photos,
+  speciesInBuild:SPECIES.length,
+  summary:{collected:Object.values(S.found).filter(f=>f.state!=='spotted').length,
+           mounted:S.placed.filter(p=>p.pinned).length,
+           mastered:SPECIES.filter(mastered).length,
+           wildFinds:Object.values(S.found).filter(f=>f.wild).length,
+           realSpecimens:Object.values(S.found).filter(f=>f.physical).length},
+  data:S};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='zayn-museum-'+stamp()+'.json';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+ toast('Saved a copy to your downloads'+(Object.keys(photos).length?', photos included.':'.'));
+}
+
+/* ---------- import ---------- */
+function importSave(file){
+ const fr=new FileReader();
+ fr.onerror=()=>toast('Could not read that file.');
+ fr.onload=()=>{
+  let p;
+  try{p=JSON.parse(fr.result)}catch(e){return toast('That is not a save file.')}
+  if(!p||p.app!=='creek-catcher')return toast('That is not a Creek Catcher save.');
+  if(+p.version>SAVE_VERSION)return toast('That save is from a newer version of the game.');
+  const cand=normalise(p.data);
+  const n=Object.values(cand.found).filter(f=>f.state!=='spotted').length;
+  if(!n&&!cand.placed.length)return toast('That save is empty — nothing to restore.');
+  const when=p.exported?new Date(p.exported).toLocaleDateString():'an unknown date';
+  card.innerHTML=`<h3>Restore this collection?</h3>
+   <dl class="quick"><dt>Saved</dt><dd>${when}</dd>
+    <dt>Species</dt><dd>${n} collected</dd>
+    <dt>Mounted</dt><dd>${cand.placed.filter(x=>x.pinned).length} pinned in the case</dd>
+    ${p.summary&&p.summary.wildFinds?`<dt>Wild finds</dt><dd>${p.summary.wildFinds} recorded outside</dd>`:''}
+    ${p.photos&&Object.keys(p.photos).length?`<dt>Photos</dt><dd>${Object.keys(p.photos).length} included</dd>`:''}</dl>
+   <div class="release">This replaces the collection currently on this device. Export a copy first if you want to keep it.</div>
+   <div class="btnrow"><button class="ghost" id="no">Cancel</button><button id="yes">Restore it</button></div>`;
+  sheet.classList.add('on');
+  document.getElementById('no').onclick=()=>sheet.classList.remove('on');
+  document.getElementById('yes').onclick=async()=>{
+   S=cand;save();sheet.classList.remove('on');
+   if(p.photos)for(const [k,v] of Object.entries(p.photos))
+    if(typeof v==='string'&&v.startsWith('data:image'))await photoPut(k,v);
+   renderCase();renderGuide();tally();newPatch();toast('Collection restored.');
+  };
+ };
+ fr.readAsText(file);
+}
+
+/* ---------- start over, two taps ---------- */
+let armed=false,armT;
+function resetSave(btn){
+ if(!armed){armed=true;btn.textContent='Erase everything?';btn.classList.add('danger');
+  clearTimeout(armT);armT=setTimeout(()=>{armed=false;btn.textContent='Start over';btn.classList.remove('danger')},4000);return}
+ clearTimeout(armT);armed=false;btn.textContent='Start over';btn.classList.remove('danger');
+ S=blank();save();renderCase();renderGuide();tally();newPatch();toast('Everything cleared.');
+}
+
+let toastT;
+function toast(t){
+ let el=document.getElementById('toast');
+ if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el)}
+ el.textContent=t;el.classList.add('on');
+ clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600);
+}
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function show(v){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ if(v==='museum')renderCase();if(v==='guide')renderGuide()}
+
+/* ============ FIELD ============
+   Two screens on purpose:
+     the patch   — calm, no timer, choose what to turn over
+     the closeup — one spot, zoomed right in, everything scatters
+   The closeup has nothing else on it, which is both less distracting and a
+   far simpler thing to lay out on a phone. */
+const patchEl=document.getElementById('field');
+const stage=document.getElementById('closeup');
+const notesP=document.getElementById('notes'),notesC=document.getElementById('notes2');
+const TBAR=document.getElementById('timerbar');
+let crits=[],patch=[],phase='idle',cupEl=null,shadowEl=null;
+let cup={x:-999,y:-999,ready:true},clock=0,LIMIT=9,curSite=null,missesThisFlip=0;
+
+const COARSE=matchMedia('(pointer:coarse)').matches;
+let SCALE=1,ARTS=.8,GRAB=30,CUPR=27;
+function metrics(){
+ const W=(phase==='idle'?patchEl:stage).getBoundingClientRect().width||900;
+ SCALE=Math.max(.42,Math.min(1,W/900));
+ ARTS=W<420?1.22:W<560?1.1:W<760?.94:.8;
+ GRAB=(COARSE?48:34)*Math.max(.75,SCALE);
+ CUPR=COARSE?34:27;
+ if(cupEl)rebuildCup();
+}
+
+/* ---------- backdrops ---------- */
+function litterInto(el,n,op){
+ el.setAttribute('viewBox','0 0 1000 1000');
+ el.setAttribute('preserveAspectRatio','none');
+ let s='';
+ for(let i=0;i<n;i++){const x=Math.random()*1000,y=Math.random()*1000,r=8+Math.random()*22,a=Math.random()*360;
+  s+=`<ellipse cx="${x|0}" cy="${y|0}" rx="${r|0}" ry="${r*.55|0}" fill="${['#6b5b34','#7a6a3d','#584a2b','#8a7444','#4f4227'][i%5]}" opacity="${op}" transform="rotate(${a|0} ${x|0} ${y|0})"/>`}
+ el.innerHTML=s;
+}
+let sceneryDone=false;
+function scenery(){
+ if(sceneryDone)return;
+ litterInto(document.getElementById('litter'),80,'.45');
+ litterInto(document.getElementById('litter2'),46,'.32');
+ sceneryDone=true;
+}
+
+/* ---------- the patch: pick something to turn over ---------- */
+function siteArt(type,w,h){
+ if(type==='log')return`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <rect x="2" y="${h*.18}" width="${w-4}" height="${h*.64}" rx="${h*.32}" fill="#3d2c1c"/>
+  <rect x="2" y="${h*.18}" width="${w-4}" height="${h*.33}" rx="${h*.17}" fill="#54402a"/>
+  ${[...Array(9)].map((_,k)=>`<line x1="${16+k*(w-32)/8}" y1="${h*.24}" x2="${21+k*(w-32)/8}" y2="${h*.76}" stroke="#2b1e12" stroke-width="2" opacity=".55"/>`).join('')}
+  <ellipse cx="${w-15}" cy="${h*.5}" rx="10" ry="${h*.3}" fill="#6b5334"/>
+  <ellipse cx="${w-15}" cy="${h*.5}" rx="5" ry="${h*.18}" fill="#4a3722"/></svg>`;
+ if(type==='bark')return`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <path d="M5 ${h*.72} Q${w*.18} ${h*.12} ${w*.55} ${h*.22} Q${w-6} ${h*.32} ${w-10} ${h*.8} Q${w*.5} ${h*.96} 5 ${h*.72}Z" fill="#4a3624"/>
+  <path d="M14 ${h*.68} Q${w*.3} ${h*.28} ${w*.6} ${h*.34}" stroke="#6b5334" stroke-width="3" fill="none"/>
+  <path d="M22 ${h*.8} Q${w*.4} ${h*.44} ${w*.7} ${h*.5}" stroke="#33241a" stroke-width="2" fill="none"/></svg>`;
+ if(type==='stone')return`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <ellipse cx="${w/2}" cy="${h*.55}" rx="${w*.46}" ry="${h*.4}" fill="#5e5c57"/>
+  <ellipse cx="${w*.42}" cy="${h*.42}" rx="${w*.31}" ry="${h*.23}" fill="#77756e" opacity=".85"/>
+  <ellipse cx="${w*.64}" cy="${h*.7}" rx="${w*.18}" ry="${h*.12}" fill="#4a4843" opacity=".7"/></svg>`;
+ if(type==='leaves')return`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${
+  [...Array(9)].map((_,k)=>{const x=w*.15+Math.random()*w*.7,y=h*.2+Math.random()*h*.6,r=Math.random()*360;
+   return`<ellipse cx="${x|0}" cy="${y|0}" rx="${w*.16|0}" ry="${h*.13|0}" fill="${['#8a6f3c','#a08247','#6f5a30','#94793f'][k%4]}" transform="rotate(${r|0} ${x|0} ${y|0})"/>`}).join('')}</svg>`;
+ return`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <path d="M${w*.18} ${h*.92} L${w*.23} ${h*.28} Q${w*.5} ${h*.1} ${w*.77} ${h*.3} L${w*.82} ${h*.92}Z" fill="#4a3a26"/>
+  <ellipse cx="${w*.5}" cy="${h*.29}" rx="${w*.29}" ry="${h*.14}" fill="#6b5638"/>
+  <ellipse cx="${w*.5}" cy="${h*.29}" rx="${w*.17}" ry="${h*.08}" fill="#2e2216"/></svg>`;
+}
+
+function toPatch(){
+ stage.hidden=true;patchEl.hidden=false;phase='idle';
+ document.getElementById('fieldbar').style.visibility='visible';
+ metrics();
+}
+function newPatch(){
+ crits.forEach(c=>c.el.remove());crits=[];
+ [...stage.querySelectorAll('.site,.underside')].forEach(n=>n.remove());
+ [...patchEl.querySelectorAll('.site')].forEach(n=>n.remove());
+ toPatch();
+ const R=patchEl.getBoundingClientRect(),W=R.width||900,H=R.height||520;
+ const types=[...SITEKEYS].sort(()=>Math.random()-.5).slice(0,3);
+ const slots=[[W*.26,H*.28],[W*.72,H*.34],[W*.46,H*.72]];
+ patch=types.map((type,i)=>{
+  const big=type==='log';
+  const w=big?Math.max(150,Math.min(260,W*.44)):Math.max(110,Math.min(160,W*.32));
+  const h=Math.round(w*(big?.36:.52));
+  const [cx,cy]=slots[i];
+  const el=document.createElement('div');el.className='site';
+  el.style.cssText=`left:${cx-w/2}px;top:${cy-h/2}px;width:${w}px;height:${h}px`;
+  el.innerHTML=siteArt(type,w,h)+`<div class="prompt">${SITES[type].verb} &mdash; ${SITES[type].name}</div>`;
+  const rec={type,el,done:false};
+  el.addEventListener('pointerdown',e=>{e.stopPropagation();flip(rec)});
+  patchEl.appendChild(el);return rec;
+ });
+ say('Three things worth turning over. Different things live under each.');
+}
+
+/* ---------- how often a species turns up ----------
+   Once he knows one inside out it stops crowding the screen. Nobody needs a
+   thousandth earthworm. */
+function weightOf(s,base){
+ const r=rOf(s.id);
+ if(mastered(s))return Math.max(1,Math.round(base*.25));
+ if(r.n>=4)return Math.max(1,Math.round(base*.55));
+ return base;
+}
+
+/* ---------- the closeup ---------- */
+function flip(site){
+ if(phase!=='idle'||site.done)return;
+ site.done=true;curSite=site;missesThisFlip=0;clock=0;
+ site.el.classList.add('flipped');
+
+ patchEl.hidden=true;stage.hidden=false;
+ stage.style.animation='none';void stage.offsetWidth;stage.style.animation='';
+ document.getElementById('fieldbar').style.visibility='hidden';
+ phase='freeze';metrics();
+ fieldBox=null;
+
+ const R=stage.getBoundingClientRect(),W=R.width,H=R.height;
+ // the underside of whatever he just turned over, filling the view
+ const u=document.createElement('div');u.className='underside';
+ const uw=Math.min(W*.86,520),uh=Math.min(H*.5,300);
+ u.style.cssText=`left:${(W-uw)/2}px;top:${H*.5-uh/2}px;width:${uw}px;height:${uh}px;opacity:.5`;
+ u.innerHTML=siteArt(site.type,uw,uh);
+ stage.appendChild(u);
+
+ const cfg=SITES[site.type],pool=[],rares=[];
+ Object.entries(cfg.pool).forEach(([id,w])=>{const sp=byId(id);
+  if(sp.rare)rares.push(sp);else{const ww=weightOf(sp,w);for(let i=0;i<ww;i++)pool.push(sp)}});
+ let n=cfg.n[0]+Math.floor(Math.random()*(cfg.n[1]-cfg.n[0]+1));
+ if(SCALE<.7)n=Math.min(n,4);
+ const picks=[];
+ for(let i=0;i<n;i++){const s=pool[Math.floor(Math.random()*pool.length)];
+  if(s&&picks.filter(x=>x.id===s.id).length<2)picks.push(s)}
+ let hasRare=false;
+ if(rares.length&&picks.length&&Math.random()<.14){
+  picks[Math.floor(Math.random()*picks.length)]=rares[Math.floor(Math.random()*rares.length)];hasRare=true}
+
+ const big=ARTS*1.5;                       // zoomed right in
+ picks.forEach((s,i)=>{
+  const ang=(i/picks.length)*Math.PI*2+Math.random();
+  const sp=(30+Math.random()*70)*Math.max(.7,SCALE);
+  const x=W/2+Math.cos(ang)*sp,y=H/2+Math.sin(ang)*sp*.8;
+  const mul=.8+Math.random()*.45;
+  const el=document.createElement('div');el.className='crit hot';
+  el.innerHTML=critArt(s,big*mul,false);stage.appendChild(el);
+  crits.push({s,el,x,y,t:0,state:'live',dir:ang,burstT:0,running:true,curled:false,
+   mul,mm:Math.round(s.mm*mul),scale:big*mul});
+ });
+ say(hasRare?'Wait — something under there is bigger than the rest.':'Freeze — look before you grab.');
+ document.getElementById('timer').style.display='block';
+ setTimeout(()=>{if(phase==='freeze'){phase='run';say('Go.')}},hasRare?1000:640);
+}
+
+/* ---------- loop ---------- */
+let last=performance.now(),cupDirty=true,fieldBox=null,running=true,pending=null,ptrCount=0;
+function boxOf(){if(!fieldBox)fieldBox=stage.getBoundingClientRect();return fieldBox}
+addEventListener('scroll',()=>{fieldBox=null},{passive:true});
+
+requestAnimationFrame(function frame(now){
+ requestAnimationFrame(frame);
+ if(!running){last=now;return}
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ perf(now);
+ if(pending){const R=boxOf();cup.x=pending.x-R.left;cup.y=pending.y-R.top;pending=null;cupDirty=true}
+ if(cupDirty){drawCup();cupDirty=false}
+ if(phase==='freeze'||phase==='run'){
+  clock+=dt;let alive=0;
+  const R=stage.getBoundingClientRect(),W=R.width,H=R.height;
+  crits.forEach(c=>{
+   if(c.state!=='live')return;alive++;c.t+=dt;
+   if(phase==='run'&&c.t>c.s.startle&&!c.curled){
+    if(c.s.burst){c.burstT-=dt;if(c.burstT<=0){c.running=!c.running;
+     c.burstT=c.running?.5+Math.random()*.4:.25+Math.random()*.3}}
+    if(c.running){
+     c.dir+=(Math.random()-.5)*c.s.jitter*dt*5;
+     const v=c.s.dash*SCALE*1.25;          // zoomed in, so it has to move
+     c.x+=Math.cos(c.dir)*v*dt;c.y+=Math.sin(c.dir)*v*dt;
+    }
+    const m=40;
+    if(c.x<-m||c.x>W+m||c.y<-m||c.y>H+m){
+     c.state='escaped';c.el.classList.add('gone');
+     if(!S.found[c.s.id])S.found[c.s.id]={state:'spotted',wild:null,physical:null};
+    }
+   }
+   c.el.style.transform=`translate(${c.x}px,${c.y}px) translate(-50%,-50%) rotate(${c.dir*180/Math.PI+90}deg)`;
+  });
+  const left=Math.max(0,1-clock/LIMIT);
+  TBAR.style.width=(left*100)+'%';
+  TBAR.style.background=left<.25?'var(--bad)':left<.55?'var(--warn)':'var(--go)';
+  if(!alive||clock>LIMIT)finish();
+ }
+});
+
+/* ---------- pointer ---------- */
+stage.addEventListener('pointermove',e=>{pending={x:e.clientX,y:e.clientY};ptrCount++},{passive:true});
+stage.addEventListener('pointerleave',()=>{pending=null;cup.x=-999;cupDirty=true});
+stage.addEventListener('pointerdown',e=>{
+ if(e.target.id==='leave')return;
+ const R=boxOf();cup.x=e.clientX-R.left;cup.y=e.clientY-R.top;pending=null;cupDirty=true;drawCup();
+ if(phase==='run'||phase==='freeze')pounce(cup.x,cup.y);
+});
+
+function buildCup(){
+ const D=CUPR*2+26;
+ cupEl=document.createElement('div');cupEl.className='cup';
+ cupEl.innerHTML=`<svg width="${D}" height="${D}" viewBox="0 0 ${D} ${D}">
+  <ellipse class="rim" cx="${D/2}" cy="${D/2}" rx="${CUPR}" ry="${CUPR}"
+   fill="rgba(255,255,255,.08)" stroke="rgba(245,235,210,.75)" stroke-width="2.5"/>
+  <ellipse cx="${D/2}" cy="${D/2}" rx="${CUPR*.72}" ry="${CUPR*.72}" fill="none"
+   stroke="rgba(245,235,210,.25)" stroke-width="1"/>
+  <circle cx="${D/2}" cy="${D/2}" r="2" fill="rgba(245,235,210,.7)"/></svg>`;
+ stage.appendChild(cupEl);
+ shadowEl=document.createElement('div');shadowEl.className='shadow';
+ shadowEl.style.width=shadowEl.style.height=(CUPR*2+2)+'px';
+ stage.appendChild(shadowEl);
+}
+function drawCup(){
+ if(!cupEl)buildCup();
+ cupEl.style.transform=`translate(${cup.x}px,${cup.y}px) translate(-50%,-50%)`;
+ shadowEl.style.transform=`translate(${cup.x+16}px,${cup.y+18}px) translate(-50%,-50%)`;
+ cupEl.classList.toggle('cooling',!cup.ready);
+}
+function rebuildCup(){if(cupEl){cupEl.remove();shadowEl.remove();cupEl=null;drawCup()}}
+
+function pounce(tx,ty){
+ if(!cup.ready)return;cup.ready=false;cupDirty=true;drawCup();
+ const ghost=document.createElement('div');ghost.className='drop';
+ ghost.style.cssText=`left:${tx}px;top:${ty}px;width:${CUPR*2}px;height:${CUPR*2}px`;
+ stage.appendChild(ghost);
+ setTimeout(()=>{
+  ghost.remove();
+  let hit=null,best=1e9;
+  crits.forEach(c=>{if(c.state!=='live')return;
+   const d=Math.hypot(c.x-tx,c.y-ty);if(d<GRAB+c.s.size*SCALE&&d<best){best=d;hit=c}});
+  if(hit){
+   hit.state='caught';hit.el.classList.add('gone');
+   const r=rOf(hit.s.id),rec=r.n>0&&hit.mm>(r.best||0);
+   pop(tx,ty,hit.s.rare?`${hit.mm} mm — got it!`:rec?`${hit.mm} mm — a record`:`${hit.mm} mm`,rec||hit.s.rare);
+  }else{
+   missesThisFlip++;
+   crits.forEach(c=>{if(c.state!=='live')return;
+    const d=Math.hypot(c.x-tx,c.y-ty);
+    if(d<130*SCALE){
+     if(c.s.curl&&d<70*SCALE){c.curled=true;c.el.innerHTML=critArt(c.s,c.scale,true);pop(c.x,c.y,'rolled up');
+      setTimeout(()=>{if(c.state==='live'){c.curled=false;c.el.innerHTML=critArt(c.s,c.scale,false)}},2600)}
+     else{c.t=99;c.dir+=(Math.random()-.5)*1.2}
+    }});
+   mark(tx,ty);pop(tx,ty,'missed');
+  }
+  setTimeout(()=>{cup.ready=true;cupDirty=true},260);
+ },200);
+}
+function mark(x,y){
+ const m=document.createElement('div');m.className='land';
+ m.style.cssText=`left:${x}px;top:${y}px;width:${CUPR*2}px;height:${CUPR*2}px`;
+ stage.appendChild(m);setTimeout(()=>m.remove(),620);
+}
+function pop(x,y,t,big){const e=document.createElement('div');e.className='catchpop'+(big?' big':'');
+ e.style.cssText=`left:${x}px;top:${y}px`;e.textContent=t;stage.appendChild(e);setTimeout(()=>e.remove(),900)}
+
+/* ---------- walking away is always allowed ---------- */
+document.getElementById('leave').addEventListener('click',e=>{
+ e.stopPropagation();
+ if(phase==='freeze'||phase==='run')finish();
+});
+
+function finish(){
+ if(phase==='done')return;phase='done';
+ document.getElementById('timer').style.display='none';
+ crits.forEach(c=>c.el.classList.remove('hot'));
+ crits.forEach(c=>{if(c.state==='live'){c.state='escaped';c.el.classList.add('gone');
+  if(!S.found[c.s.id])S.found[c.s.id]={state:'spotted',wild:null,physical:null}}});
+ if(curSite)curSite.el.classList.add('spent');
+ const got=crits.filter(c=>c.state==='caught');
+ got.forEach(c=>{const r=rOf(c.s.id);r.n++;
+  if(!r.sites.includes(curSite.type))r.sites.push(curSite.type);
+  if(missesThisFlip===0)r.clean=true;
+  if(c.mm>r.best)r.best=c.mm});
+ save();renderGuide();tally();
+ setTimeout(()=>{running=false;requestAnimationFrame(()=>haul(got))},got.length?420:120);
+}
+
+function backToPatch(){
+ crits.forEach(c=>c.el.remove());crits=[];
+ [...stage.querySelectorAll('.underside')].forEach(n=>n.remove());
+ running=true;last=performance.now();
+ if(patch.every(p=>p.done))newPatch();
+ else{toPatch();say('Two more things to turn over.')}
+}
+
+/* ---------- naming only while it still teaches something ---------- */
+function needsNaming(c){
+ const f=S.found[c.s.id],r=rOf(c.s.id);
+ return !f||f.state==='spotted'||!r.onsight;
+}
+
+function haul(got){
+ const uniq=[...new Map(got.map(c=>[c.s.id,c])).values()];
+ const missed=crits.filter(c=>c.state==='escaped').length;
+ const after=()=>{sheet.classList.remove('on');backToPatch()};
+ if(!uniq.length){
+  card.innerHTML=`<h3>Nothing this time</h3>
+   <div class="fact">That is fine. Take the slow ones first — a pill bug is a sure thing,
+    and you do not have to catch everything under there.</div>
+   <button id="ok">Back to the trail</button>`;
+  sheet.classList.add('on');document.getElementById('ok').onclick=after;return;
+ }
+ card.innerHTML=`<h3>Under the ${SITES[curSite.type].name}</h3>
+  <div class="haul">${uniq.map(c=>`<div>${c.s.art(.4*c.mul)}<div class="n">${c.mm} mm</div></div>`).join('')}</div>
+  <div class="missed">${missed?`${missed} got away.`:'Nothing escaped.'}</div>
+  <button id="ok" style="margin-top:14px">Look at them</button>`;
+ sheet.classList.add('on');
+ document.getElementById('ok').onclick=()=>{
+  const ask=uniq.filter(needsNaming);
+  uniq.filter(c=>!needsNaming(c)).forEach(swapIfBigger);
+  if(ask.length)queue(ask,()=>{show('museum');after()});
+  else{toast('Added to the case.');after()}
+ };
+}
+function swapIfBigger(c){
+ const p=S.placed.find(x=>x.id===c.s.id);
+ if(!p){addSpecimen(c.s,c.mm,c.mul,c.s.mount==='photo');return}
+ if(c.mm>(p.mm||0)){p.mm=c.mm;p.mul=c.mul;save()}
+}
+
+let noteT;
+function say(t){
+ const el=stage.hidden?notesP:notesC;
+ [notesP,notesC].forEach(n=>{if(n!==el)n.textContent=''});
+ el.style.opacity='0';clearTimeout(noteT);
+ noteT=setTimeout(()=>{el.textContent=t;el.style.opacity='1'},150);
+}
+document.getElementById('movealong').onclick=()=>newPatch();
+let rzT;
+function relayout(){
+ clearTimeout(rzT);
+ rzT=setTimeout(()=>{fieldBox=null;metrics();
+  if(phase==='idle')newPatch();},260);
+}
+addEventListener('resize',relayout,{passive:true});
+addEventListener('orientationchange',()=>setTimeout(relayout,300));
+
+/* ============ IDENTIFY ============ */
+const sheet=document.getElementById('sheet'),card=document.getElementById('card');
+function queue(list,after){let i=0;const next=()=>{if(i>=list.length)return after();observe(list[i++],next)};next()}
+
+/* ============ NAME IT ============
+   The game never says what it is. He does. Clues come out one at a
+   time, and the fewer he needs, the better the record. ============ */
+const RANK=['Knew it on sight','Named it from one clue','Worked it out','Took some help','Got there in the end'];
+
+function observe(c,done){
+ const s=c.s, bank=CLUES[s.id]||[];
+ let shown=0, wrong=0;
+
+ // four names to choose between: the right one, then whatever else he has met
+ const met=SPECIES.filter(x=>x.id!==s.id&&S.found[x.id]);
+ const rest=SPECIES.filter(x=>x.id!==s.id&&!S.found[x.id]);
+ const pickFrom=[...met.sort(()=>Math.random()-.5),...rest.sort(()=>Math.random()-.5)];
+ const opts=[s,...pickFrom.slice(0,3)].sort(()=>Math.random()-.5);
+
+ const paint=()=>{
+  card.innerHTML=`
+   <div class="measure">In the jar &middot; ${c.mm} mm &middot; under the ${SITES[curSite.type].name}</div>
+   <div class="jarview">${s.art(1.05*Math.min(1.15,c.mul))}</div>
+   <div class="q">What have you got?</div>
+   <div class="cluelist">${bank.slice(0,shown).map(t=>`<div class="clue">${t}</div>`).join('')}</div>
+   <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.name}</button>`).join('')}</div>
+   ${shown<bank.length?`<button class="ghostclue" id="more">Give me a clue</button>`
+                      :`<div class="say">That is every clue there is.</div>`}
+   <div class="say" id="say"></div>`;
+
+  const more=document.getElementById('more');
+  if(more)more.onclick=()=>{shown++;paint()};
+
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   if(opts[+b.dataset.k].id===s.id)return reveal(c,shown,done);
+   wrong++;b.classList.add('wrong');b.disabled=true;
+   if(shown<bank.length){shown++;
+    setTimeout(()=>{const keep=[...card.querySelectorAll('.opt.wrong')].map(x=>x.dataset.k);
+     paint();keep.forEach(k=>{const el=card.querySelector(`.opt[data-k="${k}"]`);
+      if(el){el.classList.add('wrong');el.disabled=true}});
+     document.getElementById('say').textContent='Not that one. Here is another clue.';},420);
+   }else document.getElementById('say').textContent='Not that one. Look at it again.';
+  });
+ };
+ sheet.classList.add('on');paint();
+}
+
+function reveal(c,used,done){
+ const s=c.s,prev=S.found[s.id],r=rOf(s.id);
+ if(used===0)r.onsight=true;
+ // naming it from one clue or none is what unlocks the scientific name
+ const earned=used<=1;
+ S.found[s.id]={state:(prev&&prev.state==='studied')?'studied':(earned?'studied':'caught'),
+  place:'Mercer County Park, NJ',
+  wild:prev&&prev.wild||null, physical:prev&&prev.physical||null};
+ save();tally();renderGuide();
+ const studied=S.found[s.id].state==='studied';
+ const onlyRelease=s.mount==='photo';   // salamanders and spiders are never pinned
+ card.innerHTML=`${s.art(1.15)}
+  <div class="rank">${RANK[Math.min(used,RANK.length-1)]}</div>
+  <h3>${s.name}</h3>
+  <div class="sci">${studied?s.sci+' <span style="opacity:.6">('+s.rank+')</span>'
+   :'Name it with one clue or none to unlock the scientific name'}</div>
+  <div class="measure">${c.mm} mm &middot; under the ${SITES[curSite.type].name}</div>
+  <div class="fact">${s.fact}</div>
+  <div class="found">Found by Zayn</div>
+  ${onlyRelease?`<div class="release">This one goes back. ${
+    s.id==='salamander'?'It breathes through its skin and needs that log to stay wet.'
+                       :'A photograph is the right way to keep it.'}</div>`:''}
+  <div class="btnrow">
+   ${onlyRelease?'':'<button class="ghost" id="pinit">Pin it in the case</button>'}
+   <button id="letgo">${onlyRelease?'Photograph it and put it back':'Let it go'}</button>
+  </div>`;
+ const go=()=>{addSpecimen(s,c.mm,c.mul,true);
+  toast('You put it back where you found it.');done()};
+ document.getElementById('letgo').onclick=go;
+ const pi=document.getElementById('pinit');
+ if(pi)pi.onclick=()=>{addSpecimen(s,c.mm,c.mul,false);done()};
+}
+
+function addSpecimen(s,mm,mul,released){
+ if(S.placed.some(p=>p.id===s.id))return;
+ const R=document.getElementById('foam').getBoundingClientRect();
+ S.placed.push({id:s.id,mm,mul,released:!!released||s.mount==='photo',
+  x:null,y:null,rot:Math.round((Math.random()-.5)*24),pinned:false});
+ sel=S.placed[S.placed.length-1];save();
+}
+
+/* ============ MUSEUM ============ */
+const foam=document.getElementById('foam');let sel=null;
+function renderCase(){
+ [...foam.querySelectorAll('.spec')].forEach(n=>n.remove());
+ // place anything that has never had a position, and rescue anything that
+ // ended up outside the case after a rotation or a smaller screen
+ const W=foam.clientWidth,H=foam.clientHeight;
+ if(W>40&&H>40){
+  const cols=Math.max(2,Math.floor(W/130)),step=W/cols;
+  let slot=S.placed.filter(p=>p.x!=null).length;
+  S.placed.forEach(p=>{
+   if(p.x==null||p.y==null){
+    const c=slot%cols,r=Math.floor(slot/cols);slot++;
+    p.x=Math.round(step*(c+.5)+(Math.random()-.5)*18);
+    p.y=Math.round(Math.min(H-70,80+r*Math.min(150,H/4))+(Math.random()-.5)*14);
+   }
+   p.x=Math.max(34,Math.min(W-34,p.x));
+   p.y=Math.max(34,Math.min(H-34,p.y));
+  });
+ }
+ S.placed.forEach(p=>{
+  const s=byId(p.id),rec=S.found[p.id]||{},sc=p.mul||1,el=document.createElement('div');
+  el.className='spec'+(p.pinned?' pinned':'')+(sel===p?' sel':'');
+  el.style.cssText=`left:${p.x}px;top:${p.y}px;transform:translate(-50%,-50%) rotate(${p.rot}deg)`;
+  el.dataset.id=p.id;
+  if(p.pinned&&p.released)el.innerHTML=`<div class="cardmount">${s.art(.68*sc)}<div class="mountcap">PUT BACK &middot; ${(rec.place||'').split(',')[0]||'ALIVE'}</div></div>`;
+  else if(p.pinned&&s.mount==='jar')el.innerHTML=`<div class="jarmount">${s.art(.75*sc)}<div class="mountcap">SPECIMEN JAR</div></div>`;
+  else el.innerHTML=s.art((COARSE?.85:1)*sc);
+  if(p.pinned){
+   if(s.mount==='pin'&&!p.released){const pin=document.createElement('div');pin.className='pinhead';el.appendChild(pin)}
+   const studied=rec.state==='studied',mast=mastered(s),lab=document.createElement('div');
+   lab.className='label'+(mast?' gold':'');
+   lab.innerHTML=`<b>${mast?'<span class="star">&#9733;</span> ':''}${s.name.toUpperCase()}</b>`+
+    `<i>${studied?s.sci:'— not yet studied —'}</i>`+
+    `<b style="opacity:.7">${p.mm||s.mm} mm &middot; ${rec.place||''}</b><em>Found by Zayn</em>`+
+    (rec.wild?`<span class="stampw">WILD FIND &mdash; ${rec.wild.place||'outside'}</span>`:'')+
+    (rec.physical?`<span class="stampr">REAL SPECIMEN &#10003;</span>`:'');
+   el.appendChild(lab);requestAnimationFrame(()=>lab.style.top=(el.offsetHeight/2+10)+'px');
+  }
+  foam.appendChild(el);hookDrag(el,p);
+ });
+ document.getElementById('empty').style.display=S.placed.length?'none':'grid';
+ const t=document.getElementById('mtools');
+ t.classList.toggle('has-sel',!!sel);
+ if(sel){
+  const ss=byId(sel.id);
+  document.getElementById('mwho').textContent=ss.name+'  ·  '+(sel.mm||ss.mm)+' mm';
+  document.getElementById('pin').textContent=sel.released?'Set it down':'Pin it';
+  const sw=document.getElementById('swap');
+  sw.style.display=ss.mount==='photo'?'none':'inline-block';
+  sw.textContent=sel.released?'Pin it instead':'Let it go';
+  document.getElementById('rot').value=sel.rot;
+  document.getElementById('pin').style.display=sel.pinned?'none':'block';
+  document.getElementById('unpin').style.display=sel.pinned?'block':'none';
+ }
+}
+function hookDrag(el,p){
+ el.addEventListener('pointerdown',e=>{
+  e.preventDefault();sel=p;renderCase();if(p.pinned)return;
+  const node=[...foam.querySelectorAll('.spec')].find(n=>n.dataset.id===p.id);
+  const R=foam.getBoundingClientRect();node.setPointerCapture(e.pointerId);
+  const mv=ev=>{p.x=Math.max(30,Math.min(R.width-30,ev.clientX-R.left));
+   p.y=Math.max(30,Math.min(R.height-30,ev.clientY-R.top));node.style.left=p.x+'px';node.style.top=p.y+'px'};
+  const up=()=>{node.removeEventListener('pointermove',mv);node.removeEventListener('pointerup',up);save()};
+  node.addEventListener('pointermove',mv);node.addEventListener('pointerup',up)});
+}
+document.getElementById('rot').oninput=e=>{if(!sel||sel.pinned)return;sel.rot=+e.target.value;
+ const n=[...foam.querySelectorAll('.spec')].find(x=>x.dataset.id===sel.id);
+ if(n)n.style.transform=`translate(-50%,-50%) rotate(${sel.rot}deg)`};
+document.getElementById('rot').onchange=save;
+document.getElementById('pin').onclick=()=>{if(sel){sel.pinned=true;renderCase();save()}};
+document.getElementById('unpin').onclick=()=>{if(sel){sel.pinned=false;renderCase();save()}};
+document.getElementById('swap').onclick=()=>{if(!sel)return;
+ sel.released=!sel.released;renderCase();save();
+ toast(sel.released?'Put back where it was found.':'Mounted in the case.')};
+foam.addEventListener('pointerdown',e=>{if(e.target===foam||e.target.classList.contains('glass')||
+ e.target.classList.contains('empty')){sel=null;renderCase()}});
+
+/* ============ GUIDE + RESEARCH ============ */
+function renderTray(){
+ document.getElementById('tray').innerHTML=SPECIES.map(s=>{
+  const st=S.found[s.id]?S.found[s.id].state:'hidden';
+  return`<div class="slot ${mastered(s)?'mastered':''}" data-id="${s.id}" title="${st==='hidden'?'not yet found':s.name}">${
+   st==='hidden'?`<svg width="30" height="30"><circle cx="15" cy="15" r="4" fill="#2e2820"/></svg>`:s.art(.3)}</div>`}).join('');
+ document.querySelectorAll('.slot').forEach(el=>el.onclick=()=>{
+  const s=byId(el.dataset.id);if(S.found[s.id])detail(s)});
+}
+function renderGuide(){
+ document.getElementById('guidegrid').innerHTML=SPECIES.map(s=>{
+  const st=S.found[s.id]?S.found[s.id].state:'hidden',r=rOf(s.id);
+  const n=RESEARCH.filter(x=>x.ok(r,s)).length;
+  const mast=mastered(s);
+  const cls=mast?'mastered':st==='hidden'?'hidden-state':st;
+  const sub=mast?'Mastered':{hidden:'Not yet seen',spotted:'Seen — it got away',caught:'Caught',studied:'Studied'}[st];
+  return`<div class="gcard ${cls}${s.rare?' rare':''}" data-id="${s.id}">${s.rare&&st!=='hidden'?'<div class="raretag">Rare</div>':''}${
+   (S.found[s.id]&&(S.found[s.id].wild||S.found[s.id].physical))?
+   `<div class="wildtag">${S.found[s.id].physical?'&#10003;':'&#9873;'}</div>`:''}${s.art(.5)}
+   <div class="gn">${st==='hidden'?'?????':s.name}</div><div class="gs">${sub}</div>
+   <div class="dots">${RESEARCH.map((_,k)=>`<span class="dot ${k<n?'on':''}"></span>`).join('')}</div></div>`}).join('');
+ document.querySelectorAll('.gcard').forEach(el=>el.onclick=()=>{
+  const s=byId(el.dataset.id);if(S.found[s.id])detail(s)});
+ renderTray();
+}
+
+/* ============ FIELD RECORD ============
+   Parent-entered. A game catch already earned the specimen; this adds the
+   provenance — where it really was, when, what he said about it, and
+   whether it made it into the real case on the shelf. ============ */
+const PLACES=['Mercer County Park, NJ','Loyalhanna Creek, PA','Home garden'];
+const today=()=>{const d=new Date();
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const prettyDate=s=>{if(!s)return'';const [y,m,d]=s.split('-');
+ return new Date(+y,+m-1,+d).toLocaleDateString('en-US',{day:'numeric',month:'long',year:'numeric'})};
+
+async function recordForm(s,kind){
+ const cur=(S.found[s.id]||{})[kind]||{};
+ const wild=kind==='wild';
+ let pending=cur.photo?await photoGet(s.id+':'+kind):null;
+ const paint=()=>{
+  card.innerHTML=`<h3>${wild?'Found in the wild':'Into the real case'}</h3>
+   <div class="sci">${s.name}</div>
+   <form class="recform" onsubmit="return false">
+    <label>Date<input type="date" id="f-date" value="${cur.date||today()}"></label>
+    <label>Where<input type="text" id="f-place" list="places" value="${(cur.place||PLACES[0]).replace(/"/g,'&quot;')}"></label>
+    <datalist id="places">${PLACES.map(p=>`<option value="${p}">`).join('')}</datalist>
+    ${wild?`<label>What Zayn said about it<textarea id="f-note" rows="3"
+      placeholder="Under a log by the creek. It squeaked.">${cur.note||''}</textarea></label>`:''}
+    <label>Photo${wild?' of the animal':' of the mounted specimen'}
+     <input type="file" id="f-photo" accept="image/*" capture="environment"></label>
+    <div class="photoprev" id="prev">${pending?`<img src="${pending}" alt="">
+      <button type="button" class="tiny" id="dropphoto">Remove photo</button>`:'<span>No photo yet</span>'}</div>
+   </form>
+   <div class="btnrow">
+    <button class="ghost" id="cancel">Cancel</button>
+    ${cur.date?`<button class="ghost danger" id="del">Delete</button>`:''}
+    <button id="ok">Save it</button></div>`;
+
+  document.getElementById('f-photo').onchange=async e=>{
+   const f=e.target.files&&e.target.files[0];if(!f)return;
+   toast('Shrinking the photo…');
+   try{pending=await shrink(f);paint()}catch(err){toast('Could not read that image.')}
+  };
+  const dp=document.getElementById('dropphoto');
+  if(dp)dp.onclick=()=>{pending=null;paint()};
+  document.getElementById('cancel').onclick=()=>detail(s);
+  const del=document.getElementById('del');
+  if(del)del.onclick=async()=>{
+   const f=S.found[s.id];if(f){f[kind]=null}
+   await photoDel(s.id+':'+kind);save();renderGuide();renderCase();tally();
+   toast('Record removed.');detail(s);
+  };
+  document.getElementById('ok').onclick=async()=>{
+   const f=S.found[s.id];if(!f)return;
+   const note=wild?(document.getElementById('f-note').value||'').trim():'';
+   f[kind]={date:document.getElementById('f-date').value||today(),
+            place:(document.getElementById('f-place').value||'').trim()||PLACES[0],
+            note, photo:!!pending};
+   if(pending)await photoPut(s.id+':'+kind,pending); else await photoDel(s.id+':'+kind);
+   save();renderGuide();renderCase();tally();
+   toast(wild?'Wild find recorded.':'Added to the real case.');
+   detail(s);
+  };
+ };
+ sheet.classList.add('on');paint();
+}
+
+async function recBlock(s,kind){
+ const r=(S.found[s.id]||{})[kind];
+ const wild=kind==='wild';
+ if(!r)return`<button class="addrec" data-add="${kind}">${
+  wild?'+ Record a wild find':'+ Mark it mounted in the real case'}</button>`;
+ const img=r.photo?await photoGet(s.id+':'+kind):null;
+ return`<div class="rec ${kind}">
+  <div class="rechead">${wild?'FOUND IN THE WILD':'IN ZAYN&rsquo;S REAL CASE'}</div>
+  <div class="recmeta">${prettyDate(r.date)}${r.place?' &middot; '+r.place:''}</div>
+  ${img?`<img class="recphoto" src="${img}" alt="">`:''}
+  ${r.note?`<div class="recnote">&ldquo;${r.note}&rdquo;</div>`:''}
+  <button class="tiny" data-add="${kind}">Edit</button></div>`;
+}
+
+async function detail(s){
+ const r=rOf(s.id),st=S.found[s.id].state,studied=st==='studied',mast=mastered(s);
+ const q=s.quick||{};
+ card.innerHTML=`${s.art(1.1)}
+  <h3>${mast?'&#9733; ':''}${s.name}</h3>
+  <div class="sci">${studied?s.sci+' ('+s.rank+')':'Name not yet recorded'}</div>
+  ${st==='spotted'
+   ?'<div class="fact">You have seen it, but it reached cover before you got a proper look.</div>'
+   :`<div class="fact">${s.fact}</div>
+     <dl class="quick">${Object.entries(q).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+     ${s.mount==='photo'?'<div class="release">Photographed and released. This one is never pinned.</div>':''}
+     <div class="moreblock"><div class="morehead">More about it</div>
+      ${(s.more||[]).map(t=>`<div class="morefact">${t}</div>`).join('')}</div>
+     ${s.confuse?`<div class="mixup"><b>Often mixed up with the ${s.confuse.who}</b>${s.confuse.how}</div>`:''}`}
+  <div class="morehead" style="margin-top:20px">Zayn&rsquo;s field record</div>
+  <div class="fieldrec" id="fieldrec"><span class="measure">loading…</span></div>
+  <div class="morehead" style="margin-top:20px">Research</div>
+  <div class="rlist">${RESEARCH.map(x=>{const ok=x.ok(r,s);
+   return`<div class="rline ${ok?'done':''}"><span class="rbox">${ok?'&#10003;':''}</span><span>${x.t(s)}</span></div>`}).join('')}</div>
+  <div class="measure">Caught ${r.n} &middot; best ${r.best||0} mm &middot; ${(r.sites||[]).length} kind${(r.sites||[]).length===1?'':'s'} of cover</div>
+  <button id="ok" style="margin-top:16px">Close</button>`;
+ sheet.classList.add('on');
+ document.getElementById('ok').onclick=()=>sheet.classList.remove('on');
+ const holder=document.getElementById('fieldrec');
+ if(holder){
+  holder.innerHTML=(await recBlock(s,'wild'))+(await recBlock(s,'physical'));
+  holder.querySelectorAll('[data-add]').forEach(b=>
+   b.onclick=()=>recordForm(s,b.dataset.add));
+ }
+}
+function tally(){
+ const c=Object.values(S.found).filter(f=>f.state!=='spotted').length;
+ const m=SPECIES.filter(mastered).length;
+ const w=Object.values(S.found).filter(f=>f.wild).length;
+ const p=Object.values(S.found).filter(f=>f.physical).length;
+ const rel=S.placed.filter(x=>x.released).length;
+ document.getElementById('tally').textContent=
+  `${c} of ${SPECIES.length} collected · ${m} mastered`+(rel?` · ${rel} let go`:'')
+  +(w?` · ${w} found outside`:'')+(p?` · ${p} in the real case`:'');
+}
+document.getElementById('impfile').onchange=e=>{
+ const f=e.target.files&&e.target.files[0];if(f)importSave(f);e.target.value=''};
+document.getElementById('backup').onclick=()=>{
+ card.innerHTML=`<h3>Backup</h3>
+  <div class="measure">${Object.values(S.found).filter(f=>f.state!=='spotted').length} species &middot; ${
+   S.placed.filter(p=>p.pinned).length} in the case &middot; build 2026-07-25e</div>
+  <div class="release">Keep a copy somewhere safe. The collection lives only on this device
+   and disappears if the browser data is cleared.</div>
+  <div class="stack">
+   <button id="s-exp">Export a copy</button>
+   <button class="ghost" id="s-imp">Restore from a file</button>
+   <button class="ghost" id="s-rst">Start over</button>
+   <button class="ghost" id="s-close">Close</button></div>`;
+ sheet.classList.add('on');
+ document.getElementById('s-exp').onclick=exportSave;
+ document.getElementById('s-imp').onclick=()=>document.getElementById('impfile').click();
+ document.getElementById('s-rst').onclick=e=>resetSave(e.currentTarget);
+ document.getElementById('s-close').onclick=()=>sheet.classList.remove('on');
+};
+
+/* Height is no longer computed and clipped. Trying to pin the app to an exact
+   viewport height meant any measurement error pushed a button off-screen with
+   no way to reach it. The document simply scrolls now: if something does not
+   fit, you can still get to it. */
+const STANDALONE=window.navigator.standalone===true||
+  matchMedia('(display-mode: standalone)').matches;
+document.documentElement.classList.toggle('inbrowser',!STANDALONE);
+
+/* ============ ZOOM ============
+   Safari has ignored user-scalable=no since iOS 10, on purpose. Cancelling
+   gesture events does not stop that — it only removes the way back out, which
+   is what made a stray pinch inescapable. So we do not cancel anything. The
+   document is a normal scrollable document, so a zoomed page can be panned. */
+function fitToScreen(){
+ const m=document.querySelector('meta[name=viewport]');
+ if(!m)return;
+ const full='width=device-width, initial-scale=1, viewport-fit=cover';
+ m.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1');
+ setTimeout(()=>m.setAttribute('content',full),60);
+ window.scrollTo(0,0);
+}
+(function watchZoom(){
+ const vv=window.visualViewport;if(!vv)return;
+ const btn=document.createElement('button');
+ btn.id='fitbtn';btn.textContent='Tap to fit the screen';
+ btn.addEventListener('click',()=>{fitToScreen();btn.classList.remove('on')});
+ document.body.appendChild(btn);
+
+ let touching=false,autoT=null,lastAuto=0;
+ addEventListener('touchstart',()=>{touching=true},{passive:true});
+ addEventListener('touchend',()=>{touching=false},{passive:true});
+
+ const check=()=>{
+  const z=vv.scale>1.04;
+  btn.classList.toggle('on',z);
+  if(z){ // sit inside the visible area, not off the side of it
+   btn.style.top=(vv.offsetTop+8)+'px';
+   btn.style.left=(vv.offsetLeft+vv.width/2)+'px';
+  }
+  clearTimeout(autoT);
+  if(!z)return;
+  // a stray double-tap should undo itself; wait until his fingers are off
+  autoT=setTimeout(()=>{
+   if(vv.scale>1.04&&!touching&&Date.now()-lastAuto>4000){
+    lastAuto=Date.now();fitToScreen();
+   }
+  },900);
+ };
+ vv.addEventListener('resize',check);vv.addEventListener('scroll',check);check();
+})();
+
+/* ============ ADD TO HOME SCREEN ============
+   This is the actual fix for zooming, and it also drops the Safari address
+   bar, which is the other thing eating the screen. Shown once. */
+(function homeScreenHint(){
+ const standalone=window.navigator.standalone===true||
+   matchMedia('(display-mode: standalone)').matches;
+ if(standalone||!COARSE)return;
+ if(localStorage.getItem('cc-hint-dismissed'))return;
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
+ const bar=document.createElement('div');
+ bar.id='hshint';
+ bar.innerHTML=`<div><b>Add this to the Home Screen</b>
+   ${ios?'Tap the share button, then <b>Add to Home Screen</b>.'
+        :'Open the browser menu, then <b>Add to Home screen</b>.'}
+   No address bar, no pinch-zooming, and the game gets the whole screen.</div>
+   <button id="hsclose">Got it</button>`;
+ document.body.appendChild(bar);
+ document.getElementById('hsclose').addEventListener('click',()=>{
+  try{localStorage.setItem('cc-hint-dismissed','1')}catch(e){}
+  bar.remove();
+ });
+})();
+
+load();
+</script>
