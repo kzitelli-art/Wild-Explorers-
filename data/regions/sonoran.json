@@ -13,9 +13,6 @@
   "https://www.nps.gov/im/sodn/climate.htm",
   "https://www.usgs.gov/geology-and-ecology-of-national-parks/ecology-saguaro-national-park"
  ],
- "unlock": {
-  "total": 18
- },
  "kit": {
   "id": "torch",
   "name": "Night torch",

@@ -6,7 +6,7 @@ import { REGIONS, artSvg, artSize } from './data.js';
 import { S, save } from './state.js';
 import { rank, skills, kit, badgeBook, badgeTier } from './progress.js';
 import { $, esc, show } from './ui.js';
-import { detail } from './guide.js';
+import { detail, tally } from './guide.js';
 import { byId } from './data.js';
 
 const SKIN = ['#f6d7b8', '#e8b98c', '#c98e5e', '#9a6238', '#6b4226'];
@@ -52,6 +52,7 @@ export function renderMe() {
     <h2>${esc(S.profile.name)}</h2>
     <div class="merank">Level ${rk.level} &middot; ${rk.title}</div>
     <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="mestat">${(t => [`${t.m} mastered`, t.rel && `${t.rel} let go`, t.w && `${t.w} found outside`, t.p && `${t.p} in the real case`].filter(Boolean).join(' &middot; '))(tally())}</div>
     <div class="menext">${rk.next ? `${rk.next.need} more badge${rk.next.need === 1 ? '' : 's'} to become a ${rk.next.title}` : 'The highest rank there is'}</div>
     <div class="looks">${Object.entries(LOOKS).map(([k, [label, cols]]) =>
       `<button class="look" data-look="${k}"><span style="background:${cols[look[k] % cols.length]}"></span>${label}</button>`).join('')}</div>

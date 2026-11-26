@@ -57,11 +57,8 @@ function homeScreenHint() {
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent);
   const bar = document.createElement('div');
   bar.id = 'hshint';
-  bar.innerHTML = `<div><b>Add this to the Home Screen</b>
-   ${ios ? 'Tap the share button, then <b>Add to Home Screen</b>.'
-         : 'Open the browser menu, then <b>Add to Home screen</b>.'}
-   No address bar, no pinch-zooming, and the game gets the whole screen.</div>
-   <button id="hsclose">Got it</button>`;
+  bar.innerHTML = `<div><b>Tip:</b> ${ios ? 'tap Share, then <b>Add to Home Screen</b>' : 'use the browser menu, then <b>Add to Home screen</b>'} to play full screen.</div>
+   <button id="hsclose" aria-label="Dismiss">&times;</button>`;
   document.querySelector('nav').after(bar);      // in the page flow: it can never sit on top of a button
   $('hsclose').addEventListener('click', () => {
     try { localStorage.setItem('cc-hint-dismissed', '1'); } catch (e) {}

@@ -7,6 +7,7 @@ import { lockOf, badgeBook, rank, kit } from './progress.js';
 import { $, esc, spk, toast, show } from './ui.js';
 import { enterHabitat } from './field.js';
 import { avatar } from './me.js';
+import { BANNERS } from './banners.js';
 
 function announceNewKit() {
   let seen = [];
@@ -22,14 +23,19 @@ export function renderMap() {
   <button class="mapme" id="mapme">${avatar(S.profile.look, kit(), 64)}
    <span><b>${esc(S.profile.name)}</b><i>${rk.title} &middot; ${rk.badges} badge${rk.badges === 1 ? '' : 's'}</i></span></button>
   <div class="regions">${REGIONS.map(r => {
-    const book = badgeBook(r.id);
+    const book = badgeBook(r.id), pct = Math.round(100 * book.earned / book.slots);
     const places = r.habitats.map(hid => { const h = HABITATS[hid], lock = lockOf(hid);
       return lock ? `<div class="place locked"><b>${h.name}</b><i>${lock.text}</i></div>`
-                  : `<button class="place" data-go="${hid}"><b>${h.name}</b><i>${h.blurb || ''}</i></button>`; }).join('');
-    return `<div class="region" style="--c1:${r.colors[0]};--c2:${r.colors[1]}">
-     <div class="rhead"><b>${r.name}</b><span>${r.where}</span><em>${book.earned} of ${book.slots} badges</em></div>
-     <div class="rblurb">${spk(r.blurb)}${r.blurb}</div>
-     <div class="places">${places}</div></div>`; }).join('')}</div>`;
+                  : `<button class="place" data-go="${hid}"><b>${h.name}</b><i>${h.blurb || ''}</i><span class="chev" aria-hidden="true">&rsaquo;</span></button>`; }).join('');
+    return `<div class="region">
+     <div class="rtop">${(BANNERS[r.id] || (() => ''))()}
+      <button class="about" data-about="${r.id}" aria-label="About ${r.name}">?</button>
+      <div class="rhead"><b>${r.name}</b><span>${r.where}</span></div></div>
+     <div class="rbody">
+      <div class="rprog"><div class="bar"><i style="width:${Math.max(pct, book.earned ? 3 : 0)}%"></i></div><em>${book.earned} of ${book.slots} badges</em></div>
+      <div class="rblurb" id="about-${r.id}" hidden>${spk(r.blurb)}${r.blurb}</div>
+      <div class="places">${places}</div></div></div>`; }).join('')}</div>`;
+  $('map').querySelectorAll('[data-about]').forEach(b => b.onclick = () => { const el = $('about-' + b.dataset.about); el.hidden = !el.hidden; });
   $('map').querySelectorAll('[data-go]').forEach(b => b.onclick = () => enterHabitat(b.dataset.go));
   $('mapme').onclick = () => show('me');
   announceNewKit();

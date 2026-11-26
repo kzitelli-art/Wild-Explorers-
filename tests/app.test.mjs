@@ -35,7 +35,7 @@ test('a version 3 save already on the device is upgraded in place, with a copy k
     assert.equal(pos[i][1], Math.max(34, Math.min(W - 34, p.x))); assert.equal(pos[i][2], Math.max(34, Math.min(H - 34, p.y)));
   });
   assert.match(await page.locator('#foam .spec.pinned .label').first().innerText(), /Found by Zayn/);
-  assert.match(await page.locator('#tally').innerText(), /22 badges · 1 mastered/);
+  assert.match(await page.locator('#tally').innerText(), /22 badges/);
   await shot(h, 'v3-museum');
   await tap(h, page.locator('.tab[data-v=guide]'));
   await page.waitForSelector('.gcard.mastered');

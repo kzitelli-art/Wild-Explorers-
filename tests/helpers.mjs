@@ -81,9 +81,10 @@ export async function nameAll(h, choose = () => 'pin') {
   for (let n = 0; n < 12; n++) {
     await page.waitForFunction(() => {
       const on = document.querySelector('#sheet.on');
-      return !on || document.querySelector('#sheet .opt') || document.querySelector('#letgo');
+      return !on || document.querySelector('#sheet .opt') || document.querySelector('#letgo') || document.querySelector('#sheet #ok');
     });
     if (!(await visible(page, '#sheet.on'))) break;
+    if (!(await visible(page, '#sheet .opt')) && !(await visible(page, '#letgo'))) break;      // some other sheet: not ours to answer
     for (let k = 0; k < 6 && !(await visible(page, '#letgo')); k++) {
       const opt = page.locator('#sheet .opt:not(:disabled)').first();
       if (!(await opt.count())) break;

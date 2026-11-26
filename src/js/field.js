@@ -15,6 +15,7 @@ import { renderMap } from './map.js';
 import { renderGuide, tally } from './guide.js';
 import { queue, needsNaming, addSpecimen } from './naming.js';
 import { coverArt } from './covers.js';
+import { sceneSvg } from './scene.js';
 import { ENCOUNTERS } from './encounters/index.js';
 
 const patchEl = $('field'), stage = $('closeup');
@@ -45,13 +46,10 @@ export function metrics() {
 }
 
 /* ---------- backdrops ---------- */
-function litterInto(el, n, op, pal) {
+function litterInto(el, kind, pal, zoom) {
   el.setAttribute('viewBox', '0 0 1000 1000');
-  el.setAttribute('preserveAspectRatio', 'none');
-  let s = '';
-  for (let i = 0; i < n; i++) { const x = Math.random() * 1000, y = Math.random() * 1000, r = 8 + Math.random() * 22, a = Math.random() * 360;
-    s += `<ellipse cx="${x | 0}" cy="${y | 0}" rx="${r | 0}" ry="${r * .55 | 0}" fill="${pal[i % pal.length]}" opacity="${op}" transform="rotate(${a | 0} ${x | 0} ${y | 0})"/>`; }
-  el.innerHTML = s;
+  el.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  el.innerHTML = sceneSvg(kind, pal, zoom);
 }
 const grad = (c, shape) => `radial-gradient(${shape},${c[0]},${c[1]} 45%,${c[2]})`;
 export function scenery() {
@@ -59,8 +57,8 @@ export function scenery() {
   patchEl.style.background = grad(bg, '90% 70% at 50% 25%');
   stage.style.background = grad(close, '85% 65% at 50% 42%');
   const pal = b.litter || ['#6b5b34', '#7a6a3d', '#584a2b', '#8a7444', '#4f4227'];
-  litterInto($('litter'), 80, '.45', pal);
-  litterInto($('litter2'), 46, '.32', pal);
+  litterInto($('litter'), b.kind || 'leaf', pal, 1);
+  litterInto($('litter2'), b.kind || 'leaf', pal, 1.7);
   patchEl.dataset.habitat = stage.dataset.habitat = F.habitat;
 }
 
@@ -128,7 +126,8 @@ function flip(site) {
   F.phase = 'freeze'; metrics();
   F.box = null;
 
-  const R = stage.getBoundingClientRect(), W = R.width, H = R.height;
+  // clientWidth, not getBoundingClientRect: the stage is mid zoom-in here and its on-screen box is still 78% size
+  const W = stage.clientWidth, H = stage.clientHeight;
   // the underside of whatever he just turned over, filling the view
   const u = document.createElement('div'); u.className = 'underside';
   const uw = Math.min(W * .86, 520), uh = Math.min(H * .5, 300);
@@ -146,10 +145,11 @@ function flip(site) {
 /** one animal on the stage: every encounter type makes them the same way */
 export function makeCrit(s, x, y, dir, html, scale, mul) {
   const el = document.createElement('div'); el.className = 'crit hot';
-  el.innerHTML = html; stage.appendChild(el);
+  el.innerHTML = SHADOW + html; stage.appendChild(el);
   const c = { s, el, x, y, t: 0, state: 'live', dir, mul, mm: Math.round(s.mm * mul), scale };
   F.crits.push(c); return c;
 }
+export const SHADOW = '<i class="cs"></i>';      // a soft shadow that travels with the animal
 export const rollSize = () => TUNING.sizeRoll[0] + Math.random() * (TUNING.sizeRoll[1] - TUNING.sizeRoll[0]);
 function spotted(c) {
   c.state = 'escaped'; c.el.classList.add('gone');
@@ -167,8 +167,7 @@ function frame(now) {
   if (F.enc && F.enc.frame) F.enc.frame(F, dt);
   if (F.phase === 'freeze' || F.phase === 'run') {
     F.clock += dt;
-    const R = stage.getBoundingClientRect();
-    const alive = F.enc.update(F, dt, R.width, R.height);
+    const alive = F.enc.update(F, dt, stage.clientWidth, stage.clientHeight);
     const limit = F.enc.limit;
     if (limit) {
       const left = Math.max(0, 1 - F.clock / limit);
@@ -280,6 +279,7 @@ function relayout() {
 
 export function initField() {
   addEventListener('scroll', () => { F.box = null; }, { passive: true });
+  stage.addEventListener('animationend', () => { F.box = null; });   // a box measured during the zoom-in is the wrong size
   const fwd = type => e => {
     if (type === 'down' && e.target.id === 'leave') return;
     if (type === 'move') dbg.ptr++;

@@ -412,3 +412,105 @@ html.nospeech .spk{display:none}
 .card .morefact{text-align:left}
 /* prompts wrap instead of running off a phone screen */
 .site .prompt{top:auto;bottom:calc(100% + 6px);white-space:normal;width:max-content;max-width:min(190px,46vw);text-align:center;line-height:1.25}
+
+/* ============ SLEEKER (2026-11-26) ============
+   Fewer lines, softer corners, one accent. Nothing here changes behaviour. */
+body{gap:12px;background:radial-gradient(130% 70% at 50% 0%,#2b241c,#15110e 72%)}
+button{border-radius:10px;font-size:15px;letter-spacing:0;padding:12px 16px;border-color:rgba(168,132,44,.4)}
+button.ghost{border-color:rgba(255,255,255,.16)}
+nav{gap:6px}
+h1{font-size:24px;margin-right:6px}
+.tab{font:600 15px/1 var(--read);letter-spacing:0;padding:11px 16px;border:0;border-radius:999px;background:transparent;color:#cfc5b0}
+.tab:hover{background:rgba(255,255,255,.07);color:#fff}
+.tab.on{background:var(--brass);color:#17130f}
+.tally{font:600 15px/1 var(--read);color:#e0d5bf;background:rgba(255,255,255,.07);padding:9px 13px;border-radius:999px;flex:0 0 auto;margin-left:auto}
+.tray{display:none}
+#fieldtip{display:none}
+.mbar{margin-top:10px;justify-content:flex-end}
+.field{border-radius:16px;box-shadow:0 26px 50px -30px #000,inset 0 0 90px rgba(10,7,4,.55)}
+.site svg{filter:drop-shadow(0 9px 7px rgba(0,0,0,.45))}
+.site .prompt{font:600 15px/1.25 var(--read);background:rgba(20,15,10,.62);padding:6px 11px;border-radius:999px;animation:none;text-shadow:none;color:#fff}
+.site.spent .prompt{display:none}
+.underside svg{filter:drop-shadow(0 14px 12px rgba(0,0,0,.4))}
+.crit{isolation:isolate}
+.crit .cs{position:absolute;left:50%;top:50%;width:86%;height:70%;transform:translate(-42%,-38%);border-radius:50%;z-index:-1;
+ background:radial-gradient(closest-side,rgba(0,0,0,.34),rgba(0,0,0,0))}
+.notes{font-size:16px;background:rgba(20,15,10,.5);border-radius:999px;padding:7px 14px;left:50%;right:auto;transform:translateX(-50%);max-width:92%;width:max-content;text-shadow:none}
+.notes:empty{display:none}
+.leave{border-radius:999px;font-size:15px;border:0;background:rgba(20,15,10,.66)}
+.case{border-radius:16px;padding:14px}
+.foam{border-radius:8px}
+.sheet{background:rgba(10,8,6,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.card{border-radius:18px}
+.opt{border-radius:12px;border-color:rgba(120,100,70,.35);background:rgba(255,255,255,.5)}
+.fact{border-left:0;background:rgba(168,132,44,.12);border-radius:12px;padding:13px 14px}
+.clue{border-left:0;background:rgba(168,132,44,.12);border-radius:12px;padding:11px 14px}
+.morefact{border-left:0;background:rgba(120,100,70,.08);border-radius:12px;padding:11px 14px}
+.mixup,.release{border:0;border-radius:12px}
+.card button{border-radius:12px}
+.card .spk{border-radius:50%}
+.gcard{border:0;border-radius:14px;background:#211b14}
+.gcard.studied{box-shadow:inset 0 0 0 1px rgba(168,132,44,.35)}
+.gcard.mastered{box-shadow:inset 0 0 0 2px var(--brass)}
+.gcard .gn{font-size:15px}.gcard .gs{font-size:13px}
+.chip{border:0;border-radius:999px;background:rgba(255,255,255,.07);font-size:15px;padding:10px 14px}
+.chip.on{background:var(--brass)}
+#hshint{padding:8px 8px 8px 14px;border:0;border-radius:12px;background:rgba(255,255,255,.06);box-shadow:none;font-size:15px}
+#hshint button{border:0;font-size:22px;line-height:1;padding:6px 12px;color:#cfc5b0}
+
+/* map */
+.mapme{border:0;border-radius:16px;background:rgba(255,255,255,.05);padding:8px 16px 8px 8px}
+.regions{gap:14px}
+.region{padding:0;border-radius:18px;background:#211b14;box-shadow:0 20px 40px -26px #000;overflow:hidden}
+.rtop{position:relative;height:118px}
+.banner{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rtop::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.62))}
+.rhead{position:absolute;left:16px;right:60px;bottom:10px;z-index:2}
+.rhead b{font-size:23px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.rhead span{display:block;font-size:13px;color:#fff;opacity:.92;line-height:1.3}
+.about{position:absolute;right:10px;top:10px;z-index:2;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:rgba(20,15,10,.55);color:#fff;font:700 18px/1 var(--read)}
+.rbody{padding:12px 14px 14px}
+.rprog{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rprog .bar{flex:1;height:8px;margin:0;background:rgba(255,255,255,.12)}
+.rprog em{font:600 15px/1 var(--read);font-style:normal;color:#e0d5bf;white-space:nowrap}
+.rblurb{color:#f0e8da;text-shadow:none;margin:0 0 12px;background:rgba(255,255,255,.06);border-radius:12px;padding:11px 13px}
+.rblurb[hidden]{display:none}
+.place{position:relative;border-radius:12px;padding:13px 40px 13px 14px;background:#f6f0e2}
+.place .chev{position:absolute;right:14px;top:50%;transform:translateY(-54%);font:400 28px/1 var(--read);color:#8a6a20}
+.place.locked{background:rgba(255,255,255,.05);border:0;padding-right:14px}
+.place.locked b{color:#cfc5b0}.place.locked i{color:#cfc5b0}
+
+/* me */
+.mecard{border-radius:18px}
+.mefig{border-radius:14px}
+.kitem,.skill{border:0;border-radius:14px;background:#211b14}
+.kitem.have{box-shadow:inset 0 0 0 1px rgba(168,132,44,.6)}
+.look{border-radius:999px}
+@media (max-width:760px){
+ .tab{padding:10px 12px}
+ .tally{padding:8px 10px;font-size:15px}
+ .rtop{height:104px}
+}
+
+.litter{width:100%;height:100%}
+.site .prompt{max-width:min(270px,62vw)}
+.mestat{font:15px/1.5 var(--read);color:#4a4237;margin-top:2px}
+/* quieter guide: an unseen animal is just its shadow */
+.gcard.hidden-state .gn,.gcard.hidden-state .gs,.gcard.hidden-state .dots{display:none}
+.gcard.hidden-state{background:rgba(255,255,255,.03);min-height:120px}
+.gcard{min-height:150px}
+#mtools{justify-content:flex-start}
+.rowlab{font-size:15px;text-transform:none;letter-spacing:0;color:#e0d5bf}
+#toast{border:0;border-radius:999px;background:rgba(40,32,22,.96);font-size:15px;padding:12px 20px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+
+/* ============ FIT THE SCREEN ============
+   One rule for every screen instead of three width bands. The old bands left a
+   third of the screen empty on an iPad mini (744 wide, treated as a phone) and
+   on an 11-inch Pro in landscape (1194 or 1210 wide, treated as a desktop).
+   The play area takes the screen height minus the bars around it. The page
+   still scrolls if that estimate is off, so nothing can be stranded. */
+:root{--chrome:150px}
+body:has(#hshint){--chrome:208px}
+.field{height:clamp(300px,calc(100svh - var(--chrome)),1100px)!important;min-height:300px!important;max-height:none!important}
+.foam{height:auto!important;min-height:clamp(320px,calc(100svh - var(--chrome) - 4px),1100px)!important}
+@media (max-width:760px){:root{--chrome:176px} body:has(#hshint){--chrome:256px}}

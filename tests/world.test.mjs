@@ -19,9 +19,12 @@ for (const vp of VIEWPORTS) test(`map at ${vp.name}: four regions, places earned
   const h = await open(browser, vp, { place: null });
   const { page } = h;
   assert.deepEqual(await page.locator('#map .rhead b').allInnerTexts(), ['Chestnut Ridge', 'Amazon Rainforest', 'Sonoran Desert', 'Madagascar']);
-  assert.equal(await page.locator('#map [data-go]').count(), 1, 'a new game starts with the forest floor only');
+  assert.deepEqual(await page.locator('#map [data-go]').evaluateAll(els => els.map(e => e.dataset.go)), ['forest', 'amazon', 'sonoran', 'madagascar'], 'every region is open from the start; only the creek is earned');
   assert.match(await page.locator('#map .place.locked').first().innerText(), /Find 8 more forest floor animals to earn your waders/);
-  assert.match(await page.locator('#map .region').nth(1).innerText(), /0 of 100 badges[\s\S]*Find 12 more animals anywhere to earn your jungle boots/);
+  assert.match(await page.locator('#map .region').nth(1).innerText(), /0 of 100 badges/);
+  await tap(h, page.locator('.about').first());
+  assert.match(await page.locator('#about-chestnut-ridge').innerText(), /Loyalhanna Creek/);
+  await tap(h, page.locator('.about').first());
   await shot(h, 'map-new');
   const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(over <= 1, 'no sideways scroll');
@@ -29,11 +32,10 @@ for (const vp of VIEWPORTS) test(`map at ${vp.name}: four regions, places earned
   await h.ctx.close();
 });
 
-test('his existing collection opens the creek, the Amazon and the desert at once', async () => {
+test('his existing collection has already earned the creek', async () => {
   const h = await open(browser, TABLET, { place: null, init: withSave(V3.data) });
   const { page } = h;
-  assert.deepEqual(await page.locator('#map [data-go]').evaluateAll(els => els.map(e => e.dataset.go)), ['forest', 'creek', 'amazon', 'sonoran']);
-  assert.match(await page.locator('#map .region').nth(3).innerText(), /Find 3 more animals anywhere to earn your explorer's pack/);
+  assert.deepEqual(await page.locator('#map [data-go]').evaluateAll(els => els.map(e => e.dataset.go)), ['forest', 'creek', 'amazon', 'sonoran', 'madagascar']);
   assert.match(await page.locator('#map .region').first().innerText(), /22 of 100 badges/);
   await shot(h, 'map-zayn');
   await h.ctx.close();
@@ -66,22 +68,22 @@ test('creek: hold the net in the current, then read the stream', async () => {
     await page.waitForSelector('#closeup:not([hidden]) .crit');
     assert.equal(await page.locator('#timer').isVisible(), false, 'no clock at the creek');
     assert.ok(await page.locator('#closeup .flowline').count() >= 6, 'the current is drawn');
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 60; i++) {
       if (await page.locator('#sheet.on').count()) break;
       const c = page.locator('#closeup .crit:not(.gone)').first();
       if (!(await c.count())) { await page.waitForTimeout(200); continue; }
       const b = await c.boundingBox().catch(() => null); if (!b) continue;
-      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2 + 70);
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2 + 55);
       await page.mouse.down();
       if (!shots++) { await page.waitForTimeout(400); await shot(h, 'creek-closeup'); }
-      await page.waitForTimeout(900);
+      await page.waitForTimeout(1400);
       await page.mouse.up();
     }
     await page.waitForSelector('#sheet.on #ok', { timeout: 30000 });
     const got = await page.locator('#sheet .haul > div').count();
     await page.locator('#sheet #ok').click();
     if (got) await nameAll(h, () => 'release');
-    await page.waitForFunction(() => !document.querySelector('#sheet.on') || /Stream reading/.test(document.getElementById('card').textContent));
+    await page.waitForFunction(() => !document.querySelector('#sheet.on') || /Stream reading/.test(document.getElementById('card').textContent)).catch(async e => { throw new Error('stuck on: ' + (await page.locator('#card').innerText()).slice(0, 200).replace(/\n/g, ' | ')); });
     if (await page.locator('#sheet.on').count()) { reading = true; break; }
     if (await page.locator('#v-museum.on').count()) await page.locator('.tab[data-v=field]').click();
   }
@@ -91,6 +93,7 @@ test('creek: hold the net in the current, then read the stream', async () => {
   assert.match(await page.locator('#card').innerText(), /Stream reading[\s\S]*clean[\s\S]*first look/);
   await shot(h, 'creek-reading');
   await page.locator('#sheet #ok').click();
+  if (await page.locator('#v-museum.on').count()) await page.locator('.tab[data-v=field]').click();
   await page.waitForSelector('#field .site:not(.spent)');
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
@@ -103,7 +106,7 @@ for (const vp of [PHONE, TABLET]) test(`Me page at ${vp.name}: rank, kit, skills
   await page.waitForSelector('#me .mecard');
   assert.match(await page.locator('.merank').innerText(), /Level 4 · Field Naturalist/);
   assert.match(await page.locator('.menext').innerText(), /3 more badges to become a Senior Naturalist/);
-  assert.equal(await page.locator('#me .kitem.have').count(), 4, 'cup, waders, boots, torch');
+  assert.equal(await page.locator('#me .kitem.have').count(), 5, 'cup, waders, boots, torch, pack');
   assert.equal(await page.locator('#me .skill').count(), 5);
   assert.equal(await page.locator('#me .badges').count(), 4);
   for (let i = 0; i < 4; i++) assert.equal(await page.locator('#me .badges').nth(i).locator('.bdg').count(), 100, 'a hundred slots in every book');

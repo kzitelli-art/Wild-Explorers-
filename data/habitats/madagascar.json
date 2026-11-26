@@ -5,9 +5,9 @@
  "encounter": "scatter",
  "backdrop": {
   "bg": [
-   "#6b7a48",
-   "#4a5a34",
-   "#22301c"
+   "#8a5a3c",
+   "#6b4030",
+   "#33201a"
   ],
   "litter": [
    "#8a5a34",
@@ -15,7 +15,8 @@
    "#a8743c",
    "#4f5a2b",
    "#94793f"
-  ]
+  ],
+  "kind": "leaf"
  },
  "sites": {
   "mada-rotting-log": {
