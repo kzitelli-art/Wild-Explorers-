@@ -6,7 +6,7 @@ import { S, replaceState, save, loadStored } from './state.js';
 import { blank } from './save.js';
 import { explorers, choose, addExplorer, peek, currentId } from './explorers.js';
 import { kit, totalCaught } from './progress.js';
-import { avatar, LOOKS } from './me.js';
+import { avatar, dressRows, bindDress } from './character.js';
 import { $, esc, spk, show, toast } from './ui.js';
 import { SFX } from './sound.js';
 
@@ -14,7 +14,7 @@ let onPick = () => {};
 export function initWho(after) { onPick = after; }
 
 const cardFor = (id, st) => `<button class="whocard" data-who="${id}">
-  <span class="whofig">${avatar(st.profile.look, kit(st), 120)}</span>
+  <span class="whofig">${avatar(st.profile.look, st, 120, { pet: true })}</span>
   <b>${esc(st.profile.name || 'Explorer')}</b><i>${totalCaught(st)} badge${totalCaught(st) === 1 ? '' : 's'}</i></button>`;
 
 export function showWho() {
@@ -40,17 +40,17 @@ function pick(id) {
 
 function newExplorer(first) {
   document.body.classList.add('choosing');
-  const look = { skin: Math.floor(Math.random() * 5), hair: Math.floor(Math.random() * 5), vest: Math.floor(Math.random() * 5), hat: Math.floor(Math.random() * 5) };
+  const r = n => Math.floor(Math.random() * n);
+  const look = { ...blank().profile.look, skin: r(6), hair: r(6), vest: r(6), hat: r(6), hairStyle: r(7), hatStyle: r(4) };
   let name = '';
   const paint = () => {
     $('who').innerHTML = `<div class="whonewcard">
      <h2 class="whohead">${spk(first ? "Hello, explorer. What is your name?" : 'A new explorer. What is your name?')}${first ? 'Hello, explorer!' : 'A new explorer'}</h2>
-     <div class="whofig big">${avatar(look, kit(blank()), 200)}</div>
-     <div class="looks">${Object.entries(LOOKS).map(([k, [label, cols]]) =>
-       `<button class="look" data-look="${k}"><span style="background:${cols[look[k] % cols.length]}"></span>${label}</button>`).join('')}</div>
+     <div class="whofig big">${avatar(look, blank(), 200)}</div>
+     <div class="drows compact">${dressRows(look, blank())}</div><div class="dhint"></div>
      <label class="whoname">Your name<input type="text" id="w-name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(name)}" placeholder="Type your name"></label>
      <div class="btnrow">${first ? '' : '<button class="ghost" id="w-back">Back</button>'}<button id="w-go"${name.trim() ? '' : ' disabled'}>Start exploring</button></div></div>`;
-    $('who').querySelectorAll('[data-look]').forEach(b => b.onclick = () => { name = $('w-name').value; const k = b.dataset.look; look[k] = (look[k] + 1) % LOOKS[k][1].length; SFX.pop(); paint(); });
+    bindDress($('who'), look, blank(), () => { name = $('w-name').value; paint(); });
     const inp = $('w-name');
     inp.oninput = () => { name = inp.value; $('w-go').disabled = !name.trim(); };
     inp.onkeydown = e => { if (e.key === 'Enter' && name.trim()) go(); };

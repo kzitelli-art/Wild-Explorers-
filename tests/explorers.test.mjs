@@ -22,7 +22,8 @@ test('a new device asks for a name; nothing says Zayn', async () => {
   assert.ok(!/Zayn/.test(await page.locator('body').innerText()), 'no name is assumed');
   assert.equal(await page.locator('#w-go').isDisabled(), true, 'a name is needed first');
   const h = { page, ctx, vp: { ...TABLET }, errors };
-  await tap(h, page.locator('.look[data-look=hat]'));
+  await tap(h, page.locator('.dopt[data-slot=hatStyle][data-i="3"]'));
+  assert.equal(await page.locator('.dopt[data-slot=pet].locked').count(), 3, 'companions are earned, not given');
   await h.page.screenshot({ path: path.join(ROOT, 'tests/screenshots/tablet-who-new.png') });
   await newExplorer(h, 'Mia');
   assert.match(await page.locator('.mapme').innerText(), /Mia/);

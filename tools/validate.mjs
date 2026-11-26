@@ -79,6 +79,21 @@ export function validate(d, { needSources = true } = {}) {
     if (n > (r.badges || 100)) err(who, `has ${n} species but only ${r.badges || 100} badge slots`);
   }
   for (const id of pooled) if (!ids.has(id)) err('pools', `"${id}" is in a spawn pool but is not a species`);
+  const RULES = ['badges', 'region', 'n', 'habitat', 'species', 'studied', 'onsight', 'mastered', 'released', 'regions'];
+  for (const [slot, opts] of Object.entries(d.wardrobe || {})) {
+    if (slot === 'colors') continue;
+    if (!Array.isArray(opts) || !opts.length || opts[0].earn) err(`wardrobe ${slot}`, 'needs options, and the first must be free');
+    for (const o of opts || []) {
+      const who = `wardrobe ${slot} "${o.name}"`;
+      if (!isStr(o.name)) err(who, 'needs a name');
+      if (!o.earn) continue;
+      if (!isStr(o.how)) err(who, 'an earned item needs "how" (what to do to earn it)');
+      for (const k of Object.keys(o.earn)) if (!RULES.includes(k)) err(who, `unknown rule "${k}"`);
+      for (const id of o.earn.species || []) if (!d.species.some(s => s.id === id)) err(who, `species "${id}" does not exist`);
+      if (o.earn.region && !(d.regions || []).some(r => r.id === o.earn.region)) err(who, `region "${o.earn.region}" does not exist`);
+      if (o.earn.habitat && !d.habitats[o.earn.habitat]) err(who, `habitat "${o.earn.habitat}" does not exist`);
+    }
+  }
   for (const g of d.research) if (!isStr(g.id) || !isStr(g.text) || !g.test) err('research', 'each goal needs id, text and test');
   return { errors, warnings };
 }

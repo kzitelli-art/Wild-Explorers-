@@ -113,7 +113,9 @@ for (const vp of [PHONE, TABLET]) test(`Me page at ${vp.name}: rank, kit, skills
   assert.equal(await page.locator('#me .badges .bdg.gold').count(), 1);
   assert.equal(await page.locator('#me .badges .bdg.gold, #me .badges .bdg.silver, #me .badges .bdg.bronze').count(), 22);
   await shot(h, 'me');
-  await tap(h, page.locator('.look[data-look=vest]'));
+  await tap(h, page.locator('#dress'));
+  await page.locator('.dcol[data-col=vest][data-i="1"]').evaluate(e => e.click());
+  await page.locator('#d-ok').evaluate(e => e.click());
   assert.equal((await readSave(page)).profile.look.vest, 1, 'his look is saved');
   await tap(h, page.locator('#me .badges .bdg.gold'));
   await page.waitForSelector('#sheet.on .rlist');

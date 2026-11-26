@@ -12,7 +12,7 @@ import { S } from './state.js';
 import { F, flip, stageScenery, streamLine } from './field.js';
 import { coverArt } from './covers.js';
 import { sceneSvg } from './scene.js';
-import { avatar } from './me.js';
+import { avatar, petSvg, wornPet } from './character.js';
 import { kit, isOpen, lockOf } from './progress.js';
 import { SFX, ambient, hush } from './sound.js';
 import { $, openSheet, closeSheet, spk, esc } from './ui.js';
@@ -25,7 +25,7 @@ const creekX = y => W * 0.735 + Math.sin(y / 230) * 115;
 const CREEK_HALF = 74;
 export const T = { on: false, region: null, me: { x: CAMP.x + 70, y: CAMP.y + 30, face: 1 }, target: null, pending: null, down: false,
   spots: [], beams: [], trees: [], day: { t: 0, left: false, dark: false, caught: new Set() }, cam: { x: 0, y: 0 }, creekX, W, H, CAMP };
-let world = null, meEl = null, patchEl = null, last = 0, stepT = 0, bumpT = 0, cricketT = 0, rng = Math.random;
+let world = null, meEl = null, petEl = null, patchEl = null, last = 0, stepT = 0, bumpT = 0, cricketT = 0, rng = Math.random;
 
 const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -106,8 +106,12 @@ function build() {
     s.el.dataset.type = s.type; });
   T.trees.forEach(t => { ent('ttrunk', t.x, t.y, '<i></i>', t.y); t.el = ent('ttree', t.x, t.y - t.r * .55, treeSvg(t), t.y + 2);
     if (T.spots.some(s => under(t, s)) || T.beams.some(b => under(t, b))) t.el.classList.add('thin'); });
-  meEl = ent('tme', T.me.x, T.me.y, `<span class="tsh"></span><span class="tbody">${avatar(S.profile.look, kit(), 82)}</span><span class="tbubble"></span>`, T.me.y);
+  meEl = ent('tme', T.me.x, T.me.y, `<span class="tsh"></span><span class="tbody">${avatar(S.profile.look, S, 82)}</span><span class="tbubble"></span>`, T.me.y);
   meEl.style.left = meEl.style.top = '0';
+  T.pet = { x: T.me.x - 40, y: T.me.y + 4 };
+  const pk = wornPet(S.profile.look);
+  petEl = pk ? ent('tpet', 0, 0, `<span class="tbody">${petSvg(pk, 46)}</span>`, T.me.y) : null;
+  if (petEl) petEl.style.left = petEl.style.top = '0';
   patchEl.appendChild(world);
   const flies = document.createElement('div'); flies.className = 'tflies';
   flies.innerHTML = [...Array(16)].map((_, i) => `<i style="left:${(i * 61 + 13) % 100}%;top:${(i * 37 + 29) % 100}%;animation-delay:${-(i * .53).toFixed(2)}s;animation-duration:${3 + (i % 5)}s"></i>`).join('');
@@ -190,6 +194,13 @@ function tick(now) {
   meEl.style.transform = `translate3d(${me.x.toFixed(1)}px,${me.y.toFixed(1)}px,0)`;
   meEl.style.zIndex = Math.round(me.y);
   meEl.classList.toggle('walk', walking); meEl.classList.toggle('wet', wet); meEl.classList.toggle('left', me.face < 0);
+  if (petEl) {                                       // the companion trots along a little behind
+    const P = T.pet, gx = me.x - 42 * me.face, gy = me.y + 6, k = Math.min(1, dt * 3.2);
+    const pm = Math.hypot(gx - P.x, gy - P.y); P.x += (gx - P.x) * k; P.y += (gy - P.y) * k;
+    if (Math.abs(gx - P.x) > 2) P.face = gx < P.x ? -1 : 1;
+    petEl.style.transform = `translate3d(${P.x.toFixed(1)}px,${P.y.toFixed(1)}px,0)`; petEl.style.zIndex = Math.round(P.y);
+    petEl.classList.toggle('walk', pm > 6); petEl.classList.toggle('left', (P.face || 1) < 0);
+  }
 }
 
 /* ---------- touching a log ---------- */
@@ -243,7 +254,7 @@ export const trailFor = habitatId => { const r = REGIONS.find(x => x.id === HABI
 export function enterTrail(region) {
   T.on = true; T.region = region.id; F.trail = true;
   if (!world || T.built !== region.id) { layout(); build(); T.built = region.id; teach(); }
-  else { meEl.querySelector('.tbody').innerHTML = avatar(S.profile.look, kit(), 82); }
+  else { layout(); build(); }                     // a change of clothes or companion since last time
   light(T.day.t); last = performance.now();
   F.say(T.day.t < .05 ? 'Put your finger where you want to walk.' : '');
 }

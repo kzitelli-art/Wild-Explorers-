@@ -7,6 +7,7 @@ import { rOf, mastered, RESEARCH } from './research.js';
 import { photoGet, photoPut, photoDel, shrink } from './photos.js';
 import { $, card, openSheet, closeSheet, toast, spk, esc } from './ui.js';
 import { renderCase } from './museum.js';
+import { checkRewards } from './character.js';
 
 let guideRegion = null;
 function renderTray() {
@@ -155,5 +156,6 @@ export function tally() {
   const p = fs.filter(f => f.physical).length;
   const rel = S.placed.filter(x => x.released && byId(x.id)).length;
   $('tally').innerHTML = `<b>${c}</b><span> badge${c === 1 ? '' : 's'}</span>`;
+  checkRewards();
   return { c, m, w, p, rel };
 }

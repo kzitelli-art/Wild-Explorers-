@@ -21,7 +21,7 @@ function announceNewKit() {
 export function renderMap() {
   const rk = rank();
   $('map').innerHTML = `
-  <button class="mapme" id="mapme">${avatar(S.profile.look, kit(), 64)}
+  <button class="mapme" id="mapme">${avatar(S.profile.look, S, 64)}
    <span><b>${esc(S.profile.name)}</b><i>${rk.title} &middot; ${rk.badges} badge${rk.badges === 1 ? '' : 's'}</i></span></button>
   <div class="regions">${REGIONS.map(r => {
     const book = badgeBook(r.id), pct = Math.round(100 * book.earned / book.slots);

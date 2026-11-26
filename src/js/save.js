@@ -7,7 +7,7 @@ import { DEFAULTS, LEGACY_PLAYER } from './config.js';
 export const SAVE_VERSION = 5;
 
 export function blankProfile() {
-  return { name: DEFAULTS.player, places: [...DEFAULTS.places], place: DEFAULTS.places[0], openAll: false, look: { skin: 2, hair: 0, vest: 0, hat: 0 } };
+  return { name: DEFAULTS.player, places: [...DEFAULTS.places], place: DEFAULTS.places[0], openAll: false, look: { skin: 2, hair: 0, vest: 0, hat: 0, hatStyle: 0, hairStyle: 0, glasses: 0, hold: 0, pack: 0, pet: 0 } };
 }
 export function blank() {
   return { found: {}, placed: [], research: {}, profile: blankProfile(), meta: { version: SAVE_VERSION, saved: null } };
@@ -113,7 +113,7 @@ export function normalise(d) {
 
   out.profile.openAll = !!p.openAll;
   const lk = p.look && typeof p.look === 'object' ? p.look : {};
-  for (const k of Object.keys(out.profile.look)) if (Number.isInteger(lk[k]) && lk[k] >= 0 && lk[k] < 8) out.profile.look[k] = lk[k];
+  for (const k of Object.keys(out.profile.look)) if (Number.isInteger(lk[k]) && lk[k] >= 0 && lk[k] < 32) out.profile.look[k] = lk[k];
 
   out.meta = { version: SAVE_VERSION, saved: d.meta && d.meta.saved || null };
   return out;

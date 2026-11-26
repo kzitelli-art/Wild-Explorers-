@@ -1,0 +1,46 @@
+{
+ "_about": "Everything an explorer can wear or carry. The index of each option is what the save stores, so only ever add to the end of a list. An option with 'earn' is locked until the rule is met; rules are worked out from the save, never stored. Rule keys: badges (animals caught anywhere), region + n, habitat + n, species (any of), studied, onsight (named with no clues), mastered, released, regions (animals found in this many regions).",
+ "hatStyle": [
+  {"name": "Safari hat"},
+  {"name": "Cap"},
+  {"name": "No hat"},
+  {"name": "Beanie"},
+  {"name": "Pith helmet", "earn": {"badges": 25}, "how": "Find 25 different animals."},
+  {"name": "Headlamp", "earn": {"region": "sonoran", "n": 1}, "how": "Find an animal in the Sonoran Desert."},
+  {"name": "Leaf crown", "earn": {"region": "amazon", "n": 1}, "how": "Find an animal in the Amazon."},
+  {"name": "Horn helmet", "earn": {"species": ["eastern-hercules-beetle", "hercules-beetle"]}, "how": "Catch a Hercules beetle."}
+ ],
+ "hairStyle": [
+  {"name": "Short"}, {"name": "Curly"}, {"name": "Long"}, {"name": "Ponytail"}, {"name": "Buzz"}, {"name": "Bun"}, {"name": "Braids"}
+ ],
+ "glasses": [
+  {"name": "No glasses"},
+  {"name": "Round glasses"},
+  {"name": "Sunglasses", "earn": {"habitat": "sonoran", "n": 3}, "how": "Find 3 animals in the desert."},
+  {"name": "Creek goggles", "earn": {"habitat": "creek", "n": 3}, "how": "Net 3 animals in the creek."}
+ ],
+ "hold": [
+  {"name": "Catching cup"},
+  {"name": "Creek net", "earn": {"habitat": "creek", "n": 1}, "how": "Net an animal in the creek."},
+  {"name": "Magnifying glass", "earn": {"studied": 4}, "how": "Study 4 animals. Name them with one clue or none."},
+  {"name": "Field notebook", "earn": {"onsight": 3}, "how": "Name 3 animals with no clues at all."},
+  {"name": "Flashlight", "earn": {"species": ["glowworm-beetle"]}, "how": "Catch a glowworm."}
+ ],
+ "pack": [
+  {"name": "No bag"},
+  {"name": "Satchel"},
+  {"name": "Explorer pack", "earn": {"badges": 15}, "how": "Find 15 different animals."}
+ ],
+ "pet": [
+  {"name": "No pet"},
+  {"name": "Trail pup", "earn": {"badges": 8}, "how": "Find 8 different animals."},
+  {"name": "Tree frog", "earn": {"habitat": "creek", "n": 5}, "how": "Net 5 different animals in the creek."},
+  {"name": "Box turtle", "earn": {"regions": 4}, "how": "Find an animal in all four places on the map."}
+ ],
+ "colors": {
+  "skin": ["#f6d7b8", "#e8b98c", "#c98e5e", "#9a6238", "#6b4226", "#d9a77a"],
+  "hair": ["#2a1c12", "#5a3a1e", "#a8742c", "#d8b25a", "#14110f", "#b84a2a"],
+  "vest": ["#5a7a3e", "#a8842c", "#3f6a8a", "#a8452e", "#6b4a8a", "#2f7a74"],
+  "hat": ["#c9a878", "#5a7a3e", "#8a5a34", "#3f6a8a", "#a8452e", "#e0b23c"]
+ }
+}

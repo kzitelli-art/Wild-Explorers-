@@ -15,6 +15,7 @@ for (const h of Object.values(HABITATS))
   for (const [k, v] of Object.entries(h.sites)) SITES[k] = { ...v, key: k, habitat: h.id };
 export const SITEKEYS = Object.keys(SITES);
 export const REGIONS = DATA.regions;
+export const WARDROBE = DATA.wardrobe;
 export const RESEARCH_GOALS = DATA.research;
 
 /** inline SVG for one drawing at a given scale */

@@ -23,14 +23,15 @@ export function collect(root = ROOT) {
   const habitats = Object.fromEntries(jsonIn(path.join(root, 'data/habitats')).map(([, h]) => [h.id, h]));
   const regions = jsonIn(path.join(root, 'data/regions')).map(([, r]) => r).sort((a, b) => a.order - b.order);
   const research = readJson(path.join(root, 'data/research.json'));
+  const { _about, ...wardrobe } = readJson(path.join(root, 'data/wardrobe.json'));
   const master = readJson(path.join(root, 'data/master-list.json')).species;
   const art = {};
   for (const f of fs.readdirSync(path.join(root, 'art')).filter(f => f.endsWith('.svg')).sort())
     art[f.replace(/\.svg$/, '')] = parseArt(fs.readFileSync(path.join(root, 'art', f), 'utf8'), f);
-  return { species, habitats, regions, research, master, art };
+  return { species, habitats, regions, research, master, art, wardrobe };
 }
 
 /** what actually ships: the master list and file bookkeeping stay out of the page */
 export function shipped(d) {
-  return { species: d.species.map(({ sources, notes, verified, checked, ...s }) => s), habitats: d.habitats, regions: d.regions.map(({ sources, ...r }) => r), research: d.research, art: d.art };
+  return { species: d.species.map(({ sources, notes, verified, checked, ...s }) => s), habitats: d.habitats, regions: d.regions.map(({ sources, ...r }) => r), research: d.research, art: d.art, wardrobe: d.wardrobe };
 }

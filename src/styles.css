@@ -605,3 +605,50 @@ body.choosing nav .tab,body.choosing .tally,body.choosing #hshint{display:none}
 .whonewcard .btnrow button:disabled{opacity:.4}
 .meswitch{float:right;margin:-4px -4px 6px 10px;font-size:15px;color:#5f5748;border-color:rgba(120,100,70,.35)}
 .meswitch:hover{background:#2b2620;color:var(--paper)}
+
+/* ============ CHARACTER ============ */
+.withpet{display:inline-flex;align-items:flex-end;gap:2px}
+.withpet .pet{margin-left:-14px;margin-bottom:2px}
+.dressbtn{margin-top:12px;font-size:16px;padding:12px 18px}
+.newstar{color:#e0b23c;font-weight:700;margin-left:6px}
+.tab.new{position:relative}
+.tab.new::after{content:'';position:absolute;right:6px;top:6px;width:9px;height:9px;border-radius:50%;background:#e0b23c;box-shadow:0 0 0 2px #15110e}
+.dprev{display:grid;place-items:center;margin:6px auto 4px;width:220px;height:210px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#e9f0dc,#cfdcbc)}
+.dhint{font:15px/1.45 var(--read);color:#5f5748;min-height:22px;margin:6px 0 4px}
+.drows{text-align:left;margin-top:6px}
+.drow{margin:12px 0}
+.dlab{font:600 15px/1.3 var(--read);color:#4a4237;margin-bottom:6px}
+.dopts{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.dopt{position:relative;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;padding:6px 4px 6px;border-radius:14px;
+ border:2px solid transparent;background:rgba(120,100,70,.1);color:#2b2620;white-space:normal}
+.dopt:hover{background:rgba(120,100,70,.18);color:#2b2620}
+.dopt.on{border-color:var(--brass);background:#fff}
+.dopt i{font:normal 13px/1.2 var(--read);text-align:center;color:#4a4237}
+.dopt svg.avatar{height:62px;width:auto}
+.dopt .pet{margin:12px 0 8px}
+.dopt .dnone{display:grid;place-items:center;height:62px;font:13px var(--read);color:#8a8070}
+.dopt.locked .dlock{opacity:.28;filter:grayscale(1)}
+.dopt .lk{position:absolute;top:22px;left:50%;margin-left:-9px}
+.dopt.fresh::before{content:'\2605';position:absolute;right:5px;top:2px;color:#e0b23c;font-size:16px}
+.dcols{gap:10px}
+.dcol{flex:0 0 auto;width:40px;height:40px;padding:0;border-radius:50%;border:3px solid rgba(0,0,0,.08)}
+.dcol.on{border-color:#2b2620;box-shadow:0 0 0 2px var(--brass)}
+.drows.compact .drow{margin:8px 0}
+.whonewcard .drows{max-height:none}
+#reward{position:fixed;left:50%;bottom:20px;z-index:320;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 10px;border-radius:18px;
+ background:#fbf6e9;color:#241f19;box-shadow:0 12px 34px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translate(-50%,30px);transition:opacity .3s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+#reward.on{opacity:1;transform:translate(-50%,0)}
+#reward b{display:block;font:700 17px/1.25 var(--read);color:#7a5d18}
+#reward span{display:block;font:15px/1.3 var(--read);color:#4a4237}
+#reward svg.avatar{height:70px;width:auto}
+.tpet{transform:none;left:0;top:0;will-change:transform}
+.tpet .tbody{position:absolute;left:0;top:0;transform:translate(-50%,-90%);display:block}
+.tpet.left .tbody{transform:translate(-50%,-90%) scaleX(-1)}
+.tpet.walk .tbody svg{animation:bob .22s infinite alternate ease-in-out}
+.mecard .looks{display:none}
+
+.mecard{position:relative}
+.meswitch{position:absolute;top:12px;right:12px;float:none;margin:0;z-index:2}
+.meinfo h2{padding-right:150px}
+.dopt svg.avatar.head{height:58px;margin:4px 0}
+@media (max-width:760px){.meinfo h2{padding-right:0;margin-top:34px}}

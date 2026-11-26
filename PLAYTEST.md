@@ -105,6 +105,14 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - [ ] Close and reopen the game: it should now ask "Who's exploring?" with both cards.
 - [ ] Safari tab and Home Screen icon are separate. To move Zayn into the icon: export from the tab, then in the icon Museum → Backup → Restore from a file → **Add as a new explorer**.
 
+## Dressing up
+
+- [ ] Me → **Dress up**. Does Zayn find it without help? Which row does he go to first?
+- [ ] He should already have the trail pup, the explorer pack, the magnifying glass and the horn helmet. Does he pick the pup? Does it follow him on the trail?
+- [ ] Tap a locked item (greyed, with a lock). It should read out how to earn it. Does he then go and try to earn it?
+- [ ] When he earns something new mid-game, a small "New!" card appears at the bottom and the Me tab gets a gold dot. Does he notice it? Does it distract him from catching?
+- [ ] Is the dress-up sheet too long to scroll on the iPad?
+
 ## Questions I still need answered
 1. Home Screen icon or Safari tab?
 2. What has Zayn said or done since July that should change the order of work?
