@@ -1,0 +1,41 @@
+# Creek Catcher
+
+A bug-catching and natural-history game for one child, Zayn (about six), played on an iPad in Safari. Owner: his dad, Kameron. Full context, code map and roadmap are in `HANDOFF.md`. Read it at the start of any session that plans work.
+
+## Hard rules
+
+- **Never lose a save.** Any schema change ships with a migration and a test that loads the version 3 fixture. Zayn has a real collection.
+- **Runtime stays dependency-free and offline.** No frameworks, no CDN, no network calls, no analytics, no accounts. Dev dependencies are fine.
+- **Deploy is one self-contained `index.html`.** Kameron drags it onto Netlify.
+- **Every fact has a source.** Scientific names, sizes and claims are checked against an extension, museum or natural-heritage page and recorded in the species data. A child will repeat what this game says.
+- **New creature = data plus art.** If adding a species needs engine code, the engine is missing a parameter.
+
+## Design rules (each learned the hard way)
+
+- Inputs are visible and skills are learnable. No mechanic where the best move is to do nothing.
+- The player names the creature from clues about behaviour and biology. Never ask him to read detail off the artwork.
+- One catching verb per habitat, parameterised by data.
+- He never has to catch anything and never has to pin anything. Release is an equal outcome.
+- Nothing punishes: no lives, no currency, no penalty for wrong answers, no lost progress.
+- A game catch earns the museum specimen. A real-world find and a real-case mount are separate marks on the same record.
+- The museum is hand-arranged and positions persist exactly. Never a grid.
+- Anything he reads is plain sans, 15px or larger, contrast above 4.5:1. Offer read-aloud.
+
+## Safari rules
+
+- Do not cancel gesture events, do not `position:fixed` the page, do not clip the page to a computed height. All three were tried and each trapped the player in a zoomed view.
+- The page is a normal scrolling document with bounded play areas. `touch-action:manipulation` on `html`, `touch-action:none` only on play surfaces.
+- Form inputs are 16px or larger, or Safari zooms on focus.
+- A Home Screen install is the recommended way to play and has separate storage from the tab.
+
+## Working agreement
+
+- Run long without asking. Where the handoff is silent, choose what fits the rules above, add one line to `DECISIONS.md`, continue. Ask only before something irreversible.
+- Every commit builds and passes tests. One feature per commit.
+- After visual changes, take screenshots at 390×844, 820×1180 and 1280×800 and look at them.
+- You cannot test iOS Safari. Keep `PLAYTEST.md` listing what Kameron should try on the iPad.
+- Zayn's reactions outrank the roadmap.
+
+## Commands
+
+Fill these in during Phase 0: build, test, validate data, serve locally.

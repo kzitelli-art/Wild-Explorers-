@@ -1,0 +1,10 @@
+{
+  "name": "creek-catcher",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A bug-catching and natural-history game for one child. Builds to one self-contained index.html.",
+  "scripts": {
+    "test:v0": "CC_FILE=index.html node --test tests/loop.test.mjs"
+  }
+}

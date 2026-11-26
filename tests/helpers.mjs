@@ -1,0 +1,111 @@
+// Shared Playwright helpers. Everything here drives the game through the DOM
+// only, so the same loop runs against the untouched build `e` and every build after it.
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const require = createRequire(import.meta.url);
+export const { chromium } = require('playwright');
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const FILE = path.resolve(ROOT, process.env.CC_FILE || 'dist/index.html');
+export const URL0 = pathToFileURL(FILE).href;
+export const SHOTS = path.join(ROOT, 'tests', 'screenshots');
+
+export const VIEWPORTS = [
+  { name: 'phone',   width: 390,  height: 844,  touch: true  },
+  { name: 'tablet',  width: 820,  height: 1180, touch: true  },
+  { name: 'desktop', width: 1280, height: 800,  touch: false },
+];
+
+export async function open(browser, vp, { url = URL0, query = '', init, offline = true } = {}) {
+  const ctx = await browser.newContext({
+    viewport: { width: vp.width, height: vp.height },
+    hasTouch: vp.touch, isMobile: vp.touch, deviceScaleFactor: 1,
+    acceptDownloads: true,
+  });
+  const page = await ctx.newPage();
+  const errors = [], external = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_/.test(m.text())) errors.push(m.text()); });
+  // Nothing outside the file itself may be needed. Record and block anything else.
+  await ctx.route(/^https?:\/\//, (route, req) => {
+    const u = req.url();
+    if (offline && !u.startsWith('http://127.0.0.1') && !u.startsWith('http://localhost')) { external.push(u); return route.abort(); }
+    return route.continue();
+  });
+  if (init) await ctx.addInitScript(init);
+  await page.goto(url + query, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.site');
+  return { ctx, page, errors, external, vp };
+}
+
+export const tap = (h, el) => h.vp.touch ? el.tap() : el.click();
+export async function tapAt(h, x, y) { if (h.vp.touch) await h.page.touchscreen.tap(x, y); else await h.page.mouse.click(x, y); }
+
+const visible = async (page, sel) => (await page.locator(sel).count()) > 0 && await page.locator(sel).first().isVisible();
+
+/** Turn one thing over and try to catch what is under it. Returns after the haul sheet opens. */
+export async function flipAndCatch(h, { want = 9 } = {}) {
+  const { page } = h;
+  const site = page.locator('#field .site:not(.spent):not(.flipped)').first();
+  await tap(h, site);
+  await page.waitForSelector('#closeup:not([hidden]) .crit');
+  await page.waitForTimeout(380);                 // let the zoom-in settle
+  for (let i = 0; i < 16; i++) {
+    if (await visible(page, '#sheet.on')) break;
+    const c = page.locator('#closeup .crit:not(.gone)').first();
+    if (!(await c.count())) break;
+    const b = await c.boundingBox().catch(() => null);
+    if (b) await tapAt(h, b.x + b.width / 2, b.y + b.height / 2);
+    await page.waitForTimeout(500);
+    if ((await page.locator('#closeup .crit.gone').count()) >= want) break;
+  }
+  if (!(await visible(page, '#sheet.on'))) {
+    if (await visible(page, '#leave')) await tap(h, page.locator('#leave'));
+  }
+  await page.waitForSelector('#sheet.on #ok', { timeout: 15000 });
+  return await page.locator('#sheet .haul > div').count();
+}
+
+/** Work through the naming queue. choose(i) -> 'pin' | 'release'. Returns names of what was named. */
+export async function nameAll(h, choose = () => 'pin') {
+  const { page } = h, named = [];
+  for (let n = 0; n < 12; n++) {
+    await page.waitForFunction(() => {
+      const on = document.querySelector('#sheet.on');
+      return !on || document.querySelector('#sheet .opt') || document.querySelector('#letgo');
+    });
+    if (!(await visible(page, '#sheet.on'))) break;
+    for (let k = 0; k < 6 && !(await visible(page, '#letgo')); k++) {
+      const opt = page.locator('#sheet .opt:not(:disabled)').first();
+      if (!(await opt.count())) break;
+      await tap(h, opt);
+      await page.waitForTimeout(520);             // a wrong answer repaints after 420 ms
+    }
+    await page.waitForSelector('#letgo');
+    named.push((await page.locator('#card h3').innerText()).trim());
+    const wantPin = choose(n) === 'pin' && await visible(page, '#pinit');
+    await tap(h, page.locator(wantPin ? '#pinit' : '#letgo'));
+    await page.waitForTimeout(120);
+  }
+  return named;
+}
+
+/** One whole turn: flip, catch, look, name. Retries on an empty haul. */
+export async function playRound(h, choose) {
+  const { page } = h;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const got = await flipAndCatch(h);
+    await tap(h, page.locator('#sheet #ok'));
+    if (got) return await nameAll(h, choose);
+    await page.waitForSelector('#field .site:not(.spent)');
+  }
+  throw new Error('caught nothing in five flips');
+}
+
+export const readSave = page => page.evaluate(() => JSON.parse(localStorage.getItem('creek-catcher-v2') || 'null'));
+export const shot = async (h, name) => {
+  const { mkdirSync } = await import('node:fs');
+  mkdirSync(SHOTS, { recursive: true });
+  await h.page.screenshot({ path: path.join(SHOTS, `${h.vp.name}-${name}.png`) });
+};
