@@ -7,7 +7,7 @@ import { DEFAULTS } from './config.js';
 export const SAVE_VERSION = 5;
 
 export function blankProfile() {
-  return { name: DEFAULTS.player, places: [...DEFAULTS.places], place: DEFAULTS.places[0] };
+  return { name: DEFAULTS.player, places: [...DEFAULTS.places], place: DEFAULTS.places[0], openAll: false, look: { skin: 2, hair: 0, vest: 0, hat: 0 } };
 }
 export function blank() {
   return { found: {}, placed: [], research: {}, profile: blankProfile(), meta: { version: SAVE_VERSION, saved: null } };
@@ -110,6 +110,10 @@ export function normalise(d) {
   out.profile.name = clean(p.name) || DEFAULTS.player;
   out.profile.places = places.length ? [...new Set(places)] : [...DEFAULTS.places];
   out.profile.place = out.profile.places.includes(clean(p.place)) ? clean(p.place) : out.profile.places[0];
+
+  out.profile.openAll = !!p.openAll;
+  const lk = p.look && typeof p.look === 'object' ? p.look : {};
+  for (const k of Object.keys(out.profile.look)) if (Number.isInteger(lk[k]) && lk[k] >= 0 && lk[k] < 8) out.profile.look[k] = lk[k];
 
   out.meta = { version: SAVE_VERSION, saved: d.meta && d.meta.saved || null };
   return out;

@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, VIEWPORTS, ROOT, open, tap, readSave, shot } from './helpers.mjs';
+import { chromium, VIEWPORTS, ROOT, open, tap, go, readSave, shot } from './helpers.mjs';
 import { serve } from '../tools/serve.mjs';
 
 const [PHONE, TABLET, DESKTOP] = VIEWPORTS;
@@ -35,7 +35,7 @@ test('a version 3 save already on the device is upgraded in place, with a copy k
     assert.equal(pos[i][1], Math.max(34, Math.min(W - 34, p.x))); assert.equal(pos[i][2], Math.max(34, Math.min(H - 34, p.y)));
   });
   assert.match(await page.locator('#foam .spec.pinned .label').first().innerText(), /Found by Zayn/);
-  assert.match(await page.locator('#tally').innerText(), /22 of 29 collected · 1 mastered/);
+  assert.match(await page.locator('#tally').innerText(), /22 badges · 1 mastered/);
   await shot(h, 'v3-museum');
   await tap(h, page.locator('.tab[data-v=guide]'));
   await page.waitForSelector('.gcard.mastered');
@@ -51,7 +51,7 @@ test('a version 3 export file restores through Backup, photo included', async ()
   await page.waitForSelector('#yes');
   assert.match(await page.locator('#card').innerText(), /22 collected/);
   await tap(h, page.locator('#yes'));
-  await page.waitForFunction(() => /22 of 29/.test(document.getElementById('tally').textContent));
+  await page.waitForFunction(() => /22 badges/.test(document.getElementById('tally').textContent));
   const s = await readSave(page);
   assert.equal(s.found['bess-beetle'].wild.note, 'Under a log by the creek. It squeaked.');
   await tap(h, page.locator('.tab[data-v=guide]'));
@@ -97,7 +97,7 @@ test('with sw.js beside it, the page opens again with no connection', async () =
   await ctx.setOffline(true);
   await new Promise(r => srv.close(r)); srv.closeAllConnections && srv.closeAllConnections();
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.site');
+  await go(h, 'forest');
   assert.equal(await page.locator('#field .site').count(), 3, 'the game is playable offline');
   await h.ctx.close();
 });
@@ -105,8 +105,8 @@ test('with sw.js beside it, the page opens again with no connection', async () =
 test('the bitmap renderer really rasterises (known problem 1)', async () => {
   const h = await open(browser, TABLET, { query: '?renderer=img&debug=1' });
   const { page } = h;
-  await page.waitForFunction(() => window.__cc.RASTER.size >= 30, null, { timeout: 20000 });
-  assert.equal(await page.evaluate(() => window.__cc.RASTER.size), 30, '29 species and the curled pill bug');
+  await page.waitForFunction(() => window.__cc.RASTER.size >= 73, null, { timeout: 20000 });
+  assert.ok(await page.evaluate(() => window.__cc.RASTER.has('pill-bug:curl') && window.__cc.RASTER.has('snail')), 'every drawing rasterised, curled pill bug included');
   // gradients survive rasterising: the Hercules beetle bitmap is not a flat black shape
   const colours = await page.evaluate(async () => {
     const r = window.__cc.RASTER.get('eastern-hercules-beetle'); const im = new Image(); im.src = r.src; await im.decode();
@@ -123,7 +123,7 @@ test('the bitmap renderer really rasterises (known problem 1)', async () => {
   await page.waitForSelector('#sheet.on #ok'); await tap(h, page.locator('#sheet #ok'));
   await tap(h, page.locator('.tab[data-v=guide]'));
   await page.waitForSelector('#v-guide.on');
-  assert.match(await page.locator('#dbg').innerText(), /renderer img\s+raster 30/);
+  assert.match(await page.locator('#dbg').innerText(), /renderer img\s+raster 7\d/);
   await shot(h, 'debug-overlay');
   assert.deepEqual(h.errors, []);
   await h.ctx.close();

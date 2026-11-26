@@ -1,21 +1,29 @@
 /* ============ GUIDE, RESEARCH, FIELD RECORD ============ */
-import { SPECIES, byId, art } from './data.js';
+import { SPECIES, REGIONS, HABITATS, byId, art } from './data.js';
+import { F } from './field.js';
+import { badgeBook } from './progress.js';
 import { S, save, player, possessive } from './state.js';
 import { rOf, mastered, RESEARCH } from './research.js';
 import { photoGet, photoPut, photoDel, shrink } from './photos.js';
 import { $, card, openSheet, closeSheet, toast, spk, esc } from './ui.js';
 import { renderCase } from './museum.js';
 
+let guideRegion = null;
 function renderTray() {
-  $('tray').innerHTML = SPECIES.map(s => {
+  $('tray').innerHTML = SPECIES.filter(s => s.habitat === F.habitat).map(s => {
     const st = S.found[s.id] ? S.found[s.id].state : 'hidden';
     return `<div class="slot ${mastered(s) ? 'mastered' : ''}" data-id="${s.id}" title="${st === 'hidden' ? 'not yet found' : s.name}">${
       st === 'hidden' ? `<svg width="30" height="30"><circle cx="15" cy="15" r="4" fill="#2e2820"/></svg>` : art(s, .3)}</div>`; }).join('');
   document.querySelectorAll('.slot').forEach(el => el.onclick = () => {
     const s = byId(el.dataset.id); if (S.found[s.id]) detail(s); });
 }
-export function renderGuide() {
-  $('guidegrid').innerHTML = SPECIES.map(s => {
+export function renderGuide(region) {
+  if (region) guideRegion = region;
+  const rid = guideRegion || HABITATS[F.habitat].region;
+  $('guidechips').innerHTML = REGIONS.map(r => { const b = badgeBook(r.id);
+    return `<button class="chip${r.id === rid ? ' on' : ''}" data-r="${r.id}">${r.name} <i>${b.earned}/${b.slots}</i></button>`; }).join('');
+  $('guidechips').querySelectorAll('.chip').forEach(c => c.onclick = () => renderGuide(c.dataset.r));
+  $('guidegrid').innerHTML = SPECIES.filter(s => HABITATS[s.habitat].region === rid).map(s => {
     const f = S.found[s.id], st = f ? f.state : 'hidden', r = rOf(s.id);
     const n = RESEARCH.filter(x => x.ok(r, s)).length;
     const mast = mastered(s);
@@ -117,6 +125,7 @@ export async function detail(s) {
     : `<div class="fact">${spk(s.fact)}${s.fact}</div>
      <dl class="quick">${Object.entries(q).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
      ${s.mount === 'photo' ? '<div class="release">Photographed and released. This one is never pinned.</div>' : ''}
+     ${s.safetyNote ? `<div class="mixup">${spk(s.safetyNote)}<b>${s.safety === 'observe' ? 'Look, do not touch' : 'Handle with care'}</b>${s.safetyNote}</div>` : ''}
      <div class="moreblock"><div class="morehead">More about it</div>
       ${(s.more || []).map(t => `<div class="morefact">${spk(t)}${t}</div>`).join('')}</div>
      ${who ? `<div class="mixup">${spk('Often mixed up with the ' + who + '. ' + s.confuse.how)}<b>Often mixed up with the ${who}</b>${s.confuse.how}</div>` : ''}`}
@@ -146,6 +155,6 @@ export function tally() {
   const p = fs.filter(f => f.physical).length;
   const rel = S.placed.filter(x => x.released && byId(x.id)).length;
   $('tally').textContent =
-    `${c} of ${SPECIES.length} collected · ${m} mastered` + (rel ? ` · ${rel} let go` : '')
+    `${c} badge${c === 1 ? '' : 's'} · ${m} mastered` + (rel ? ` · ${rel} let go` : '')
     + (w ? ` · ${w} found outside` : '') + (p ? ` · ${p} in the real case` : '');
 }

@@ -1,0 +1,105 @@
+{
+ "id": "amazon",
+ "region": "amazon",
+ "name": "Rainforest floor",
+ "encounter": "scatter",
+ "backdrop": {
+  "bg": [
+   "#4f6b3a",
+   "#2f4a2a",
+   "#16261a"
+  ],
+  "litter": [
+   "#5b6b2c",
+   "#3f5a2a",
+   "#7a6a3d",
+   "#2f4424",
+   "#8a7444"
+  ]
+ },
+ "sites": {
+  "amazon-rotting-log": {
+   "name": "rotting log",
+   "verb": "Roll it over",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "army-ant": 3,
+    "titan-beetle": 1,
+    "hercules-beetle": 1,
+    "harlequin-beetle": 3,
+    "amazonian-giant-centipede": 3,
+    "goliath-birdeater": 3,
+    "whip-spider": 3
+   },
+   "cover": "log",
+   "wide": true
+  },
+  "amazon-leaf-litter": {
+   "name": "leaf litter",
+   "verb": "Sweep it aside",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "leafcutter-ant": 3,
+    "army-ant": 3,
+    "amazonian-giant-centipede": 3,
+    "goliath-birdeater": 3,
+    "blue-morpho": 3
+   },
+   "cover": "leaves"
+  },
+  "amazon-buttress-root": {
+   "name": "buttress root",
+   "verb": "Look behind it",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "leafcutter-ant": 3,
+    "army-ant": 3,
+    "bullet-ant": 3,
+    "amazonian-giant-centipede": 3,
+    "goliath-birdeater": 3,
+    "whip-spider": 3
+   },
+   "cover": "root"
+  },
+  "amazon-fallen-fruit": {
+   "name": "fallen fruit",
+   "verb": "Look closer",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "hercules-beetle": 1,
+    "blue-morpho": 3
+   },
+   "cover": "fruit"
+  },
+  "amazon-tree-trunk": {
+   "name": "tree trunk",
+   "verb": "Peel the bark",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "leafcutter-ant": 3,
+    "bullet-ant": 3,
+    "titan-beetle": 1,
+    "harlequin-beetle": 3,
+    "whip-spider": 3
+   },
+   "cover": "bark"
+  }
+ },
+ "blurb": "Roll logs and search the roots.",
+ "nothing": "That is fine. You do not have to catch everything under there."
+}

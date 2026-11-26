@@ -1,7 +1,29 @@
 {
  "id": "forest",
+ "region": "chestnut-ridge",
  "name": "Forest floor",
  "encounter": "scatter",
+ "blurb": "Turn over logs, bark and stones.",
+ "backdrop": {
+  "bg": [
+   "#7a6242",
+   "#5b4830",
+   "#382c1d"
+  ],
+  "close": [
+   "#8a6f49",
+   "#5f4a30",
+   "#33281a"
+  ],
+  "litter": [
+   "#6b5b34",
+   "#7a6a3d",
+   "#584a2b",
+   "#8a7444",
+   "#4f4227"
+  ]
+ },
+ "nothing": "That is fine. Take the slow ones first — a pill bug is a sure thing, and you do not have to catch everything under there.",
  "sites": {
   "log": {
    "name": "rotting log",
@@ -120,6 +142,5 @@
    },
    "cover": "leaves"
   }
- },
- "nothing": "That is fine. Take the slow ones first — a pill bug is a sure thing, and you do not have to catch everything under there."
+ }
 }

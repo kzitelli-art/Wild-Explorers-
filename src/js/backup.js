@@ -10,9 +10,9 @@ import { photoAll, photoPut } from './photos.js';
 import { $, openSheet, closeSheet, toast, esc } from './ui.js';
 import { renderCase, museum } from './museum.js';
 import { renderGuide, tally } from './guide.js';
-import { newPatch } from './field.js';
+import { toMap, onMap } from './field.js';
 
-const refresh = () => { museum.sel = null; renderCase(); renderGuide(); tally(); newPatch(); };
+const refresh = () => { museum.sel = null; renderCase(); renderGuide(); tally(); toMap(); };
 const stamp = () => { const d = new Date();
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my';
@@ -90,6 +90,7 @@ function backupSheet() {
    <label>Whose museum is this<input type="text" id="p-name" maxlength="40" autocomplete="off" value="${esc(pr.name)}"></label>
    <label>Playing at<select id="p-place">${pr.places.map(p => `<option${p === pr.place ? ' selected' : ''}>${esc(p)}</option>`).join('')}
      <option value="+">Add a place…</option></select></label>
+   <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;font-weight:500"><input type="checkbox" id="p-open" style="width:22px;height:22px"${pr.openAll ? ' checked' : ''}>Open every place now (grown-ups)</label>
    <label id="p-newwrap" hidden>New place<input type="text" id="p-new" maxlength="60" autocomplete="off" placeholder="Laurel Hill State Park, PA"></label>
   </form>
   <div class="stack">
@@ -103,15 +104,17 @@ function backupSheet() {
     const sel = $('p-place').value, add = clean($('p-new').value);
     if (sel === '+' && add) { if (!pr.places.includes(add)) pr.places.push(add); pr.place = add; }
     else if (sel !== '+') pr.place = sel;
+    pr.openAll = $('p-open').checked;
     save(); renderCase();
   };
   $('p-name').onchange = commit;
   $('p-place').onchange = () => { $('p-newwrap').hidden = $('p-place').value !== '+'; commit(); };
   $('p-new').onchange = commit;
+  $('p-open').onchange = commit;
   $('s-exp').onclick = () => { commit(); exportSave(); };
   $('s-imp').onclick = () => $('impfile').click();
   $('s-rst').onclick = e => resetSave(e.currentTarget);
-  $('s-close').onclick = () => { commit(); closeSheet(); };
+  $('s-close').onclick = () => { commit(); closeSheet(); if (onMap()) toMap(); };
 }
 
 export function initBackup() {

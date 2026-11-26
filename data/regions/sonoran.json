@@ -1,0 +1,28 @@
+{
+ "id": "sonoran",
+ "order": 3,
+ "name": "Sonoran Desert",
+ "where": "Arizona",
+ "habitats": [
+  "sonoran"
+ ],
+ "badges": 100,
+ "place": "Sonoran Desert, Arizona",
+ "blurb": "The Sonoran Desert in Arizona gets rain in two seasons, gentle rain in winter and big thunderstorms in summer. It has more kinds of living things than any other desert in North America.",
+ "sources": [
+  "https://www.nps.gov/im/sodn/climate.htm",
+  "https://www.usgs.gov/geology-and-ecology-of-national-parks/ecology-saguaro-national-park"
+ ],
+ "unlock": {
+  "total": 18
+ },
+ "kit": {
+  "id": "torch",
+  "name": "Night torch",
+  "blurb": "Desert animals come out after dark, when it is cool."
+ },
+ "colors": [
+  "#c98a4a",
+  "#7a4a2a"
+ ]
+}

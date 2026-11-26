@@ -14,6 +14,7 @@ export const SITES = {};                                   // siteKey -> {name, 
 for (const h of Object.values(HABITATS))
   for (const [k, v] of Object.entries(h.sites)) SITES[k] = { ...v, key: k, habitat: h.id };
 export const SITEKEYS = Object.keys(SITES);
+export const REGIONS = DATA.regions;
 export const RESEARCH_GOALS = DATA.research;
 
 /** inline SVG for one drawing at a given scale */
@@ -24,3 +25,5 @@ export function artSvg(key, scale = 1) {
 }
 export const art = (s, scale = 1) => artSvg(s.art || s.id, scale);
 export const artCurled = (s, scale = 1) => artSvg(s.curledArt || s.art || s.id, scale);
+/** scale that fits a drawing inside a square of `px` */
+export const artSize = (s, px) => { const a = DATA.art[s.art || s.id]; return a ? +(px / Math.max(a.w, a.h)).toFixed(3) : 1; };

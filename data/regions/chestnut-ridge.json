@@ -1,0 +1,17 @@
+{
+ "id": "chestnut-ridge",
+ "order": 1,
+ "name": "Chestnut Ridge",
+ "where": "Western Pennsylvania",
+ "habitats": [
+  "forest",
+  "creek"
+ ],
+ "badges": 100,
+ "place": null,
+ "blurb": "Chestnut Ridge is a long wooded ridge in western Pennsylvania. Loyalhanna Creek cuts through it.",
+ "colors": [
+  "#6b7a42",
+  "#3d4a2a"
+ ]
+}

@@ -1,0 +1,485 @@
+[
+ {
+  "id": "hissing-cockroach",
+  "name": "Madagascar Hissing Cockroach",
+  "sci": "Gromphadorhina portentosa",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 65,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Cockroach",
+   "Eats": "Rotting plants",
+   "Job": "Decomposer",
+   "Young": "Born live, up to 60 at once"
+  },
+  "fact": "It hisses by pushing air out of breathing holes in its sides. No voice, no wings, only air.",
+  "more": [
+   "It has no wings at all, which is unusual for a cockroach.",
+   "Males have horns. They ram each other with them, hissing the whole time, and the loser is not hurt.",
+   "The mother keeps her eggs inside her body until they hatch, so the babies are born live.",
+   "It lives in hollow logs on the forest floor and does not come into houses.",
+   "Just after it sheds its skin it is white, until the new skin hardens."
+  ],
+  "confuse": {
+   "who": "wood-cockroach",
+   "how": "A wood cockroach is small, flat and has wings. A hissing cockroach is as long as your finger, has no wings, and hisses."
+  },
+  "clues": [
+   "It was hiding inside a hollow log.",
+   "It has no wings, so it could only walk away.",
+   "The males have horns and push each other around.",
+   "When you touched it, it hissed like a tiny snake."
+  ],
+  "safetyNote": "It is harmless; its jaws are too weak to hurt a finger.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/invertebrates/facts/madagascar-hissing-cockroach",
+   "https://extension.okstate.edu/fact-sheets/madagascar-hissing-cockroaches-information-and-care.html",
+   "https://lawrencehallofscience.org/animals/madagascar-hissing-cockroach/"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (5 to 7.5 cm). It is a good climber (San Francisco Zoo). Lifespan 2 to 5 years (National Geographic)."
+ },
+ {
+  "id": "giraffe-weevil",
+  "name": "Giraffe Weevil",
+  "sci": "Trachelophorus giraffa",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 25,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Leaves of one kind of tree",
+   "Job": "Leaf eater",
+   "Young": "One grub inside a rolled-up leaf"
+  },
+  "fact": "The male's neck is two or three times as long as the female's. Males use their necks to push and shove each other.",
+  "more": [
+   "The mother rolls a leaf into a tube, lays one egg inside, and then snips the tube off the tree.",
+   "It lives on one kind of small tree and spends almost its whole life there.",
+   "A male is about 2.5 centimetres long with his neck, which is long for a weevil of his family."
+  ],
+  "confuse": {
+   "name": "Giraffe",
+   "how": "A giraffe uses its long neck to reach food. This beetle uses its long neck to wrestle."
+  },
+  "clues": [
+   "It was sitting on a leaf of the only kind of tree it likes.",
+   "The mother rolls a leaf into a tube for her one egg.",
+   "Two males were pushing each other with their necks.",
+   "A small red and black beetle with a very, very long neck."
+  ],
+  "safetyNote": "It is harmless to people.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Giraffe_weevil",
+   "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/giraffe-necked-weevil-facts"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is total length of a male including the neck. 'Harmless' is not from a stated source. Red and black colouring in the last clue is well known but was not in the search snippets."
+ },
+ {
+  "id": "giant-pill-millipede",
+  "name": "Giant Pill-Millipede",
+  "sci": "Zoosphaerium",
+  "rank": "genus",
+  "mount": "photo",
+  "mm": 60,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": true,
+   "size": 8,
+   "curlWord": "rolled up"
+  },
+  "quick": {
+   "Group": "Myriapod",
+   "Eats": "Dead leaves",
+   "Job": "Decomposer",
+   "Young": "Not confirmed in sources"
+  },
+  "fact": "It rolls into a ball. A female of the biggest kind rolls into a ball the size of a tennis ball.",
+  "more": [
+   "The biggest kind is the largest giant pill-millipede known. Females reach 9 centimetres long and males about half that.",
+   "It lives only in Madagascar.",
+   "Animals on islands sometimes grow much bigger than their relatives. This is called island gigantism.",
+   "One kind sometimes gathers in swarms of tens of thousands."
+  ],
+  "confuse": {
+   "who": "pill-bug",
+   "how": "Both roll into a ball, but they are not related. A pill bug is a crustacean the size of a pea. This is a millipede the size of a ball."
+  },
+  "clues": [
+   "It was round and shiny and did not try to run.",
+   "It eats dead leaves on the forest floor.",
+   "Its tiny cousin lives under the creek log and does the same trick.",
+   "It rolled into a hard ball as big as a tennis ball."
+  ],
+  "safetyNote": "It is harmless and cannot bite or sting.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://treatment.plazi.org/GgServer/html/03BF4B62FF9AE0111C36FA798627FBCB",
+   "https://en.wikipedia.org/wiki/Zoosphaerium_neptunus"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length for the genus in general; the record species Zoosphaerium neptunus has females to 90 mm and males about 45 mm. Diet and 'harmless' are general pill-millipede knowledge, not in search snippets. mount is photo because giant pill-millipedes are restricted to shrinking forest (my judgement). Note the creek pill bug is a crustacean, not a millipede, so the 'cousin' clue means look-alike, see confuse.",
+  "curledArt": "giant-pill-millipede-curled"
+ },
+ {
+  "id": "fire-millipede",
+  "name": "Fire Millipede",
+  "sci": "Aphistogoniulus",
+  "rank": "genus",
+  "mount": "photo",
+  "mm": 110,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": true,
+   "size": 8,
+   "curlWord": "rolled up"
+  },
+  "quick": {
+   "Group": "Myriapod",
+   "Eats": "Dead leaves and rotting wood",
+   "Job": "Decomposer",
+   "Young": "Not confirmed in sources"
+  },
+  "fact": "Scientists call these the fire millipedes because they are bright red and black.",
+  "more": [
+   "They are big, about 11 centimetres long.",
+   "They live only in Madagascar.",
+   "Some kinds have scary science names that mean things like devil and vampire.",
+   "Each kind lives in its own patch of forest. When the forest between patches is cut down, they cannot reach each other."
+  ],
+  "confuse": {
+   "who": "millipede",
+   "how": "It has the same round body and two pairs of legs on each segment, but it is twice as long and bright red and black."
+  },
+  "clues": [
+   "It was walking slowly over the wet leaves in plain sight.",
+   "Each kind lives in its own small patch of forest.",
+   "Some of its relatives are named after devils and vampires.",
+   "A big millipede coloured red and black like fire."
+  ],
+  "safety": "care",
+  "safetyNote": "It cannot bite, but like most millipedes it may give off a liquid that irritates skin, so do not pick it up.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4086051",
+   "https://bonn.leibniz-lib.de/en/node/7115",
+   "https://tb.plazi.org/GgServer/html/0394B500FFD3FFB5FF322C9CD5F7F8AD",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3232213"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (species range from about 105 to 146 mm; one source says up to 185 mm). Diet, coiling and defensive liquid are general millipede biology, NOT confirmed for this genus in search results. mount is photo because species have tiny ranges in threatened forest."
+ },
+ {
+  "id": "flatid-leaf-bug",
+  "name": "Flatid Leaf Bug",
+  "sci": "Flatida rosea",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 20,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.35,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Planthopper",
+   "Eats": "Sap",
+   "Job": "Sap sucker",
+   "Young": "White fluffy nymphs"
+  },
+  "fact": "A group of them sits on a stem all facing the same way. Together they look like a spike of pink flowers.",
+  "more": [
+   "The young have no wings. They are covered in white wax with a tail of waxy threads.",
+   "It pushes its mouth through the bark and sucks sap.",
+   "The young make lots of sweet honeydew, and a bird called a coua comes to feed on it.",
+   "If you disturb the grown-ups, they jump."
+  ],
+  "confuse": {
+   "name": "Flower",
+   "how": "Touch the stem gently. Flowers stay put. These jump away."
+  },
+  "clues": [
+   "It was sitting in a row with others, all facing the same way.",
+   "It sucks sap through the bark.",
+   "Its young are white and fluffy with waxy tails.",
+   "Together they look like pink flowers, until one of them jumps."
+  ],
+  "safetyNote": "It is harmless to people.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Flatida_rosea",
+   "https://photos.wildmadagascar.org/images/madagascar_ankarafantsika_0294.shtml"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. The name Phromnia rosea is a synonym; the current name is Flatida rosea. It lives in DRY forest in Madagascar on a liana, not rainforest floor. mm is NOT from a fetched source. 'Harmless' is not from a stated source."
+ },
+ {
+  "id": "comet-moth",
+  "name": "Comet Moth",
+  "sci": "Argema mittrei",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 100,
+  "rare": true,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": true,
+   "size": 8,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Moth",
+   "Eats": "Adults cannot eat",
+   "Job": "Leaf eater as a caterpillar",
+   "Young": "Caterpillars that spin a silk cocoon"
+  },
+  "fact": "The grown-up moth has no mouth. It cannot eat, and it lives for only about four or five days.",
+  "more": [
+   "Its tails are about 15 centimetres long.",
+   "It is one of the largest silk moths in the world, about 20 centimetres across.",
+   "Its cocoon is full of little holes. Scientists think the holes let rain drain out so the moth inside does not drown.",
+   "It lives only in the rainforests of Madagascar. Males have big feathery antennae."
+  ],
+  "confuse": {
+   "who": "sunset-moth",
+   "how": "The comet moth is yellow, flies at night and has two very long tails. The sunset moth is many colours and flies in the day."
+  },
+  "clues": [
+   "It was resting very still and did not fly away.",
+   "Its cocoon has holes in it, maybe to let the rain out.",
+   "It has no mouth and lives for less than a week.",
+   "A huge yellow moth with two long red tails like a comet."
+  ],
+  "safetyNote": "It is harmless; it is a rare moth with a very short life, so it is only ever photographed.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://a-z-animals.com/animals/comet-moth/",
+   "https://en.wikipedia.org/wiki/Comet_moth"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is FOREWING length and is an estimate (half of the roughly 20 cm wingspan); no forewing figure found. Lifespan varies by source (4 to 5 days, 4 to 6 days, about a week, under 12 days). All figures come from general fact sites and Wikipedia, no museum page was reached. Yellow with red tails is well known but was not in the snippets. curl=true means it sits still by day (not sourced)."
+ },
+ {
+  "id": "sunset-moth",
+  "name": "Madagascan Sunset Moth",
+  "sci": "Chrysiridia rhipheus",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 40,
+  "move": {
+   "dash": 90,
+   "startle": 0.7,
+   "jitter": 1.2,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Moth",
+   "Eats": "Caterpillars eat a poisonous plant",
+   "Job": "Leaf eater",
+   "Young": "Caterpillars on one kind of plant"
+  },
+  "fact": "It is a moth that flies in the daytime. It is so colourful that the first scientist to describe it thought it was a butterfly.",
+  "more": [
+   "The shiny colours are not paint. They come from the way thin layers in the wing scales bend the light. Only the black is real colour.",
+   "Its caterpillars eat a poisonous plant and keep the poison in their bodies, even after they turn into moths.",
+   "Big groups of them fly from one side of Madagascar to the other to find fresh plants.",
+   "Its wings are 7 to 9 centimetres across."
+  ],
+  "confuse": {
+   "who": "comet-moth",
+   "how": "The sunset moth flies in the day and shines in many colours. The comet moth flies at night and is yellow with long tails."
+  },
+  "clues": [
+   "It was out in the daytime, which is odd for its kind.",
+   "Its caterpillar eats a poisonous plant and stays poisonous.",
+   "People once thought it was a butterfly.",
+   "A day-flying moth with wings in every colour of a sunset."
+  ],
+  "safetyNote": "It is harmless to touch, though its body holds plant poisons that make it bad for birds to eat.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chrysiridia_rhipheus",
+   "https://earthpedia.earth.com/animal-encyclopedia/undefined/uraniidae/chrysiridia-rhipheus"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is FOREWING length and is an estimate from the 7 to 9 cm wingspan. All claims rest on Wikipedia and a mirror-style encyclopedia page. It is a flier, not a ground or under-cover animal, so it is a weak fit for the turn-over-cover mechanic."
+ },
+ {
+  "id": "darwins-bark-spider",
+  "name": "Darwin's Bark Spider",
+  "sci": "Caerostris darwini",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 20,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.35,
+   "burst": true,
+   "curl": true,
+   "size": 6,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Arachnid",
+   "Eats": "Flying insects caught over water",
+   "Job": "Predator",
+   "Young": "Not confirmed in sources"
+  },
+  "fact": "Its silk is the toughest stuff made by any living thing that scientists have tested. It is more than ten times as tough as the material in bulletproof vests.",
+  "more": [
+   "It builds its web across a river. The lines that hold the web can be 25 metres long, from one bank to the other.",
+   "The web itself can be 2.8 square metres, the largest round web ever measured.",
+   "Scientists only found it in 2009 and named it in 2010.",
+   "The female is big and the male is tiny. Bark spiders are very hard to see when they sit on bark."
+  ],
+  "confuse": {
+   "who": "wolf-spider",
+   "how": "A wolf spider hunts on foot with no web. This spider builds one of the biggest webs in the world."
+  },
+  "clues": [
+   "It looked like a bump on the bark until it moved.",
+   "The male is tiny next to the female.",
+   "It strings its web right across a river.",
+   "Its silk is the toughest ever tested, tougher than a bulletproof vest."
+  ],
+  "safety": "care",
+  "safetyNote": "No source says its bite is a danger to people, but it is a spider, so it is watched and not handled.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2939878",
+   "https://www.livescience.com/8686-itsy-bitsy-spider-web-10-times-stronger-kevlar.html",
+   "https://insider.si.edu/2010/10/newly-named-spider-from-madagascar-spins-some-of-the-largest-webs-on-record",
+   "https://www.bioone.org/doi/full/10.1636/B09-113.1"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is female body length and is NOT confirmed (commonly given as about 18 to 22 mm; search results gave only 3 to 4 cm with legs out). Source wording: 'toughest biological material' ever studied, 'over 10 times' Kevlar (Agnarsson, Kuntner and Blackledge 2010). 'Largest orb ever measured, to our knowledge' is the authors' wording. Bite severity is unknown from sources. curl=true means it sits tight on bark."
+ },
+ {
+  "id": "blue-stick-insect",
+  "name": "Blue Stick Insect",
+  "sci": "Achrioptera manga",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 150,
+  "rare": true,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": true,
+   "size": 8,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Stick insect",
+   "Eats": "Leaves",
+   "Job": "Leaf eater",
+   "Young": "Not confirmed in sources"
+  },
+  "fact": "Most stick insects hide by looking like a twig. The male of this one is bright blue, and scientists do not know why.",
+  "more": [
+   "It was only named in 2019. Its name, manga, is the word for blue in the language of Madagascar.",
+   "It is a giant, between 15 and 24 centimetres long.",
+   "It lives in just two small forests in the far north of Madagascar.",
+   "Before 2019 people mixed it up with a green cousin."
+  ],
+  "confuse": {
+   "name": "Twig",
+   "how": "Most stick insects look just like a twig. This one gives itself away by being blue."
+  },
+  "clues": [
+   "It was holding on to a low branch and swaying a little.",
+   "It lives in only two small forests in the whole world.",
+   "Scientists gave it a name in 2019.",
+   "A giant stick insect that does not hide. The male is bright blue."
+  ],
+  "safetyNote": "It is harmless, but it lives in only two small forests, so it is photographed and left where it is.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://news.mongabay.com/2019/04/colorful-display-of-newly-described-stick-insects-confounds-scientists",
+   "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2019.00105/full",
+   "https://en.wikipedia.org/wiki/Achrioptera_manga"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length at the low end of the 15 to 24 cm range given for these giant species (males are the smaller sex; not confirmed). Female colour was not confirmed and is not mentioned. Diet 'leaves' and swaying are general stick-insect biology, not in snippets. It lives in dry northern forest, not eastern rainforest."
+ },
+ {
+  "id": "brown-leaf-chameleon",
+  "name": "Brown Leaf Chameleon",
+  "sci": "Brookesia superciliaris",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 90,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.35,
+   "burst": true,
+   "curl": true,
+   "size": 8,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Small insects",
+   "Job": "Predator",
+   "Young": "Hatch from eggs"
+  },
+  "fact": "It looks just like a dead leaf. If something scares it, it tucks its legs in, rolls onto its side and plays dead.",
+  "more": [
+   "It spends its days hunting among the dead leaves on the forest floor.",
+   "It is small for a chameleon, about 9 centimetres long with its tail.",
+   "It lives in the forests of eastern Madagascar."
+  ],
+  "confuse": {
+   "who": "redback-salamander",
+   "how": "Both are small four-legged animals in the leaves. The salamander has wet skin and runs. The chameleon has dry skin and plays dead."
+  },
+  "clues": [
+   "Not an insect at all. It had four legs and a tail.",
+   "It walks slowly through the dead leaves looking for insects.",
+   "It rolled onto its side and lay completely still.",
+   "A tiny chameleon shaped and coloured like a dead leaf."
+  ],
+  "safetyNote": "It is harmless and fragile, so look, take a photo and let it walk away.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://wikipedia.com/wiki/Brown_leaf_chameleon",
+   "https://www.animalia.bio/brown-leaf-chameleon",
+   "https://madcham.de/en/brookesia-supercilliaris"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. My added tenth record. mm is TOTAL length including tail (85 to 95 mm). Diet and egg-laying are general chameleon biology, not in search snippets. 'Sleeps on low twigs at night' was not confirmed and is left out. Chameleons are protected in trade, so mount is photo."
+ }
+]

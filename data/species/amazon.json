@@ -1,0 +1,496 @@
+[
+ {
+  "id": "leafcutter-ant",
+  "name": "Leafcutter Ant",
+  "sci": "Atta",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 10,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect",
+   "Eats": "A fungus it grows itself",
+   "Job": "Farmer",
+   "Young": "Grubs raised in the fungus garden"
+  },
+  "fact": "It does not eat the leaf it is carrying. It takes the leaf home to feed a fungus, and the fungus is its food.",
+  "more": [
+   "The leaf pieces are fertilizer for an underground fungus garden. The ants are farmers.",
+   "One nest has a single queen and hundreds of thousands or even millions of workers.",
+   "Very small workers sometimes ride on top of the leaf. They guard the carrier from flies and clean the leaf.",
+   "The smallest workers stay underground and look after the fungus, the eggs and the young.",
+   "A queen can live for ten years or more."
+  ],
+  "confuse": {
+   "who": "army-ant",
+   "how": "A leafcutter carries a piece of green leaf home to its nest. An army ant carries insects it has caught and has no fixed nest at all."
+  },
+  "clues": [
+   "It was walking in a long line with hundreds of others.",
+   "Some of them are tiny and some have big heads, but they all come from one nest.",
+   "It never eats the green thing it is carrying. It feeds it to a fungus garden underground.",
+   "It was carrying a piece of leaf above its head like a flag."
+  ],
+  "safety": "care",
+  "safetyNote": "Big workers have strong cutting jaws and can give a sharp nip, so let them walk and do not pick them up.",
+  "sources": [
+   "https://stri.si.edu/node/24899",
+   "https://www.smithsonianmag.com/science-nature/small-matters-62475975/",
+   "https://en.wikipedia.org/wiki/Leafcutter_ant",
+   "https://ielc.libguides.com/sdzg/factsheets/leafcutter-ant/behavior"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is a middle-sized worker body length and is an estimate; search results gave head widths (0.6 to 5 mm) but no worker body length. The nip in safetyNote was not confirmed by a medical or extension source. The claim that they carry 20 times their weight appeared only on Wikipedia and was left out."
+ },
+ {
+  "id": "army-ant",
+  "name": "Army Ant",
+  "sci": "Eciton burchellii",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 8,
+  "move": {
+   "dash": 90,
+   "startle": 0.7,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect",
+   "Eats": "Insects and spiders",
+   "Job": "Predator",
+   "Young": "Grubs carried along by the workers"
+  },
+  "fact": "It has no nest to go home to. At night the whole colony hooks together into a living ball of ants, with the queen inside.",
+  "more": [
+   "The ball of ants is called a bivouac. It can be up to a metre across.",
+   "A colony has between 150,000 and 700,000 workers.",
+   "When they hunt, they sweep across the forest floor in a swarm that can be 15 metres wide.",
+   "Birds called antbirds follow the swarm. They eat the insects that jump out of the way.",
+   "Workers can fill a hole in the trail with their own bodies so the others can run over them."
+  ],
+  "confuse": {
+   "who": "leafcutter-ant",
+   "how": "Army ants carry prey and keep moving. Leafcutters carry leaf pieces along the same trail to the same nest every day."
+  },
+  "clues": [
+   "It was part of a wide swarm, and small animals were running away in front of it.",
+   "Birds follow its swarm to catch the insects that try to escape.",
+   "Workers make bridges out of their own bodies.",
+   "It has no nest. The colony marches, and sleeps in a ball made of ants."
+  ],
+  "safety": "care",
+  "safetyNote": "It bites hard to defend itself, so watch the swarm from the side and do not stand in it.",
+  "sources": [
+   "https://www.britannica.com/video/22203/Army-ants-bivouac",
+   "https://en.wikipedia.org/wiki/Eciton_burchellii",
+   "https://www.antwiki.org/wiki/Eciton_burchellii",
+   "https://antwiki.org/wiki/The_Ants_Chapter_16"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is a mid-sized worker; workers range from 3 to 12 mm. Bite severity comes from a travel-nature site, not a medical source. The stories that soldiers' jaws were used as stitches and that workers are nearly blind were not confirmed and are left out."
+ },
+ {
+  "id": "bullet-ant",
+  "name": "Bullet Ant",
+  "sci": "Paraponera clavata",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 22,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Insect",
+   "Eats": "Nectar and small insects",
+   "Job": "Predator and nectar drinker",
+   "Young": "Grubs in a nest in the soil"
+  },
+  "fact": "Its sting is rated the most painful insect sting on the Schmidt pain scale. The pain can last about a day.",
+  "more": [
+   "It is one of the biggest ants, about 2 centimetres long.",
+   "The nest is in the soil at the bottom of a tree or a big vine.",
+   "Workers climb from the nest up into the treetops to find food. Sweet nectar is what they bring home most often.",
+   "It is not an angry ant. When the nest is in danger it makes a squeaking sound as a warning before it stings.",
+   "In Venezuela people call it the 24-hour ant, because of how long the sting hurts."
+  ],
+  "confuse": {
+   "who": "black-carpenter-ant",
+   "how": "Both are big dark ants, but a bullet ant is twice as long and lives in rainforest in Central and South America."
+  },
+  "clues": [
+   "It was climbing slowly down the trunk on its own, not in a line.",
+   "It was carrying a drop of sweet nectar in its jaws.",
+   "Its nest is in the soil at the foot of a tree.",
+   "A very big ant with the most painful sting of any insect on the pain scale."
+  ],
+  "safety": "observe",
+  "safetyNote": "Its sting is not usually dangerous but it is extremely painful and can hurt for up to a day, so never touch it.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://www.britannica.com/animal/bullet-insect",
+   "https://www.nhm.ac.uk/discover/schmidt-pain-index-insect-stings.html",
+   "https://www.gbif.org/species/144095132",
+   "https://historianatural.unal.edu.co/expo1/conga_eng.html"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is worker body length (Britannica gives 18 to 25 mm). Britannica rates the sting 4+ on the Schmidt index. Colony size varies by source (several hundred to a few thousand)."
+ },
+ {
+  "id": "titan-beetle",
+  "name": "Titan Beetle",
+  "sci": "Titanus giganteus",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 150,
+  "rare": true,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Adults do not eat",
+   "Job": "Unknown, the grub is thought to eat wood",
+   "Young": "Nobody has ever found the grub"
+  },
+  "fact": "Nobody has ever found its grub. Scientists have only seen big holes in trees and think the grub lives inside the wood for years.",
+  "more": [
+   "The biggest one that has been carefully measured was 16.7 centimetres long. That makes it one of the largest beetles in the world.",
+   "Its jaws are strong enough to snap a pencil in half.",
+   "The adult does not eat at all. It lives for only a few weeks on food it stored as a grub.",
+   "When it is bothered it hisses as a warning.",
+   "It lives in the north of Brazil and nearby countries. Males fly to lights at night."
+  ],
+  "confuse": {
+   "who": "broad-necked-root-borer",
+   "how": "They are in the same family and have the same shape, but a titan beetle is about four times as long."
+  },
+  "clues": [
+   "Something enormous and brown was sitting still on the wood.",
+   "It hissed when you came close.",
+   "As a grown-up it never eats anything.",
+   "One of the largest beetles in the world, and nobody has ever found its grub."
+  ],
+  "safety": "care",
+  "safetyNote": "It has no venom, but its jaws can snap a pencil and cut skin, so keep fingers away from the front end.",
+  "sources": [
+   "https://eol.org/pages/350689/articles",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7073837",
+   "https://www.theanimalfacts.com/insects-spiders/titan-beetle"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length of a large adult; the largest reliably measured specimen is 167 mm. Source wording is 'largest reliably measured specimen is 16.7 cm' so the game says 'one of the largest', not 'the largest'. A grub size of 30 cm is only a guess from boreholes and is left out. Microhabitat is uncertain: adults are mostly seen flying to lights."
+ },
+ {
+  "id": "hercules-beetle",
+  "name": "Hercules Beetle",
+  "sci": "Dynastes hercules",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 150,
+  "rare": true,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Adults eat soft fruit",
+   "Job": "Decomposer",
+   "Young": "Huge grubs in rotting wood"
+  },
+  "fact": "The male has a horn so long that, measured with the horn, this is the longest beetle in the world.",
+  "more": [
+   "One male was measured at 172 millimetres long with his horn. That is longer than a pencil is wide by a long way, about the length of a grown-up's hand.",
+   "Only males have the long horns. Horn size changes a lot from one male to the next, much more than legs or wings do.",
+   "It lives in patches of rainforest in Brazil, Ecuador, Colombia and Peru.",
+   "Scientists are still arguing about whether it is one kind of beetle or several kinds that look alike."
+  ],
+  "confuse": {
+   "who": "eastern-hercules-beetle",
+   "how": "They are cousins. The eastern one lives in North America and is about a third as long."
+  },
+  "clues": [
+   "It was the biggest thing under the log by far.",
+   "It lives in the same rainforest patches as the titan beetle but it is shiny, not flat and brown.",
+   "Only the male has the long curved horn.",
+   "Counting the horn, it is the longest beetle in the world."
+  ],
+  "safetyNote": "It has no sting and no venom; the horns can pinch a finger, so hold it gently by the sides.",
+  "sources": [
+   "https://www.wikiwand.com/en/articles/Hercules_beetle",
+   "https://www.guinnessworldrecords.com/records/partners/organisations/royal-entomological-society",
+   "https://edis.ifas.ufl.edu/publication/IN1142/pdf",
+   "https://deepblue.lib.umich.edu/items/1aa498cc-dea9-4aff-94f2-7937f7860152"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is total length of a big male INCLUDING the horn (record 172 mm, Guinness via Royal Entomological Society); females are much shorter. Brazilian occurrence rests on the UF/IFAS statement of 'pockets of montane and lowland rainforest in Brazil, Ecuador, Colombia, and Peru'; no state-level Brazilian Amazon record was found. A 2015 revision splits D. hercules into several species, so the Brazilian animal may be called something else. Diet, grubs in rotting wood, and the pinch are standard for Dynastes but were NOT confirmed in the search results."
+ },
+ {
+  "id": "harlequin-beetle",
+  "name": "Harlequin Beetle",
+  "sci": "Acrocinus longimanus",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 60,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Tree sap",
+   "Job": "Wood borer",
+   "Young": "Grubs tunnel in bark and wood"
+  },
+  "fact": "Tiny pseudoscorpions ride under its wing covers. When the beetle flies to a new tree, they fly with it.",
+  "more": [
+   "The male's front legs are longer than his whole body. Its science name means long hands.",
+   "The riders tie themselves on with silk, like a seat belt.",
+   "More than thirty pseudoscorpions have been found on one beetle.",
+   "Its black, red and yellow pattern hides it on a tree trunk covered in fungus and lichen."
+  ],
+  "confuse": {
+   "who": "pseudoscorpion",
+   "how": "The pseudoscorpion is the tiny rider. The harlequin beetle is the big animal it rides on."
+  },
+  "clues": [
+   "It was hard to see against the patchy bark.",
+   "It feeds on sap.",
+   "Tiny hitch-hikers with pincers ride under its wings.",
+   "A patterned beetle whose front legs are longer than its whole body."
+  ],
+  "safetyNote": "It is harmless to people.",
+  "sources": [
+   "https://news.mongabay.com/2014/03/wonderful-creatures-meet-the-beetle-riding-arachnid/",
+   "https://revistas.unal.edu.co/index.php/imanimundo/article/view/63117",
+   "https://www.britannica.com/animal/harlequin-beetle",
+   "https://en.wikipedia.org/wiki/Harlequin_beetle"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (4.3 to 7.5 cm). 'Harmless' was not stated by a source; it is a longhorn beetle with no sting. Fig-tree hosts were not confirmed and are left out."
+ },
+ {
+  "id": "amazonian-giant-centipede",
+  "name": "Amazonian Giant Centipede",
+  "sci": "Scolopendra viridicornis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 180,
+  "move": {
+   "dash": 112,
+   "startle": 0.45,
+   "jitter": 1.2,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Myriapod",
+   "Eats": "Insects and other small animals",
+   "Job": "Predator",
+   "Young": "Not confirmed for this species"
+  },
+  "fact": "It is a hunter with a venomous bite, and it can grow to about 19 centimetres long.",
+  "more": [
+   "It lives across Brazil, including the Amazon states of Amazonas and Para.",
+   "Even a hunter this big gets hunted. Scientists once found one inside a young pit viper snake.",
+   "Scientists found a chemical in its body that kills germs."
+  ],
+  "confuse": {
+   "who": "centipede",
+   "how": "It is the same kind of animal as the small orange centipede under the creek log, but three times as long."
+  },
+  "clues": [
+   "It was long and flat and it poured itself into a crack.",
+   "It hunts other animals and uses venom to catch them.",
+   "Snakes sometimes eat it.",
+   "A giant many-legged hunter, as long as a grown-up's hand."
+  ],
+  "safety": "observe",
+  "safetyNote": "A giant centipede bite causes burning pain that is often severe and can last from half an hour to days; deaths are very rare, but children are at more risk.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://scielo.br/j/aa/a/gS94pqsmxMqqhXwtvTSwWdp/?lang=en",
+   "https://en.wikipedia.org/wiki/Scolopendra_viridicornis",
+   "https://publication.plazi.org/GgServer/html/EF367556FFD4F614FEAC331DFB4DFFEF"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. SWAP OF SPECIES under the same id: Scolopendra gigantea is not confirmed from the Brazilian Amazon (catalogue: Caribbean coast of Colombia to Suriname, Trinidad, islands; old Brazilian records 'need confirmation'). S. viridicornis is the big centipede listed from Amazonas and Para. mm is body length of one estimated 190 mm adult. Movement speed and mother-guards-eggs are general centipede knowledge, not confirmed for this species."
+ },
+ {
+  "id": "goliath-birdeater",
+  "name": "Goliath Birdeater",
+  "sci": "Theraphosa blondi",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 100,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.35,
+   "burst": true,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Arachnid",
+   "Eats": "Earthworms, insects, frogs",
+   "Job": "Predator",
+   "Young": "Spiderlings from an egg sac in the burrow"
+  },
+  "fact": "Its name says it eats birds, but it almost never does. It mostly eats earthworms and insects.",
+  "more": [
+   "It is one of the biggest spiders in the world. A big one weighs about 170 grams, as much as a small apple.",
+   "It lives in a deep burrow in the ground.",
+   "It cannot see well. It feels the ground shake when something walks past its burrow.",
+   "It lives in rainforest from Venezuela to the north of Brazil."
+  ],
+  "confuse": {
+   "who": "wolf-spider",
+   "how": "A wolf spider would fit on a coin. A goliath birdeater would cover a dinner plate with its legs out."
+  },
+  "clues": [
+   "It was sitting at the mouth of a hole in the ground.",
+   "It cannot see well, so it feels for footsteps through the ground.",
+   "It mostly eats earthworms, not what its name says.",
+   "A huge hairy spider, one of the biggest in the world."
+  ],
+  "safety": "observe",
+  "safetyNote": "It is a very large tarantula with big fangs, so it is one to look at and never to pick up.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://britannica.com/animal/goliath-birdeater-spider",
+   "https://virginiazoo.org/animal/goliath-birdeater/",
+   "https://www.nationalgeographic.com/animals/invertebrates/g/goliath-birdeater/",
+   "https://animals.howstuffworks.com/arachnids/goliath-birdeater.htm"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length without legs; sources conflict (Britannica up to 75 mm, National Geographic and HowStuffWorks 120 to 130 mm). Weight 170 g is from a general fact site. National Geographic titles it 'the biggest spider on the planet'; the game says 'one of the biggest' to stay safe. Venom severity and itchy defensive hairs were NOT seen in search results, so safetyNote makes no claim about them."
+ },
+ {
+  "id": "blue-morpho",
+  "name": "Blue Morpho",
+  "sci": "Morpho",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 70,
+  "move": {
+   "dash": 90,
+   "startle": 0.7,
+   "jitter": 1.2,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Butterfly",
+   "Eats": "Juice of rotting fruit",
+   "Job": "Fruit feeder",
+   "Young": "Caterpillars on leaves"
+  },
+  "fact": "Its wings have no blue colour in them. Tiny ridges on the wing scales bounce the light, and that makes the blue.",
+  "more": [
+   "It does not visit flowers. It drinks the juice of rotting fruit through a tongue like a straw.",
+   "Grown-up morphos spend most of their time on the forest floor and in the low bushes, with their wings shut.",
+   "The underside of the wings is brown with eyespots, so with its wings shut it is hard to see.",
+   "It lives for about 115 days from egg to the end of its life."
+  ],
+  "confuse": {
+   "name": "Owl butterfly",
+   "how": "Both sit on rotting fruit with brown wings shut. Only the morpho flashes blue when it opens them."
+  },
+  "clues": [
+   "It was sitting on the ground with its wings shut, and it was brown.",
+   "There are eyespots on the underside of its wings.",
+   "It was drinking from a rotting fruit.",
+   "When it opens its wings they flash bright shining blue."
+  ],
+  "safetyNote": "It is harmless; its wings are delicate, so do not hold it by them.",
+  "sources": [
+   "https://www.floridamuseum.ufl.edu/science/morpho-peleides-lepidoptera-photo",
+   "https://kids.britannica.com/students/article/morpho/53800",
+   "https://www.rainforest-alliance.org/species/blue-butterfly"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is FOREWING length and is an estimate from wingspan (sources give wingspan 12.5 to 20 cm; no forewing figure found). The Florida Museum page is about Morpho peleides, a Central American species; the record is at genus level for the Amazon blue morphos. Erratic flight is not sourced."
+ },
+ {
+  "id": "whip-spider",
+  "name": "Whip Spider",
+  "sci": "Heterophrynus",
+  "rank": "genus",
+  "mount": "photo",
+  "mm": 30,
+  "move": {
+   "dash": 90,
+   "startle": 0.7,
+   "jitter": 0.35,
+   "burst": true,
+   "curl": true,
+   "size": 6,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Arachnid, not a spider",
+   "Eats": "Insects",
+   "Job": "Predator",
+   "Young": "Ride on the mother's back"
+  },
+  "fact": "It has eight legs but walks on only six. The front two are long thin feelers that it waves around in the dark.",
+  "more": [
+   "It has no venom and no silk.",
+   "It often walks sideways, like a crab.",
+   "It comes out at night. In the day it hides in places like the folds of big tree roots.",
+   "The babies climb onto their mother's back and ride there until they shed their skin for the first time."
+  ],
+  "confuse": {
+   "who": "harvestman",
+   "how": "Both have very long thin legs. A whip spider is flat, has spiny grabbing claws at the front, and walks sideways."
+  },
+  "clues": [
+   "It was pressed flat against the tree and did not move.",
+   "It slid away sideways like a crab.",
+   "It has no venom and makes no silk.",
+   "It walks on six legs and uses the other two as long whips to feel its way."
+  ],
+  "safety": "care",
+  "safetyNote": "It has no venom and rarely bites, but its spiny front claws can prick a finger.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://www.wikipedia.org/wiki/Amblypygi",
+   "https://regionalia.blb-karlsruhe.de/files/22507/BLB_Foelix_Hebets_Whip_Spiders.pdf",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7475008",
+   "https://news.cornell.edu/node/275326"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is an estimate; the order ranges from 5 to 45 mm and no Heterophrynus figure was found. curl=true means it freezes flat against the bark (freezing is my reading, not a quoted source)."
+ }
+]

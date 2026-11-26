@@ -50,7 +50,7 @@ function pounce(F, tx, ty) {
       F.crits.forEach(c => { if (c.state !== 'live') return;
         const d = Math.hypot(c.x - tx, c.y - ty);
         if (d < 130 * F.SCALE) {
-          if (c.s.move.curl && d < 70 * F.SCALE) { c.curled = true; c.el.innerHTML = critArt(c.s, c.scale, true); F.pop(c.x, c.y, 'rolled up');
+          if (c.s.move.curl && d < 70 * F.SCALE) { c.curled = true; c.el.innerHTML = critArt(c.s, c.scale, true); F.pop(c.x, c.y, c.s.move.curlWord || 'rolled up');
             setTimeout(() => { if (c.state === 'live') { c.curled = false; c.el.innerHTML = critArt(c.s, c.scale, false); } }, 2600); }
           else { c.t = 99; c.dir += (Math.random() - .5) * 1.2; }
         } });

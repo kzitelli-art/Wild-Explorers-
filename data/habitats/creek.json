@@ -1,0 +1,124 @@
+{
+ "id": "creek",
+ "region": "chestnut-ridge",
+ "name": "Creek",
+ "encounter": "drift",
+ "backdrop": {
+  "bg": [
+   "#5f8a8a",
+   "#3f6a70",
+   "#22424a"
+  ],
+  "litter": [
+   "#6b7a70",
+   "#8a8a7a",
+   "#4a5a58",
+   "#9a9480",
+   "#3f4a48"
+  ]
+ },
+ "reading": {
+  "program": "Izaak Walton League of America, Save Our Streams (stream quality survey: Sensitive / Less Sensitive / Tolerant)",
+  "why": "Mayfly and stonefly nymphs breathe with gills, so they take their oxygen straight out of the water and need plenty of it. When a creek gets dirty or runs low on oxygen they are the first animals to disappear, so finding them is a good sign.",
+  "sources": [
+   "https://iwla.org/wp-content/uploads/SOS-Biological-Monitoring-Data-Form.pdf",
+   "https://iwla.org/wp-content/uploads/SOS-Biological-Monitoring-Instructions.pdf",
+   "https://iwla.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf",
+   "https://vasos.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf",
+   "https://filetransfer.nashville.gov/portals/0/sitecontent/Parks/docs/nature/Student%20Phys.Chem.Macro%20Data%20Sheets.pdf",
+   "http://www.cnyiwla.org/p/limestone-creek.html",
+   "https://www.butler.k-state.edu/agriculture/water_quality/docs_citizens_science/8%20Stream%20Biology.pdf",
+   "https://archive.epa.gov/water/archive/web/html/vms42.html",
+   "https://www.maine.gov/dep/water/monitoring/biomonitoring/sampling/bugs/snails.html",
+   "https://www.maine.gov/dep/water/monitoring/biomonitoring/sampling/bugs/stoneflies.html"
+  ]
+ },
+ "sites": {
+  "creek-riffle-rock": {
+   "name": "riffle rock",
+   "verb": "Lift it",
+   "n": [
+    4,
+    6
+   ],
+   "pool": {
+    "mayfly": 3,
+    "stonefly": 3,
+    "caddisfly": 3,
+    "water-penny": 3,
+    "crayfish": 3,
+    "stream-snail": 3,
+    "dobsonfly": 1
+   },
+   "cover": "stone"
+  },
+  "creek-leaf-pack": {
+   "name": "leaf pack",
+   "verb": "Pull it apart",
+   "n": [
+    4,
+    6
+   ],
+   "pool": {
+    "stonefly": 3,
+    "caddisfly": 3,
+    "dragonhunter": 1
+   },
+   "cover": "leaves"
+  },
+  "creek-pool-stone": {
+   "name": "stone in the pool",
+   "verb": "Lift it",
+   "n": [
+    4,
+    6
+   ],
+   "pool": {
+    "crayfish": 3,
+    "stream-snail": 3
+   },
+   "cover": "stone"
+  },
+  "creek-bank-roots": {
+   "name": "roots at the bank",
+   "verb": "Shake them",
+   "n": [
+    4,
+    6
+   ],
+   "pool": {
+    "ebony-jewelwing": 3,
+    "fishing-spider": 3,
+    "dragonhunter": 1
+   },
+   "cover": "root"
+  },
+  "creek-surface": {
+   "name": "still water",
+   "verb": "Watch the surface",
+   "n": [
+    4,
+    6
+   ],
+   "pool": {
+    "water-strider": 3,
+    "whirligig-beetle": 3,
+    "ebony-jewelwing": 3,
+    "fishing-spider": 3
+   },
+   "cover": "ripple"
+  }
+ },
+ "blurb": "Lift a rock and net what washes down.",
+ "unlock": {
+  "habitat": "forest",
+  "n": 8
+ },
+ "kit": {
+  "id": "waders",
+  "name": "Waders",
+  "blurb": "Tall waterproof boots for standing in a creek."
+ },
+ "nothing": "That is fine. Watch the lines in the water. They show where the current will carry things.",
+ "tip": "Hold the net where the water will carry it."
+}

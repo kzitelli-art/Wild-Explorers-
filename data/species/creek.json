@@ -1,0 +1,698 @@
+[
+ {
+  "id": "mayfly",
+  "name": "Mayfly Nymph",
+  "sci": "Ephemeroptera",
+  "rank": "order",
+  "mount": "jar",
+  "mm": 12,
+  "stage": "young",
+  "water": "sensitive",
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "drift": {
+   "style": "burst",
+   "speed": 1.25,
+   "sway": 0.9,
+   "burst": 1
+  },
+  "quick": {
+   "Group": "Insect, young",
+   "Eats": "Algae and tiny plants on rocks",
+   "Job": "Grazer",
+   "Young": "This is the young stage"
+  },
+  "fact": "It lives under water for about a year. Then it grows wings and lives only a day or so, and never eats again.",
+  "more": [
+   "The grown-up mayfly has no working mouth. Its insides are filled with air instead of food.",
+   "Mayflies are the only insects that shed their skin one more time after they already have wings.",
+   "The leafy or feathery flaps along the sides of its belly are gills. It breathes with them.",
+   "Each foot ends in one single claw. A stonefly nymph has two claws on each foot."
+  ],
+  "confuse": {
+   "who": "stonefly",
+   "how": "A mayfly nymph usually has three tails, gills along the sides of its belly, and one claw on each foot. A stonefly nymph has two tails, gills tucked by its legs, and two claws on each foot."
+  },
+  "clues": [
+   "Each of its feet ends in one single claw.",
+   "Leafy little gills flutter along the sides of its belly.",
+   "It usually has three long thin tails at the back.",
+   "When it grows wings it will live for only about a day."
+  ],
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/mayfly-larvae",
+   "https://www.macroinvertebrates.org/taxa-characters/ephemeroptera",
+   "https://www.macroinvertebrates.org/taxa-info/ephemeroptera-larva/ephemerellidae",
+   "https://extension.psu.edu/indicator-insects-stoneflies-and-mayflies",
+   "https://genent.cals.ncsu.edu/insect-identification/order-ephemeroptera",
+   "https://www.britannica.com/animal/mayfly",
+   "https://www.gunnisoninsects.org/ephemeroptera/baetis_intro.html",
+   "https://flyfisherscluboregon.com/catch-my-drift/",
+   "https://iwla.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is body length without tails or antennae. MDC gives 13 to 25 mm without tails; macroinvertebrates.org gives 5 to 15 mm for one common family; 12 is a middle value. Adult life: sources say 30 minutes to one day for many kinds, a day or two for others, so 'about a day' is fair. Nymph life is two weeks to two years, most often one year (Britannica). Tail count is not perfect: a few mayflies have two tails, so the claw and gill clues are the reliable ones. Designer's guess 'swims in bursts' is true only for the swimmer families; many common riffle mayflies cling. Search-result support seen for all claims here; no page opened in full."
+ },
+ {
+  "id": "stonefly",
+  "name": "Stonefly Nymph",
+  "sci": "Plecoptera",
+  "rank": "order",
+  "mount": "jar",
+  "mm": 20,
+  "stage": "young",
+  "water": "sensitive",
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "drift": {
+   "style": "cling",
+   "speed": 0.45,
+   "sway": 0.1,
+   "hold": 1
+  },
+  "quick": {
+   "Group": "Insect, young",
+   "Eats": "Dead leaves, algae, or smaller insects",
+   "Job": "Shredder and predator",
+   "Young": "This is the young stage"
+  },
+  "fact": "When the water runs low on oxygen it does push-ups. That pushes fresh water over its gills.",
+  "more": [
+   "It has two tails and two claws on every foot. That is how you tell it from a mayfly nymph.",
+   "Its gills are tufts tucked in near the tops of its legs, not along its belly.",
+   "It spends most of a year under water as a nymph and only a few weeks as a winged adult.",
+   "Stream scientists count it as one of the animals most easily hurt by pollution. Finding one is a good sign, but one animal does not prove a creek is clean."
+  ],
+  "confuse": {
+   "who": "mayfly",
+   "how": "Count the tails and look at the feet. A stonefly nymph has two tails and two claws on each foot. A mayfly nymph usually has three tails and one claw."
+  },
+  "clues": [
+   "Each of its feet ends in two little claws.",
+   "Its gills are small tufts tucked in beside its legs.",
+   "It has two long tails and it held on tight to the stone.",
+   "It does push-ups when the water runs low on oxygen."
+  ],
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/stonefly-larvae",
+   "https://www.macroinvertebrates.org/taxa-info/plecoptera-larva/perlidae",
+   "https://extension.psu.edu/indicator-insects-stoneflies-and-mayflies",
+   "https://www.maine.gov/dep/water/monitoring/biomonitoring/sampling/bugs/stoneflies.html",
+   "https://therouge.org/?p=15988",
+   "https://www.epa.gov/system/files/documents/2024-06/macroinvertebrate-id-tipsheet.pdf",
+   "https://familyfishin.com/stoneflies-for-trout/",
+   "https://iwla.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is body length without tails or antennae. MDC gives 13 to 38 mm depending on kind; 20 is a middle value. Designer's guess 'cling and crawl' is confirmed. The claim 'find a stonefly and the stream is genuinely clean' is too strong: sources say presence is usually a sign of good water quality, Maine DEP warns that absence does not by itself mean pollution, and a real rating needs many animals. Leaf-pack as a microhabitat rests on stoneflies being listed as shredders; I did not see a source that says 'leaf pack' in so many words. The 'tumbles and wriggles' drift detail comes from fishing guides, not a science source. No page opened in full."
+ },
+ {
+  "id": "caddisfly",
+  "name": "Caddisfly Larva",
+  "sci": "Trichoptera",
+  "rank": "order",
+  "mount": "jar",
+  "mm": 15,
+  "stage": "young",
+  "water": "sensitive",
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "drift": {
+   "style": "tumble",
+   "speed": 1,
+   "sway": 0.25
+  },
+  "quick": {
+   "Group": "Insect, young",
+   "Eats": "Dead leaves and bits of plant",
+   "Job": "Shredder",
+   "Young": "This is the young stage"
+  },
+  "fact": "It builds its own house out of pebbles or twigs, glued together with silk, and carries it everywhere.",
+  "more": [
+   "The silk is sticky and comes from near its mouth. It works under water.",
+   "The stones in the case are also weights. They help stop the larva being swept away.",
+   "In some kinds, the faster the water, the bigger the stones they pick.",
+   "The case works. In one test, hungry hunters ate every larva that had been taken out of its case and none that still had one."
+  ],
+  "clues": [
+   "Its soft body stays hidden and only the head and legs poke out.",
+   "It makes sticky silk that works under water.",
+   "A little tube of pebbles or twigs was walking across the stone.",
+   "It builds its own house and carries it everywhere."
+  ],
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/caddisfly-larvae",
+   "https://maine.gov/dep/water/monitoring/biomonitoring/sampling/bugs/caddisflies.html",
+   "https://staff.royalbcmuseum.bc.ca/?p=3589",
+   "https://extension.usu.edu/swaner/touchscreen/river/insects/caddisfly",
+   "https://macroinvertebrates.org/taxa-info/trichoptera-larva/lepidostomatidae/lepidostoma",
+   "https://www.macroinvertebrates.org/taxa-info/trichoptera-larva/limnephilidae/pycnopsyche",
+   "https://complete.bioone.org/journals/freshwater-science/volume-30/issue-2/10-028.1/The-caddisfly-Dicosmoecus-gilvipes--making-a-case-for-a/10.1899/10-028.1.full",
+   "https://iwla.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is the larva's body. With the case MDC gives 13 to 25 mm; big northern case makers reach 29 mm body length. IWLA lists 'caddisflies (except net spinners)' as Sensitive and common netspinners as Less Sensitive, so this record is the case-building kind only. Designer's guess 'cases tumble' is NOT confirmed by any source I saw; sources stress that the case helps the larva stay put. Tumble is still the best fit of the allowed values because it cannot swim. The predator test was on one western species (Dicosmoecus gilvipes). No page opened in full."
+ },
+ {
+  "id": "water-strider",
+  "name": "Water Strider",
+  "sci": "Gerridae",
+  "rank": "family",
+  "mount": "pin",
+  "mm": 14,
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "drift": {
+   "style": "skate",
+   "speed": 0.5,
+   "sway": 1.6,
+   "burst": 1,
+   "surface": 1
+  },
+  "quick": {
+   "Group": "True bug",
+   "Eats": "Insects that fall in the water",
+   "Job": "Predator",
+   "Young": "Small wingless striders"
+  },
+  "fact": "It stands on top of the water. Thousands of tiny hairs on its legs hold air and keep it from sinking.",
+  "more": [
+   "Each pair of legs has a job. The short front pair grabs food, the middle pair rows, and the long back pair steers.",
+   "It feels ripples in the water. A struggling insect sends out ripples and the strider skates straight to it.",
+   "It does not chew. It stabs its food with a sharp beak and sucks it up.",
+   "Some water striders grow wings and can fly to a new creek if theirs dries up."
+  ],
+  "confuse": {
+   "who": "fishing-spider",
+   "how": "Both can stand on water. A water strider is a thin insect that rows on four long legs with two short ones in front. A fishing spider is much bigger and has eight legs."
+  },
+  "clues": [
+   "It feels ripples to find its food.",
+   "Its short front legs grab, its middle legs row, and its back legs steer.",
+   "Tiny hairs on its legs hold air so it does not sink.",
+   "It skates on top of the water and never gets wet."
+  ],
+  "sources": [
+   "https://www.mdc.mo.gov/discover-nature/field-guide/water-striders",
+   "https://www.nps.gov/articles/pecies-spotlight-water-strider.htm",
+   "https://uwm.edu/field-station/bug-of-the-week/water-strider-revisited/",
+   "https://blog.nature.org/2017/04/10/7-cool-facts-water-striders-skippers-pond-skaters-weird-nature/",
+   "https://en.wikipedia.org/wiki/Aquarius_remigis"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is body length without legs, taken from the common water strider Aquarius remigis (females 12 to 17 mm, males smaller). I kept the rank at family because no source I saw says in so many words that Aquarius remigis is the usual strider on New Jersey or western Pennsylvania creeks; it is described as found across North America on lakes, ponds and streams. Sources disagree about which legs feel the ripples, so the text does not say which. Water striders live on the surface and are not on the Save Our Streams tally sheets I saw, so water is null (not confirmed against the full current form). Designer's guess 'skate on the surface film' is confirmed. No page opened in full."
+ },
+ {
+  "id": "whirligig-beetle",
+  "name": "Whirligig Beetle",
+  "sci": "Gyrinidae",
+  "rank": "family",
+  "mount": "pin",
+  "mm": 10,
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "drift": {
+   "style": "whirl",
+   "speed": 0.4,
+   "sway": 0.2,
+   "whirl": 1,
+   "surface": 1
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Insects that fall in the water",
+   "Job": "Predator",
+   "Young": "Larvae that hunt under water"
+  },
+  "fact": "Each eye is split in two. The top half looks up into the air and the bottom half looks down into the water, both at once.",
+  "more": [
+   "It feels ripples with its short fat antennae, which sit right at the waterline. That is how it finds food and how a crowd of them avoid bumping.",
+   "When it is scared it swims in fast circles. That is where the name comes from.",
+   "It can dive too. It carries a bubble of air under its wing covers.",
+   "It has proper wings and can fly to another creek if this one dries up."
+  ],
+  "confuse": {
+   "who": "water-strider",
+   "how": "Both live on top of the water. A whirligig is a shiny oval beetle that floats low and spins. A water strider is thin and stands up on long legs."
+  },
+  "clues": [
+   "It carries a bubble of air under its wing covers when it dives.",
+   "Its antennae feel ripples, a bit like radar.",
+   "Each of its eyes is split in two, half for air and half for water.",
+   "A shiny black beetle that spins in circles on top of the water."
+  ],
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/whirligig-beetles",
+   "https://texasinsects.tamu.edu/whirligig-beetle/",
+   "https://www.macroinvertebrates.org/taxa-info/coleoptera-adult/gyrinidae",
+   "https://arboretum.uoguelph.ca/node/665",
+   "https://en.wikipedia.org/wiki/Whirligig_beetle"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is adult body length. MDC gives about 6 to 19 mm depending on kind; 10 is a middle value. Divided eyes are confirmed by several sources. Whirligigs are surface beetles that take air with them and are not on the Save Our Streams sheets I saw, so water is null (not confirmed against the full current form). They prefer calm water, so in a creek expect them on pools and quiet edges, not riffles; I did not see a source for that detail. 'Young' is from MDC saying the larvae are also carnivorous. No page opened in full."
+ },
+ {
+  "id": "ebony-jewelwing",
+  "name": "Ebony Jewelwing",
+  "sci": "Calopteryx maculata",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 45,
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "drift": {
+   "style": "flutter",
+   "speed": 0.7,
+   "sway": 1.1,
+   "surface": 1
+  },
+  "quick": {
+   "Group": "Damselfly",
+   "Eats": "Small flying insects",
+   "Job": "Predator",
+   "Young": "Nymphs that hunt under water"
+  },
+  "fact": "A damselfly with all-black wings that flutters low over the creek like a butterfly.",
+  "more": [
+   "The male has a shiny metallic green body. The female is browner.",
+   "Look at the wingtips. A female has a clear white spot near the tip of each wing. A male has none.",
+   "It likes shady creeks with plants along the banks.",
+   "The female lays her eggs inside the soft stems of water plants, and the young live under water hunting small insects."
+  ],
+  "clues": [
+   "Its young live under water and hunt small insects.",
+   "The female has a white spot near the tip of each wing.",
+   "The male has a shiny green body and wings that are black all over.",
+   "A black-winged damselfly that flutters like a butterfly over a shady creek."
+  ],
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://www.nps.gov/miss/learn/nature/ebonyjewelwing.htm",
+   "https://edis.ifas.ufl.edu/publication/IN1193/pdf",
+   "https://en.wikipedia.org/wiki/Ebony_jewelwing",
+   "https://irma.nps.gov/NPSpecies/Species/Profile/40551",
+   "https://mynpn.usanpn.org/npnapps/species/Calopteryx/maculata"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total body length of the adult, head to tip of abdomen. Sources give 37 to 57 mm; 45 is a middle value. The Delaware Water Gap checklist, on the New Jersey and Pennsylvania border, lists it as abundant. The adult is not scored in stream monitoring, so water is null. Damselfly nymphs as a group are in the Less Sensitive group, which matters only if a nymph is ever added. microhabitat uses the nearest allowed values: it perches on bankside plants and flies low over the water. Mount is photo because it is a harmless, delicate adult that loses its colour when dried; pin would also be consistent with the forest beetles if the designer prefers. Could not confirm adult lifespan or territory claims, so they are left out. 'Eats small flying insects' for the adult is general damselfly biology and had no search-result support. No page opened in full."
+ },
+ {
+  "id": "fishing-spider",
+  "name": "Fishing Spider",
+  "sci": "Dolomedes",
+  "rank": "genus",
+  "mount": "photo",
+  "mm": 18,
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "drift": {
+   "style": "skate",
+   "speed": 0.5,
+   "sway": 1.6,
+   "burst": 1,
+   "surface": 1
+  },
+  "quick": {
+   "Group": "Arachnid",
+   "Eats": "Water insects, tadpoles, tiny fish",
+   "Job": "Predator",
+   "Young": "Hatch from an egg sac"
+  },
+  "fact": "It can run across the top of the water, and it can dive under and stay there for a few minutes.",
+  "more": [
+   "It rests with its legs touching the water and feels the ripples when an insect falls in.",
+   "Most of its food is insects, but it can catch tadpoles and small fish too.",
+   "When it dives, a silvery coat of air sticks to its body.",
+   "It builds no web to catch food. It hunts by feel and by running."
+  ],
+  "confuse": {
+   "who": "wolf-spider",
+   "how": "Both are big hunting spiders with no web for catching food. A fishing spider lives beside water and can run across it and dive under."
+  },
+  "clues": [
+   "It feels ripples through its feet to find its food.",
+   "It has eight legs and builds no web to catch anything.",
+   "It can dive under water wrapped in a coat of air.",
+   "A big spider that runs on water and sometimes catches tiny fish."
+  ],
+  "safety": "Look, do not hold. Penn State Extension says these spiders are harmless and rarely bite even when grabbed, but it is big and fast, so the game should say photograph it and let it go.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://extension.psu.edu/fishing-spider",
+   "https://content.ces.ncsu.edu/fishing-spiders-and-wolf-spiders",
+   "https://mdc.mo.gov/discover-nature/field-guide/spotted-fishing-spider",
+   "https://mdc.mo.gov/discover-nature/field-guide/aquatic-spiders",
+   "https://sercblog.si.edu/the-everyday-naturalist-fishing-spiders",
+   "https://uwm.edu/field-station/bug-of-the-week/six-spotted-fishing-spider/",
+   "https://en.wikipedia.org/wiki/Six-spotted_fishing_spider"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is the female's body length without legs. Sources give 15 to 20 mm for the six-spotted fishing spider and up to about 25 mm for the largest kinds; males are smaller. Running on water, diving and taking small fish are each confirmed by an extension or state source. Note the Penn State page is mainly about the dark fishing spider, which is often found in woods away from water; the kinds that sit at the water's edge are other Dolomedes species, so genus rank is the honest one. 'No web to catch food' and 'egg sac' are general Dolomedes biology that I did not see stated in the search results. Not part of stream scoring, so water is null. No page opened in full."
+ },
+ {
+  "id": "water-penny",
+  "name": "Water Penny",
+  "sci": "Psephenidae",
+  "rank": "family",
+  "mount": "jar",
+  "mm": 6,
+  "water": "sensitive",
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 2
+  },
+  "drift": {
+   "style": "cling",
+   "speed": 0.45,
+   "sway": 0.1,
+   "hold": 1
+  },
+  "quick": {
+   "Group": "Beetle, young",
+   "Eats": "Algae scraped off rocks",
+   "Job": "Grazer",
+   "Young": "This is the young stage"
+  },
+  "fact": "It is flat and round like a tiny copper coin, so fast water slides right over it instead of washing it away.",
+  "more": [
+   "It is a baby beetle. Turn it over and you find six legs and feathery gills hidden underneath.",
+   "It eats by scraping the thin green layer of algae off the rock.",
+   "It cannot live where mud or thick algae cover the stones, so it is one of the best signs of clean water.",
+   "It can spend about two years as a water penny before it turns into a small dark beetle."
+  ],
+  "clues": [
+   "It scrapes green algae off the rock to eat.",
+   "Its legs and gills are hidden underneath.",
+   "It was stuck to the stone so flat that the water slid right over it.",
+   "It looks like a tiny copper coin."
+  ],
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/water-penny-beetle-larvae",
+   "https://env-apps.uwaterloo.ca/ecology-collections/collections/benthic-invertebrates/water-penny-beetle-larvae",
+   "https://cfb.unh.edu/StreamKey/html/organisms/OColeoptera/FAco_adult/FAPsephenidae/Psephenidae.html",
+   "https://agris.fao.org/search/en/records/65e006590f3e94b9e5de91e5",
+   "https://www.inaturalist.org/guide_taxa/367458",
+   "https://iwla.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is the length of the oval larva. Sources give 3 to 10 mm, and MDC says nearly 13 mm; 6 is a middle value. Psephenus herricki is the eastern species that has been studied (Murvosh 1971, which also gives the two-year larval life), and sources place the genus Psephenus in the Northeast, but I did not see a source that names it for New Jersey or western Pennsylvania streams, so the rank stays at family. Sensitive in Save Our Streams and in every other program I saw. One source adds that water pennies are somewhat tolerant of metal pollution. In real life it is hard to peel off a rock without hurting it, so tell the player to look and leave it. No page opened in full."
+ },
+ {
+  "id": "crayfish",
+  "name": "Crayfish",
+  "sci": "Cambaridae",
+  "rank": "family",
+  "mount": "photo",
+  "mm": 60,
+  "water": "moderate",
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Crustacean",
+   "Eats": "Plants, dead things, small animals",
+   "Job": "Scavenger and predator",
+   "Young": "Carried under the mother's tail"
+  },
+  "fact": "It walks forwards, but when it is scared it snaps its tail and shoots backwards.",
+  "more": [
+   "It grows by climbing out of its old shell. The new shell underneath stays soft for a few days.",
+   "If it loses a claw, a small new one grows back the next time it sheds its shell.",
+   "The mother carries her eggs stuck under her tail. People say she is in berry, because the eggs look like a bunch of berries.",
+   "Some crayfish belong in this creek and some were brought from far away. The rusty crayfish is a newcomer that pushes the others out.",
+   "Never carry a crayfish from one creek to another. In Pennsylvania it is against the law."
+  ],
+  "clues": [
+   "It grows by climbing out of its old shell.",
+   "The mother carries her eggs stuck under her tail.",
+   "It walked forwards, then shot backwards with a snap of its tail.",
+   "It looks like a tiny lobster with two big claws."
+  ],
+  "safety": "It can pinch with its claws. A pinch from a creek crayfish is a surprise more than an injury. Hold it from behind, by the sides of its back, or just watch it.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://pubs.ext.vt.edu/420/420-524.html",
+   "https://www.frontiersin.org/articles/10.3389/fphys.2022.1052354/full",
+   "https://www.iowadnr.gov/news-release/2015-11-18/cool-things-you-should-know-about-crayfish",
+   "https://ncpedia.org/node/466",
+   "https://mdc.mo.gov/discover-nature/field-guide/crayfishes",
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/play2018wintercrazycrayfish-allpages.pdf",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/ais/ais-control-plan-rusty-crayfish.pdf",
+   "https://seagrant.psu.edu/resources/resource-item/rusty-crayfish-ais-fact-sheet",
+   "https://pubs.usgs.gov/publication/70036264",
+   "https://nj.gov/dep/fgw/ensp/pdf/crustacean_status_rprt.pdf",
+   "http://www.cnyiwla.org/p/limestone-creek.html",
+   "https://vasos.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "Rank is family on purpose. The native crayfish most often named for small streams in both states is the Appalachian brook crayfish, Cambarus bartonii (native in Pennsylvania and widespread per USGS; common in small streams of northern New Jersey per the NJ DEP status report). The rusty crayfish, Faxonius rusticus, is invasive in both states. A child cannot tell them apart from a clue, so the record does not name a species. mm is body length from the tip of the head to the end of the tail, not counting claws, and 60 is my estimate: I did NOT find a sourced length for Cambarus bartonii. Save Our Streams puts crayfish in the Less Sensitive group, mapped here to moderate. Designer's guess 'shoots backwards' is confirmed. The pinch and how to hold it are common knowledge with no search-result support. Mount is photo because it is a live animal that should go straight back where it was found, and Pennsylvania forbids moving crayfish between waters. No page opened in full."
+ },
+ {
+  "id": "stream-snail",
+  "name": "Gilled Snail",
+  "sci": "Gastropoda",
+  "rank": "class",
+  "mount": "jar",
+  "mm": 15,
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "drift": {
+   "style": "tumble",
+   "speed": 1,
+   "sway": 0.25
+  },
+  "quick": {
+   "Group": "Mollusk",
+   "Eats": "Algae scraped off rocks",
+   "Job": "Grazer",
+   "Young": "Tiny snails from jelly eggs"
+  },
+  "fact": "This snail breathes with gills, so it needs water with plenty of oxygen in it. It also has a little door it can shut.",
+  "more": [
+   "The door is a thin hard plate called an operculum. When the snail pulls inside, the plate closes the opening behind it.",
+   "Hold the shell with the point up and the opening facing you. On a gilled snail the opening is on the right.",
+   "A pouch snail is the other kind. It has no door, its opening is on the left, and it breathes air with a sort of lung.",
+   "Because pouch snails breathe air, they can live in dirty water. Lots of pouch snails and no gilled snails is a bad sign."
+  ],
+  "confuse": {
+   "name": "Pouch snail",
+   "how": "Hold the shell point up. A gilled snail opens on the right and has a door. A pouch snail opens on the left and has no door, and it can live in dirty water."
+  },
+  "clues": [
+   "It breathes with gills, so it needs water full of oxygen.",
+   "With the point of its shell up, the opening is on the right.",
+   "It pulled inside and shut a little door behind it.",
+   "A water snail with a door on its shell."
+  ],
+  "sources": [
+   "https://iwla.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf",
+   "https://vasos.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf",
+   "https://www.maine.gov/dep/water/monitoring/biomonitoring/sampling/bugs/snails.html",
+   "https://www.APSU.edu/wet/water_monitoring_resources/Stream-Invertebrates-by-Pollution-Tolerance-Group.pdf",
+   "https://webarchive.library.unt.edu/web/20120916223514/http:/www.epa.gov/bioindicators/html/pouchsnails.html",
+   "https://mdc.mo.gov/magazines/missouri-conservationist/2024-06/nature-lab"
+  ],
+  "checked": "search-extract",
+  "notes": "Monitors call this animal a 'gilled snail' and call the tolerant kind a 'lunged snail' or 'pouch snail', so the game name is Gilled Snail and the rank stays at class. I could not confirm a tolerance group for the family Pleuroceridae by name, so no family is claimed. mm is shell height; the Save Our Streams chart says gilled snails are up to about 19 mm. Save Our Streams: gilled snails Sensitive, lunged snails Tolerant. Maine DEP explains why: gilled snails depend on dissolved oxygen, lunged snails take in air. The 'Eats', 'Young', drift and microhabitat values are general snail biology with no search-result support, and are the weakest part of this record. A game snail in the forest file already uses the class Gastropoda, so keep the ids distinct. No page opened in full."
+ },
+ {
+  "id": "dobsonfly",
+  "name": "Hellgrammite",
+  "sci": "Corydalus cornutus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 75,
+  "rare": true,
+  "stage": "young",
+  "water": "moderate",
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "drift": {
+   "style": "cling",
+   "speed": 0.45,
+   "sway": 0.1,
+   "hold": 1
+  },
+  "quick": {
+   "Group": "Insect, young",
+   "Eats": "Other water insects, even tiny fish",
+   "Job": "Predator",
+   "Young": "This is the young stage"
+  },
+  "fact": "A big hunter that hides under the rocks. It can be as long as a grown-up finger, and it spends two or three years down there.",
+  "more": [
+   "It grabs nearly anything that swims or crawls past, with a pair of strong pinching jaws.",
+   "Eight pairs of pointed feelers stick out along its sides, and at the bottom of each one is a fluffy tuft of gills.",
+   "Two pairs of hooks at its back end hold on to the rocks so fast water cannot wash it away.",
+   "When it is grown it crawls out of the creek and turns into a huge winged insect called a dobsonfly, which lives about a week and never eats.",
+   "The mother dobsonfly leaves her eggs on a rock or branch beside the creek, in a white patch that looks like a bird dropping."
+  ],
+  "confuse": {
+   "who": "stonefly",
+   "how": "A hellgrammite is far bigger, has big pinching jaws, and has a row of pointed feelers down each side. A stonefly nymph is small and has two long tails."
+  },
+  "clues": [
+   "Something long and dark under that rock was far bigger than everything else.",
+   "Hooks at its back end hold on to the rocks in the fastest water.",
+   "It has strong pinching jaws and a row of pointed feelers down each side.",
+   "It grows up to be a dobsonfly, and fishermen know it by a strange name."
+  ],
+  "safety": "It can give a painful pinch with its jaws. It is not venomous and the pinch does no lasting harm. Look at it in the net and let it go, and do not pick it up with fingers.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/hellgrammite",
+   "https://mdc.mo.gov/discover-nature/field-guide/eastern-dobsonfly",
+   "https://journals.flvc.org/edis/article/download/121042/119677/181241",
+   "https://biokids.umich.edu/critters/Corydalus_cornutus",
+   "https://www.srbc.gov/our-work/pamphlets/benthic-macroinvertebrates-stream-messengers.html",
+   "https://filetransfer.nashville.gov/portals/0/sitecontent/Parks/docs/nature/Student%20Phys.Chem.Macro%20Data%20Sheets.pdf",
+   "https://webarchive.library.unt.edu/eot2008/20090508153604/http:/www.epa.gov/owow/monitoring/volunteer/stream/ds4b.pdf",
+   "https://vasos.org/wp-content/uploads/Macroinvertebrate-Pollution-Sensitivities.pdf",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC13115823/",
+   "https://riverlink.org/meet-the-macros-aquatic-insects-with-mega-superpowers/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is the body length of a well-grown larva. University of Florida extension gives 75 to 90 mm; MDC gives 50 to 75 mm on one page and up to about 100 mm on another; the Save Our Streams chart gives about 19 to 100 mm. Larval life of 2 to 3 years is from MDC; in the warm south it can be under a year. WATER GROUP IS UNCERTAIN: an Izaak Walton League survey sheet hosted by Nashville lists dobsonflies in the top (Sensitive) group, the EPA Mid-Atlantic sheet puts hellgrammites in Group I (sensitive), and the Susquehanna River Basin Commission calls them very sensitive. But the current League chart seems to describe them as 'somewhat tolerant of impairment', which would be Less Sensitive (moderate), and RiverLink and Ohio EPA also rate them in the middle. I could not open the current form to settle it. If the current form lists dobsonflies as Less Sensitive, change water to 'moderate'. The 'not venomous, no lasting harm' line had no search-result support; MDC says 'painful bite' and tells anglers to hold it behind the head, and one Florida extension extract (garbled) says the opposite about pain. 'Two pairs of hooks' follows Wikipedia (two prolegs, each with a pair of hooks). The egg mass sits beside the stream, not floating on it. No page opened in full."
+ },
+ {
+  "id": "dragonhunter",
+  "name": "Dragonhunter Nymph",
+  "sci": "Hagenius brevistylus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 35,
+  "rare": true,
+  "stage": "young",
+  "water": "moderate",
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "drift": {
+   "style": "tumble",
+   "speed": 1,
+   "sway": 0.25
+  },
+  "quick": {
+   "Group": "Dragonfly, young",
+   "Eats": "Water insects it ambushes",
+   "Job": "Predator",
+   "Young": "This is the young stage"
+  },
+  "fact": "It is flat, dark and almost round, exactly like a dead leaf. It lies still in the leaves and waits for food to walk past.",
+  "more": [
+   "It catches food with a lower lip that shoots out and grabs, faster than you can see.",
+   "It is so flat and leafy that if it gets flipped on its back it has real trouble turning over again.",
+   "It stays under water for three or four years before it climbs out and becomes a dragonfly.",
+   "The grown-up is the biggest clubtail dragonfly in North America, up to 9 centimetres long.",
+   "The grown-up is called a dragonhunter because it catches and eats other dragonflies."
+  ],
+  "confuse": {
+   "name": "Dead leaf",
+   "how": "A leaf does not have six legs. Watch a dark leaf in the net for a moment and see if it walks."
+  },
+  "clues": [
+   "One of the dead leaves in your net just moved its legs.",
+   "It shoots out its lower lip to grab its food.",
+   "It waits under water for three or four years before it grows wings.",
+   "When it grows up it hunts other dragonflies, and that is how it got its name."
+  ],
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://www.bugguide.net/node/view/17837",
+   "https://www.bugguide.net/node/view/553399/bgimage",
+   "https://animaldiversity.org/accounts/Hagenius_brevistylus/",
+   "https://theethogram.com/2023/05/30/creature-feature-the-dragonhunter/",
+   "http://jimmccormac.blogspot.com/2015/05/dragon-hunters-even-as-youngsters-are.html",
+   "https://www.marylandbiodiversity.com/species/654",
+   "https://irma.nps.gov/NPSpecies/Species/Profile/93010",
+   "https://bugguide.net/node/view/505417",
+   "https://bugguide.net/node/view/794297",
+   "https://www.greglasley.com/content/NorthAmericanDragonfliesandDamselflies/Dragonhunter.php",
+   "https://en.wikipedia.org/wiki/Dragonhunter",
+   "http://www.cnyiwla.org/p/limestone-creek.html"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is the body length of the nymph, head to tip of abdomen. One identification guide gives 25 to 40 mm, and a BugGuide specimen measured 30 mm. Adult is 73 to 90 mm and is called the largest clubtail in North America by more than one source; adults are recorded eating darners, other clubtails and monarch butterflies. Occurrence: New Jersey is confirmed (BugGuide adults from Atlantic and Camden counties; the Delaware Water Gap checklist, New Jersey and Pennsylvania border, lists it as present and uncommon). Pennsylvania is confirmed by one dated photo from Huntingdon County in central Pennsylvania. I found NO record specific to western Pennsylvania or Loyalhanna Creek; the range maps cover the whole state, so it is plausible there but unproven. Dragonflies as a group are Less Sensitive in Save Our Streams, mapped to moderate. 'Faster than you can see' is colour, not a sourced speed. The three-to-four-year figure is BugGuide's. Mount is photo because the animal is uncommon and takes years to grow. No page opened in full."
+ }
+]

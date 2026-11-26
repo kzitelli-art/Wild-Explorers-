@@ -22,10 +22,13 @@
   <button class="tab on" data-v="field">Trail</button>
   <button class="tab" data-v="museum">Museum</button>
   <button class="tab" data-v="guide">Guide</button>
+  <button class="tab" data-v="me">Me</button>
   <span class="tally" id="tally"></span>
 </nav>
 
 <section class="view on" id="v-field">
+  <div class="map" id="map"></div>
+  <div id="play" hidden>
   <div class="field" id="field">
     <svg class="litter" id="litter"></svg>
     <div class="notes" id="notes"></div>
@@ -38,9 +41,11 @@
   </div>
   <div class="tray" id="tray"></div>
   <div class="mbar" id="fieldbar">
-    <span class="tip">Grab where it is going, not where it is.</span>
+    <span class="tip" id="fieldtip">Grab where it is going, not where it is.</span>
     <span class="spacer"></span>
+    <button class="ghost" id="tomap">Back to the map</button>
     <button class="ghost" id="movealong">Move along the trail</button>
+  </div>
   </div>
 </section>
 
@@ -62,7 +67,8 @@
   </div>
 </section>
 
-<section class="view" id="v-guide"><div class="guidegrid" id="guidegrid"></div></section>
+<section class="view" id="v-guide"><div class="chips" id="guidechips"></div><div class="guidegrid" id="guidegrid"></div></section>
+<section class="view" id="v-me"><div class="me" id="me"></div></section>
 <div class="sheet" id="sheet"><div class="card" id="card"></div></div>
 
 <script>

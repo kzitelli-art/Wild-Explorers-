@@ -1,0 +1,505 @@
+[
+ {
+  "id": "giant-desert-hairy-scorpion",
+  "name": "Giant Desert Hairy Scorpion",
+  "sci": "Hadrurus arizonensis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 140,
+  "rare": true,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.35,
+   "burst": true,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Arachnid",
+   "Eats": "Insects and other small animals",
+   "Job": "Predator",
+   "Young": "Not confirmed in sources"
+  },
+  "fact": "Shine an ultraviolet torch on it at night and it glows blue-green. Nobody is sure why scorpions do this.",
+  "more": [
+   "It is the largest scorpion in North America, about 14 centimetres long.",
+   "The glow comes from a thin layer in its hard outer skin.",
+   "A scorpion that has just shed its skin does not glow until the new skin hardens.",
+   "It shelters in burrows, small caves and cracks."
+  ],
+  "confuse": {
+   "who": "arizona-bark-scorpion",
+   "how": "The hairy scorpion is big, thick and lives in a burrow. The bark scorpion is small, thin and climbs."
+  },
+  "clues": [
+   "It was hiding in a hole under the rock.",
+   "Just after it sheds its skin, it cannot do its glowing trick.",
+   "Under an ultraviolet torch it glows blue-green.",
+   "The largest scorpion in North America, with pincers and a curled tail."
+  ],
+  "safety": "observe",
+  "safetyNote": "Its sting is painful, something like a bee sting, and is not strong enough to be deadly to a healthy person, but it must never be handled.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://animals.howstuffworks.com/arachnids/why-scorpions-glow-under-black-light.htm",
+   "https://archive.org/download/biostor-217378/biostor-217378.pdf",
+   "https://en.wikipedia.org/wiki/Hadrurus_arizonensis",
+   "https://lazoo.org/explore-your-zoo/our-animals/invertebrates/desert-hairy-scorpion/"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is TOTAL length including the tail, as scorpion lengths are given that way (14 cm; one source says 10 to 18 cm). Fluorescence is sourced for scorpions in general, not this species by name. 'Like a bee sting' comes from Wikipedia and a zoo page, not a medical source. Babies riding on the mother's back was not confirmed for this record."
+ },
+ {
+  "id": "arizona-bark-scorpion",
+  "name": "Arizona Bark Scorpion",
+  "sci": "Centruroides sculpturatus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 65,
+  "move": {
+   "dash": 90,
+   "startle": 0.7,
+   "jitter": 0.35,
+   "burst": true,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Arachnid",
+   "Eats": "Insects",
+   "Job": "Predator",
+   "Young": "Not confirmed in sources"
+  },
+  "fact": "It is the only scorpion in Arizona that really likes to climb. It often rests upside down, or flat against a wall.",
+  "more": [
+   "Its sting is the most serious of any scorpion in North America.",
+   "It likes company. It is the only Arizona scorpion that shares its hiding place with others.",
+   "It lives under tree bark, which is how it got its name.",
+   "It is small and slim, 5 to 7 centimetres long with its tail."
+  ],
+  "confuse": {
+   "who": "giant-desert-hairy-scorpion",
+   "how": "The bark scorpion is the small thin one that climbs. The hairy scorpion is the big one in a burrow."
+  },
+  "clues": [
+   "It was clinging to the underside of the wood, upside down.",
+   "Several of them were hiding together.",
+   "It is small and thin, and it can climb straight up.",
+   "A slim climbing scorpion with the most serious sting in North America."
+  ],
+  "safety": "observe",
+  "safetyNote": "Its sting causes pain, numbness and tingling, and can make a small child seriously ill, so a sting to a child needs a call to poison control straight away.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://extension.arizona.edu/sites/extension.arizona.edu/files/pubs/az1768-2018.pdf",
+   "https://emra.org/emresident/article/scorpions-sting",
+   "https://msdmanuals.com/professional/injuries-poisoning/bites-and-stings/scorpion-stings",
+   "https://telemedicine.arizona.edu/sites/default/files/webinar_files/Biology%20of%20Centruroides%20Klotz.pdf",
+   "https://ipm.ucanr.edu/home-and-landscape/scorpions/",
+   "https://www.seattlechildrens.org/conditions/a-z/scorpion-sting/"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is TOTAL length including tail. Source wording is 'most clinically significant venomous species of scorpion indigenous to North America'; the game says 'most serious sting'. Deaths have been recorded in children under six (MSD Manual), and an antivenom exists. A group size (20 to 30) was not confirmed and is left out."
+ },
+ {
+  "id": "desert-blonde-tarantula",
+  "name": "Desert Blonde Tarantula",
+  "sci": "Aphonopelma chalcodes",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 60,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.35,
+   "burst": true,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Arachnid",
+   "Eats": "Insects",
+   "Job": "Predator",
+   "Young": "Not confirmed in sources"
+  },
+  "fact": "She may live in the same burrow for decades.",
+  "more": [
+   "It comes out at night, which keeps it out of the heat of the day.",
+   "It digs its burrow under a stone, or moves into a hole a mouse has left.",
+   "It is shy and will not bite a person unless it is badly bothered.",
+   "The hairs on its body are a defence. They can make skin itch.",
+   "You are most likely to see one walking about in the summer rainy season."
+  ],
+  "confuse": {
+   "who": "wolf-spider",
+   "how": "A wolf spider is small and runs fast. A tarantula is as big as your hand and walks slowly."
+  },
+  "clues": [
+   "It was sitting just inside a hole in the ground.",
+   "It only comes out after dark.",
+   "It can live in the same burrow for many, many years.",
+   "A big pale hairy spider of the desert."
+  ],
+  "safety": "observe",
+  "safetyNote": "It is timid and its venom is not dangerous to people, but its loose hairs can irritate skin and eyes and a fall can kill it, so it is never picked up.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Aphonopelma_chalcodes",
+   "https://desertmuseum.org/books/nhsd_tarantula.php",
+   "https://www.nps.gov/articles/tarantula.htm",
+   "https://www.livescience.com/60240-north-american-desert-tarantulas-photos.html"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length without legs and is NOT from a fetched source (search results gave only a female leg span of about 13 cm). Lifespan figures conflict between sources (females 20 to 25 years on one fact sheet) so the game says 'decades' as Wikipedia does. 'A fall can kill it' is general tarantula-keeping knowledge, not sourced here."
+ },
+ {
+  "id": "tarantula-hawk",
+  "name": "Tarantula Hawk",
+  "sci": "Pepsis",
+  "rank": "genus",
+  "mount": "photo",
+  "mm": 40,
+  "move": {
+   "dash": 90,
+   "startle": 0.7,
+   "jitter": 1.2,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Wasp",
+   "Eats": "Adults drink nectar",
+   "Job": "Predator of tarantulas",
+   "Young": "One grub that feeds on a tarantula"
+  },
+  "fact": "The mother wasp stings a tarantula so it cannot move, then drags it to a burrow and lays one egg on it.",
+  "more": [
+   "The grub hatches and eats the spider, which is still alive.",
+   "Grown-up tarantula hawks are gentle and feed almost only on nectar from flowers.",
+   "Its sting scores 4, the top of the Schmidt pain scale. The pain lasts about five minutes.",
+   "The scientist who made the pain scale said the only thing to do is lie down and scream."
+  ],
+  "confuse": {
+   "who": "desert-blonde-tarantula",
+   "how": "One is the hunter and one is the hunted. The wasp has wings and six legs. The tarantula has eight legs and no wings."
+  },
+  "clues": [
+   "It was walking quickly over the ground, searching.",
+   "As a grown-up it only drinks nectar.",
+   "It was dragging something much bigger than itself toward a hole.",
+   "A big wasp that hunts tarantulas to feed its young."
+  ],
+  "safety": "observe",
+  "safetyNote": "It is not aggressive, but its sting is one of the most painful of any insect for about five minutes, so watch and never touch.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://www.nhm.ac.uk/discover/the-most-painful-wasp-sting-in-the-world-explained.html",
+   "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/tarantula-hawk-wasp-sting",
+   "https://daily.jstor.org/sting-dont-stand-so-close-to-the-tarantula-hawk"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is NOT from a fetched source (commonly given as up to about 50 mm). One source ranks the sting second behind the bullet ant; both rate it 4. It is found walking on open ground rather than under cover, so it suits the wash and burrow covers only."
+ },
+ {
+  "id": "pinacate-beetle",
+  "name": "Pinacate Beetle",
+  "sci": "Eleodes",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 30,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": true,
+   "size": 6,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Dead plant bits",
+   "Job": "Scavenger",
+   "Young": "Not confirmed in sources"
+  },
+  "fact": "When it is scared it does a headstand, with its back end pointing up at you. If that does not work, it sprays a stinky liquid.",
+  "more": [
+   "It cannot fly. Its wing covers are joined together and there are no flying wings underneath.",
+   "The grasshopper mouse knows how to beat it. The mouse grabs the beetle, pushes its back end into the soil, and eats it from the head down.",
+   "The spray smells bad and can sting skin and eyes.",
+   "People also call it the stink beetle."
+  ],
+  "confuse": {
+   "who": "ground-beetle",
+   "how": "Both are black ground-running beetles. A ground beetle sprints for cover. A pinacate beetle stops and stands on its head."
+  },
+  "clues": [
+   "A black beetle walking along in the open as if nothing could hurt it.",
+   "It cannot fly, because its wing covers are stuck shut.",
+   "One kind of mouse eats it by pushing its back end into the dirt first.",
+   "When you scare it, it stands on its head."
+  ],
+  "safety": "care",
+  "safetyNote": "It is harmless, but its spray smells bad and can irritate skin and eyes, so wash hands after touching it.",
+  "sources": [
+   "https://bugoftheweek.com/blog/2013/1/17/headstands-in-the-desert-ieleodes-spi",
+   "https://www.extension.arizona.edu/sites/extension.arizona.edu/files/barnesm/PinacateBeetle.pdf",
+   "https://bugguide.net/node/view/21103",
+   "https://pbssocal.org/redefine/the-pinacate-beetle-is-not-afraid-of-you"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is NOT from a fetched source. curl=true here stands for the headstand freeze (it stops and tips up, it does not ball up). Diet was not confirmed in search results; darkling beetles are scavengers."
+ },
+ {
+  "id": "giant-desert-centipede",
+  "name": "Giant Desert Centipede",
+  "sci": "Scolopendra heros",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 165,
+  "move": {
+   "dash": 112,
+   "startle": 0.45,
+   "jitter": 1.2,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Myriapod",
+   "Eats": "Insects, lizards, young mice",
+   "Job": "Predator",
+   "Young": "Not confirmed in sources"
+  },
+  "fact": "It is the largest centipede in North America. A big one is 20 centimetres long, and it can catch lizards and young mice.",
+  "more": [
+   "It hides in the day and comes out to hunt at night.",
+   "It can pinch with its last pair of legs as well as bite with its front fangs.",
+   "Look for it under rocks and logs.",
+   "It is not out to get people and would rather run away."
+  ],
+  "confuse": {
+   "who": "desert-millipede",
+   "how": "The centipede is flat and fast and hunts. The millipede is round and slow and eats dead plants."
+  },
+  "clues": [
+   "It shot out from under the rock and was gone in a second.",
+   "It can pinch with its back legs as well as bite at the front.",
+   "It is big enough to catch a lizard.",
+   "The largest centipede in North America."
+  ],
+  "safety": "observe",
+  "safetyNote": "Its bite causes sharp, searing pain and swelling; no deaths are confirmed, but it should never be handled.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Scolopendra_heros",
+   "https://www.terminix.com/blog/education/giant-desert-centipedes/",
+   "https://arthropod.uark.edu/?p=27347",
+   "https://mdc.mo.gov/discover-nature/field-guide/giant-redheaded-centipede"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is average body length (about 6.5 inches, up to nearly 8). Colour varies by region so no colour clue is used. Diet list is from a pest-control education page. Egg guarding was not confirmed."
+ },
+ {
+  "id": "desert-millipede",
+  "name": "Desert Millipede",
+  "sci": "Orthoporus ornatus",
+  "rank": "species",
+  "mount": "jar",
+  "mm": 130,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": true,
+   "size": 8,
+   "curlWord": "rolled up"
+  },
+  "quick": {
+   "Group": "Myriapod",
+   "Eats": "Dead plants and dead animals",
+   "Job": "Decomposer",
+   "Young": "Not confirmed in sources"
+  },
+  "fact": "It spends most of the year underground. After a big summer storm, lots of them come up at once.",
+  "more": [
+   "When it is scared it curls into a coil and lets out a bad-tasting liquid.",
+   "It eats just about anything that is dead, plant or animal.",
+   "It can live for up to ten years.",
+   "By eating fallen plant bits it puts goodness back into the desert soil."
+  ],
+  "confuse": {
+   "who": "millipede",
+   "how": "It is the same kind of animal as the creek millipede, but more than twice as long and built for the desert."
+  },
+  "clues": [
+   "It only showed up after the rain.",
+   "It eats dead things and helps make soil.",
+   "It curled into a tight coil when you touched it.",
+   "A long, round, slow animal with hundreds of legs, out after a desert storm."
+  ],
+  "safety": "care",
+  "safetyNote": "It is harmless and cannot bite, but the liquid it gives off can irritate skin and eyes, so wash hands afterwards.",
+  "sources": [
+   "https://www.nps.gov/petr/planyourvisit/millipedes.htm",
+   "https://www.marfapublicradio.org/show/nature-notes/2017-01-12/millipedes-the-crypt-dwellers-of-west-texas",
+   "https://www.nps.gov/petr/learn/nature/millipede.htm",
+   "https://en.wikipedia.org/wiki/Orthoporus_ornatus"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length; sources range from about 10 cm typical to 15 cm average (NPS, 6 inches). The ten-year lifespan is from Wikipedia only."
+ },
+ {
+  "id": "vinegaroon",
+  "name": "Vinegaroon",
+  "sci": "Mastigoproctus tohono",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 50,
+  "rare": true,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.35,
+   "burst": true,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Arachnid",
+   "Eats": "Insects",
+   "Job": "Predator",
+   "Young": "Not confirmed in sources"
+  },
+  "fact": "It sprays vinegar. The spray comes from the base of its thin tail and is mostly the same acid that makes vinegar sour.",
+  "more": [
+   "It has no venom at all. It has no stinger like a scorpion and no venomous bite like some spiders.",
+   "The Arizona kind was only given its own name in 2018. Before that, people thought all the big vinegaroons were one kind.",
+   "It hides in a burrow to stay out of the sun and away from hunters.",
+   "The spray does not hurt skin, but it stings badly in eyes or noses."
+  ],
+  "confuse": {
+   "who": "giant-desert-hairy-scorpion",
+   "how": "A scorpion has a thick tail with a sting. A vinegaroon has a thin whip of a tail and no sting at all."
+  },
+  "clues": [
+   "A dark animal with big pincers and a tail as thin as a thread.",
+   "It has no venom and no sting.",
+   "Scientists only gave the Arizona kind its own name in 2018.",
+   "When it is scared, it sprays something that smells just like vinegar."
+  ],
+  "safety": "care",
+  "safetyNote": "It has no venom; its vinegar spray is harmless on skin but stings badly in the eyes, so keep faces away.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://edis.ifas.ufl.edu/publication/IN890/pdf",
+   "https://www.kqed.org/science/1978748/the-vinegaroon-sprays-acid-to-foil-its-foes",
+   "https://research.amnh.org/users/lorenzo/PDF/Barrales_et_al_2018.pdf",
+   "https://wac.nmbe.ch/order/uropygi/speciesdata/8251"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length without the tail and is NOT from a fetched source. Current name for the Arizona animal is Mastigoproctus tohono Barrales-Alcala, Francke and Prendini 2018 (split from M. giganteus). Its type locality is Portal, Cochise County, in far southeastern Arizona, which is sky-island and Chihuahuan-edge country, not the low Sonoran Desert around Tucson and Phoenix; that placement is my reading of the locality and is why it is marked rare. The 85 percent acetic acid figure is from the UF/IFAS sheet on M. giganteus."
+ },
+ {
+  "id": "sun-spider",
+  "name": "Sun Spider",
+  "sci": "Solifugae",
+  "rank": "order",
+  "mount": "photo",
+  "mm": 25,
+  "move": {
+   "dash": 112,
+   "startle": 0.45,
+   "jitter": 1.2,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Arachnid, not a spider",
+   "Eats": "Insects",
+   "Job": "Predator",
+   "Young": "Not confirmed in sources"
+  },
+  "fact": "It is not a spider and not a scorpion. It has no venom and no silk, only very big jaws and a lot of speed.",
+  "more": [
+   "People say it chases them. It is really running into their shadow to get out of the sun.",
+   "It hunts at night and is very hard to find in the day.",
+   "It is also called a wind scorpion and a camel spider.",
+   "Its jaws are huge for its size."
+  ],
+  "confuse": {
+   "who": "wolf-spider",
+   "how": "Both are fast runners with no web. A sun spider has giant jaws at the front and looks as if it has ten legs."
+  },
+  "clues": [
+   "It ran so fast it was hard to see where it went.",
+   "It seemed to run straight at you, but it only wanted your shadow.",
+   "It has no venom and no silk.",
+   "A pale, fast desert hunter with huge jaws that is not a spider and not a scorpion."
+  ],
+  "safety": "care",
+  "safetyNote": "It has no venom, but its big jaws can give a painful nip if it is grabbed.",
+  "releaseNote": "A photograph is the right way to keep it.",
+  "sources": [
+   "https://ph.health.mil/topics/entomology/what/Pages/Camel-Spider.aspx",
+   "https://a-z-animals.com/blog/camel-spiders-of-arizona/",
+   "https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/Solpugids_0.pdf",
+   "https://cales.arizona.edu/yavapai/anr/hort/byg/archive/solpugid2020.html"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length and is NOT from a fetched source; record is at order level because Arizona has many species. The painful nip is from a general animal site, not a medical source."
+ },
+ {
+  "id": "palo-verde-beetle",
+  "name": "Palo Verde Beetle",
+  "sci": "Derobrachus hovorei",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 76,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.22,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Adults do not eat",
+   "Job": "Root borer",
+   "Young": "Grubs in tree roots for 3 to 4 years"
+  },
+  "fact": "Its grub lives underground in tree roots for three or four years. The grown-up beetle then lives for about one month.",
+  "more": [
+   "It is one of the largest beetles in North America, about 8 centimetres long.",
+   "The grown-up does not eat. It lives on the food it stored as a grub.",
+   "The grubs feed on the roots of the palo verde tree, which is how the beetle got its name.",
+   "Grown-ups come out of the ground in summer and are around from July to October."
+  ],
+  "confuse": {
+   "who": "broad-necked-root-borer",
+   "how": "They are close cousins with the same life. The palo verde beetle is the desert one and is twice as long."
+  },
+  "clues": [
+   "It came up out of a hole in the ground.",
+   "As a grown-up it never eats, and it lives about a month.",
+   "Its grub spent three or four years chewing tree roots.",
+   "A huge brown beetle with long antennae, named after a green-barked desert tree."
+  ],
+  "safety": "care",
+  "safetyNote": "It has no sting or venom, but it has strong jaws and may nip if it is held.",
+  "sources": [
+   "https://desertmuseum.org/kids/oz/long-fact-sheets/Palo%20Vere%20Grub.php",
+   "https://en.wikipedia.org/wiki/Derobrachus_hovorei",
+   "https://bugguide.net/node/view/74830",
+   "https://pbssocal.org/redefine/this-month-desert-monsters-emerge-from-their-subterranean-lairs"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length (about 3 inches; sources say up to 4). The nip is not from a fetched source. Emergence being triggered by monsoon rain was not confirmed, only the summer timing."
+ }
+]

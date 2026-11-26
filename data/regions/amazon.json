@@ -1,0 +1,29 @@
+{
+ "id": "amazon",
+ "order": 2,
+ "name": "Amazon Rainforest",
+ "where": "Brazil",
+ "habitats": [
+  "amazon"
+ ],
+ "badges": 100,
+ "place": "Amazon rainforest, Brazil",
+ "blurb": "The Amazon is a warm, wet rainforest in South America, and a very large part of it is in Brazil. On the dark forest floor, ants, beetles and spiders live among dead leaves, fallen fruit and rotting logs.",
+ "sources": [
+  "https://www.britannica.com/animal/bullet-insect",
+  "https://britannica.com/animal/goliath-birdeater-spider",
+  "https://www.rainforest-alliance.org/species/blue-butterfly"
+ ],
+ "unlock": {
+  "total": 12
+ },
+ "kit": {
+  "id": "boots",
+  "name": "Jungle boots",
+  "blurb": "Tall rubber boots for a wet forest floor."
+ },
+ "colors": [
+  "#2f7a4a",
+  "#16402a"
+ ]
+}

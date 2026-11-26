@@ -17,7 +17,7 @@ export const VIEWPORTS = [
   { name: 'desktop', width: 1280, height: 800,  touch: false },
 ];
 
-export async function open(browser, vp, { url = URL0, query = '', init, offline = true } = {}) {
+export async function open(browser, vp, { url = URL0, query = '', init, offline = true, place = 'forest' } = {}) {
   const ctx = await browser.newContext({
     viewport: { width: vp.width, height: vp.height },
     hasTouch: vp.touch, isMobile: vp.touch, deviceScaleFactor: 1,
@@ -35,10 +35,18 @@ export async function open(browser, vp, { url = URL0, query = '', init, offline 
   });
   if (init) await ctx.addInitScript(init);
   await page.goto(url + query, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.site');
-  return { ctx, page, errors, external, vp };
+  const h = { ctx, page, errors, external, vp };
+  if (process.env.CC_LEGACY) { await page.waitForSelector('.site'); return h; }
+  await page.waitForSelector('#map .region');
+  if (place) await go(h, place);
+  return h;
 }
 
+/** from the map into a place */
+export async function go(h, place) {
+  await tap(h, h.page.locator(`#map [data-go=${place}]`));
+  await h.page.waitForSelector('#field .site');
+}
 export const tap = (h, el) => h.vp.touch ? el.tap() : el.click();
 export async function tapAt(h, x, y) { if (h.vp.touch) await h.page.touchscreen.tap(x, y); else await h.page.mouse.click(x, y); }
 

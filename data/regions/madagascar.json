@@ -1,0 +1,28 @@
+{
+ "id": "madagascar",
+ "order": 4,
+ "name": "Madagascar",
+ "where": "Island off Africa",
+ "habitats": [
+  "madagascar"
+ ],
+ "badges": 100,
+ "place": "Madagascar",
+ "blurb": "Madagascar is a big island off the coast of Africa. Most of its millipedes, and many of its other animals, live nowhere else on Earth.",
+ "sources": [
+  "https://journalmcd.com/index.php/mcd/article/view/mcd.v15i1.4/659",
+  "https://pubmed.ncbi.nlm.nih.gov/36454829/"
+ ],
+ "unlock": {
+  "total": 25
+ },
+ "kit": {
+  "id": "pack",
+  "name": "Explorer's pack",
+  "blurb": "Everything for a long trip to a faraway island."
+ },
+ "colors": [
+  "#a8743c",
+  "#4a5a34"
+ ]
+}

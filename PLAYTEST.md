@@ -49,8 +49,41 @@ Play one full round at each address and screenshot the green box at the bottom-l
 - [ ] Rotate the iPad mid-game: the patch redraws, nothing is stranded off-screen.
 - [ ] Round length, cup delay and creature speeds feel unchanged.
 
+## After Phase 1 (map, four regions, creek, the Me page)
+
+### The map
+- [ ] The game opens on the map: Chestnut Ridge, Amazon Rainforest, Sonoran Desert, Madagascar.
+- [ ] With his real collection, which places are open? Is anything locked that he will be upset about? (Backup → "Open every place now" opens all of it.)
+- [ ] Does he understand "Find 3 more animals anywhere to earn your explorer's pack" without help? Does he try the speaker?
+- [ ] "Back to the map" from a place works, and the page is at the top, not scrolled halfway.
+
+### The creek (new way of catching)
+- [ ] Lift a rock. Does he see that the pale moving lines show where the water goes?
+- [ ] Does he press and **hold** to set the net, or tap as in the forest? Watch the first three rounds without coaching and tell me which.
+- [ ] Is the net big enough under his finger? Can he see the animals arrive, or does his hand hide them?
+- [ ] Are the animals too fast, too slow, too many? Does the round ever feel like waiting?
+- [ ] Dragging the net: it follows slowly on purpose. Does that read as "the water is heavy" or as "the game is broken"?
+- [ ] After the third spot the Stream reading appears. Does he listen to it? Does he ask about clean water?
+- [ ] Try it at Loyalhanna Creek if you can. Does the game make him want to lift a real rock?
+
+### The far regions
+- [ ] One round each in the Amazon, the desert and Madagascar. Which animals does he react to? Which drawings does he not recognise?
+- [ ] The scorpions, tarantulas and centipedes can only be photographed and put back. Does that feel fair to him?
+- [ ] Naming: are the clues too hard for animals he has never seen in real life?
+
+### Me
+- [ ] Does he find the Me tab by himself? Does he change the hat and vest?
+- [ ] Does he care about the rank line and the bar? About the stars on the skills?
+- [ ] The badge books show 100 circles with only some filled. Motivating, or discouraging?
+- [ ] Tap a filled badge: it should open that animal's page.
+
+### Layout
+- [ ] iPad portrait and landscape: the play area should now fill most of the screen. Screenshot both.
+- [ ] Phone (if he ever uses one): four tabs fit on one line.
+
 ## Questions I still need answered
 1. Home Screen icon or Safari tab?
 2. What has Zayn said or done since July that should change the order of work?
-3. Which real places besides Mercer County Park and Loyalhanna Creek?
+3. Which real places besides Mercer County Park and Loyalhanna Creek? Is Chestnut Ridge the right name for the home region if most of his real finds are at Mercer County Park?
+5. Are the Sonoran Desert and Madagascar the right two extra regions, or would he rather have somewhere else?
 4. The full address of the Netlify site.

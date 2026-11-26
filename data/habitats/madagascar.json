@@ -1,0 +1,102 @@
+{
+ "id": "madagascar",
+ "region": "madagascar",
+ "name": "Island forest",
+ "encounter": "scatter",
+ "backdrop": {
+  "bg": [
+   "#6b7a48",
+   "#4a5a34",
+   "#22301c"
+  ],
+  "litter": [
+   "#8a5a34",
+   "#6b7a3d",
+   "#a8743c",
+   "#4f5a2b",
+   "#94793f"
+  ]
+ },
+ "sites": {
+  "mada-rotting-log": {
+   "name": "rotting log",
+   "verb": "Roll it over",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "hissing-cockroach": 3,
+    "giant-pill-millipede": 3,
+    "fire-millipede": 3
+   },
+   "cover": "log",
+   "wide": true
+  },
+  "mada-leaf-litter": {
+   "name": "leaf litter",
+   "verb": "Sweep it aside",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "hissing-cockroach": 3,
+    "giant-pill-millipede": 3,
+    "fire-millipede": 3,
+    "brown-leaf-chameleon": 3
+   },
+   "cover": "leaves"
+  },
+  "mada-tree-trunk": {
+   "name": "tree trunk",
+   "verb": "Peel the bark",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "flatid-leaf-bug": 3,
+    "comet-moth": 1,
+    "sunset-moth": 3,
+    "darwins-bark-spider": 3,
+    "blue-stick-insect": 1
+   },
+   "cover": "bark"
+  },
+  "mada-mossy-stone": {
+   "name": "mossy stone",
+   "verb": "Roll it back",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "giant-pill-millipede": 3,
+    "brown-leaf-chameleon": 3
+   },
+   "cover": "moss"
+  },
+  "mada-low-branch": {
+   "name": "low branch",
+   "verb": "Turn the leaves",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "giraffe-weevil": 3,
+    "flatid-leaf-bug": 3,
+    "comet-moth": 1,
+    "sunset-moth": 3,
+    "darwins-bark-spider": 3,
+    "blue-stick-insect": 1,
+    "brown-leaf-chameleon": 3
+   },
+   "cover": "branch",
+   "wide": true
+  }
+ },
+ "blurb": "Search logs, moss and low branches.",
+ "nothing": "That is fine. You do not have to catch everything under there."
+}

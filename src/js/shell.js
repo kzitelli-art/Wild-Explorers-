@@ -62,11 +62,10 @@ function homeScreenHint() {
          : 'Open the browser menu, then <b>Add to Home screen</b>.'}
    No address bar, no pinch-zooming, and the game gets the whole screen.</div>
    <button id="hsclose">Got it</button>`;
-  document.body.appendChild(bar);
-  document.body.classList.add('has-hint');
+  document.querySelector('nav').after(bar);      // in the page flow: it can never sit on top of a button
   $('hsclose').addEventListener('click', () => {
     try { localStorage.setItem('cc-hint-dismissed', '1'); } catch (e) {}
-    bar.remove(); document.body.classList.remove('has-hint');
+    bar.remove();
   });
 }
 

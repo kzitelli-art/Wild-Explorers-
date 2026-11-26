@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const MOUNTS = ['pin', 'jar', 'photo'], QUICK = ['Group', 'Eats', 'Job', 'Young'];
 const MOVE = { dash: 'number', startle: 'number', jitter: 'number', burst: 'boolean', curl: 'boolean', size: 'number' };
+const ENCOUNTERS = ['scatter', 'drift'], DRIFTS = ['tumble', 'cling', 'burst', 'dart', 'skate', 'whirl', 'flutter'];
 const isStr = v => typeof v === 'string' && v.trim().length > 0;
 
 export function validate(d, { needSources = true } = {}) {
@@ -18,7 +19,9 @@ export function validate(d, { needSources = true } = {}) {
   for (const h of Object.values(d.habitats)) {
     const who = `habitat ${h.id}`;
     if (!isStr(h.name)) err(who, 'needs a name');
-    if (!isStr(h.encounter)) err(who, 'needs an encounter type');
+    if (!ENCOUNTERS.includes(h.encounter)) err(who, `encounter must be one of ${ENCOUNTERS}`);
+    if (!(d.regions || []).some(r => r.id === h.region && r.habitats.includes(h.id))) err(who, `is not listed by a region (region "${h.region}")`);
+    if (h.unlock && !h.kit) err(who, 'a place that has to be earned needs a kit item');
     for (const [k, s] of Object.entries(h.sites || {})) {
       const sw = `${who} site ${k}`;
       if (siteKeys.has(k)) err(sw, 'site keys must be unique across all habitats (they are stored in saves)');
@@ -53,12 +56,27 @@ export function validate(d, { needSources = true } = {}) {
       if (!isStr(s.confuse.how)) err(who, 'confuse.how missing');
       if (s.confuse.who ? !d.species.some(x => x.id === s.confuse.who) : !isStr(s.confuse.name)) err(who, `confuse.who "${s.confuse.who}" does not resolve`);
     }
-    if (!master.has(s.id)) err(who, 'is not in data/master-list.json');
+    const hab = d.habitats[s.habitat];
+    if (!hab) err(who, `file data/species/${s.habitat}.json has no matching habitat`);
+    else if (hab.region === 'chestnut-ridge' && !master.has(s.id)) err(who, 'is not in data/master-list.json');
+    if (hab && hab.encounter === 'drift' && !(s.drift && DRIFTS.includes(s.drift.style))) err(who, `a creek animal needs drift.style, one of ${DRIFTS}`);
+    if (s.water != null && !['sensitive', 'moderate', 'tolerant'].includes(s.water)) err(who, 'water must be sensitive, moderate, tolerant or null');
     const urls = Array.isArray(s.sources) ? s.sources : [];
     if (!urls.every(u => /^https?:\/\/\S+$/.test(u))) err(who, 'sources must be URLs');
     if (!urls.length) (needSources ? err : warn)(who, 'has no sources: every fact needs one');
     const text = [s.fact, ...(s.more || []), ...(s.clues || []), s.confuse && s.confuse.how, ...Object.values(s.quick || {})].filter(Boolean).join(' ');
     if (/[<>]/.test(text)) err(who, 'text must not contain markup');
+  }
+  const rids = new Set();
+  for (const r of d.regions || []) {
+    const who = `region ${r.id}`;
+    if (rids.has(r.id)) err(who, 'duplicate id'); rids.add(r.id);
+    for (const k of ['name', 'where', 'blurb']) if (!isStr(r[k])) err(who, `missing ${k}`);
+    if (!Array.isArray(r.habitats) || !r.habitats.length) err(who, 'needs at least one habitat');
+    for (const hid of r.habitats || []) if (!d.habitats[hid]) err(who, `habitat "${hid}" does not exist`);
+    if (r.unlock && !r.kit) err(who, 'a region that has to be earned needs a kit item');
+    const n = d.species.filter(s => d.habitats[s.habitat] && d.habitats[s.habitat].region === r.id).length;
+    if (n > (r.badges || 100)) err(who, `has ${n} species but only ${r.badges || 100} badge slots`);
   }
   for (const id of pooled) if (!ids.has(id)) err('pools', `"${id}" is in a spawn pool but is not a species`);
   for (const g of d.research) if (!isStr(g.id) || !isStr(g.text) || !g.test) err('research', 'each goal needs id, text and test');

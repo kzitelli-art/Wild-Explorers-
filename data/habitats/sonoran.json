@@ -1,0 +1,109 @@
+{
+ "id": "sonoran",
+ "region": "sonoran",
+ "name": "Desert at dusk",
+ "encounter": "scatter",
+ "backdrop": {
+  "bg": [
+   "#b08a5a",
+   "#8a6844",
+   "#4a3626"
+  ],
+  "litter": [
+   "#c9a878",
+   "#a88860",
+   "#8a7050",
+   "#d8bc90",
+   "#7a6248"
+  ]
+ },
+ "sites": {
+  "sonoran-flat-rock": {
+   "name": "flat rock",
+   "verb": "Tip it up",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "giant-desert-hairy-scorpion": 1,
+    "arizona-bark-scorpion": 3,
+    "desert-blonde-tarantula": 3,
+    "pinacate-beetle": 3,
+    "giant-desert-centipede": 3,
+    "desert-millipede": 3,
+    "vinegaroon": 1,
+    "sun-spider": 3
+   },
+   "cover": "stone"
+  },
+  "sonoran-dead-cactus": {
+   "name": "dead cactus",
+   "verb": "Lift it",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "arizona-bark-scorpion": 3,
+    "giant-desert-centipede": 3
+   },
+   "cover": "cactus",
+   "wide": true
+  },
+  "sonoran-fallen-branch": {
+   "name": "fallen branch",
+   "verb": "Roll it over",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "arizona-bark-scorpion": 3,
+    "pinacate-beetle": 3,
+    "giant-desert-centipede": 3,
+    "desert-millipede": 3,
+    "vinegaroon": 1,
+    "sun-spider": 3,
+    "palo-verde-beetle": 3
+   },
+   "cover": "log",
+   "wide": true
+  },
+  "sonoran-sandy-wash": {
+   "name": "sandy wash",
+   "verb": "Shine the light",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "giant-desert-hairy-scorpion": 1,
+    "tarantula-hawk": 3,
+    "pinacate-beetle": 3,
+    "desert-millipede": 3,
+    "sun-spider": 3,
+    "palo-verde-beetle": 3
+   },
+   "cover": "sand"
+  },
+  "sonoran-burrow": {
+   "name": "burrow mouth",
+   "verb": "Wait beside it",
+   "n": [
+    3,
+    5
+   ],
+   "pool": {
+    "giant-desert-hairy-scorpion": 1,
+    "desert-blonde-tarantula": 3,
+    "tarantula-hawk": 3,
+    "vinegaroon": 1,
+    "palo-verde-beetle": 3
+   },
+   "cover": "burrow"
+  }
+ },
+ "blurb": "Tip up rocks after sunset.",
+ "nothing": "That is fine. You do not have to catch everything under there."
+}

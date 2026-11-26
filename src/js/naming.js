@@ -6,7 +6,7 @@ import { S, save, player } from './state.js';
 import { rOf } from './research.js';
 import { $, card, openSheet, toast, spk, esc } from './ui.js';
 import { renderGuide, tally } from './guide.js';
-import { siteCfg } from './field.js';
+import { siteCfg, stampPlace } from './field.js';
 import { museum } from './museum.js';
 
 const RANK = ['Knew it on sight', 'Named it from one clue', 'Worked it out', 'Took some help', 'Got there in the end'];
@@ -23,8 +23,9 @@ function observe(c, done) {
   const s = c.s, bank = s.clues || [];
   let shown = 0;
   // four names to choose between: the right one, then whatever else he has met
-  const met = SPECIES.filter(x => x.id !== s.id && S.found[x.id]);
-  const rest = SPECIES.filter(x => x.id !== s.id && !S.found[x.id]);
+  const near = SPECIES.filter(x => x.id !== s.id && x.habitat === s.habitat);
+  const met = near.filter(x => S.found[x.id]);
+  const rest = near.filter(x => !S.found[x.id]);
   const pickFrom = [...met.sort(() => Math.random() - .5), ...rest.sort(() => Math.random() - .5)];
   const opts = [s, ...pickFrom.slice(0, 3)].sort(() => Math.random() - .5);
 
@@ -60,7 +61,7 @@ function reveal(c, used, done) {
   // naming it from one clue or none is what unlocks the scientific name
   const earned = used <= 1;
   S.found[s.id] = { state: (prev && prev.state === 'studied') ? 'studied' : (earned ? 'studied' : 'caught'),
-    place: S.profile.place,
+    place: stampPlace(),
     wild: prev && prev.wild || null, physical: prev && prev.physical || null };
   save(); tally(); renderGuide();
   const studied = S.found[s.id].state === 'studied';

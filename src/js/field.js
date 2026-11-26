@@ -5,12 +5,13 @@
    What happens in the close-up belongs to the habitat's encounter type
    (see encounters/). This file owns everything around it. */
 import { TUNING } from './config.js';
-import { SITES, HABITATS, art } from './data.js';
+import { SITES, HABITATS, REGIONS, art, byId as SPECIES_BY } from './data.js';
 import { S, save } from './state.js';
 import { rOf, weightOf } from './research.js';
 import { pickSpawn } from './spawn.js';
 import { COARSE, perf, perfReset, dbg } from './render.js';
-import { $, openSheet, closeSheet, toast, show } from './ui.js';
+import { $, openSheet, closeSheet, toast, show, spk } from './ui.js';
+import { renderMap } from './map.js';
 import { renderGuide, tally } from './guide.js';
 import { queue, needsNaming, addSpecimen } from './naming.js';
 import { coverArt } from './covers.js';
@@ -27,7 +28,11 @@ export const F = {
   SCALE: 1, ARTS: .8, GRAB: 30, CUPR: 27,
   box: null,
   say, pop, mark, spotted,
+  visit: new Set(),
 };
+export const habitat = () => HABITATS[F.habitat];
+/** where a catch is stamped: the real place they are playing for the home region, the region itself elsewhere */
+export const stampPlace = () => (REGIONS.find(r => r.id === habitat().region) || {}).place || S.profile.place;
 export const siteCfg = () => SITES[F.site.type];
 
 export function metrics() {
@@ -40,21 +45,41 @@ export function metrics() {
 }
 
 /* ---------- backdrops ---------- */
-function litterInto(el, n, op) {
+function litterInto(el, n, op, pal) {
   el.setAttribute('viewBox', '0 0 1000 1000');
   el.setAttribute('preserveAspectRatio', 'none');
   let s = '';
   for (let i = 0; i < n; i++) { const x = Math.random() * 1000, y = Math.random() * 1000, r = 8 + Math.random() * 22, a = Math.random() * 360;
-    s += `<ellipse cx="${x | 0}" cy="${y | 0}" rx="${r | 0}" ry="${r * .55 | 0}" fill="${['#6b5b34', '#7a6a3d', '#584a2b', '#8a7444', '#4f4227'][i % 5]}" opacity="${op}" transform="rotate(${a | 0} ${x | 0} ${y | 0})"/>`; }
+    s += `<ellipse cx="${x | 0}" cy="${y | 0}" rx="${r | 0}" ry="${r * .55 | 0}" fill="${pal[i % pal.length]}" opacity="${op}" transform="rotate(${a | 0} ${x | 0} ${y | 0})"/>`; }
   el.innerHTML = s;
 }
-let sceneryDone = false;
+const grad = (c, shape) => `radial-gradient(${shape},${c[0]},${c[1]} 45%,${c[2]})`;
 export function scenery() {
-  if (sceneryDone) return;
-  litterInto($('litter'), 80, '.45');
-  litterInto($('litter2'), 46, '.32');
-  sceneryDone = true;
+  const b = habitat().backdrop || {}, bg = b.bg || ['#7a6242', '#5b4830', '#382c1d'], close = b.close || bg;
+  patchEl.style.background = grad(bg, '90% 70% at 50% 25%');
+  stage.style.background = grad(close, '85% 65% at 50% 42%');
+  const pal = b.litter || ['#6b5b34', '#7a6a3d', '#584a2b', '#8a7444', '#4f4227'];
+  litterInto($('litter'), 80, '.45', pal);
+  litterInto($('litter2'), 46, '.32', pal);
+  patchEl.dataset.habitat = stage.dataset.habitat = F.habitat;
 }
+
+/* ---------- the map: choose a place ---------- */
+export function enterHabitat(id) {
+  if (!HABITATS[id]) return;
+  F.habitat = id; F.visit = new Set();
+  $('map').hidden = true; $('play').hidden = false;
+  $('fieldtip').textContent = habitat().tip || 'Grab where it is going, not where it is.';
+  scenery(); newPatch(); renderGuide();
+  window.scrollTo(0, 0);
+}
+export function toMap() {
+  if (F.phase !== 'idle' && F.phase !== 'done') return;
+  clearStage(); F.phase = 'idle'; F.running = true;
+  $('play').hidden = true; $('map').hidden = false;
+  renderMap();
+}
+export const onMap = () => $('play').hidden;
 
 /* ---------- the patch: pick something to turn over ---------- */
 function toPatch() {
@@ -67,7 +92,7 @@ export function newPatch() {
   [...patchEl.querySelectorAll('.site')].forEach(n => n.remove());
   toPatch();
   const R = patchEl.getBoundingClientRect(), W = R.width || 900, H = R.height || 520;
-  const types = Object.keys(HABITATS[F.habitat].sites).sort(() => Math.random() - .5).slice(0, 3);
+  const types = Object.keys(habitat().sites).sort(() => Math.random() - .5).slice(0, 3);
   const slots = [[W * .26, H * .28], [W * .72, H * .34], [W * .46, H * .72]];
   F.patch = types.map((type, i) => {
     const cfg = SITES[type], big = !!cfg.wide;
@@ -81,7 +106,7 @@ export function newPatch() {
     el.addEventListener('pointerdown', e => { e.stopPropagation(); flip(rec); });
     patchEl.appendChild(el); return rec;
   });
-  say('Three things worth turning over. Different things live under each.');
+  say(habitat().hello || 'Three things worth turning over. Different things live under each.');
 }
 function clearStage() {
   if (F.enc && F.enc.end) F.enc.end(F);
@@ -113,7 +138,7 @@ function flip(site) {
 
   const { picks, hasRare } = pickSpawn(siteCfg(), { weight: weightOf, cap: F.SCALE < .7 ? 4 : Infinity });
   F.hasRare = hasRare;
-  F.enc = ENCOUNTERS[HABITATS[F.habitat].encounter];
+  F.enc = ENCOUNTERS[habitat().encounter];
   $('timer').style.display = F.enc.limit ? 'block' : 'none';
   F.enc.start(F, picks, W, H);
 }
@@ -179,7 +204,7 @@ function finish() {
   F.crits.forEach(c => { if (c.state === 'live') spotted(c); });
   if (F.site) F.site.el.classList.add('spent');
   const got = F.crits.filter(c => c.state === 'caught');
-  got.forEach(c => { const r = rOf(c.s.id); r.n++;
+  got.forEach(c => { const r = rOf(c.s.id); r.n++; F.visit.add(c.s.id);
     if (!r.sites.includes(F.site.type)) r.sites.push(F.site.type);
     if (c.mm > r.best) r.best = c.mm; });
   save(); renderGuide(); tally();
@@ -192,9 +217,32 @@ function backToPatch() {
   F.crits.forEach(c => c.el.remove()); F.crits = [];
   [...stage.querySelectorAll('.underside')].forEach(n => n.remove());
   F.running = true; last = performance.now();
-  if (F.patch.every(p => p.done)) newPatch();
+  if (F.patch.every(p => p.done)) { if (!reading()) newPatch(); }
   else { toPatch(); const n = F.patch.filter(p => !p.done).length;
     say(n === 1 ? 'One more thing to turn over.' : 'Two more things to turn over.'); }
+}
+
+/* ---------- the creek's lesson: the animals grade the water ----------
+   After all three spots, a simple reading from what he caught this visit.
+   Volunteer stream monitors do the same thing with a net and a tally sheet.
+   Three rocks is a look, not a survey, and the sheet says so. */
+function reading() {
+  const rd = habitat().reading, ids = [...F.visit];
+  if (!rd || !ids.length) return false;
+  const all = ids.map(id => SPECIES_BY(id)).filter(Boolean), clean = all.filter(s => s.water === 'sensitive');
+  const known = s => { const f = S.found[s.id]; return f && f.state !== 'spotted'; };
+  const line = clean.length >= 3 ? `${clean.length} kinds that need clean water. That is a very good sign for this creek.`
+    : clean.length ? `${clean.length === 1 ? 'One kind' : 'Two kinds'} that need${clean.length === 1 ? 's' : ''} clean water. That is a good sign.`
+    : 'None of the clean-water animals this time. That does not mean the water is dirty. Stream monitors look under many rocks before they decide.';
+  openSheet(`<h3>Stream reading</h3>
+   <div class="measure">From what was in your net this visit</div>
+   <div class="haul">${all.map(s => `<div class="${s.water === 'sensitive' ? 'cleanmark' : ''}">${art(s, .42)}<div class="n">${known(s) ? s.name : '?'}${s.water === 'sensitive' ? '<br>needs clean water' : ''}</div></div>`).join('')}</div>
+   <div class="fact">${spk(line)}${line}</div>
+   <div class="morefact">${spk(rd.why)}${rd.why}</div>
+   <div class="measure">Real stream monitors count many more animals than this. Three spots is a first look.</div>
+   <button id="ok" style="margin-top:14px">Back to the creek</button>`);
+  $('ok').onclick = () => { closeSheet(); F.visit = new Set(); newPatch(); };
+  return true;
 }
 
 function haul(got) {
@@ -227,7 +275,7 @@ function swapIfBigger(c) {
 let rzT;
 function relayout() {
   clearTimeout(rzT);
-  rzT = setTimeout(() => { F.box = null; metrics(); if (F.phase === 'idle') newPatch(); }, 260);
+  rzT = setTimeout(() => { F.box = null; if (onMap()) return; metrics(); if (F.phase === 'idle') newPatch(); }, 260);
 }
 
 export function initField() {
@@ -235,7 +283,7 @@ export function initField() {
   const fwd = type => e => {
     if (type === 'down' && e.target.id === 'leave') return;
     if (type === 'move') dbg.ptr++;
-    if (!F.enc) return;
+    if (!F.enc || !F.enc.pointer) return;
     const R = boxOf();
     F.enc.pointer(F, type, e.clientX - R.left, e.clientY - R.top, e);
   };
@@ -246,7 +294,8 @@ export function initField() {
   stage.addEventListener('pointercancel', fwd('up'));
   // walking away is always allowed
   $('leave').addEventListener('click', e => { e.stopPropagation(); if (F.phase === 'freeze' || F.phase === 'run') finish(); });
-  $('movealong').onclick = () => newPatch();
+  $('movealong').onclick = () => { if (F.patch.some(p => p.done) && reading()) return; F.visit = new Set(); newPatch(); };
+  $('tomap').onclick = toMap;
   addEventListener('resize', relayout, { passive: true });
   addEventListener('orientationchange', () => setTimeout(relayout, 300));
   dbg.info = () => ({ live: F.crits.filter(c => c.state === 'live').length,

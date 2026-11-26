@@ -19,9 +19,9 @@ export function parseArt(svg, name = '') {
 export function collect(root = ROOT) {
   // forest first so the original 29 keep their order in the guide; the rest follow by file name
   const files = jsonIn(path.join(root, 'data/species')).sort(([a], [b]) => (a !== 'forest') - (b !== 'forest') || a.localeCompare(b));
-  const species = files.flatMap(([file, list]) => list.map(s => ({ ...s, file })));
+  const species = files.flatMap(([file, list]) => list.map(s => ({ ...s, habitat: file })));
   const habitats = Object.fromEntries(jsonIn(path.join(root, 'data/habitats')).map(([, h]) => [h.id, h]));
-  const regions = jsonIn(path.join(root, 'data/regions')).map(([, r]) => r);
+  const regions = jsonIn(path.join(root, 'data/regions')).map(([, r]) => r).sort((a, b) => a.order - b.order);
   const research = readJson(path.join(root, 'data/research.json'));
   const master = readJson(path.join(root, 'data/master-list.json')).species;
   const art = {};
@@ -32,5 +32,5 @@ export function collect(root = ROOT) {
 
 /** what actually ships: the master list and file bookkeeping stay out of the page */
 export function shipped(d) {
-  return { species: d.species.map(({ file, sources, notes, verified, checked, safetyNote, ...s }) => s), habitats: d.habitats, regions: d.regions, research: d.research, art: d.art };
+  return { species: d.species.map(({ sources, notes, verified, checked, ...s }) => s), habitats: d.habitats, regions: d.regions.map(({ sources, ...r }) => r), research: d.research, art: d.art };
 }
