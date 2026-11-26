@@ -78,6 +78,13 @@ export function validate(d, { needSources = true } = {}) {
     const n = d.species.filter(s => d.habitats[s.habitat] && d.habitats[s.habitat].region === r.id).length;
     if (n > (r.badges || 100)) err(who, `has ${n} species but only ${r.badges || 100} badge slots`);
   }
+  for (const [name, a] of Object.entries(d.art)) {
+    const who = `art ${name}.svg`;
+    for (const m of a.body.matchAll(/\bid="([^"]+)"/g)) if (!m[1].startsWith(name + '-')) err(who, `id "${m[1]}" must start with "${name}-" so two drawings on one page cannot collide`);
+    for (const m of a.body.matchAll(/url\(#([^)]+)\)/g)) if (!a.body.includes(`id="${m[1]}"`)) err(who, `url(#${m[1]}) points at nothing`);
+    if (/<(image|text|script|foreignObject|filter)\b|xlink:href|href="http/.test(a.body)) err(who, 'no images, text, scripts, filters or outside links in a drawing');
+    const n = (a.body.match(/<[a-zA-Z]/g) || []).length; if (n > 260) err(who, `${n} elements: keep it under 260 so an older iPad can draw a screenful`);
+  }
   for (const id of pooled) if (!ids.has(id)) err('pools', `"${id}" is in a spawn pool but is not a species`);
   const RULES = ['badges', 'region', 'n', 'habitat', 'species', 'studied', 'onsight', 'mastered', 'released', 'regions'];
   for (const [slot, opts] of Object.entries(d.wardrobe || {})) {
