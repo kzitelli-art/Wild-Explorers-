@@ -27,8 +27,16 @@ test('a new device makes an explorer in three steps; nothing says Zayn; the name
   await tap(h, page.locator('#playbtn'));
   // step 1: choose a look with big buttons
   await page.waitForSelector('.maker .mkdots');
-  await tap(h, page.locator('.mkhead[data-slot=hairStyle][data-i="2"]'));
+  // one question on the screen at a time: skin first, then hair
+  assert.match(await page.locator('.maker .whohead').innerText(), /Pick your skin/);
+  assert.equal(await page.locator('.mkgrid [data-slot]').evaluateAll(n => new Set(n.map(x => x.dataset.slot)).size), 1, 'only one thing to pick');
+  await page.screenshot({ path: path.join(ROOT, 'tests/screenshots/tablet-maker-skin.png') });
   await tap(h, page.locator('#w-next'));
+  await tap(h, page.locator('.mkhead[data-slot=hairStyle][data-i="2"]'));
+  await page.screenshot({ path: path.join(ROOT, 'tests/screenshots/tablet-maker-hair.png') });
+  await tap(h, page.locator('#w-back'));
+  assert.match(await page.locator('.maker .whohead').innerText(), /Pick your skin/, 'Back goes one question back');
+  for (let i = 0; i < 9 && !(await page.locator('#w-name').count()); i++) await tap(h, page.locator('#w-next'));
   // step 2: the name can wait
   await page.waitForSelector('#w-name');
   await tap(h, page.locator('#w-later'));

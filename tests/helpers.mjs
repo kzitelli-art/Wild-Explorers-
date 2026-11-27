@@ -48,7 +48,8 @@ export async function open(browser, vp, { url = URL0, query = '', init, offline 
 /** the three steps of making an explorer: look, name (or later), welcome */
 export async function makeExplorer(h, name) {
   const { page } = h;
-  await page.waitForSelector('#w-next'); await tap(h, page.locator('#w-next'));
+  await page.waitForSelector('#w-next');
+  for (let i = 0; i < 9 && !(await page.locator('#w-name').count()); i++) { await tap(h, page.locator('#w-next')); await page.waitForTimeout(60); }   // one question at a time
   await page.waitForSelector('#w-name');
   if (name) { await page.fill('#w-name', name); await tap(h, page.locator('#w-go')); }
   else await tap(h, page.locator('#w-later'));

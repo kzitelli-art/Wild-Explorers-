@@ -69,8 +69,9 @@ function pick(id) {
 }
 
 /* ============ MAKING AN EXPLORER ============
-   Three clear steps, with dots to show where he is: make your look (big
-   buttons, everything visible, or "Surprise me"), your name (or later),
+   One question on the screen at a time (Kameron, 2026-11-27: the page of
+   seven rows was too much): his explorer on top, one thing to pick with
+   big buttons that all fit, and one big Next. Then his name (or later)
    and a welcome. Only the free things to wear are offered; the rest are
    earned by exploring. */
 const FREE = { skin: 6, hairStyle: 7, hair: 6, hatStyle: 4, hat: 6, vest: 6, glasses: 2 };
@@ -80,30 +81,37 @@ function newExplorer(first) {
   const r = n => Math.floor(Math.random() * n);
   const surprise = () => ({ skin: r(6), hairStyle: r(7), hair: r(6), hatStyle: r(4), hat: r(6), vest: r(6), glasses: r(4) ? 0 : 1 });
   const look = { ...blank().profile.look, ...surprise() };
-  let name = '', step = 1;
+  let name = '', step = 1, q = 0;                       // step 1 is the look, asked one question (q) at a time
   const C = WARDROBE.colors;
-  const head = L => avatar(L, blank(), 64, { head: true });
-  const dots = () => `<div class="mkdots" aria-label="Step ${step} of 3">${[1, 2, 3].map(i => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>`;
+  const head = L => avatar(L, blank(), 84, { head: true });
+  const heads = (slot, n, mk, label) => Array.from({ length: n }, (_, i) => `<button class="mkhead${(look[slot] || 0) === i ? ' on' : ''}" data-slot="${slot}" data-i="${i}" aria-label="${label(i)}">${head(mk(i))}</button>`).join('');
+  const colours = (slot, list) => list.slice(0, FREE[slot]).map((c, i) => swatch(slot, i, look[slot] === i, c)).join('');
+  const QS = () => [
+    { ask: 'Pick your skin', html: colours('skin', C.skin) },
+    { ask: 'Pick your hair', html: heads('hairStyle', FREE.hairStyle, i => ({ ...look, hairStyle: i, hatStyle: 2 }), i => `Hair ${i + 1}`), bare: true },
+    { ask: 'Pick your hair colour', html: colours('hair', C.hair), bare: true },
+    { ask: 'Pick a hat', html: heads('hatStyle', FREE.hatStyle, i => ({ ...look, hatStyle: i }), i => WARDROBE.hatStyle[i].name) },
+    ...(look.hatStyle === 2 ? [] : [{ ask: 'Pick your hat colour', html: colours('hat', C.hat) }]),
+    { ask: 'Pick your jacket', html: colours('vest', C.vest) },
+    { ask: 'Glasses?', html: heads('glasses', 2, i => ({ ...look, glasses: i }), i => WARDROBE.glasses[i].name) },
+  ];
+  const total = () => QS().length + 2;                  // the look questions, the name, the welcome
+  const dots = () => { const n = total(), at = step === 1 ? q + 1 : step === 2 ? n - 1 : n;
+    return `<div class="mkdots" aria-label="Step ${at} of ${n}">${Array.from({ length: n }, (_, i) => `<i class="${i < at ? 'on' : ''}"></i>`).join('')}</div>`; };
   const paint = () => {
     if (step === 1) {
-      const row = (label, html) => `<div class="mkrow"><span class="mklab">${label}</span><div class="mkopts">${html}</div></div>`;
-      $('who').innerHTML = `<div class="maker">${dots()}
-       <h2 class="whohead">${spk('Make your explorer. Tap to choose.')}Make your explorer</h2>
-       <div class="mkstage">${avatar(look, blank(), 230)}</div>
-       <div class="mkrows">
-        ${row('Skin', C.skin.slice(0, FREE.skin).map((c, i) => swatch('skin', i, look.skin === i, c)).join(''))}
-        ${row('Hair', Array.from({ length: FREE.hairStyle }, (_, i) => `<button class="mkhead${look.hairStyle === i ? ' on' : ''}" data-slot="hairStyle" data-i="${i}" aria-label="Hair ${i + 1}">${head({ ...look, hairStyle: i, hatStyle: 2 })}</button>`).join(''))}
-        ${row('Hair colour', C.hair.slice(0, FREE.hair).map((c, i) => swatch('hair', i, look.hair === i, c)).join(''))}
-        ${row('Hat', Array.from({ length: FREE.hatStyle }, (_, i) => `<button class="mkhead${look.hatStyle === i ? ' on' : ''}" data-slot="hatStyle" data-i="${i}" aria-label="${WARDROBE.hatStyle[i].name}">${head({ ...look, hatStyle: i })}</button>`).join(''))}
-        ${look.hatStyle === 2 ? '' : row('Hat colour', C.hat.slice(0, FREE.hat).map((c, i) => swatch('hat', i, look.hat === i, c)).join(''))}
-        ${row('Jacket', C.vest.slice(0, FREE.vest).map((c, i) => swatch('vest', i, look.vest === i, c)).join(''))}
-        ${row('Glasses', [0, 1].map(i => `<button class="mkhead${(look.glasses || 0) === i ? ' on' : ''}" data-slot="glasses" data-i="${i}" aria-label="${WARDROBE.glasses[i].name}">${head({ ...look, glasses: i })}</button>`).join(''))}
-       </div>
-       <div class="btnrow mkbtns"><button class="ghost" id="w-back">Back</button><button class="ghost" id="w-shuffle">&#127922; Surprise me</button><button id="w-next">Next &rsaquo;</button></div></div>`;
+      const qs = QS(); q = Math.max(0, Math.min(qs.length - 1, q)); const Q = qs[q];
+      // while he picks hair, the hat comes off so he can see it
+      const shown = Q.bare ? { ...look, hatStyle: 2 } : look;
+      $('who').innerHTML = `<div class="maker one">${dots()}
+       <div class="mkstage">${avatar(shown, blank(), 210)}</div>
+       <h2 class="whohead">${spk(Q.ask)}${Q.ask}</h2>
+       <div class="mkgrid">${Q.html}</div>
+       <div class="btnrow mkbtns"><button class="ghost" id="w-back">&lsaquo; Back</button>${q === 0 ? '<button class="ghost" id="w-shuffle">&#127922; Surprise</button>' : ''}<button id="w-next">Next &rsaquo;</button></div></div>`;
       $('who').querySelectorAll('[data-slot]').forEach(bt => bt.onclick = () => { look[bt.dataset.slot] = +bt.dataset.i; SFX.pop(); paint(); });
-      $('w-shuffle').onclick = () => { Object.assign(look, surprise()); SFX.found(); paint(); };
-      $('w-back').onclick = showWho;
-      $('w-next').onclick = () => { step = 2; SFX.pop(); paint(); };
+      if ($('w-shuffle')) $('w-shuffle').onclick = () => { Object.assign(look, surprise()); SFX.found(); paint(); };
+      $('w-back').onclick = () => { if (q === 0) return showWho(); q--; SFX.pop(); paint(); };
+      $('w-next').onclick = () => { SFX.pop(); if (q >= QS().length - 1) step = 2; else q++; paint(); };
     } else if (step === 2) {
       $('who').innerHTML = `<div class="maker">${dots()}
        <h2 class="whohead">${spk('What is your name?')}What is your name?</h2>
@@ -113,7 +121,7 @@ function newExplorer(first) {
       const inp = $('w-name');
       inp.oninput = () => { name = inp.value; $('w-go').disabled = !name.trim(); };
       inp.onkeydown = e => { if (e.key === 'Enter' && name.trim()) { step = 3; paint(); } };
-      $('w-back').onclick = () => { name = inp.value; step = 1; paint(); };
+      $('w-back').onclick = () => { name = inp.value; step = 1; q = 99; paint(); };
       $('w-later').onclick = () => { name = ''; step = 3; paint(); };
       $('w-go').onclick = () => { step = 3; SFX.pop(); paint(); };
     } else {

@@ -1079,3 +1079,20 @@ body.choosing nav h1{display:none!important}
 .snapbtns button,.snapbtns a{min-height:50px;min-width:120px;border-radius:14px;font:700 18px/1 var(--read);padding:0 20px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .snapshare,.snapdl{background:#c9a13b;color:#2b2010;border:0}
 .snapview .snapclose{background:transparent;color:#f6ecd6;border:2px solid rgba(246,236,214,.6)}
+
+/* the maker asks one thing at a time: big buttons that all fit, no sideways scrolling */
+.maker.one{gap:16px;justify-content:flex-start}
+@media (max-width:520px){ .maker.one{min-height:calc(100svh - 40px)} .maker.one .mkbtns{margin-top:auto} }
+.maker.one .whohead{font-size:26px}
+.mkgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:420px;width:100%;min-height:176px;align-content:center}
+.mkgrid .mksw{width:72px;height:72px;border-width:4px}
+.mkgrid .mkhead{width:92px;height:92px;border-width:4px;border-radius:20px}
+.mkgrid .mkhead svg{width:84px;height:84px}
+.mkgrid .mksw.on,.mkgrid .mkhead.on{border-color:#f0c040;box-shadow:0 0 0 4px rgba(240,192,64,.4);transform:scale(1.06)}
+.maker.one .mkbtns{margin-top:10px;width:100%;max-width:420px;flex-wrap:nowrap;box-sizing:border-box;padding:0 4px}
+.maker.one .mkbtns button{min-height:58px;font-size:18px;padding:0 12px;white-space:nowrap;min-width:0}
+.maker.one .mkbtns #w-next{flex:1;font-size:22px;min-height:62px}
+.maker.one .mkdots i{width:11px;height:11px}
+@media (max-width:520px){ .mkgrid .mksw{width:64px;height:64px} .mkgrid .mkhead{width:84px;height:84px} .mkgrid .mkhead svg{width:76px;height:76px} .maker.one .mkstage{width:190px;height:200px} }
+body.choosing #energy{display:none!important}
+.maker.one .mkbtns #w-shuffle{font-size:16px}
