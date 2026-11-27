@@ -55,7 +55,6 @@ export function renderCase() {
   if (placedNew) save();                                           // a new piece keeps the spot it was given
   [...board.querySelectorAll('.spec')].forEach(n => n.remove());
   sizeBoard(shown, W, H); applyView();
-  const who = esc(player());
   shown.forEach(p => {
     const s = inForm(byId(p.id), p.morph), rec = S.found[p.id] || {}, sc = p.mul || 1, el = document.createElement('div');
     el.className = 'spec' + (p.pinned ? ' pinned' : ' lifted') + (museum.sel === p ? ' sel' : '') + (justPinned === p ? ' pinning' : '');
@@ -63,19 +62,20 @@ export function renderCase() {
     el.dataset.id = p.id;
     if (museum.tab === 'fish') el.innerHTML = s.fish ? `<div class="plaque">${artFit(s, Math.round(Math.max(96, Math.min(230, 70 + (p.mm || s.mm) * .28))))}<div class="brass">${esc(s.name.toUpperCase())} &middot; ${inches(p.mm || s.mm)}</div></div>`
       : `<div class="plaque">${artFit(s, 110)}<div class="brass">${esc(s.name.toUpperCase())}</div></div>`;
-    else if (p.pinned && p.released) el.innerHTML = `<div class="cardmount">${art(s, .68 * sc)}<div class="mountcap">PUT BACK &middot; ${esc((rec.place || '').split(',')[0]) || 'ALIVE'}</div></div>`;
+    else if (p.pinned && p.released) el.innerHTML = `<div class="cardmount">${art(s, .68 * sc)}<div class="mountcap">PUT BACK</div></div>`;
     else if (p.pinned && s.mount === 'jar') el.innerHTML = `<div class="jarmount">${art(s, .75 * sc)}<div class="mountcap">SPECIMEN JAR</div></div>`;
     else el.innerHTML = art(s, (COARSE ? .85 : 1) * sc);
     if (p.pinned && museum.tab !== 'fish') {
       if (s.mount === 'pin' && !p.released) { const pin = document.createElement('div'); pin.className = 'pinhead'; el.appendChild(pin); }
       const studied = rec.state === 'studied', mast = mastered(s), lab = document.createElement('div');
       lab.className = 'label' + (mast ? ' gold' : '');
+      // a small museum label, like a real pinned specimen's: name, Latin name once studied, size and where (the rest is in the Field Guide)
+      const where = esc((rec.place || '').split(',')[0]);
       lab.innerHTML = `<b>${mast ? '<span class="star">&#9733;</span> ' : ''}${s.name.toUpperCase()}</b>` +
-        `<i>${studied ? s.sci : '— not yet studied —'}</i>` +
-        `<b style="opacity:.7">${p.mm || s.mm} mm &middot; ${esc(rec.place || '')}</b><em>Found by ${who}</em>` +
-        (rec.wild ? `<span class="stampw">WILD FIND &mdash; ${esc(rec.wild.place || 'outside')}</span>` : '') +
-        (rec.physical ? `<span class="stampr">REAL SPECIMEN &#10003;</span>` : '');
-      el.appendChild(lab); requestAnimationFrame(() => lab.style.top = (el.offsetHeight / 2 + 10) + 'px');
+        (studied ? `<i>${s.sci}</i>` : '') +
+        `<b class="lmeta">${p.mm || s.mm} mm${where ? ' &middot; ' + where : ''}</b>` +
+        (rec.wild || rec.physical ? `<span class="lstamps">${rec.wild ? '<span class="stampw">WILD FIND</span>' : ''}${rec.physical ? '<span class="stampr">REAL &#10003;</span>' : ''}</span>` : '');
+      el.appendChild(lab); requestAnimationFrame(() => lab.style.top = (el.offsetHeight / 2 + 4) + 'px');
     }
     if (!p.pinned && museum.sel === p) { const h = document.createElement('div'); h.className = 'pinhint'; h.textContent = 'Tap to pin'; el.appendChild(h); }   // only on the one he is holding: pinning is never required
     board.appendChild(el);

@@ -34,7 +34,7 @@ test('a version 3 save already on the device is upgraded in place, with a copy k
   V3.data.placed.forEach((p, i) => {
     assert.equal(pos[i][1], Math.max(34, Math.min(W - 34, p.x))); assert.equal(pos[i][2], Math.max(34, Math.min(H - 34, p.y)));
   });
-  assert.match(await page.locator('#foam .spec.pinned .label').first().innerText(), /Found by Zayn/);
+  assert.match(await page.locator('#foam .spec.pinned .label').first().innerText(), /\d+ mm/);
   assert.match(await page.locator('#tally').innerText(), /22 badges/);
   await shot(h, 'v3-museum');
   await tap(h, page.locator('.tab[data-v=guide]'));
@@ -182,7 +182,6 @@ test('profile: the name and place come from the save, not the code', async () =>
   await tap(h, page.locator('#s-close'));
   const s = await readSave(page);
   assert.equal(s.profile.name, 'Amara'); assert.equal(s.profile.place, 'Laurel Hill State Park, PA');
-  assert.match(await page.locator('#foam .spec.pinned .label').first().innerText(), /Found by Amara/);
   assert.equal(s.found['bess-beetle'].place, 'Mercer County Park, NJ', 'earlier finds keep where they were found');
   const src = fs.readdirSync(path.join(ROOT, 'src/js')).filter(f => f.endsWith('.js') && f !== 'config.js').map(f => fs.readFileSync(path.join(ROOT, 'src/js', f), 'utf8')).join('');
   assert.ok(!/['"`][^'"`\n]*(Zayn|Mercer)/.test(src), 'no name or place hardcoded outside config.js');

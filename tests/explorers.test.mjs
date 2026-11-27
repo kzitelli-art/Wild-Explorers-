@@ -46,7 +46,7 @@ test('a new device makes an explorer in three steps; nothing says Zayn; the name
   await tap(h, page.locator('.tab[data-v=museum]'));
   await page.waitForSelector('#foam .spec');
   await pinFirst(h);                                           // pick it up, then push the pin in
-  assert.match(await page.locator('#foam .spec.pinned .label').first().innerText(), /Found by Mia/);
+  assert.match(await page.locator('#foam .spec.pinned .label').first().innerText(), /\d+ mm/);
   assert.ok(!/Zayn/.test(await page.locator('body').innerText()));
   assert.deepEqual(errors, []);
   await ctx.close();
