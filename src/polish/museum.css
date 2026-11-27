@@ -1,0 +1,43 @@
+/* MUSEUM chrome + top navigation: calmer, nothing removed */
+
+/* case tabs: five short names that fit, no sideways scrolling */
+.casetabs{overflow:visible;flex-wrap:wrap;gap:6px;padding:2px 0 10px}
+.casetabs{gap:3px;padding:6px 0 10px}
+.ctab{flex:1 1 auto;position:relative;justify-content:center;gap:0;padding:8px 4px;border-color:transparent;background:rgba(255,255,255,.05);white-space:nowrap}
+.ctab.fishtab:not(.on){border-color:transparent}
+/* the count of the open case rides on its corner so the names keep their room */
+.ctab b{position:absolute;right:-3px;top:-7px;font-size:15px;line-height:1;padding:3px 7px;background:#2b2620;color:#efe6d4;box-shadow:0 0 0 2px #15110e}
+.ctab.on b{background:#2b2620;color:#efe6d4}
+
+/* tools: name on its own line, then the controls; Backup is a quiet text button */
+.mbar{margin-top:8px;gap:8px 10px;justify-content:center}
+.mbar .spacer{display:none}
+.mbar #mwho{flex:1 1 100%;text-align:center;font:600 16px/1.3 var(--read);color:#f0e8da}
+.mbar.has-sel #mwho{display:block}
+.mbar.has-sel{padding:10px 12px;background:rgba(255,255,255,.05);border-radius:14px}
+.mbar button{min-height:44px}
+.mbar #pin,.mbar #unpin,.mbar #swap{padding:10px 16px}
+.mbar #backup{border:0;background:transparent;color:#cfc5b0;text-decoration:underline;text-underline-offset:3px;padding:10px 14px}
+.mbar #backup:hover{background:rgba(255,255,255,.07);color:#fff}
+.mbar input[type=range]{min-height:44px;flex:1 1 120px;max-width:220px}
+
+/* zoom bar: quieter */
+.zoombar{background:rgba(40,30,20,.7);gap:4px;padding:4px}
+.zoombar button{background:rgba(255,255,255,.1)}
+
+/* empty case message */
+.case .empty{font:600 17px/1.5 var(--read)}
+
+/* top navigation: even spacing, one calm row */
+nav{gap:4px;align-items:center}
+nav .tab{border-radius:999px}
+nav .energy,nav .tally{background:rgba(255,255,255,.06)}
+nav .mute{width:44px;height:44px;margin-left:2px}
+@media (min-width:761px){ nav{gap:6px;padding:0 2px} nav .tab{padding:11px 16px} nav .mute{margin-left:auto} nav .energy{margin-left:auto} nav .energy ~ .mute{margin-left:0} }
+@media (max-width:760px){
+  nav{justify-content:space-between;gap:2px}
+  nav .tab{flex:1 1 auto;min-width:0;min-height:48px;justify-content:center;padding:6px 3px}
+  nav .tab svg{display:none}
+  nav .tab span{font-size:15px;line-height:1.1;text-align:center;white-space:nowrap}
+  nav .mute{flex:0 0 44px;width:44px;height:44px;margin:0}
+}

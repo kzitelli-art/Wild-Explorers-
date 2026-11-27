@@ -9,7 +9,7 @@ import { photoGet, photoPut, photoDel, shrink } from './photos.js';
 import { $, card, openSheet, closeSheet, toast, spk, esc } from './ui.js';
 import { renderCase } from './museum.js';
 import { checkRewards, canBuddy } from './character.js';
-import { cardHtml, factList, tierTag } from './cards.js';
+import { cardHtml, factList, factsOf, tierTag } from './cards.js';
 
 let guideRegion = null;
 function renderTray() {
@@ -149,7 +149,7 @@ export async function detail(s) {
        <h3>${s.name}</h3><div class="fact">You have seen it, but it reached cover before you got a proper look.</div>`
     : `${cardHtml(s, { fact: 0, studied })}
      ${canBuddy(s) ? `<button class="buddybtn" id="buddy">${buddyLabel(s)}</button>` : ''}
-     <div class="morehead">Facts</div>${factList(s)}
+     ${factsOf(s).length > 1 ? '<div class="morehead">More facts</div>' : ''}${factList(s, S, { dupFirst: true, fold: true })}
      ${s.safetyNote ? `<div class="mixup">${spk(s.safetyNote)}<b>${s.safety === 'observe' ? 'Look, do not touch' : 'Handle with care'}</b>${s.safetyNote}</div>` : ''}
      ${who ? `<div class="mixup">${spk('Often mixed up with the ' + who + '. ' + s.confuse.how)}<b>Not the same as the ${who}</b>${s.confuse.how}</div>` : ''}
      <details class="readmore"><summary>Read more</summary>
@@ -158,13 +158,13 @@ export async function detail(s) {
       <dl class="quick">${Object.entries(q).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
       ${s.mount === 'photo' ? '<div class="release">Photographed and released. This one is never pinned.</div>' : ''}
      </details>`}
-  <div class="morehead" style="margin-top:20px">${esc(possessive())} field record</div>
-  <div class="fieldrec" id="fieldrec"><span class="measure">loading…</span></div>
-  <div class="morehead" style="margin-top:20px">Research</div>
+  <details class="fieldbox" id="fieldbox"><summary>${esc(possessive())} field record</summary>
+  <div class="fieldrec" id="fieldrec"><span class="measure">loading…</span></div></details>
+  <div class="morehead resh">Research <i>${RESEARCH.filter(x => x.ok(r, s)).length}/${RESEARCH.length}</i></div>
   <div class="rlist">${RESEARCH.map(x => { const ok = x.ok(r, s);
     return `<div class="rline ${ok ? 'done' : ''}"><span class="rbox">${ok ? '&#10003;' : ''}</span><span>${x.t(s)}</span></div>`; }).join('')}</div>
   <div class="measure">Caught ${r.n} &middot; best ${r.best || 0} mm &middot; ${(r.sites || []).length} kind${(r.sites || []).length === 1 ? '' : 's'} of cover</div>
-  <button id="ok" style="margin-top:16px">Close</button>`, { close: true });
+  <button id="ok" class="cardok">Close</button>`, { close: true });
   $('ok').onclick = closeSheet;
   if ($('buddy')) $('buddy').onclick = () => {
     const on = S.profile.buddy === s.id;
@@ -179,6 +179,7 @@ export async function detail(s) {
     const html = (await recBlock(s, 'wild')) + (await recBlock(s, 'physical'));
     if (!holder.isConnected) return;
     holder.innerHTML = html;
+    if (holder.querySelector('.rec')) $('fieldbox').open = true;
     holder.querySelectorAll('[data-add]').forEach(b => b.onclick = () => recordForm(s, b.dataset.add));
   }
 }

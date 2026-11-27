@@ -21,7 +21,8 @@ const inches = mm => { const v = Math.round(mm / 25.4 * 2) / 2; return (v % 1 ? 
 function tabs() {
   const el = $('casetabs'); if (!el) return;
   const n = id => S.placed.filter(p => caseOf(p.id) === id).length;
-  el.innerHTML = CASES().map(c => `<button class="ctab${c.id === museum.tab ? ' on' : ''}${c.id === 'fish' ? ' fishtab' : ''}" data-c="${c.id}" role="tab" aria-selected="${c.id === museum.tab}">${esc(c.name)}<b>${n(c.id)}</b></button>`).join('');
+  /* short names (first word) and the count only on the open case, so all five fit on a phone without sideways scrolling */
+  el.innerHTML = CASES().map(c => `<button class="ctab${c.id === museum.tab ? ' on' : ''}${c.id === 'fish' ? ' fishtab' : ''}" data-c="${c.id}" role="tab" aria-selected="${c.id === museum.tab}" aria-label="${esc(c.name)}, ${n(c.id)} mounted">${esc(c.name.split(' ')[0])}${c.id === museum.tab ? `<b>${n(c.id)}</b>` : ''}</button>`).join('');
   const on = el.querySelector('.ctab.on');                       // keep the open case's tab in view on a phone
   if (on && (on.offsetLeft < el.scrollLeft || on.offsetLeft + on.offsetWidth > el.scrollLeft + el.clientWidth)) el.scrollLeft = on.offsetLeft - 12;
   el.querySelectorAll('.ctab').forEach(b => b.onclick = () => { museum.tab = b.dataset.c; museum.sel = null; resetTouch(); renderCase(); });

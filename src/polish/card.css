@@ -1,0 +1,37 @@
+/* Animal detail sheet: quieter. Same content; fewer boxes; the first fact is not repeated. */
+.tc-list{margin:2px 0 8px}
+.tc-list li{background:none;border-radius:0;padding:11px 4px 11px 26px;margin:0;border-bottom:1px solid rgba(120,100,70,.18)}
+.tc-list li:last-child{border-bottom:0}
+.tc-list li::before{left:4px;top:18px}
+.tc-list li.dup{display:none}
+.tc-list li.locked{border:0;border-bottom:1px solid rgba(120,100,70,.18);color:#5f5748;background:none}
+.tc-list li.locked::before{left:5px;top:19px}
+.tc-list .spk{margin:-6px -4px 0 8px}
+.card .morehead{font:700 15px/1.3 var(--read);letter-spacing:0;text-transform:none;color:#5f5748;margin:14px 0 4px}
+.card .morehead i{font-style:normal;font-weight:600;color:#5f5748;margin-left:4px}
+.card .morehead.resh{margin-top:18px}
+.buddybtn{margin:10px 0 2px}
+.mixup{background:rgba(168,132,44,.1);padding:12px 14px;margin-top:10px}
+.mixup b{font:700 15px/1.4 var(--read);letter-spacing:0;color:#6b4f10;margin-bottom:3px}
+.readmore{margin:4px 0}
+.readmore summary{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+.readmore .morefact{background:none;padding:8px 0;border-bottom:1px solid rgba(120,100,70,.18);border-radius:0}
+.readmore .quick dt{font:600 15px/1.5 var(--read);letter-spacing:0;text-transform:none;color:#5f5748}
+.fieldbox{text-align:left;margin:4px 0}
+.fieldbox summary{cursor:pointer;list-style:none;min-height:44px;box-sizing:border-box;display:flex;align-items:center;font:700 15px/1.3 var(--read);color:#5f5748}
+.fieldbox summary::-webkit-details-marker{display:none}
+.fieldbox summary::before{content:'\25B8  ';white-space:pre}
+.fieldbox[open] summary::before{content:'\25BE  '}
+.fieldbox .addrec{min-height:44px;font-size:15px}
+.rec{border:0;background:rgba(120,100,70,.08);border-radius:12px}
+.rechead{font:700 15px/1.4 var(--read);letter-spacing:.02em;color:#5f5748}
+.fieldbox .tiny{font-size:15px;min-height:44px;padding:8px 16px}
+.rline{padding:8px 0;border-bottom:0}
+.rlist{margin:2px 0 6px}
+.card .measure{font:15px/1.5 var(--read);color:#5f5748}
+.card .cardok{margin-top:14px}
+/* life cycles: lighter frames */
+.cycle{border:0;background:rgba(255,255,255,.06)}
+.cycle.done{background:rgba(240,192,64,.1)}
+.tc-list li.fold{display:none}
+.readmore summary::before{white-space:pre}

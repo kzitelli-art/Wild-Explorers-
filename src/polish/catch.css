@@ -1,0 +1,23 @@
+/* catch round: haul sheet, naming sheet, reveal card. Less chrome, readable words. */
+/* haul */
+.haul{gap:18px;margin:18px 0 10px}
+.haul div{min-width:72px}
+.haul .n{font:600 15px/1.35 var(--read);color:#4a4237;margin-top:7px}
+.card:has(.haul) .missed{font:15px/1.5 var(--read);color:#5f5748;margin-top:4px}
+.card:has(.haul) #ok{font:600 16px/1 var(--read);min-height:48px;padding:14px 22px;margin-top:18px!important}
+.card:has(.haul) .measure{font-size:15px}
+/* naming: the jar is just a picture on the page, not a box inside a box */
+.jarview{border:0;background:radial-gradient(ellipse at 50% 55%,rgba(205,222,222,.6),rgba(205,222,222,0) 72%);padding:10px 24px}
+.card:has(.cluelist) .measure{font-size:15px;color:#5f5748}
+.card:has(.cluelist) .q{margin:12px 0 11px}
+.cluelist{margin:8px 0 6px}
+.clue{padding:10px 14px}
+.ghostclue{font:600 16px/1 var(--read);min-height:48px;color:#5f5748;border-color:transparent;background:transparent;margin-top:8px;text-decoration:underline;text-underline-offset:4px}
+.card:has(.cluelist) .say{font-size:19px;min-height:0;margin-top:8px}
+/* reveal card: one quiet line under the card, two equal 48px buttons */
+.card:has(#letgo) .found{font-size:19px;margin:10px 0 4px;color:#33452a}
+.card:has(#letgo) .btnrow{gap:10px;margin-top:12px}
+.card:has(#letgo) .btnrow button{font:600 16px/1.15 var(--read);min-height:50px;white-space:normal;padding:12px 10px}
+.card:has(#letgo) .release{margin-top:10px}
+/* brass on cream was under 4.5:1 */
+.card:has(.haul) #ok,.card:has(#letgo) #letgo{color:#5f4a1e;border-color:rgba(120,100,70,.5)}

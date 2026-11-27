@@ -1,0 +1,48 @@
+/* ===== Me tab, Dress up sheet, Who's exploring (declutter pass) ===== */
+/* character card: figure and name side by side, even on a phone */
+.mecard{display:flex;flex-wrap:nowrap;gap:16px;align-items:center;padding:14px 16px;position:relative}
+.mecard .mefig{flex:none;padding:6px 10px;background:radial-gradient(circle at 50% 40%,#e9f0dc,#cfdcbc)}
+.mecard .mefig svg.avatar{height:170px;width:auto;display:block}
+.mecard .meinfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.mecard .meinfo h2{padding:0;margin:0;font-size:26px}
+.mecard .merank{margin:0;font-size:17px}
+.mecard .dressbtn{margin:6px 0 0;min-height:48px}
+.mecard .meswitch{position:static;border:0;background:none;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:#5f5748;font:600 15px/1.2 var(--read);border-radius:0}
+.mecard .meswitch:hover{background:none;color:#2b2620}
+@media (max-width:760px){.mecard .meinfo h2{margin:0}}
+@media (min-width:600px){.mecard{gap:28px;padding:20px 26px}.mecard .mefig svg.avatar{height:210px}.mecard .meinfo h2{font-size:32px}}
+.mebuddy i{font-size:15px}
+/* field kit: a plain list; earned first, the rest behind a quiet disclosure */
+.mehead{margin:26px 0 6px}
+.kitlist,.kitrest{display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:600px){.kitlist,.kitrest{grid-template-columns:1fr 1fr;column-gap:28px}}
+.kit,.kit.have{background:none;border:0;border-radius:0;opacity:1;padding:10px 2px;min-height:44px;box-sizing:border-box;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.kit b{display:inline;font-size:17px;color:#f6e7c0;flex:none}
+.kit span{display:inline;margin:0;text-align:right;color:#d9cfba;font-size:15px}
+.kit.have b::before{content:'\2713';color:#f0c040;margin-right:8px}
+.kitmore{margin-top:4px}
+.kitmore summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font:600 16px/1.2 var(--read);color:#d9cfba;padding:0 2px}
+.kitmore summary::-webkit-details-marker{display:none}
+.kitmore summary::before{content:'\25B8'}
+.kitmore[open] summary::before{content:'\25BE'}
+.kitmore summary em{font-style:normal;color:#f0c040}
+.kitmore .kit b{color:#d9cfba}
+.kitmore .kit{flex-direction:column;align-items:flex-start;gap:2px}
+.kitmore .kit span{text-align:left;color:#cfc5ae}
+/* for grown-ups: no box, just a quiet section */
+.mehead + .grownup{background:none;border:0;border-top:1px solid rgba(255,255,255,.1);border-radius:0;padding:12px 2px 6px}
+.grownup .btnrow button{min-height:48px}
+@media (min-width:600px){.grownup{max-width:640px}}
+/* Dress up: rows wrap instead of scrolling sideways; colour dots are 44px */
+.drows .dopts{overflow-x:visible;flex-wrap:wrap;gap:8px}
+.drows .dcols{gap:8px}
+.dcol{width:44px;height:44px}
+.drow{margin:14px 0}
+.dlab{font:600 16px/1.2 var(--read);color:#4a4237;margin-bottom:6px}
+.dopt{width:calc(25% - 6px);min-width:78px;box-sizing:border-box}
+@media (max-width:480px){.dopt{width:calc(33.3% - 6px);min-width:0}}
+.dprev{width:180px;height:190px}
+.dprev svg.avatar{height:170px;width:auto}
+/* who's exploring */
+.whogrid .whocard.whoadd{background:rgba(255,253,246,.8)}
+.whogrid .whocard.whoadd b{font-size:20px;white-space:nowrap}

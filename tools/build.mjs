@@ -27,7 +27,9 @@ const font = (family, file, weight) => `@font-face{font-family:'${family}';font-
   `src:url(data:font/woff2;base64,${fs.readFileSync(r('node_modules/@fontsource', file)).toString('base64')}) format('woff2')}`;
 const fonts = [font('Caveat', 'caveat/files/caveat-latin-600-normal.woff2', '400 700'),
   font('Special Elite', 'special-elite/files/special-elite-latin-400-normal.woff2', '400')].join('\n');
-const css = fs.readFileSync(r('src/styles.css'), 'utf8').replace('/*FONTS*/', () => fonts);
+// src/polish/*.css are appended after the main sheet, in name order (one file per screen's tidy-up)
+const polish = fs.existsSync(r('src/polish')) ? fs.readdirSync(r('src/polish')).filter(f => f.endsWith('.css')).sort().map(f => fs.readFileSync(r('src/polish/' + f), 'utf8')).join('\n') : '';
+const css = fs.readFileSync(r('src/styles.css'), 'utf8').replace('/*FONTS*/', () => fonts) + '\n' + polish;
 
 const html = fs.readFileSync(r('src/index.html'), 'utf8')
   .replace('{{BUILD}}', () => BUILD)

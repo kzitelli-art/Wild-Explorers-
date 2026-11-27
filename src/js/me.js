@@ -40,6 +40,8 @@ function bindGrownup() {
   if ($('g-off')) $('g-off').onclick = () => { turnOff(); redraw(); toast('Online saving is off. Everything is still on this iPad.'); };
 }
 
+const kitRow = k => `<div class="kit${k.have ? ' have' : ''}"><b>${esc(k.name)}</b><span>${k.have ? `Opens ${esc(k.opens)}` : `Find ${k.need} more to earn it. Opens ${esc(k.opens)}.`}</span></div>`;
+
 export function renderMe() {
   const rk = rank(), ks = kit(), look = S.profile.look, bud = buddyOf();
   $('me').innerHTML = `
@@ -53,7 +55,8 @@ export function renderMe() {
    </div>
   </div>
   <h3 class="mehead">Field kit</h3>
-  <div class="kitlist">${ks.map(k => `<div class="kit${k.have ? ' have' : ''}"><b>${esc(k.name)}</b><span>${k.have ? `Opens ${esc(k.opens)}` : `Find ${k.need} more to earn it. Opens ${esc(k.opens)}.`}</span></div>`).join('')}</div>
+  <div class="kitlist">${ks.filter(k => k.have).map(kitRow).join('')}</div>
+  ${ks.some(k => !k.have) ? `<details class="kitmore"><summary>More to earn <em>${ks.filter(k => !k.have).length}</em></summary><div class="kitrest">${ks.filter(k => !k.have).map(kitRow).join('')}</div></details>` : ''}
   <h3 class="mehead">For grown-ups</h3>
   <div class="grownup" id="grownup">${grownupHtml()}</div>`;
   bindGrownup();

@@ -61,7 +61,7 @@ export function cardHtml(s, { fact = 0, isNew = false, mm = null, st = S, studie
 }
 
 /** the facts he has learned, as a short list, and how many are still to find */
-export function factList(s, st = S) {
+export function factList(s, st = S, { dupFirst = false, fold = false } = {}) {
   const facts = factsOf(s), n = learned(s, st);
-  return `<ul class="tc-list">${facts.map((f, i) => i < n ? `<li>${spk(f)}${esc(f)}</li>` : `<li class="locked">Catch it again to learn this one</li>`).join('')}</ul>`;
+  return `<ul class="tc-list">${facts.map((f, i) => i < n ? `<li${dupFirst && !i ? ' class="dup"' : ''}>${spk(f)}${esc(f)}</li>` : fold && i > n ? `<li class="locked fold"></li>` : `<li class="locked">${fold && facts.length - n > 1 ? `Catch it again to learn ${facts.length - n} more` : 'Catch it again to learn this one'}</li>`).join('')}</ul>`;
 }
