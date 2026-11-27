@@ -88,7 +88,8 @@ function reveal(c, used, done) {
 }
 
 export function addSpecimen(s, mm, mul, released) {
-  if (S.placed.some(p => p.id === s.id)) return;
+  const had = S.placed.find(p => p.id === s.id);
+  if (had) { if (s.morph) { had.morph = s.morph.id; save(); } return; }      // already in the case: a rare colour form goes on show in its place
   S.placed.push({ id: s.id, mm, mul, released: !!released || s.mount === 'photo',
     x: null, y: null, rot: Math.round((Math.random() - .5) * 24), pinned: false, ...(s.morph ? { morph: s.morph.id } : {}) });
   museum.sel = S.placed[S.placed.length - 1]; save();
