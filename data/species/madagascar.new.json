@@ -893,5 +893,774 @@
   "checked": "search-extract",
   "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is total length (snakes are measured whole); sources say up to about 1 m, usually shorter. Drawing is coiled to fit the 150 cap. Nose shapes: sources describe males spear-like, females leaf-like or serrated. Colours: sources differ slightly (males brown above, yellow below; females mottled grey or dull brown). Rear-fanged; envenomation causes severe pain in humans but is not deadly. Chosen in place of a Madagascar dung or stag beetle: candidate beetles (Helictopleurus, Ganelius) had no sourced size or appearance at species level.",
   "legs": 0
+ },
+ {
+  "id": "brookesia-micra",
+  "name": "Nosy Hara Leaf Chameleon",
+  "sci": "Brookesia micra",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 16,
+  "rare": true,
+  "move": {
+   "dash": 26,
+   "startle": 2.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 2
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Probably tiny bugs in the leaf litter",
+   "Job": "Tiny hunter",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Tiny bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "One of the smallest reptiles in the world.",
+   "A baby can sit on a match head.",
+   "It lives on just one small island.",
+   "Grown-ups have a little orange tail.",
+   "At night it sleeps on low plants.",
+   "Scientists first named it in 2012."
+  ],
+  "fact": "One of the tiniest chameleons, and one of the smallest reptiles on Earth. It lives only on Nosy Hara, a little rocky island off northern Madagascar.",
+  "more": [
+   "Males are only about 16 mm long without the tail, and up to about 29 mm with it.",
+   "Its body is mostly dark brown; adults have a short tail that is orange in the middle.",
+   "It walks in leaf litter among sharp limestone rocks and roosts on low plants at night.",
+   "Scientists described it in 2012. In 2021 an even smaller cousin, Brookesia nana, was named."
+  ],
+  "confuse": {
+   "who": "brown-leaf-chameleon",
+   "how": "Both are little brown leaf chameleons. The Nosy Hara one is far tinier and adults have an orange tail."
+  },
+  "clues": [
+   "It walks in dry leaves among sharp limestone rocks.",
+   "At night it sleeps perched on a low plant.",
+   "It lives on only one small island.",
+   "A chameleon smaller than your fingertip, with an orange tail."
+  ],
+  "legs": 4,
+  "releaseNote": "It lives on one tiny island and nowhere else. A photograph is the right way to keep it.",
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3279364",
+   "https://en.wikipedia.org/wiki/Brookesia_micra",
+   "https://www.researchgate.net/profile/Andrew-Villeneuve/publication/319456344_Habitat_Selection_and_Population_Density_of_the_World's_Smallest_Chameleon_Brookesia_micra_on_Nosy_Hara_Madagascar/links/59ac114d458515d09cd89828/Habitat-Selection-and-Population-Density-of-the-Worlds-Smallest-Chameleon-Brookesia-micra-on-Nosy-Hara-Madagascar.pdf",
+   "https://discovermagazine.com/planet-earth/miniature-chameleon-sits-on-the-head-of-a-match",
+   "https://news.mongabay.com/2012/02/photo-worlds-smallest-chameleon-discovered-in-madagascar/",
+   "https://a-z-animals.com/animals/brookesia-micra/"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm is maximum male snout-vent length (16 mm, original description); total length up to about 29 mm. Colour (dark brown, beige in front of the eyes, tail dark brown at base, orange in the middle, yellowish at the tip) from the PLoS ONE description. Diet is NOT studied: only a popular site (a-z-animals) says springtails, mites and tiny insects, so Eats says 'Probably'. 'Hatch from eggs' is the general Brookesia/chameleon pattern, not a species record. Confused-with points at the existing brown-leaf-chameleon (Brookesia superciliaris)."
+ },
+ {
+  "id": "parsons-chameleon",
+  "name": "Parson's Chameleon",
+  "sci": "Calumma parsonii",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 300,
+  "rare": true,
+  "move": {
+   "dash": 25,
+   "startle": 2.6,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects, especially big ones, and other small animals",
+   "Job": "Hunter",
+   "Young": "Eggs buried in the ground that can take up to two years to hatch"
+  },
+  "chips": {
+   "eats": "Big insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "One of the biggest chameleons in the world.",
+   "Its eggs can take two years to hatch.",
+   "Mum buries her eggs in a hole.",
+   "Males have two knobbly horns on the nose.",
+   "Males are often green with orange eyelids."
+  ],
+  "fact": "One of the largest chameleons in the world: the biggest grow to about 68 centimetres long, tail included. It lives in the rainforests of eastern Madagascar.",
+  "more": [
+   "It lives in the rainforests of eastern Madagascar.",
+   "Males have ridges above the eyes that end in two knobbly horns on the nose.",
+   "The female digs a hole in the ground, lays about 20 to 60 eggs and leaves them.",
+   "Its eggs can take well over a year, even about two years, to hatch.",
+   "Big males can weigh 500 to 700 grams."
+  ],
+  "clues": [
+   "Its eggs stay buried for more than a year.",
+   "It lives high in the rainforest of eastern Madagascar.",
+   "The male has two knobbly horns on his nose.",
+   "A huge green chameleon with orange eyelids."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a big wild chameleon that belongs in its rainforest. A photograph is the right way to keep it.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Calumma_parsonii/",
+   "https://en.wikipedia.org/wiki/Parson%27s_chameleon",
+   "https://eol.org/pages/1056572/articles",
+   "https://www.edinburghnews.scotsman.com/read-this/zoo-successfully-breeds-worlds-largest-chameleon-for-the-first-time-in-the-uk-3878947",
+   "https://africageographic.com/stories/chameleon-size-cat-7-fascinating-facts/",
+   "https://www.jungledragon.com/specie/1351/parsons-chameleon.html"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm 300 is an ESTIMATE of body length without the tail: sources give only total length (C. p. parsonii up to 68 cm, C. p. cristifer up to 47 cm); about half was taken as tail. Incubation figures vary (569 days at a zoo, a case report titled '781 days in the egg'), so bits say 'can take two years'. Clutch 20 to 60 (one source 20 to 25). Colour varies by form ('green giant', 'yellow giant'); drawn as a green-turquoise male with orange eye turrets and two nose horns. 'It lives high in the rainforest' clue: sources only say rainforest; 'high' refers to trees, not altitude."
+ },
+ {
+  "id": "madagascar-tree-boa",
+  "name": "Madagascar Tree Boa",
+  "sci": "Sanzinia madagascariensis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 1400,
+  "rare": false,
+  "move": {
+   "dash": 35,
+   "startle": 2.2,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": true,
+   "size": 8,
+   "curlWord": "coiled"
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Birds, bats and small mammals",
+   "Job": "Night ambush hunter",
+   "Young": "Born alive, bright red, about 38 cm long"
+  },
+  "chips": {
+   "eats": "Birds and bats",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It can feel the warmth of its prey.",
+   "Babies are born alive, not from eggs.",
+   "Baby boas are bright red!",
+   "It turns greenish as it grows up.",
+   "It hunts at night near rivers.",
+   "A pregnant mum turns darker to soak up heat."
+  ],
+  "fact": "A big boa found only in Madagascar. It hunts at night and finds warm prey with heat-sensing pits on its lips.",
+  "more": [
+   "Adults are usually 1.2 to 1.5 metres long, and females are bigger than males.",
+   "It likes trees and shrubs near streams, rivers, ponds and swamps.",
+   "Babies are born alive and bright red, then turn greenish as they grow.",
+   "A pregnant female turns darker, which may help her soak up warmth for the babies."
+  ],
+  "clues": [
+   "Its babies are born alive.",
+   "It hunts at night in trees near water.",
+   "Pits on its lips sense warm animals.",
+   "A big green snake whose babies are bright red."
+  ],
+  "legs": 0,
+  "safety": "observe",
+  "safetyNote": "It is a big wild snake that can bite, so watch it from a distance.",
+  "releaseNote": "It is a big wild snake found only in Madagascar. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sanzinia_madagascariensis",
+   "https://media.eol.org/pages/795591/articles",
+   "https://www.draytonmanor.co.uk/animal-details/madagascar-tree-boa",
+   "https://www.eriezoo.org/animal-areas/kiboka-outpost/madagascar-tree-boa",
+   "https://peoriazoo.org/?p=537",
+   "https://www.welshmountainzoo.org/zoo-features/madagascar-tree-boa-sanzinia-madagascariensis/"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm is total length (snakes are measured whole); adults average 122 to 152 cm, 183 to 213 cm not uncommon. Drawing is an S-curve to fit the 150 cap, adult colours (green-grey with darker saddles outlined pale). Litter size varies by source (1 to 16, 1 to 19, up to 12). Newborn length 38 cm in most sources, 25 cm in one. Diet: birds, bats, small mammals, sometimes frogs. Safety: no source says the bite is dangerous; it is a large non-venomous constrictor, rated observe for size."
+ },
+ {
+  "id": "giant-hognose-snake",
+  "name": "Malagasy Giant Hognose Snake",
+  "sci": "Leioheterodon madagascariensis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 1500,
+  "rare": false,
+  "move": {
+   "dash": 70,
+   "startle": 1.0,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Lizards, frogs, small mammals and eggs",
+   "Job": "Daytime hunter",
+   "Young": "Hatch from about 6 to 12 eggs laid in burrows"
+  },
+  "chips": {
+   "eats": "Lizards and eggs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its nose turns up like a little shovel.",
+   "It digs in sand for buried lizard eggs.",
+   "It hunts in the daytime.",
+   "It can be as thick as your arm.",
+   "Scared, it hisses and flattens its neck.",
+   "It is the biggest kind of hognose snake."
+  ],
+  "fact": "A big, thick snake with an upturned, shovel-like snout. It hunts by day and sweeps its snout through sand to dig up buried eggs.",
+  "more": [
+   "Adults grow to about 1.3 to 1.8 metres long.",
+   "It eats lizards, frogs and other amphibians, small mammals and eggs.",
+   "When scared it may hiss, flatten its neck, pretend to strike or play dead.",
+   "Its bite has mild venom that can cause swelling, but it only bites if bothered.",
+   "Females lay about 6 to 12 eggs in burrows."
+  ],
+  "confuse": {
+   "who": "leaf-nosed-snake",
+   "how": "The leaf-nosed snake is thin with a long flap on its nose. The hognose is thick with a short, upturned snout."
+  },
+  "clues": [
+   "It sweeps its snout side to side in sandy soil.",
+   "When bothered it hisses and flattens its neck.",
+   "It hunts lizards and frogs in the daytime.",
+   "A big snake with an upturned, shovel-shaped nose."
+  ],
+  "legs": 0,
+  "safety": "observe",
+  "safetyNote": "Its bite can cause painful swelling, so watch it from a distance and do not touch.",
+  "releaseNote": "It is a big wild snake with a mildly venomous bite. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Leioheterodon_madagascariensis",
+   "https://www.draytonmanor.co.uk/animal-details/malagasy-hognose-snake",
+   "https://api.eol.org/pages/792317/articles",
+   "https://jvat.biomedcentral.com/track/pdf/10.1186/s40409-015-0047-2",
+   "https://blog.wcs.org/photo/2016/06/06/mad-about-hognose-snakes-madagasar-reptile/",
+   "https://static1.squarespace.com/static/666f16c7538ff80c8403c5a5/t/67b89b3ec65316503142b77d/1740151614859/MadagascarHognose.pdf",
+   "https://reptile-database.reptarium.cz/Leioheterodon/madagascariensis"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm is total length (130 to 180 cm). 'Thick as your arm': sources say about the thickness of an adult's forearm/arm. 'Biggest hognose' is from the Drayton Manor profile only. Venom: Wikipedia calls it harmless; a 2015 case report (J Venom Anim Toxins) describes mild local effects after several bites; rated observe. COLOUR IS UNCERTAIN: WCS blog says adults have a solid black back and black-and-yellow belly; a care sheet says light brown to orange-brown with dark-edged scales. Drawn dark brown-black with pale yellow scale flecks; no bit or clue mentions colour."
+ },
+ {
+  "id": "barons-mantella",
+  "name": "Baron's Mantella",
+  "sci": "Mantella baroni",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 26,
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 0.6,
+   "jitter": 1.1,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Mostly ants, also beetles, spiders and mites",
+   "Job": "Daytime hunter",
+   "Young": "Eggs on land near water; rain washes the tadpoles into streams and pools"
+  },
+  "chips": {
+   "eats": "Ants and mites",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Black, green and orange means: I am poisonous.",
+   "Most of its poison comes from tiny mites.",
+   "It mostly eats ants.",
+   "It hunts in the daytime.",
+   "A mum can lay up to 130 eggs.",
+   "Rain washes its tadpoles into water."
+  ],
+  "fact": "A small, bright poison frog of eastern Madagascar's forests. Its black, yellow-green and orange colours warn that it is poisonous.",
+  "more": [
+   "It is only 22 to 30 millimetres long.",
+   "Its back is black, with a big yellow-green patch on each side and orange back legs with black stripes.",
+   "It eats mostly ants, but most of its skin poison comes from tiny mites.",
+   "Eggs are laid on land near water, and rain washes the tadpoles into streams or pools.",
+   "It likes open spots with deep leaf litter near valley streams."
+  ],
+  "confuse": {
+   "who": "golden-mantella",
+   "how": "The golden mantella is orange all over. Baron's mantella is black with yellow-green sides and orange back legs."
+  },
+  "clues": [
+   "It likes deep leaf litter near forest streams.",
+   "It gets most of its poison from tiny mites.",
+   "Rain washes its tadpoles into the water.",
+   "A tiny black frog with green sides and orange legs."
+  ],
+  "legs": 4,
+  "safety": "observe",
+  "safetyNote": "Its skin carries poison taken from its food, so look but do not touch.",
+  "releaseNote": "It is a small poison frog that belongs in its forest. A photograph is the right way to keep it.",
+  "sources": [
+   "https://amphibiaweb.org/species/4560",
+   "https://en.wikipedia.org/wiki/Mantella_baroni",
+   "https://scholarworks.smith.edu/chm_facpubs/50",
+   "https://animals.sandiegozoo.org/node/105",
+   "https://kar.kent.ac.uk/id/document/2972",
+   "https://www.joshsfrogs.com/painted-mantella-mantella-baroni-captive-bred.html"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm is snout-vent length (AmphibiaWeb 22 to 30 mm; Wikipedia 28 to 32 mm). Colour per AmphibiaWeb summary: head, back and flanks black, yellowish stripe on the snout, forelimbs and thighs yellow to greenish extending into a large rounded flank blotch, lower hind legs orange with irregular black stripes; populations vary (some nearly all green). Diet and alkaloid sources: mostly ants by number, most toxins from mites (Daly group study). Up to 130 eggs per clutch. The San Diego Zoo page is about mantellas in general (tadpoles washed into pools)."
+ },
+ {
+  "id": "rainbow-frog",
+  "name": "Malagasy Rainbow Frog",
+  "sci": "Scaphiophryne gottlebei",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 32,
+  "rare": false,
+  "move": {
+   "dash": 45,
+   "startle": 1.4,
+   "jitter": 0.6,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Insects",
+   "Job": "Hunter",
+   "Young": "Tadpoles in puddles and pools after heavy rain"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its back looks painted in rainbow colours.",
+   "Sticky toe pads let it climb rock walls.",
+   "It lives in deep, cool canyons.",
+   "It digs into sand with its back legs.",
+   "It breeds after the first big rains.",
+   "It is endangered, partly from the pet trade."
+  ],
+  "fact": "A small, round frog patterned in green, red-orange, white and black. It lives in the narrow, cool canyons of the Isalo mountains.",
+  "more": [
+   "Females are 2.6 to 4 cm long, and males 2 to 3.4 cm.",
+   "Wide sticky pads on its front feet let it cling to steep canyon walls.",
+   "It hides in sand, under rocks or in holes in the canyon walls.",
+   "It breeds in puddles and pools after the first heavy rains of the wet season.",
+   "It is endangered by habitat loss and by being collected for the pet trade."
+  ],
+  "confuse": {
+   "who": "tomato-frog",
+   "how": "The tomato frog is big and red all over. The rainbow frog is small with green, red, white and black patches."
+  },
+  "clues": [
+   "It breeds only after the first heavy rains.",
+   "It climbs steep rock walls at night.",
+   "It lives in narrow canyons in the Isalo mountains.",
+   "A round little frog with green, red, white and black patches."
+  ],
+  "legs": 4,
+  "releaseNote": "It is endangered and lives in only a few canyons. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Scaphiophryne_gottlebei",
+   "https://amphibiaweb.org/species/2074",
+   "https://complete.bioone.org/journals/herpetologica/volume-69/issue-1/HERPETOLOGICA-D-12-00005/Spatial-Ecology-of-iScaphiophryne-gottlebei-i-in-the-Canyons-of/10.1655/HERPETOLOGICA-D-12-00005.full",
+   "https://news.mongabay.com/2013/03/frogs-radio-tracked-for-first-time-in-madagascar/",
+   "https://exoticskeeper.com/blog/weird-wonderful-vol-7-malagasy-rainbow-frog-scaphiophryne-gottlebei/",
+   "https://encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/madagascaran-toadlets-scaphiophrynidae"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm is snout-vent length, a mid value (females 26 to 40 mm, males 20 to 34 mm). IUCN Endangered (was Critically Endangered 2004 to 2008). Diet: only genus-level 'mainly insects, few data'. Digging with hind legs and hiding in sand/rock crevices from search summaries (exoticskeeper, Mongabay radio-tracking). 'Climbs at night' from one source ('may climb rock walls several metres high at night'). Not marked rare to keep this world's rare count down, but it is given weight 2 at one site only."
+ },
+ {
+  "id": "lined-day-gecko",
+  "name": "Lined Day Gecko",
+  "sci": "Phelsuma lineata",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 60,
+  "rare": false,
+  "move": {
+   "dash": 95,
+   "startle": 0.5,
+   "jitter": 1.0,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects, flower nectar and fruit juice",
+   "Job": "Hunter and nectar drinker",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Bugs and nectar",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is bright green and busy by day.",
+   "A dark stripe runs along each side.",
+   "It licks sweet flower nectar.",
+   "It also eats insects and fruit juice.",
+   "Males have red spots on head and back.",
+   "Tail and all, it is shorter than a pencil."
+  ],
+  "fact": "A small, bright green gecko that is busy in the daytime. A dark stripe runs along each side of its body.",
+  "more": [
+   "It is about 10 to 15 cm long, including the tail.",
+   "It lives in humid forest in northern and eastern Madagascar.",
+   "It eats insects, flower nectar and fruit juice.",
+   "Males often have red spots on the head and lower back."
+  ],
+  "confuse": {
+   "who": "giant-day-gecko",
+   "how": "The giant day gecko is much bigger. The lined day gecko is small with a dark stripe along each side."
+  },
+  "clues": [
+   "It licks nectar from flowers.",
+   "It hunts on trunks and leaves in daylight.",
+   "It has a dark stripe along each side.",
+   "A small, bright green gecko with red spots."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a quick wild lizard that belongs on its tree. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Phelsuma_lineata",
+   "https://reptifiles.com/wp-content/uploads/2022/01/Lined-Day-Gecko-Care-Sheet-PDF-1.pdf",
+   "https://www.gbif.org/species/144103618",
+   "https://joshsfrogs.com/sp/lined-day-gecko-phelsuma-lineata-captive-bred-geck039",
+   "https://reptco.co.uk/images/files/Lined%20Day%20Gecko%20Care%20Sheet.pdf",
+   "https://animalia.bio/phelsuma-lineata"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm is snout-vent length (6 cm from a life-history database summary); total 10 to 15 cm. Wild diet (insects, nectar, fruit juice) is from the ReptiFiles care sheet; nectar feeding is well known in Phelsuma generally. Side stripe: most sources say a black/dark lateral band bordered below by a pale line; red splotches on head and lower back in males. 'Hatch from eggs' is general for Phelsuma, not a species record. A pencil is about 19 cm."
+ },
+ {
+  "id": "ocelot-gecko",
+  "name": "Ocelot Gecko",
+  "sci": "Paroedura picta",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 60,
+  "rare": false,
+  "move": {
+   "dash": 55,
+   "startle": 1.2,
+   "jitter": 0.8,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects, even big ones",
+   "Job": "Dusk hunter",
+   "Young": "Hatch from one or two hard-shelled eggs"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Dusk hunter"
+  },
+  "bits": [
+   "It lives on the ground, not in trees.",
+   "Its big head lets it eat big bugs.",
+   "It hides under rocks in the daytime.",
+   "It comes out around sunset.",
+   "It lays one or two hard eggs.",
+   "Its spots and bands look like an ocelot's."
+  ],
+  "fact": "A ground-living gecko of Madagascar's dry west and south. It hides by day and hunts insects in the leaf litter around dusk.",
+  "more": [
+   "It is about 10 to 15 cm long, tail included.",
+   "Its big head lets it tackle surprisingly large insects.",
+   "It has large eyes with upright slit pupils.",
+   "Females lay one or two small, hard-shelled eggs at a time.",
+   "It is named after the ocelot, a spotted wild cat, for its patterns."
+  ],
+  "clues": [
+   "It lays only one or two hard eggs at a time.",
+   "It is most active around sunset and sunrise.",
+   "It walks the leaf litter instead of climbing trees.",
+   "A gecko with bands and spots like a wild cat."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard that belongs in its leaf litter. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ocelot_gecko",
+   "https://reptilesmagazine.com/?p=7834",
+   "https://joshsfrogs.com/care-sheet/pictus-ground-gecko-paroedura-pictus-care-sheet",
+   "https://asu.elsevierpure.com/en/publications/thermal-dependence-of-reproductive-allocation-in-a-tropical-lizar/",
+   "https://www.reptilecentre.com/pages/info-madagascan-ground-gecko-care-sheet",
+   "https://www.wikiwand.com/en/articles/Paroedura_picta"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm 60 is an ESTIMATE of snout-vent length: sources give only total length (about 10 to 15 cm with tail). Also called Madagascar ground gecko or pictus gecko; name sometimes spelled Paroedura pictus. Crepuscular (Wikipedia) or nocturnal (Wikiwand mirror). Several facts come from reptile-keeping sites (Reptiles Magazine, Josh's Frogs). Clutch one or two eggs from an ASU research abstract. Drawn brown with dark-edged tan bands, which is the common wild-type look."
+ },
+ {
+  "id": "grosphus-scorpion",
+  "name": "Grosphus Scorpion",
+  "sci": "Grosphus",
+  "rank": "genus",
+  "mount": "photo",
+  "mm": 85,
+  "rare": false,
+  "move": {
+   "dash": 50,
+   "startle": 1.2,
+   "jitter": 0.5,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Arachnid",
+   "Eats": "Crickets and other insects",
+   "Job": "Night hunter",
+   "Young": "Born alive and carried on the mother's back"
+  },
+  "chips": {
+   "eats": "Crickets",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "Like most scorpions, it glows under UV light.",
+   "Babies ride on their mother's back.",
+   "Young ones catch crickets bigger than themselves.",
+   "This kind lives only in Madagascar and Mayotte.",
+   "Its sting is not thought to be dangerous."
+  ],
+  "fact": "A Madagascar scorpion that hunts at night. Some kinds are pale yellow, and one big kind is almost black.",
+  "more": [
+   "Grosphus scorpions are 3.5 to 12 cm long, tail included.",
+   "They live only in Madagascar and on the nearby island of Mayotte.",
+   "Young ones can overpower crickets up to one and a half times their size.",
+   "Like most scorpions, they glow under ultraviolet light.",
+   "Babies ride on their mother's back until their first moult."
+  ],
+  "clues": [
+   "Under an ultraviolet lamp it glows.",
+   "Its babies ride on their mother's back.",
+   "It hunts insects in the leaf litter at night.",
+   "Eight legs, two pincers and a curled stinger tail."
+  ],
+  "legs": 8,
+  "safety": "observe",
+  "safetyNote": "It can sting, so never touch it; look with a torch from a safe distance.",
+  "releaseNote": "It can sting, so it stays where it is. A photograph is the right way to keep it.",
+  "sources": [
+   "https://zenodo.org/records/4539425/files/treatment.html",
+   "https://www.ntnu.no/ub/scorpion%2Dfiles/g_madagascarensis_biography.pdf",
+   "https://www.ub.ntnu.no/scorpion-files/g_grandidieri_biography.pdf",
+   "https://www.cenak.uni-hamburg.de/forschung/sektionen/entomologie/zeitschrift/pdfs-publikationen/2009/15-180-75.pdf",
+   "https://ucanr.edu/node/155468",
+   "https://www.thisiscolossal.com/2021/07/scorpion-uv-light/",
+   "https://petapixel.com/2021/07/21/watch-a-scorpion-and-its-young-glow-different-colors-under-uv-light"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. Genus record. mm 85 is total length including tail, the size of G. grandidieri (85 to 90 mm); genus 35 to 120 mm. Drawing shows the almost black G. grandidieri (other species are yellow). 'Not medically important' is from the Scorpion Files biography of G. madagascariensis; venom data are scarce, so safety is observe. Cricket fact (up to 150% of own size) is from the same biography. UV glow and babies on the back are general scorpion facts (UC Davis Bohart Museum via ucanr.edu: most but not all scorpions glow), not Grosphus-specific records. 'Hunts at night' is general scorpion behaviour. Leaf litter site: G. grandidieri was collected by large-scale leaf-litter sampling and pitfalls in dry forest. Mount kept 'photo' as for all scorpions."
+ },
+ {
+  "id": "tree-tiger-beetle",
+  "name": "Madagascar Tree Tiger Beetle",
+  "sci": "Pogonostoma",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 11,
+  "rare": false,
+  "move": {
+   "dash": 110,
+   "startle": 0.4,
+   "jitter": 1.2,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Insect (beetle)",
+   "Eats": "Other small insects",
+   "Job": "Hunter",
+   "Young": "Larvae; not well studied"
+  },
+  "chips": {
+   "eats": "Small insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It lives on trees, not on the ground.",
+   "Over 100 kinds live only in Madagascar.",
+   "Tiger beetles are super fast runners.",
+   "It grabs prey with curved, sharp jaws.",
+   "Running fast, tiger beetles can barely see.",
+   "New kinds are still being found."
+  ],
+  "fact": "A slim, long-legged tiger beetle that lives on tree trunks in Madagascar's forests. There are more than a hundred kinds, all found only there.",
+  "more": [
+   "Many kinds are shiny black, about 8 to 13 mm long, with fine pale hairs.",
+   "Scientists call the group strictly tree-living; specimens are collected on tree trunks in forest.",
+   "Tiger beetles grab other insects with sickle-shaped jaws.",
+   "Tiger beetles are among the fastest-running insects for their size.",
+   "Several new kinds have been named since 2018."
+  ],
+  "confuse": {
+   "who": "six-spotted-tiger-beetle",
+   "how": "The six-spotted tiger beetle is bright green with white spots. This one is slim and shiny black and lives on trees."
+  },
+  "clues": [
+   "More than a hundred kinds live only in Madagascar.",
+   "It hunts small insects on tree trunks.",
+   "It has long legs, big eyes and sickle-shaped jaws.",
+   "A slim, shiny black beetle racing up a tree."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Tiger beetles can give a sharp little nip with their jaws if held.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pogonostoma",
+   "https://tb.plazi.org/GgServer/html/43757D07FFF6FFFDFF62ABA3E19BFAC3",
+   "https://tb.plazi.org/GgServer/html/03EC87D06262E236FF40702CFC995B5B",
+   "https://treatment.plazi.org/GgServer/html/038E87CBD31ACD01FF21F89D8306B66A",
+   "https://tb.plazi.org/GgServer/html/824987FADA5BFFCCFF0EFEB5FDDCFE2C",
+   "https://britannica.com/EBchecked/topic/595469/tiger-beetle",
+   "https://entnemdept.ufl.edu/walker/ufbir/chapters/chapter_39.shtml"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. Genus record (Pogonostoma, about 113 species, endemic to Madagascar). mm 11 from species descriptions (P. mahimborondrense 11.1 to 12.6 mm; P. ondravybirali 9.5 to 11 mm; P. borisbubeniki 8 to 8.8 mm). Colour: descriptions found are black or pitchy-black with whitish or yellowish hairs; drawn shiny black with pale hairs and a faint violet sheen. Speed, sickle jaws and 'effectively blind while running' are general tiger-beetle facts (Britannica, Univ. of Florida Book of Insect Records), not Pogonostoma-specific. Larvae of this genus not found in search. The nip safety note follows the existing six-spotted tiger beetle record (safety care), not a Pogonostoma source."
+ },
+ {
+  "id": "dracula-ant",
+  "name": "Dracula Ant",
+  "sci": "Adetomyrma venatrix",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 3,
+  "rare": false,
+  "move": {
+   "dash": 45,
+   "startle": 0.8,
+   "jitter": 1.4,
+   "burst": false,
+   "curl": false,
+   "size": 2
+  },
+  "quick": {
+   "Group": "Insect",
+   "Eats": "Small ground-living animals; adults also sip body fluid from their larvae",
+   "Job": "Hunter",
+   "Young": "Larvae fed on prey the workers catch"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Grown-ups sip 'blood' from their own larvae.",
+   "The larvae survive the little sips.",
+   "Its workers are blind.",
+   "Its sting is huge for its tiny size.",
+   "The first nest was in a rotting log.",
+   "It lives only in Madagascar and is endangered."
+  ],
+  "fact": "A tiny, pale, blind ant from western Madagascar. Its spooky name comes from adults sipping body fluid, the insect kind of blood, from their own larvae.",
+  "more": [
+   "Workers are tiny and light yellow-brown, with narrow darker bands on the abdomen.",
+   "Workers stun prey with venom and carry it home to feed the larvae.",
+   "Adults then sip a little body fluid from the larvae, which survive.",
+   "A colony can have up to 10,000 workers and several queens.",
+   "For its body size, its sting is bigger than any other known ant's."
+  ],
+  "clues": [
+   "Its workers are blind.",
+   "Its first colony was found in a rotting log in dry forest.",
+   "Adults sip body fluid from their own larvae.",
+   "A tiny pale ant named after a vampire."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "It has a big sting for its size and has stung a person's finger, so let it walk away.",
+  "releaseNote": "It is an endangered ant known from very few places. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Adetomyrma_venatrix",
+   "https://antwiki.org/wiki/Adetomyrma_venatrix",
+   "https://treatment.plazi.org/id/EE591FBB-99FF-3F17-FA31-106EFA39D0A6",
+   "https://zenodo.org/records/5874347",
+   "https://www.wikipedia.com/wiki/Larval_hemolymph_feeding",
+   "https://scienceblogs.com/myrmecos/2008/10/23/dracula-ants-at-myrmecosnet"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm 3 is an ESTIMATE of worker length: sources give only head length 0.48 to 0.56 mm and Weber's length 0.73 mm (Ward 1994; Yoshimura and Fisher 2012), so a worker is probably about 2 to 3 mm. Type locality Zombitse Forest (western Madagascar), workers from under a rotten log in tropical dry forest. 'Endangered' per Wikipedia summary; IUCN listing not checked directly. Colony up to 10,000 workers, winged males and several wingless queens. Mount 'photo' because it stings and is endangered. Drawing is enlarged to the 24-unit minimum."
+ },
+ {
+  "id": "ghost-mantis",
+  "name": "Ghost Mantis",
+  "sci": "Phyllocrania paradoxa",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 45,
+  "rare": false,
+  "move": {
+   "dash": 35,
+   "startle": 2.0,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect",
+   "Eats": "Other insects",
+   "Job": "Ambush hunter",
+   "Young": "Nymphs that grow by moulting"
+  },
+  "chips": {
+   "eats": "Other insects",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "It looks just like a dead, dry leaf.",
+   "It has a leafy crown on its head.",
+   "It can hang upside down under branches.",
+   "It turns its head to look around.",
+   "Its colour goes from nearly black to grey-green.",
+   "It grabs insects with sharp front legs."
+  ],
+  "fact": "A small mantis that looks like a crumpled dead leaf, with a leafy crown on its head. It lives in Madagascar and much of Africa.",
+  "more": [
+   "Adult females are about 4 to 5 cm long.",
+   "Its colour ranges from very dark brown to greenish grey and can change between moults.",
+   "Leaf-like flaps on its legs and body help it vanish among dry leaves.",
+   "It may hang upside down beneath branches, which makes the disguise even better.",
+   "It catches other insects with its sharp front legs."
+  ],
+  "confuse": {
+   "who": "flatid-leaf-bug",
+   "how": "Flatid leaf bugs sit in groups and look like pink flowers. The ghost mantis sits alone and looks like a dead brown leaf."
+  },
+  "clues": [
+   "It hangs upside down under twigs.",
+   "It waits without moving for insects to come close.",
+   "Leaf-shaped flaps stick out from its legs.",
+   "A mantis that looks like a dead brown leaf."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Phyllocrania_paradoxa",
+   "https://espacepourlavie.ca/en/insects-arthropods/ghost-mantis?mode=d",
+   "https://homepages.uc.edu/~ethand/labs%20and%20assignments/final%20project%20website/ghostmantis.html",
+   "https://a-z-animals.com/articles/the-art-of-deception-how-the-ghost-mantis-masters-leaf-mimicry/",
+   "https://www.earth.com/animal-encyclopedia/arthropoda/Hymenopodidae/phyllocrania-paradoxa/en/",
+   "https://keepinginsects.com/?p=98"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm is adult female total length (4 to 5 cm). Range covers much of Africa including Madagascar (not endemic); Madagascar also has P. illudens. Chosen in place of an endemic Malagasy mantis: Brancsikia and others had no sourced size, habitat or behaviour. 'Young: nymphs that grow by moulting' is general mantis biology; crowns differ between males and females after the sixth instar (Wikipedia summary). 'Waits without moving' clue: sources say it stays still so predators overlook it. Mount pin as for other non-protected insects."
  }
 ]

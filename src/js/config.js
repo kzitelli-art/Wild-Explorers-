@@ -25,7 +25,10 @@ export const TUNING = {
   closeScale: 1.5,        // close-up art scale
   closeSpeed: 1.55,       // close-up speed multiplier (was 1.25)
   pace: [0.9, 1.5],       // the game keeps up with him: speed rises when he catches most of them, eases when he misses
-  spook: 1.5,             // after a miss, animals near the cup run this much faster for a moment
+  spook: 1.5,
+  warnEvery: [1.4, 2.6],   // an animal that stings or bites warns this often (seconds)
+  warnFor: 0.9,           // and stays dangerous this long
+  stingMs: 1300,          // grab it while it warns and the cup is knocked away this long             // after a miss, animals near the cup run this much faster for a moment
   sizeRoll: [0.8, 1.25],  // each spawn rolls its size in this range
   masteredWeight: 0.25,   // familiar things recede
   familiarWeight: 0.55,

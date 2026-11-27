@@ -41,7 +41,16 @@
     "wandering-spider": 2,
     "trap-jaw-ant": 2,
     "orchid-bee": 2,
-    "headlight-beetle": 2
+    "headlight-beetle": 2,
+    "cane-toad": 2,
+    "smoky-jungle-frog": 2,
+    "rainbow-boa": 1,
+    "amazonian-black-scorpion": 2,
+    "actaeon-beetle": 1,
+    "giant-cave-cockroach": 2,
+    "nasute-termite": 2,
+    "giant-amazonian-earthworm": 1,
+    "giant-forest-snail": 2
    },
    "cover": "log",
    "wide": true
@@ -67,7 +76,14 @@
     "wandering-spider": 2,
     "trap-jaw-ant": 3,
     "purple-warrior-scarab": 2,
-    "amazon-horned-frog": 2
+    "amazon-horned-frog": 2,
+    "cane-toad": 3,
+    "smoky-jungle-frog": 2,
+    "gold-tegu": 2,
+    "rainbow-boa": 1,
+    "eighty-eight-butterfly": 2,
+    "giant-amazonian-earthworm": 1,
+    "giant-forest-snail": 2
    },
    "cover": "leaves"
   },
@@ -88,7 +104,11 @@
     "velvet-worm": 1,
     "lantern-bug": 1,
     "wandering-spider": 2,
-    "orchid-bee": 2
+    "orchid-bee": 2,
+    "smoky-jungle-frog": 2,
+    "rainbow-boa": 1,
+    "giant-cave-cockroach": 2,
+    "giant-cicada": 2
    },
    "cover": "root"
   },
@@ -106,7 +126,10 @@
     "blushing-phantom": 3,
     "orchid-bee": 2,
     "purple-warrior-scarab": 2,
-    "headlight-beetle": 1
+    "headlight-beetle": 1,
+    "gold-tegu": 2,
+    "actaeon-beetle": 1,
+    "eighty-eight-butterfly": 2
    },
    "cover": "fruit"
   },
@@ -125,7 +148,11 @@
     "whip-spider": 3,
     "lantern-bug": 1,
     "giant-jewel-beetle": 3,
-    "resin-bug": 2
+    "resin-bug": 2,
+    "amazonian-black-scorpion": 3,
+    "giant-cave-cockroach": 2,
+    "nasute-termite": 3,
+    "giant-cicada": 3
    },
    "cover": "bark"
   }

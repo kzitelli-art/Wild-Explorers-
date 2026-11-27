@@ -41,6 +41,7 @@ for (const vp of VIEWPORTS) test(`trail at ${vp.name}: walk to a rustling log, c
   let spot = null;
   for (const s of start.spots.filter(s => s.habitat === 'forest').sort((a, b) => Math.hypot(a.x - moved.me.x, a.y - moved.me.y) - Math.hypot(b.x - moved.me.x, b.y - moved.me.y)))
     if (s.x < await creekX(s.y)) { spot = s; break; }
+  spot ??= start.spots.filter(s => s.habitat === 'forest').sort((a, b) => Math.hypot(a.x - moved.me.x, a.y - moved.me.y) - Math.hypot(b.x - moved.me.x, b.y - moved.me.y))[0];   // some days every log is across the creek
   for (let i = 0; i < 40 && !(await page.locator('#closeup:not([hidden])').count()); i++) {
     const t = await T(page), el = page.locator('.tspot.fresh').nth(0);
     const fb = await page.locator('#field').boundingBox(); if (!fb) { await page.waitForTimeout(200); continue; }   // the close-up has just opened

@@ -367,3 +367,328 @@
 - CONFUSE with `giant-mesquite-bug`: Both are big leaf-footed bugs. The agave bug has orange feet; the mesquite bug has orange-red wing veins and a leaf on each antenna. (comparison built from the two records' own sourced facts)
 - NOTES: It lives on agaves, which are succulents, not cacti; its site is the dead cactus as the nearest match. mm from two Arizona specimens (26 and 29 mm). "Sap sipper" follows its being a plant-feeding leaf-footed bug on agave hosts; exactly which plant parts it feeds on was not found.
 
+
+# More Sonoran animals (second batch)
+
+Same method as above: page fetching was blocked (desertmuseum.org failed to resolve), so every fact comes from WebSearch result summaries that quote or paraphrase the listed pages. A URL beside a claim means that page appeared in the search result whose summary supported the claim. Swapped: the ten-lined June beetle (Polyphylla decemlineata) was dropped because Arizona records found were from Santa Cruz and Graham County uplands, not the lowland Sonoran Desert; the long-jawed desert termite took its place. Another Eleodes was skipped (pinacate-beetle already covers Eleodes).
+
+## Western Diamondback Rattlesnake (`western-diamondback-rattlesnake`, *Crotalus atrox*, species)
+
+- mm 1200, mount photo, safety observe, rare False, sites: sonoran-flat-rock (2), sonoran-burrow (2)
+
+- FACT: It is the biggest rattlesnake in Arizona. It shakes its rattle as a warning and would rather not strike. <https://reptilesofaz.org/snakes-subpages/h-c-atrox> <https://desertmuseum.org/kids/oz/long-fact-sheets/Diamondback%20Rattlesnake.php>
+- BIT: Its rattle is made of the same stuff as fingernails. <https://desertmuseum.org/kids/oz/long-fact-sheets/Diamondback%20Rattlesnake.php>
+- BIT: It gets a new rattle piece each time it sheds. <https://desertmuseum.org/books/nhsd_rattlesnakes.php> <https://www.nps.gov/sagu/learn/nature/snakes.htm>
+- BIT: Pits on its face feel the heat of animals. <https://reptilesofaz.org/snakes-subpages/h-c-atrox> <https://news.asu.edu/20231026-arizona-impact-asu-10-facts-diamondbacks-world-series>
+- BIT: Its babies are born alive, not hatched. <https://reptilesofaz.org/snakes-subpages/h-c-atrox> <https://news.asu.edu/20231026-arizona-impact-asu-10-facts-diamondbacks-world-series>
+- BIT: It rattles to warn you before it would strike. <https://desertmuseum.org/kids/oz/long-fact-sheets/Diamondback%20Rattlesnake.php> <https://www.nps.gov/sagu/learn/nature/snakes.htm>
+- BIT: Black and white rings go round its tail. <https://desertmuseum.org/kids/oz/long-fact-sheets/Diamondback%20Rattlesnake.php>
+- MORE: The rattle is empty inside: its dry pieces knock together to buzz. <https://desertmuseum.org/kids/oz/long-fact-sheets/Diamondback%20Rattlesnake.php>
+- MORE: You cannot tell its age by counting the rattle: pieces break off. <https://desertmuseum.org/books/nhsd_rattlesnakes.php>
+- MORE: On hot summer days it hides in shade, under rocks or in burrows, and hunts at night. <https://desertmuseum.org/kids/oz/long-fact-sheets/Diamondback%20Rattlesnake.php> <https://www.nps.gov/sagu/learn/nature/snakes.htm>
+- MORE: It hides and waits very still for a mouse or rat to come close. <https://www.britannica.com/animal/western-diamondback-rattlesnake>
+- MORE: Most adults are about 1.2 to 1.8 metres long. <https://www.britannica.com/animal/western-diamondback-rattlesnake>
+- CLUE: Heat-feeling pits help it find warm mice in the dark. <https://reptilesofaz.org/snakes-subpages/h-c-atrox> <https://news.asu.edu/20231026-arizona-impact-asu-10-facts-diamondbacks-world-series>
+- CLUE: Its babies are born alive in late summer. <https://reptilesofaz.org/snakes-subpages/h-c-atrox> <https://news.asu.edu/20231026-arizona-impact-asu-10-facts-diamondbacks-world-series>
+- CLUE: It hides by day in rock cracks and old burrows. <https://desertmuseum.org/kids/oz/long-fact-sheets/Diamondback%20Rattlesnake.php>
+- CLUE: A big snake with diamonds on its back and a buzzing tail. <https://desertmuseum.org/kids/oz/long-fact-sheets/Diamondback%20Rattlesnake.php>
+- QUICK Group: Snake (no claim needing a source)
+- QUICK Eats: Mice, rats, ground squirrels and other small mammals <https://www.britannica.com/animal/western-diamondback-rattlesnake> <https://animaldiversity.org/accounts/Crotalus_atrox/>
+- QUICK Job: Ambush hunter <https://www.britannica.com/animal/western-diamondback-rattlesnake>
+- QUICK Young: Born alive, not hatched from eggs <https://reptilesofaz.org/snakes-subpages/h-c-atrox> <https://news.asu.edu/20231026-arizona-impact-asu-10-facts-diamondbacks-world-series>
+- SAFETY: Its bite is venomous and needs a hospital fast, but it warns with its rattle first, so step back slowly and leave it be. <https://desertmuseum.org/kids/oz/long-fact-sheets/Diamondback%20Rattlesnake.php> <https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/Rattlesnakes.pdf>
+- RELEASE: It is a venomous wild snake, so it is only photographed from far away. <https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/Rattlesnakes.pdf>
+- NOTES: mm is total length of a typical adult (Britannica: most adults 1.2 to 1.8 m; Arizona field guide maximum 1676 mm); I used 1200 mm. The "heat pits" wording follows the Arizona field guide and an ASU page. legs 0.
+
+## Sonoran Coral Snake (`sonoran-coral-snake`, *Micruroides euryxanthus*, species)
+
+- mm 430, mount photo, safety observe, rare True, sites: sonoran-flat-rock (1), sonoran-burrow (1)
+
+- FACT: A small, brightly ringed snake that hunts other snakes, mostly tiny threadsnakes. Its venom is strong but its mouth and fangs are small. <https://desertmuseum.org/books/nhsd_coral_snake.php> <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus>
+- BIT: It eats other snakes. <https://desertmuseum.org/books/nhsd_coral_snake.php> <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus>
+- BIT: Its red bands touch its yellow bands. <https://desertmuseum.org/books/nhsd_coral_snake.php> <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus>
+- BIT: It hides its head and lifts its tail. <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus> <https://en.wikipedia.org/wiki/Micruroides>
+- BIT: It can make a popping sound from its tail end. <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus> <https://en.wikipedia.org/wiki/Micruroides>
+- BIT: It has a black head and a blunt nose. <https://desertmuseum.org/books/nhsd_coral_snake.php>
+- BIT: It comes out at night, often after rain. <https://www.tucsonherpsociety.info/?p=2586> <https://en.wikipedia.org/wiki/Micruroides>
+- MORE: Its red, yellow-or-white and black bands go all the way round its body. <https://desertmuseum.org/books/nhsd_coral_snake.php> <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus>
+- MORE: When bothered it tucks its head under its coils and lifts its tail. <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus>
+- MORE: It is mostly out at night or dusk, especially after summer rains. <https://www.tucsonherpsociety.info/?p=2586> <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus>
+- MORE: No deaths from its bite are known in Arizona, but it must never be handled. <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus> <https://desertmuseum.org/books/nhsd_coral_snake.php>
+- MORE: Harmless look-alikes live in Arizona, so colour rhymes are not a safe test. <https://desertmuseum.org/books/nhsd_coral_snake.php>
+- CLUE: It makes a popping noise from its back end. <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus> <https://en.wikipedia.org/wiki/Micruroides>
+- CLUE: It eats little threadsnakes. <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus> <https://desertmuseum.org/books/nhsd_coral_snake.php>
+- CLUE: When scared it hides its head and waves its tail. <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus>
+- CLUE: A small snake ringed with red, yellow and black. <https://desertmuseum.org/books/nhsd_coral_snake.php>
+- QUICK Group: Snake (no claim needing a source)
+- QUICK Eats: Threadsnakes and other small snakes, sometimes small lizards <https://desertmuseum.org/books/nhsd_coral_snake.php> <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus>
+- QUICK Job: Snake hunter <https://desertmuseum.org/books/nhsd_coral_snake.php> <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus>
+- QUICK Young: Not confirmed in sources (no claim needing a source)
+- SAFETY: Its venom is strong, though no deaths from a bite are known in Arizona; never touch it, or any brightly banded snake. <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus> <https://desertmuseum.org/books/nhsd_coral_snake.php>
+- RELEASE: It is a venomous snake that must not be handled, so it stays where it was found. <https://reptilesofaz.org/snakes-subpages/h-m-euryxanthus>
+- NOTES: mm is total length (Desert Museum: 33 to 53 cm; Arizona field guide maximum 615 mm). Marked rare: it lives mostly underground and is seen only now and then, after rains. How it has young was not searched. legs 0.
+
+## Sonoran Desert Tortoise (`sonoran-desert-tortoise`, *Gopherus morafkai*, species)
+
+- mm 300, mount photo, safety none, rare True, sites: sonoran-burrow (1), sonoran-flat-rock (1)
+
+- FACT: A slow reptile of rocky desert slopes. It can store water inside its body and live for more than 50 years. <https://desertmuseum.org/kids/oz/long-fact-sheets/Desert%20Tortoise.php> <https://www.fws.gov/species/sonoran-desert-tortoise-gopherus-morafkai>
+- BIT: It can live more than 50 years. <https://www.fws.gov/species/sonoran-desert-tortoise-gopherus-morafkai>
+- BIT: It stores water in its bladder. <https://desertmuseum.org/kids/oz/long-fact-sheets/Desert%20Tortoise.php>
+- BIT: It digs with its strong front legs. <https://desertmuseum.org/programs/tap_tortnathistory.php> <https://desertmuseum.org/kids/oz/long-fact-sheets/Desert%20Tortoise.php>
+- BIT: It takes about 18 years to grow up. <https://www.nps.gov/sagu/learn/nature/turtles-and-tortoises.htm>
+- BIT: It loves prickly pear cactus. <https://www.desertmuseum.org/programs/tap_tortcare.php>
+- BIT: It hides from the heat under big rocks. <https://desertmuseum.org/programs/tap_tortnathistory.php> <https://www.nps.gov/sagu/learn/nature/turtles-and-tortoises.htm>
+- MORE: Scientists named it its own species in 2011, apart from the Mojave desert tortoise. <https://www.fws.gov/species/sonoran-desert-tortoise-gopherus-morafkai>
+- MORE: It shelters under boulders, in rock cracks, or in burrows other animals dug. <https://desertmuseum.org/programs/tap_tortnathistory.php> <https://www.nps.gov/sagu/learn/nature/turtles-and-tortoises.htm>
+- MORE: If picked up it may empty its bladder and lose water it needs to live. <https://desertmuseum.org/kids/oz/long-fact-sheets/Desert%20Tortoise.php>
+- MORE: Its shell is about 20 to 38 centimetres long. <https://www.fws.gov/species/sonoran-desert-tortoise-gopherus-morafkai> <https://www.nps.gov/sagu/learn/nature/turtles-and-tortoises.htm>
+- MORE: It is a protected animal in Arizona. <https://www.nps.gov/sagu/learn/nature/turtles-and-tortoises.htm> <https://desertmuseum.org/kids/oz/long-fact-sheets/Desert%20Tortoise.php>
+- CLUE: Scientists made it its own species in 2011. <https://www.fws.gov/species/sonoran-desert-tortoise-gopherus-morafkai>
+- CLUE: It may not be grown up until it is 18 years old. <https://www.nps.gov/sagu/learn/nature/turtles-and-tortoises.htm>
+- CLUE: It keeps water inside its body for dry times. <https://desertmuseum.org/kids/oz/long-fact-sheets/Desert%20Tortoise.php>
+- CLUE: A slow reptile with a high, domed shell. (no claim needing a source)
+- QUICK Group: Reptile (tortoise) (no claim needing a source)
+- QUICK Eats: Grasses, wildflowers and cactus fruit <https://www.desertmuseum.org/programs/tap_tortcare.php> <https://desertmuseum.org/programs/tap_tortnathistory.php>
+- QUICK Job: Plant eater <https://www.desertmuseum.org/programs/tap_tortcare.php>
+- QUICK Young: Takes 18 to 20 years to grow up <https://www.nps.gov/sagu/learn/nature/turtles-and-tortoises.htm> <https://www.fws.gov/species/sonoran-desert-tortoise-gopherus-morafkai>
+- RELEASE: It is protected in Arizona, and lifting it can make it lose water it needs to live. <https://desertmuseum.org/kids/oz/long-fact-sheets/Desert%20Tortoise.php> <https://www.nps.gov/sagu/learn/nature/turtles-and-tortoises.htm>
+- NOTES: mm is shell (carapace) length; FWS and NPS Saguaro give 8 to 15 in (20 to 38 cm), Organ Pipe NPS about 12 in; I used 300 mm. Lifespan sources differ (Desert Museum 35 to 40 years for many wild tortoises; FWS more than 50); the bit uses FWS wording "can live more than 50 years". Marked rare: a protected, declining tortoise that spends most of its time in shelters. Sonoran tortoises mostly use rock shelters and burrows of other animals rather than digging long burrows of their own (Desert Museum).
+
+## Couch's Spadefoot (`couchs-spadefoot`, *Scaphiopus couchii*, species)
+
+- mm 65, mount photo, safety care, rare False, sites: sonoran-burrow (2), sonoran-sandy-wash (2)
+
+- FACT: A desert toad that sleeps underground for most of the year and pops up after the first big summer rains to breed and feast. <https://cals.arizona.edu/landandpeople/spring2003/article8_l&p.pdf> <https://reptilesofaz.org/turtle-amphibs-subpages/h-s-couchii/>
+- BIT: It stays buried about ten months a year. <https://cals.arizona.edu/landandpeople/spring2003/article8_l&p.pdf>
+- BIT: A hard spade on each back foot digs. <https://www.inaturalist.org/guide_taxa/1312962> <https://reptilesofaz.org/turtle-amphibs-subpages/h-s-couchii/>
+- BIT: Its eggs can hatch in a day and a half. <https://theworld.org/stories/2013/08/15/species-dependent-monsoon-flooding-desert-southwest-mosquitoes-unwelcome> <https://www.arizonahighways.com/archive/issues/chapter/Doc.851.Chapter.7>
+- BIT: Its tadpoles can become toads in a week. <https://theworld.org/stories/2013/08/15/species-dependent-monsoon-flooding-desert-southwest-mosquitoes-unwelcome>
+- BIT: One big termite feast can last it a year. <https://www.desertmuseum.org/books/nhsd_spadefoot.php> <https://reptilesofaz.org/turtle-amphibs-subpages/h-s-couchii/>
+- BIT: It comes up when summer storms arrive. <https://cals.arizona.edu/landandpeople/spring2003/article8_l&p.pdf> <https://reptilesofaz.org/turtle-amphibs-subpages/h-s-couchii/>
+- MORE: Its tadpoles are among the fastest-growing in the world. <https://cals.arizona.edu/landandpeople/spring2003/article8_l&p.pdf>
+- MORE: One or two nights of eating termites can feed it for a whole year. <https://reptilesofaz.org/turtle-amphibs-subpages/h-s-couchii/> <https://www.desertmuseum.org/books/nhsd_spadefoot.php>
+- MORE: It is greenish or yellowish with dark blotches and a plain white belly. <https://landpotential.org/knowledge/couchs-spadefoot/>
+- MORE: Its skin slime can make people sneeze and their eyes water. <https://landpotential.org/knowledge/couchs-spadefoot/>
+- MORE: Adults are about 5.5 to 7.5 centimetres long. <https://landpotential.org/knowledge/couchs-spadefoot/> <https://www.desertmuseum.org/books/nhsd_spadefoot.php>
+- CLUE: Its tadpoles can turn into toads in about a week. <https://theworld.org/stories/2013/08/15/species-dependent-monsoon-flooding-desert-southwest-mosquitoes-unwelcome>
+- CLUE: It sleeps underground for about ten months. <https://cals.arizona.edu/landandpeople/spring2003/article8_l&p.pdf>
+- CLUE: It digs backwards with a spade on each hind foot. <https://www.inaturalist.org/guide_taxa/1312962> <https://reptilesofaz.org/turtle-amphibs-subpages/h-s-couchii/>
+- CLUE: A green-yellow toad that comes out after summer storms. <https://landpotential.org/knowledge/couchs-spadefoot/> <https://cals.arizona.edu/landandpeople/spring2003/article8_l&p.pdf>
+- QUICK Group: Amphibian (no claim needing a source)
+- QUICK Eats: Termites, beetles, grasshoppers, ants and spiders <https://www.desertmuseum.org/books/nhsd_spadefoot.php> <https://reptilesofaz.org/turtle-amphibs-subpages/h-s-couchii/>
+- QUICK Job: Bug eater <https://www.desertmuseum.org/books/nhsd_spadefoot.php>
+- QUICK Young: Tadpoles that can turn into toads in about a week <https://theworld.org/stories/2013/08/15/species-dependent-monsoon-flooding-desert-southwest-mosquitoes-unwelcome> <https://www.arizonahighways.com/archive/issues/chapter/Doc.851.Chapter.7>
+- SAFETY: Its skin slime can make you sneeze and your eyes water, so wash your hands and keep them away from your face. <https://landpotential.org/knowledge/couchs-spadefoot/>
+- RELEASE: It must dig back into the ground to keep from drying out. <https://www.inaturalist.org/guide_taxa/1312962>
+- NOTES: mm is body length (2.25 to 3 in, Desert Museum and others). "Digs backwards" follows the usual spadefoot description; the sources seen say it digs into the ground with the hind-foot spade. Tadpole timing varies by source (a week to 15 days). Peanut-butter smell is reported for other spadefoots, not this one, so it was left out.
+
+## Desert Iguana (`desert-iguana`, *Dipsosaurus dorsalis*, species)
+
+- mm 130, mount photo, safety none, rare False, sites: sonoran-burrow (2), sonoran-sandy-wash (2)
+
+- FACT: A pale, round-headed lizard that loves heat and eats mostly plants, especially the yellow flowers of creosote bush. <https://desertmuseum.org/books/nhsd_desert_iguana.php> <https://animaldiversity.org/accounts/Dipsosaurus_dorsalis/>
+- BIT: It loves the yellow flowers of creosote bush. <https://desertmuseum.org/books/nhsd_desert_iguana.php> <https://en.wikipedia.org/wiki/Desert_iguana>
+- BIT: It likes heat that would harm most lizards. <https://tucsonherpsociety.info/?p=1655> <https://animaldiversity.org/accounts/Dipsosaurus_dorsalis/>
+- BIT: It digs burrows under creosote bushes. <https://animaldiversity.org/accounts/Dipsosaurus_dorsalis/> <https://desertmuseum.org/books/nhsd_desert_iguana.php>
+- BIT: It eats mostly plants, not bugs. <https://desertmuseum.org/books/nhsd_desert_iguana.php> <https://animaldiversity.org/accounts/Dipsosaurus_dorsalis/>
+- BIT: Its tail is longer than its body. <https://californiaherps.com/lizards/pages/d.d.dorsalis.html> <https://en.wikipedia.org/wiki/Desert_iguana>
+- MORE: A body temperature of about 46 degrees C has been measured in it, very high for a reptile. <https://tucsonherpsociety.info/?p=1655>
+- MORE: Its burrows are dug in sand under bushes; some are shared by more than one lizard. <https://animaldiversity.org/accounts/Dipsosaurus_dorsalis/>
+- MORE: It uses its burrow to escape heat and hunters. <https://animaldiversity.org/accounts/Dipsosaurus_dorsalis/>
+- MORE: From nose to tail tip it is about 33 to 40 centimetres long. <https://californiaherps.com/lizards/pages/d.d.dorsalis.html> <https://en.wikipedia.org/wiki/Desert_iguana>
+- CLUE: It stays out in heat that sends other lizards underground. <https://tucsonherpsociety.info/?p=1655> <https://animaldiversity.org/accounts/Dipsosaurus_dorsalis/>
+- CLUE: Its burrow is in the sand under a creosote bush. <https://animaldiversity.org/accounts/Dipsosaurus_dorsalis/>
+- CLUE: It munches yellow creosote flowers. <https://desertmuseum.org/books/nhsd_desert_iguana.php>
+- CLUE: A pale, round-headed lizard with a long tail. <https://desertmuseum.org/books/nhsd_desert_iguana.php>
+- QUICK Group: Lizard (no claim needing a source)
+- QUICK Eats: Creosote bush flowers and leaves, some insects <https://desertmuseum.org/books/nhsd_desert_iguana.php> <https://animaldiversity.org/accounts/Dipsosaurus_dorsalis/>
+- QUICK Job: Plant eater <https://desertmuseum.org/books/nhsd_desert_iguana.php>
+- QUICK Young: Hatchlings about 9.5 centimetres long <https://californiaherps.com/lizards/pages/d.d.dorsalis.html>
+- RELEASE: Wild lizards are only photographed, then left by their own burrow. (game rule: wild vertebrates are photographed only)
+- NOTES: mm is snout-vent length (about 5.25 in, 13 cm; total length 13 to 16 in). The 46.4 C (116 F) body temperature comes from a Tucson Herpetological Society page; other sources give a preferred range of 40 to 46 C. The puffing-up defence was seen only on a pet-care page and left out.
+
+## Tiger Whiptail (`tiger-whiptail`, *Aspidoscelis tigris*, species)
+
+- mm 95, mount photo, safety none, rare False, sites: sonoran-sandy-wash (3)
+
+- FACT: A slim, very quick lizard with a whip-like tail that walks about all day hunting for insects. <https://reptilesofaz.org/lizards-subpages/h-a-tigris/> <https://fronterasdesk.org/node/351864>
+- BIT: Its tail can be three times its body length. <https://fronterasdesk.org/node/351864>
+- BIT: It hunts by walking around, not waiting. <https://reptilesofaz.org/lizards-subpages/h-a-tigris/>
+- BIT: It loves to eat termites. <https://reptilesofaz.org/lizards-subpages/h-a-tigris/>
+- BIT: It is very hard to catch. <https://reptilesofaz.org/lizards-subpages/h-a-tigris/>
+- BIT: It digs out hidden bugs with sharp claws. <https://peecnature.org/learn/nature-guides/featured-critters/whiptails/>
+- BIT: A lost tail grows back. <https://peecnature.org/learn/nature-guides/featured-critters/whiptails/>
+- MORE: Its tail can be two to three times as long as its body. <https://fronterasdesk.org/node/351864>
+- MORE: It likes open, sunny ground in the desert. <https://reptilesofaz.org/lizards-subpages/h-a-tigris/>
+- MORE: Some Arizona whiptails are all females, but this kind has males and females. <https://reptilesofaz.org/lizards-subpages/h-a-tigris/> <https://desertmuseum.org/books/nhsd_whiptails.php>
+- MORE: Its body, without the tail, is up to about 11 centimetres long. <https://reptilesofaz.org/lizards-subpages/h-a-tigris/>
+- CLUE: Some of its cousins are all females, but not this one. <https://reptilesofaz.org/lizards-subpages/h-a-tigris/> <https://desertmuseum.org/books/nhsd_whiptails.php>
+- CLUE: It never sits and waits: it hunts on the move. <https://reptilesofaz.org/lizards-subpages/h-a-tigris/>
+- CLUE: It darts across open, sunny sand. <https://reptilesofaz.org/lizards-subpages/h-a-tigris/>
+- CLUE: A stripy, spotty lizard with a very long thin tail. <https://reptilesofaz.org/lizards-subpages/h-a-tigris/> <https://fronterasdesk.org/node/351864>
+- QUICK Group: Lizard (no claim needing a source)
+- QUICK Eats: Termites, beetle grubs, grasshoppers and other insects <https://reptilesofaz.org/lizards-subpages/h-a-tigris/>
+- QUICK Job: Bug hunter <https://reptilesofaz.org/lizards-subpages/h-a-tigris/>
+- QUICK Young: Hatch from 1 to 10 eggs laid in late spring or summer <https://reptilesofaz.org/lizards-subpages/h-a-tigris/> <https://animaldiversity.org/accounts/Aspidoscelis_tigris/>
+- RELEASE: Wild lizards are only photographed; it goes back to its sunny patch. (game rule: wild vertebrates are photographed only)
+- NOTES: mm is snout-vent length (up to 4.3 in per Arizona field guide; I used 95 mm). "Digs out bugs with claws" and "tail grows back" come from a whiptail guide (PEEC, Los Alamos) about whiptails in general, not this species alone.
+
+## Zebra-tailed Lizard (`zebra-tailed-lizard`, *Callisaurus draconoides*, species)
+
+- mm 85, mount photo, safety none, rare False, sites: sonoran-sandy-wash (3)
+
+- FACT: One of the fastest runners among small desert lizards. It flashes a black-and-white striped tail. <https://crablab.gatech.edu/pages/publications/pdf/lizardJEB_2012.full.pdf> <https://en.wikipedia.org/wiki/Zebra-tailed_lizard>
+- BIT: It can run 50 body lengths a second. <https://crablab.gatech.edu/pages/publications/pdf/lizardJEB_2012.full.pdf>
+- BIT: Sometimes it runs on just its back legs. <https://www.artsci.uc.edu/departments/biology/fac-staff/jayne/field-studies.html> <https://en.wikipedia.org/wiki/Zebra-tailed_lizard>
+- BIT: Its tail is striped black and white underneath. <https://en.wikipedia.org/wiki/Zebra-tailed_lizard> <https://reptilesofaz.org/lizards-subpages/h-c-draconoides/>
+- BIT: It basks even in the midday heat. <https://en.wikipedia.org/wiki/Zebra-tailed_lizard>
+- BIT: Males have blue patches on their bellies. <https://en.wikipedia.org/wiki/Zebra-tailed_lizard>
+- BIT: Its long back feet push like paddles on sand. <https://crablab.gatech.edu/pages/publications/pdf/lizardJEB_2012.full.pdf>
+- MORE: It has been clocked at about 4 metres a second on sand. <https://crablab.gatech.edu/pages/publications/pdf/lizardJEB_2012.full.pdf>
+- MORE: About one stride in three can be on its hind legs only. <https://www.artsci.uc.edu/departments/biology/fac-staff/jayne/field-studies.html>
+- MORE: It lives on open flats and washes with hard ground and few plants. <https://en.wikipedia.org/wiki/Zebra-tailed_lizard> <https://reptilesofaz.org/lizards-subpages/h-c-draconoides/>
+- MORE: Females lay their eggs in sheltered, damp places so they do not dry out. <https://animaldiversity.org/accounts/Callisaurus_draconoides/>
+- CLUE: It may run on two legs. <https://www.artsci.uc.edu/departments/biology/fac-staff/jayne/field-studies.html>
+- CLUE: It sits in the sun even at midday. <https://en.wikipedia.org/wiki/Zebra-tailed_lizard>
+- CLUE: It lives on open, flat washes. <https://en.wikipedia.org/wiki/Zebra-tailed_lizard>
+- CLUE: A pale lizard with a black-and-white striped tail. <https://en.wikipedia.org/wiki/Zebra-tailed_lizard>
+- QUICK Group: Lizard (no claim needing a source)
+- QUICK Eats: Grasshoppers, beetles, ants, spiders and other small animals <https://reptilesofaz.org/lizards-subpages/h-c-draconoides/> <https://en.wikipedia.org/wiki/Zebra-tailed_lizard>
+- QUICK Job: Sit-and-wait hunter <https://en.wikipedia.org/wiki/Zebra-tailed_lizard>
+- QUICK Young: Hatch from eggs; about 4 in a clutch <https://animaldiversity.org/accounts/Callisaurus_draconoides/> <https://reptilesofaz.org/lizards-subpages/h-c-draconoides/>
+- RELEASE: Wild lizards are only photographed; it goes back to its sunny wash. (game rule: wild vertebrates are photographed only)
+- NOTES: mm is snout-vent length (64 to 102 mm). "Fastest-running species among desert lizards of similar size" and 4 m/s, about 50 body lengths per second, are from a Journal of Experimental Biology paper (Li et al. 2012, via search summary). Tail-curling display seen only in a weak summary and left out. chips.job "Speedy hunter" sums up "fast sit-and-wait hunter".
+
+## Desert Recluse (`desert-recluse`, *Loxosceles deserta*, species)
+
+- mm 9, mount photo, safety observe, rare False, sites: sonoran-burrow (2)
+
+- FACT: A tan to brown spider with six eyes and a dark violin shape on its back. It lives in wild desert, often in packrat nests. <https://extension.usu.edu/planthealth/ipm/notes_nuisance/desert-recluse-spider> <https://en.wikipedia.org/wiki/Loxosceles_deserta>
+- BIT: It has six eyes, not eight. <https://extension.usu.edu/planthealth/ipm/notes_nuisance/desert-recluse-spider>
+- BIT: Its eyes sit in three pairs. <https://extension.usu.edu/planthealth/ipm/notes_nuisance/desert-recluse-spider>
+- BIT: It has a violin shape on its back. <https://extension.usu.edu/planthealth/ipm/notes_nuisance/desert-recluse-spider>
+- BIT: It loves to live in packrat nests. <https://en.wikipedia.org/wiki/Loxosceles_deserta> <https://extension.usu.edu/planthealth/ipm/notes_nuisance/desert-recluse-spider>
+- BIT: It spins a messy web in quiet spots. <https://extension.usu.edu/planthealth/ipm/notes_nuisance/desert-recluse-spider>
+- BIT: It stays away from towns and lawns. <https://en.wikipedia.org/wiki/Loxosceles_deserta>
+- MORE: Its six eyes are set in three pairs of two. <https://extension.usu.edu/planthealth/ipm/notes_nuisance/desert-recluse-spider>
+- MORE: It is often mistaken for the brown recluse, which does not live in the desert. <https://en.wikipedia.org/wiki/Loxosceles_deserta>
+- MORE: Its body is about 6 to 13 millimetres long, with long legs. <https://extension.usu.edu/planthealth/ipm/notes_nuisance/desert-recluse-spider> <https://bugswithmike.com/guide/arthropoda/chelicerata/arachnida/araneae/araneomorphae/sicariidae/loxosceles/deserta>
+- MORE: Its bite can cause a sore that takes weeks to heal. <https://extension.usu.edu/planthealth/ipm/notes_nuisance/desert-recluse-spider>
+- CLUE: It has six eyes instead of eight. <https://extension.usu.edu/planthealth/ipm/notes_nuisance/desert-recluse-spider>
+- CLUE: Packrat nests are a favourite home. <https://en.wikipedia.org/wiki/Loxosceles_deserta>
+- CLUE: It lives out in the wild, not in town. <https://en.wikipedia.org/wiki/Loxosceles_deserta>
+- CLUE: A tan spider with a violin mark on its back. <https://extension.usu.edu/planthealth/ipm/notes_nuisance/desert-recluse-spider>
+- QUICK Group: Spider (no claim needing a source)
+- QUICK Eats: Small live insects, sometimes big dead ones <https://en.wikipedia.org/wiki/Loxosceles_deserta>
+- QUICK Job: Hunter <https://en.wikipedia.org/wiki/Loxosceles_deserta>
+- QUICK Young: Not confirmed in sources (no claim needing a source)
+- SAFETY: Its bite can make a sore that takes weeks to heal, so never touch it; see a doctor after any bite. <https://extension.usu.edu/planthealth/ipm/notes_nuisance/desert-recluse-spider>
+- RELEASE: It can bite, so it is photographed and left alone. <https://extension.usu.edu/planthealth/ipm/notes_nuisance/desert-recluse-spider>
+- NOTES: mm is body length (USU: 1/4 to 1/2 in; Arizona extension via Wikimedia: 7 to 12 mm). Site: placed only at the burrow mouth, as the nearest match to packrat dens; living under rocks was not confirmed in sources.
+
+## Western Black Widow (`western-black-widow`, *Latrodectus hesperus*, species)
+
+- mm 9, mount photo, safety observe, rare False, sites: sonoran-flat-rock (2), sonoran-fallen-branch (2)
+
+- FACT: A shiny black spider with a red hourglass under its belly. It hangs upside down in a tough, tangled web. <https://desertmuseum.org/books/nhsd_blackwidow_spider.php> <https://animaldiversity.org/accounts/Latrodectus_hesperus/>
+- BIT: It has a red hourglass on its belly. <https://desertmuseum.org/books/nhsd_blackwidow_spider.php>
+- BIT: It hangs upside down in its web. <https://animaldiversity.org/accounts/Latrodectus_hesperus/> <https://ipm.ucanr.edu/home-and-landscape/widow-spiders-and-their-relatives/>
+- BIT: Its web feels extra strong. <https://arizonadailyindependent.com/?p=53284>
+- BIT: One egg sac holds about 300 eggs. <https://extension.colostate.edu/resource/western-widow-spider/>
+- BIT: Its web is a messy tangle. <https://ipm.ucanr.edu/home-and-landscape/widow-spiders-and-their-relatives/>
+- BIT: It rarely bites when out of its web. <https://ipm.ucanr.edu/home-and-landscape/widow-spiders-and-their-relatives/>
+- MORE: Hanging upside down shows off the red mark, a warning to hunters. <https://animaldiversity.org/accounts/Latrodectus_hesperus/>
+- MORE: It builds webs in holes, cracks and rock walls. <https://extension.colostate.edu/resource/western-widow-spider/> <https://ipm.ucanr.edu/home-and-landscape/widow-spiders-and-their-relatives/>
+- MORE: Its egg sac is yellowish and shaped like a teardrop. <https://extension.colostate.edu/resource/western-widow-spider/>
+- MORE: The hourglass can be two spots, a bar, or hard to see. <https://extension.colostate.edu/resource/western-widow-spider/>
+- CLUE: Its egg sac looks like a little yellow teardrop. <https://extension.colostate.edu/resource/western-widow-spider/>
+- CLUE: It hangs upside down in a messy web. <https://ipm.ucanr.edu/home-and-landscape/widow-spiders-and-their-relatives/> <https://animaldiversity.org/accounts/Latrodectus_hesperus/>
+- CLUE: It hides in dark cracks and holes. <https://extension.colostate.edu/resource/western-widow-spider/>
+- CLUE: A shiny black spider with a red hourglass. <https://desertmuseum.org/books/nhsd_blackwidow_spider.php>
+- QUICK Group: Spider (no claim needing a source)
+- QUICK Eats: Insects caught in its web <https://arizonadailyindependent.com/?p=53284> <https://desertmuseum.org/books/nhsd_blackwidow_spider.php>
+- QUICK Job: Web trapper <https://arizonadailyindependent.com/?p=53284>
+- QUICK Young: About 300 eggs in a papery, teardrop-shaped sac <https://extension.colostate.edu/resource/western-widow-spider/> <https://ipm.ucanr.edu/home-and-landscape/widow-spiders-and-their-relatives/>
+- SAFETY: Its bite can cause bad muscle pain and needs a doctor, so never touch it or put fingers into dark gaps; it rarely bites away from its web. <https://medlineplus.gov/ency/article/002858.htm> <https://ufhealth.org/conditions-and-treatments/black-widow-spider> <https://ipm.ucanr.edu/home-and-landscape/widow-spiders-and-their-relatives/>
+- RELEASE: It has a venomous bite, so it is only photographed. <https://medlineplus.gov/ency/article/002858.htm>
+- NOTES: mm is adult female body length; the search summary (Wikipedia-sourced) said females rarely exceed about 8.5 mm, which is lower than other figures I remember, so mm 9 is uncertain. Drawing shows the female from above, so the red hourglass (on the underside) is not visible; a thin red line at the abdomen tip was not added because the top-side marks of adult females were not sourced.
+
+## Stripe-tailed Scorpion (`stripe-tailed-scorpion`, *Paravaejovis spinigerus*, species)
+
+- mm 58, mount photo, safety care, rare False, sites: sonoran-flat-rock (3)
+
+- FACT: A sturdy, sandy-coloured scorpion with dark stripes along its tail. It lives under rocks and its sting is painful but not dangerous. <https://en.wikipedia.org/wiki/Paravaejovis_spinigerus> <https://www.ntnu.no/ub/scorpion-files/v_spinigerus.php>
+- BIT: Its tail has dark stripes along it. <https://en.wikipedia.org/wiki/Paravaejovis_spinigerus> <https://bugswithmike.com/guide/arthropoda/chelicerata/arachnida/scorpiones/vaejovidae/paravaejovis/spinigerus>
+- BIT: Its sting hurts but is not dangerous. <https://www.ntnu.no/ub/scorpion-files/v_spinigerus.php> <https://acis.cals.arizona.edu/community-ipm/home-and-school-ipm-newsletters/ipm-newsletters/2018/07/16/june-2018---managing-scorpions>
+- BIT: People often mix it up with bark scorpions. <https://en.wikipedia.org/wiki/Paravaejovis_spinigerus>
+- BIT: It even eats other scorpions. <https://en.wikipedia.org/wiki/Paravaejovis_spinigerus>
+- BIT: The mother cares for her babies. <https://doi.org/10.1636/m02-56>
+- BIT: It digs burrows. <https://www.ntnu.no/ub/scorpion-files/v_spinigerus.php>
+- MORE: It is commonly found under rocks, from the desert floor to rocky hills. <https://en.wikipedia.org/wiki/Paravaejovis_spinigerus>
+- MORE: Adults are usually 5.5 to 6 centimetres long; big females reach 7. <https://www.ntnu.no/ub/scorpion-files/v_spinigerus.php>
+- MORE: Only the Arizona bark scorpion has a sting that is a health danger in Arizona. <https://acis.cals.arizona.edu/community-ipm/home-and-school-ipm-newsletters/ipm-newsletters/2018/07/16/june-2018---managing-scorpions>
+- MORE: Mothers care for their young at least until the first moult. <https://doi.org/10.1636/m02-56>
+- CLUE: Its mother cared for it until its first moult. <https://doi.org/10.1636/m02-56>
+- CLUE: It eats crickets and even other scorpions. <https://en.wikipedia.org/wiki/Paravaejovis_spinigerus>
+- CLUE: It hides in a burrow under a rock. <https://en.wikipedia.org/wiki/Paravaejovis_spinigerus> <https://www.ntnu.no/ub/scorpion-files/v_spinigerus.php>
+- CLUE: A chunky scorpion with stripes down its tail. <https://en.wikipedia.org/wiki/Paravaejovis_spinigerus>
+- QUICK Group: Arachnid (scorpion) (no claim needing a source)
+- QUICK Eats: Crickets, roaches and other small animals, even other scorpions <https://en.wikipedia.org/wiki/Paravaejovis_spinigerus>
+- QUICK Job: Night hunter <https://en.wikipedia.org/wiki/Paravaejovis_spinigerus>
+- QUICK Young: Mother looks after them until their first moult <https://doi.org/10.1636/m02-56>
+- SAFETY: Its sting hurts but is not dangerous; it can be confused with the bark scorpion, so do not pick up any scorpion. <https://www.ntnu.no/ub/scorpion-files/v_spinigerus.php> <https://acis.cals.arizona.edu/community-ipm/home-and-school-ipm-newsletters/ipm-newsletters/2018/07/16/june-2018---managing-scorpions>
+- RELEASE: Scorpions can sting, so it is photographed and put back under its rock. <https://acis.cals.arizona.edu/community-ipm/home-and-school-ipm-newsletters/ipm-newsletters/2018/07/16/june-2018---managing-scorpions>
+- CONFUSE with `arizona-bark-scorpion`: The stripe-tailed scorpion is chunky with dark stripes along its tail; the bark scorpion is slender and its tail has no stripes. <https://en.wikipedia.org/wiki/Paravaejovis_spinigerus>
+- NOTES: mm is total length including tail (commonly 55 to 60 mm). Mother carrying young on her back is from weaker wiki-style pages; the bit says only that she cares for them (Journal of Arachnology 2004).
+
+## Long-jawed Desert Termite (`desert-termite`, *Gnathamitermes perplexus*, species)
+
+- mm 5, mount jar, safety none, rare False, sites: sonoran-fallen-branch (3), sonoran-dead-cactus (2)
+
+- FACT: A tiny pale termite that builds thin mud tubes and sheets over dead plants, then eats them from the outside in. <https://texasinsects.tamu.edu/desert-termite/> <https://archive.jornada.nmsu.edu/files/bibliography/85-EnvEnt-Whitford.pdf>
+- BIT: It covers dead plants with mud tunnels. <https://texasinsects.tamu.edu/desert-termite/> <https://archive.jornada.nmsu.edu/files/bibliography/85-EnvEnt-Whitford.pdf>
+- BIT: It carries sand in its jaws. <https://en.wikipedia.org/wiki/Gnathamitermes_perplexus>
+- BIT: It works above ground after rain. <https://texasinsects.tamu.edu/desert-termite/> <https://archive.jornada.nmsu.edu/files/bibliography/85-EnvEnt-Whitford.pdf>
+- BIT: It only nibbles the outside of dead wood. <https://archive.jornada.nmsu.edu/files/bibliography/85-EnvEnt-Whitford.pdf> <https://bugguide.net/node/view/68018/bgpage>
+- BIT: Winged ones fly out after summer storms. <https://www.orkin.com/pests/termites/desert-termites>
+- BIT: It turns dead plants back into soil. <https://bugguide.net/node/view/68018/bgpage> <https://en.wikipedia.org/wiki/Gnathamitermes_perplexus>
+- MORE: It covers dead branches, grass, litter and even dung with fragile mud. <https://texasinsects.tamu.edu/desert-termite/>
+- MORE: It is busiest on the surface when the soil is wet after rain. <https://archive.jornada.nmsu.edu/files/bibliography/85-EnvEnt-Whitford.pdf> <https://texasinsects.tamu.edu/desert-termite/>
+- MORE: Its tunnels mix and air the desert soil. <https://en.wikipedia.org/wiki/Gnathamitermes_perplexus>
+- MORE: Workers are about 4 to 5 millimetres long. <https://bugguide.net/node/view/378721>
+- CLUE: Its soldiers have long, curved jaws. <https://bugguide.net/node/view/68018/bgpage>
+- CLUE: It came up after the rain. <https://archive.jornada.nmsu.edu/files/bibliography/85-EnvEnt-Whitford.pdf>
+- CLUE: The dead branch was coated in thin mud. <https://texasinsects.tamu.edu/desert-termite/> <https://archive.jornada.nmsu.edu/files/bibliography/85-EnvEnt-Whitford.pdf>
+- CLUE: A tiny pale insect under a mud crust on dead wood. <https://texasinsects.tamu.edu/desert-termite/>
+- QUICK Group: Insect (no claim needing a source)
+- QUICK Eats: Dead plants, dead wood and dry grass <https://texasinsects.tamu.edu/desert-termite/> <https://archive.jornada.nmsu.edu/files/bibliography/85-EnvEnt-Whitford.pdf>
+- QUICK Job: Recycler <https://bugguide.net/node/view/68018/bgpage> <https://en.wikipedia.org/wiki/Gnathamitermes_perplexus>
+- QUICK Young: Winged kings and queens fly out after summer storms <https://www.orkin.com/pests/termites/desert-termites>
+- CONFUSE with `termite`: Both are pale termites. The desert termite plasters mud over dead desert plants; the forest termite lives inside damp logs. <https://texasinsects.tamu.edu/desert-termite/>
+- NOTES: mm is worker length (BugGuide photo label, Picture Rocks, Pima County: 4 to 5 mm). "Long-jawed" is the common name used for the genus (bugswithmike, search summary); soldier jaw shape not confirmed for this species beyond the name. Most behaviour sources cover Gnathamitermes generally (Texas A&M, New Mexico State); the Arizona link is a BugGuide observer account on saguaro.
+
+## Desert Sand Cockroach (`desert-sand-cockroach`, *Arenivaga*, genus)
+
+- mm 13, mount jar, safety none, rare False, sites: sonoran-sandy-wash (3), sonoran-burrow (2)
+
+- FACT: A round, wingless female sand cockroach that swims through desert sand. The males have wings and fly at night. <https://bugswithmike.com/guide/arthropoda/hexapoda/insecta/blattodea/corydioidea/corydiidae/corydiinae/arenivaga> <https://msb.unm.edu/divisions/arthropods/resources/arthropods%20gallery/desert-sand-cockroach.html>
+- BIT: Females have no wings and swim through sand. <https://bugswithmike.com/guide/arthropoda/hexapoda/insecta/blattodea/corydioidea/corydiidae/corydiinae/arenivaga> <https://en.wikipedia.org/wiki/Arenivaga>
+- BIT: Males have wings and fly to lights. <https://msb.unm.edu/divisions/arthropods/resources/arthropods%20gallery/desert-sand-cockroach.html> <https://bugswithmike.com/guide/arthropoda/hexapoda/insecta/blattodea/corydioidea/corydiidae/corydiinae/arenivaga>
+- BIT: It can drink water from damp air. <https://pmc.ncbi.nlm.nih.gov/articles/PMC430873> <https://link.springer.com/article/10.1007/BF01882784>
+- BIT: It lives in sand under desert bushes. <https://bugswithmike.com/guide/arthropoda/hexapoda/insecta/blattodea/corydioidea/corydiidae/corydiinae/arenivaga>
+- BIT: It will not move into houses. <https://msb.unm.edu/divisions/arthropods/resources/arthropods%20gallery/desert-sand-cockroach.html>
+- MORE: It can pull water vapour out of damp air with little bladders by its mouth. <https://link.springer.com/article/10.1007/BF01882784> <https://pmc.ncbi.nlm.nih.gov/articles/PMC430873>
+- MORE: It is found more often in sand under shrubs than in open sand. <https://bugswithmike.com/guide/arthropoda/hexapoda/insecta/blattodea/corydioidea/corydiidae/corydiinae/arenivaga>
+- MORE: Females seem to come up at night to meet males, then dig back down. <https://en.wikipedia.org/wiki/Arenivaga>
+- MORE: A female from Nogales, Arizona, measured 13 millimetres. <https://elp.tamu.edu/ipm/bugs/blattodea-termites-cockroaches/blattodea-corydiidae-arenivaga-female-c/>
+- CLUE: It can soak up water from damp air. <https://pmc.ncbi.nlm.nih.gov/articles/PMC430873> <https://link.springer.com/article/10.1007/BF01882784>
+- CLUE: Its males fly but its females never do. <https://bugswithmike.com/guide/arthropoda/hexapoda/insecta/blattodea/corydioidea/corydiidae/corydiinae/arenivaga>
+- CLUE: It was in the sand under a bush. <https://bugswithmike.com/guide/arthropoda/hexapoda/insecta/blattodea/corydioidea/corydiidae/corydiinae/arenivaga>
+- CLUE: A round, wingless cockroach that digs in sand. <https://bugswithmike.com/guide/arthropoda/hexapoda/insecta/blattodea/corydioidea/corydiidae/corydiinae/arenivaga>
+- QUICK Group: Insect (no claim needing a source)
+- QUICK Eats: Not confirmed in sources (no claim needing a source)
+- QUICK Job: Sand digger <https://en.wikipedia.org/wiki/Arenivaga> <https://bugswithmike.com/guide/arthropoda/hexapoda/insecta/blattodea/corydioidea/corydiidae/corydiinae/arenivaga>
+- QUICK Young: Not confirmed in sources (no claim needing a source)
+- NOTES: Genus record; the drawing shows a wingless female. mm is one Arizona female (Nogales, Texas A&M photo record: 13 mm); species in the genus run 14 to 24 mm. Its natural food was not found in any reliable source (only a hobbyist forum), so Eats is left unconfirmed. The water-vapour studies are on A. investigata from California sand dunes.
+

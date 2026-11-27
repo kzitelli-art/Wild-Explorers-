@@ -119,6 +119,12 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - [ ] After a few good rounds the animals get quicker; after a few bad ones they ease off. Does he notice? Does it ever feel unfair?
 - [ ] If it's too fast or too slow overall, tell me which: I change one number (`closeSpeed` in `src/js/config.js`).
 
+## Animals that sting or bite
+
+- [ ] In the desert or the Amazon, a scorpion, tarantula or bullet ant will glow red and rear up now and then. Does he notice the glow before grabbing?
+- [ ] After the cup is nipped once, does he start waiting for the glow to stop? That is the skill.
+- [ ] Is it frustrating or fun? Too often, too rarely?
+
 ## Questions I still need answered
 1. Home Screen icon or Safari tab?
 2. What has Zayn said or done since July that should change the order of work?

@@ -160,3 +160,130 @@
 | Listed in PA | https://birdwatchinghq.com/centipedes-and-millipedes-in-pennsylvania (popular site) |
 | Nearest specimen record: White Clay Creek State Park, DE (on the PA line) | https://tb.plazi.org/GgServer/html/03AB87FFFFC9FFA1FF7AC0D5FD31D65B |
 | A PA or NJ county record; hatchlings | **[not confirmed]** |
+
+---
+
+# More forest floor: 12 further animals (second batch)
+
+## Read this first
+
+- **Method.** WebSearch result extracts only. WebFetch could not reach any host in this session (nps.gov, animaldiversity.org, portal.ct.gov all failed to resolve), so no page was opened in full. A URL beside a claim means that search extract supported it.
+- **Rare (2):** wehrles-salamander, four-toed-salamander.
+- **Swaps from the idea list:** long-tailed salamander, wood cricket, giant crane fly, mole cricket, soldier beetle, velvet ant, other millipede and crab/nursery-web spider were not used. Velvet ant and mole cricket are open-ground animals, not forest-floor ones; the crane fly adult and soldier beetle live on plants, not under cover. In their place: **Wehrle's salamander** (a western-PA Allegheny Plateau specialty, first described from Indiana County) and the **woodlouse spider** (under stones, hunts pill bugs; Penn State page).
+- **Tick:** the blacklegged (deer) tick was chosen over *Dermacentor* because its young live in leaf litter (PA DEP). Mount `photo`, safety `observe`, with the check-for-ticks message.
+- **Master list:** none of the 12 ids is in data/master-list.json. It already has a `firefly` id; `firefly-larva` here is the larva, a different badge (or the lead may decide to merge).
+
+## northern-slimy-salamander (Plethodon glutinosus)
+| Claim | Source |
+|---|---|
+| Common throughout PA; under rocks and rotting logs; skin secretes sticky mucus hard to wash off | https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/pasalamanders_allpages-summer2012.pdf |
+| Lashes tail, secretes gluey substance that can bind a predator's jaws; 4.5 to 6.5 in; eats ants, beetles, centipedes, earthworms, flies, mites, snails, slugs | https://Portal.CT.gov/-/media/deep/wildlife/pdf_files/outreach/fact_sheets/slimysalpdf.pdf |
+| Under logs and stones by day | https://en.wikipedia.org/wiki/Northern_slimy_salamander |
+| Black with white or silvery spots; eggs in damp sheltered places incl. rotting logs; young hatch as small salamanders (no larval stage, genus trait) | search extract citing https://nationalzoo.si.edu/animals/northern-slimy-salamander , https://tn.gov/twra/wildlife/amphibians/salamanders/northern-slimy-salamander.html , https://dwr.virginia.gov/wildlife/information/northern-slimy-salamander/ |
+| Slimy salamanders are look-alike species; P. glutinosus is the northern one | https://tn.gov/twra/wildlife/amphibians/salamanders/northern-slimy-salamander.html |
+
+## wehrles-salamander (Plethodon wehrlei), rare
+| Claim | Source |
+|---|---|
+| Type locality Two Lick Hills, Indiana County, PA; range Allegheny Plateau NY through western PA to WV; forested hillsides, under stones by day, forages at night; drier habitats than most; summer days underground | https://animaldiversity.org/accounts/Plethodon_wehrlei , https://repositories.lib.utexas.edu/bitstream/2152/45305/1/0402_Plethodon_wehrlei.pdf |
+| Up to 6.5 in; eats ants, mites, spiders, beetles at night; also rock outcrops and caves | https://dwr.virginia.gov/wildlife/information/wehrles-salamander/ |
+| Dark brown to black with white, bluish-white or yellowish blotches on the sides; under logs, in rock crevices | https://bio.davidson.edu/herpcons/herps_of_NC/salamanders/Pleweh/Ple_weh.html |
+| Lungless (Plethodontidae); eggs in damp logs, soil or moss and in cave crevices | https://en.wikipedia.org/wiki/Wehrle%27s_salamander , https://virginiaherpetologicalsociety.com/amphibians/salamanders/wehrles-salamander/index.php |
+| Egg timing | **[sources disagree]**, left out |
+| Lifespan | **[unknown, ADW]**, left out |
+
+## four-toed-salamander (Hemidactylium scutatum), rare
+| Claim | Source |
+|---|---|
+| 2 to 4 in; four toes on each foot; white belly with black spots | https://www.tn.gov/twra/wildlife/amphibians/salamanders/four-toed-salamander.html |
+| Only terrestrial salamander (in region) with four toes on all feet; nests in moss cavities; female stays; larvae drop into water | https://val.vtecostudies.org/projects/vermont-vernal-pool-atlas/four-toed-salamander-hemidactylium-scutatum/ |
+| Tail constricted at base, detaches there, keeps wiggling; coils body as defence; nests often over water | https://portal.ct.gov/deep/wildlife/fact-sheets/four-toed-salamander , https://mdc.mo.gov/discover-nature/field-guide/four-toed-salamander , https://amphibiaweb.org/species/4069 |
+| Moist woods near bogs and sphagnum; under logs and debris | https://a2gov.org/departments/Parks-Recreation/NAP/Herps/salamanders/Pages/Four-ToedSalamander.aspx |
+| PA: adults in leaf litter of damp forests near a pond | https://www.fishandboat.com/Education/ActivitiesAndEducationPortal/AmphibiansReptiles/Documents/ColoringPages.May2022revisions/colorAR-FourtoedSalamander.pdf |
+| PA removed it from its conservation-need list in 2015 (apparently secure) | https://extapps.dec.ny.gov/fs/programs/dfw/SWAP2025/Amphibians/Four-toed%20salamander.pdf |
+| Orange-brown back colour (drawing) | **[general knowledge, not extracted]** |
+
+## american-toad (Anaxyrus americanus americanus)
+| Claim | Source |
+|---|---|
+| 5 to 9 cm; parotoid glands make bufotoxin; garter snakes immune; trill 6 to 30 s like a phone; up to 20,000 eggs in strings | https://extension.umaine.edu/signs-of-the-seasons/indicator-species/american-toad-fact-sheet/ , https://en.wikipedia.org/wiki/American_toad , https://www.chesapeakebay.net/discover/field-guide/entry/eastern-american-toad |
+| Eats insects, slugs, worms, spiders, snails; up to 1,000 insects a day (single popular source); digs in backwards with hind legs | https://wildlifeprairiepark.org/animal/american-toad , https://animaldiversity.org/accounts/Anaxyrus_americanus/ , https://maine.gov/ifw/fish-wildlife/wildlife/species-information/reptiles-amphibians/american-toad.html |
+| Toads do not cause warts (warts are HPV); toxin can irritate skin and cuts | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8731828/ , https://wonderopolis.org/wonder/do-toads-really-give-you-warts , https://en.wikipedia.org/wiki/Parotoid_gland |
+| Lifespan | **[sources disagree]**, left out |
+
+## wood-frog (Lithobates sylvaticus)
+| Claim | Source |
+|---|---|
+| Dark brown mask across eyes; 1 3/8 to 2 in; most common PA vernal pool indicator | https://naturalheritage.dcnr.pa.gov/VernalPool_Amphibians.aspx , https://www.usgs.gov/media/images/wood-frog |
+| Quacking call in early spring | https://vernalpool.org/wood-frog , PA vernal pool extract (PA Fish and Boat compares it to laughter) |
+| Hibernates under forest-floor duff; heart stops when frozen and restarts on thaw | https://pawilds.com/frozen-frogs-a-miraculous-winter-strategy , https://www.pbs.org/wgbh/nova/article/costanzo-cryobiology/ |
+| About 65 to 70 percent of body water freezes; glucose and urea protect cells | https://pubmed.ncbi.nlm.nih.gov/24737762/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC4331536 , https://www.nationalgeographic.com/animals/article/animals-freeze-then-thaw-explained |
+| Diet | **[not confirmed]**, kept general |
+
+## eastern-garter-snake (Thamnophis sirtalis sirtalis)
+| Claim | Source |
+|---|---|
+| Common throughout PA in almost any habitat; three light stripes on dark back | https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/pasnakes_allpages-winter2012.pdf |
+| Live birth; litters of three to four dozen possible | https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/reptiles-amphibians/factsnake.pdf |
+| Eats toads, frogs, slugs, salamanders, fish, worms | https://www.fairfaxcounty.gov/publicworks/sites/publicworks/files/assets/fieldguide/files/basic-html/page121.html |
+| Foul but harmless musk; may bite, like a briar scratch | https://ncwildlife.gov/species/eastern-garter-snake |
+| Usually 18 to 26 in | https://mdc.mo.gov/discover-nature/field-guide/eastern-gartersnake , https://srelherp.uga.edu/snakes/eastern-garter-snake |
+| Immune to toad poison | https://en.wikipedia.org/wiki/American_toad |
+
+## dekays-brownsnake (Storeria dekayi)
+| Claim | Source |
+|---|---|
+| 9 to 13 in; one study 75% slugs, 25% earthworms; blunt head and long teeth tug snails out; live young mid-July to Sept, 3 to 41 | https://mdc.mo.gov/discover-nature/field-guide/dekays-brownsnake |
+| Two rows of black dots; eats slugs, earthworms, insects; under rocks, logs, boards | https://www.maine.gov/ifw/fish-wildlife/wildlife/species-information/reptiles-amphibians/dekays-brownsnake.html , https://herpneb.unl.edu/dekays-brownsnake |
+| Does well in urban and suburban areas | https://tn.gov/twra/wildlife/reptiles/snakes/dekays-brownsnake.html , https://en.wikipedia.org/wiki/DeKay%27s_brown_snake |
+| Does not bite; musk when threatened | https://en.wikipedia.org/wiki/DeKay%27s_brown_snake (extract only) |
+| In PA (northern brown snake) | https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/reptiles-amphibians/factsnake.pdf |
+
+## blacklegged-tick (Ixodes scapularis)
+| Claim | Source |
+|---|---|
+| Nymphs poppy-seed size; larvae and nymphs in leaf litter in summer; adults on understory even in winter; nymphs cause most Lyme | https://www.pa.gov/agencies/dep/programs-and-services/integration/vector-management/ticks/blacklegged-tick |
+| People often do not notice nymph bites; remove with fine tweezers, sooner is better | https://www.franklincountypa.gov/black-legged-tick-nymph-the-unseen-lyme-culprit |
+| Most transmission June and July; tuck pants into socks | https://extension.psu.edu/ticked-off-about-ticks |
+| Female orange-red behind black scutum; larvae 6 legs, nymphs and adults 8; questing with front legs out; no wings | https://cals.cornell.edu/integrated-pest-management/outreach-education/whats-bugging-you/ticks/tick-biology , https://www.health.mn.gov/diseases/tickborne/ticks.html , https://extension.umaine.edu/ticks/?p=95 , https://web.uri.edu/tickencounter/species/blacklegged-tick/ |
+| Adult size 3 mm; hosts mice, deer, birds | **[general knowledge, not extracted]** |
+
+## burying-beetle (Nicrophorus orbicollis)
+| Claim | Source |
+|---|---|
+| Needs small vertebrate carcasses; larvae fed regurgitated food; in orbicollis larvae die without parental feeding; biparental care | https://pmc.ncbi.nlm.nih.gov/articles/PMC5181846 , https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11336061/ |
+| Orange markings; antennae black with orange tips; about 25 mm; active after sunset | https://wikipedia.com/wiki/Nicrophorus_orbicollis , https://ffnaturesearch.org/round-necked-sexton-beetle |
+| Black with orange markings, clubbed antennae; Poecilochirus mites help keep flies off the food | https://mdc.mo.gov/discover-nature/field-guide/carrion-beetles-burying-beetles |
+| Conceal carcasses underground for young | https://coleoptera.fzp.czu.cz/Silph/Scott1998AnnuRevEntomol_Nicrophorus_review.pdf , https://cosmosmagazine.com/nature/the-parental-urges-of-the-burying-beetle/ |
+| Smell a carcass about a mile away with the right wind (burying beetles in general, UK) | https://www.wildlifetrusts.org/node/6271333 |
+| PA county record | **[not confirmed]**: range "eastern North America" only |
+
+## hammerhead-flatworm (Bipalium)
+| Claim | Source |
+|---|---|
+| Introduced to PA; nine species found or likely; hammerheads most often seen; yellow with dark stripe, crescent head | https://extension.psu.edu/hammerhead-flatworms-and-other-land-planaria-of-eastern-north-america |
+| Eat earthworms, snails, slugs, soft insects; need moisture | https://www.purdue.edu/fnr/extension/keep-an-eye-out-for-hammerhead-worms-purdue-landscape-report/ |
+| Can secrete tetrodotoxin | https://www.cbsnews.com/sacramento/news/meet-but-dont-touch-the-toxic-invasive-worm-that-experts-say-has-been-hiding-in-plain-sight/ |
+| Secretions can irritate skin | https://vtinvasives.org/node/815 |
+| Under rocks and logs, leaf litter, mulch | https://extension.illinois.edu/invasives/hammerhead-worm , https://fieldreport.caes.uga.edu/news/shovel-headed-garden-worms-rare-harmless-oddities/ |
+| Fragmentation reproduction; some over 12 in | https://a-z-animals.com/articles/hammerhead-worms-genetically-primed-for-massive-multiplication/ (popular source) |
+| iMapInvasives scavenger hunt in PA | https://www.natlands.org/news/happy-halloween/ |
+
+## firefly-larva (Photuris, larva)
+| Claim | Source |
+|---|---|
+| Larvae 1 to 2 years in soil and litter; hunt slugs, snails, earthworms; inject paralysing digestive juices; some eggs and larvae glow; P. pensylvanica is the state insect | https://extension.psu.edu/natures-quiet-fireworks , https://www.dcnr.pa.gov/GoodNatured/Pages/Article.aspx?post=132 |
+| Larval glow warns predators they are toxic | https://carnegiemnh.org/fourth-of-july-and-the-firefly/ |
+| Paralysing venom | https://www.brandywine.org/conservancy/blog/jewels-night |
+| Hollow mandibles; two ventral light organs on next-to-last segment in P. pennsylvanica | https://archive.org/download/biostor-6700/biostor-6700.pdf , https://media.eol.org/pages/1173778/articles |
+| Larvae at least half an inch (about 13 mm) | https://archive.org/download/biostor-119165/biostor-119165.pdf |
+
+## woodlouse-spider (Dysdera crocata)
+| Claim | Source |
+|---|---|
+| Only Dysderidae in PA; females 11 to 15 mm, males 9 to 10; preys on pill bugs and sowbugs; eggs in female's silk retreat | https://extension.psu.edu/woodlouse-hunter-spider |
+| Six eyes | https://extension.usu.edu/planthealth/ipm/notes_nuisance/woodlouse-spider |
+| Large fangs pierce woodlice; hunts at night, hides under rocks and wood; reddish front, cream-grey abdomen | https://en.wikipedia.org/wiki/Woodlouse_spider , https://webdoc.agsci.colostate.edu/bspm/Arachnida%20(Arachnids)/Dysdera%20crocata.pdf , https://britishspiders.org.uk/sites/default/files/2022-04/Woodlouse%20WEBSITE.pdf |
+| No web | https://a-z-animals.com/animals/woodlouse-spider (secondary) |
+| Bite: local itching, no serious effects | https://www.iucngisd.org/gisd/pdf.php?sc=1465 , Colorado State sheet above |
+| Orange-red leg colour (drawing) | **[general knowledge, not extracted]** |

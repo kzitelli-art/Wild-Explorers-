@@ -173,3 +173,149 @@
 - Card bits: Its mouth is huge for its size. / It sits still and waits for food. / It can eat other frogs. / Females grow much bigger than males. / Big prey can fill over half its stomach.
 - Safety note: It may bite if it is picked up, so watch it without handling it.
 - Caveats: mm is snout-vent length, between the male (about 72 mm) and female (up to 120 mm) sizes on AmphibiaWeb. Sit-and-wait hunting is from the title of Duellman and Lizana (1994), Herpetologica (not read). Leaf-litter ambush is not directly confirmed by a source read in this session. The bite is NOT sourced; the care note is a precaution. AmphibiaWeb also mentions tadpoles in the diet, which conflicts with other sources, so it is left out. Horn-like eyelids in the drawing are from memory of photos.
+
+## Second batch: 12 more Amazon animals
+
+**Read this first.** Page fetching was blocked in this session too (animaldiversity.org and amphibiaweb.org would not resolve), so every fact comes from WebSearch result summaries that quote or paraphrase the listed pages. Each record's `notes` lists estimates and caveats.
+
+### Swaps and roster decisions
+
+- Dropped **Amazon milk frog** (lives high in the canopy, in tree holes) and **glass frog** (on leaves over streams): not forest-floor animals. Replaced with **smoky-jungle-frog**, which hides in burrows, under logs and between roots.
+- Dropped **Surinam toad**: fully aquatic, and no site here is water.
+- Snake: **rainbow-boa** (terrestrial; older snakes live more on the ground) instead of the Amazon tree boa, which is arboreal.
+- Lizard: **gold-tegu** (ground-dwelling, by day) rather than a whiptail.
+- Dropped **leaf-litter katydid**, **raspy cricket** and **Amazon jumping spider**: no Brazilian-Amazon species with sourced, child-friendly facts turned up.
+- Dead-leaf / 88 butterfly: **eighty-eight-butterfly** (Diaethria clymena; D. c. clymena listed from Amazonas).
+- Rare (3): **rainbow-boa**, **actaeon-beetle**, **giant-amazonian-earthworm**.
+- Weakest range fits, flagged: **giant-cave-cockroach** (one zoo source says "to northern Brazil"; others stop at north-west South America) and **giant-forest-snail** (Megalobulimus; only M. conicus listed from Amazonas, plus unidentified Para photos).
+
+### Cane Toad (`cane-toad`, *Rhinella marina*, species)
+
+- mm 125 (snout-vent, ESTIMATE), mount photo, rare false, safety observe; pools: leaf litter 3, rotting log 2
+- Native range Texas to the central Amazon; also in rainforest but not at high densities; nocturnal forager. <https://animaldiversity.org/accounts/Rhinella_marina>
+- Lays 8,000 to 30,000 eggs at a time; eats largely insects but almost anything, incl. small birds, reptiles, amphibians, mammals; glands behind the shoulders. <https://www.nationalgeographic.com/animals/amphibians/facts/cane-toad>
+- Parotoid glands behind the eyes. <https://www.reptilepark.com.au/about/meet-our-animals/cane-toad>
+- Poisonous as eggs, tadpoles, toadlets and adults. <https://discoverwildlife.com/animal-facts/amphibians/cane-toad-guide>
+- Nocturnal in warm months; shelters in damp hollows under logs in cold or dry weather; short fast hops; glands above each shoulder. <https://www.iucngisd.org/gisd/pdf.php?sc=113>
+- Native to South and mainland Central America; bufotoxin. <https://en.wikipedia.org/wiki/Cane_toad>
+- Card bits: Big glands behind its eyes ooze poison. / Even its eggs and tadpoles are poisonous. / It can lay up to 30,000 eggs at once. / It eats almost anything it can swallow. / It hunts at night when it is warm. / It moves in short, fast hops.
+- Safety note: The glands behind its eyes make a poison, so do not touch it.
+
+### Smoky Jungle Frog (`smoky-jungle-frog`, *Leptodactylus pentadactylus*, species)
+
+- mm 150 (snout-vent, ESTIMATE of a typical adult), mount photo, rare false, no safety field; pools: rotting log 2, buttress root 2, leaf litter 2
+- Males to 177 mm, females to 185 mm; screams when grasped; about 1,000 eggs in a foam nest beaten by the male's hind limbs; Guianas and northern two-thirds of the Amazon Basin; eats anything it can swallow incl. bird chicks, snakes, other frogs. <https://amphibiaweb.org/species/3353>
+- Nocturnal; hides in burrows, under logs, between tree roots; displaced frogs return to the burrow in a straight line; adults eat frogs, lizards, snakes. <https://en.wikipedia.org/wiki/Smoky_jungle_frog>
+- Slippery skin secretion and high-pitched shriek. <https://www.sfzoo.org/?p=125>
+- Central Amazon diet study: generalist (arachnids, millipedes, insects, molluscs, some frogs and lizards). <https://ppbio.inpa.gov.br/sites/default/files/do%20Couto_et_al_2018_Herpetology_Notes.pdf>
+- Card bits: It screams loudly when it is grabbed. / It can eat snakes and other frogs. / It lays its eggs in a big foam nest. / Dad whips up the foam with his back legs. / It hides in a burrow all day. / It can find its way home in a straight line.
+
+### Gold Tegu (`gold-tegu`, *Tupinambis teguixin*, species complex)
+
+- mm 300 (snout-vent, ESTIMATE), mount photo, rare false, safety care; pools: leaf litter 2, fallen fruit 2
+- Tropical forests of northern and central South America; 80 to 110 cm total; omnivore (fruit, shoots, invertebrates, eggs, birds, mammals, lizards, carrion); incubation 154 to 170 days. <https://en.wikipedia.org/wiki/Gold_tegu>
+- Terrestrial and diurnal; terra firme and flooded forest (primary and secondary); name now covers a species complex. <https://tb.plazi.org/GgServer/html/03C087CC484DFF85FF4AFBF3FC6B29EB>
+- Digs in leaf litter for ants and termites (Trinidad). <https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/documents/ogatt/Tupinambis_teguixin%20-%20Golden%20Tegu%20or%20Matte.pdf>
+- Eggs a favourite food. <https://reptilia.org/animal/colombian-gold-tegu/>
+- Clutch 4 to 12, about five months incubation (Pantanal). <https://pantanalescapes.com/wildlife/reptiles/tegu.html>
+- Card bits: With its tail, it can be a metre long. / It hunts on the ground in the daytime. / Eggs are one of its favourite foods. / It also eats fruit, bugs and even birds. / It digs in dead leaves for ants and termites. / It lives in dry and flooded forests.
+- Safety note: A big tegu can bite and scratch hard, so watch it from a distance. (Precaution; bite not sourced.)
+
+### Rainbow Boa (`rainbow-boa`, *Epicrates cenchria*, species)
+
+- mm 1600 (TOTAL length; drawing clamped), mount photo, rare TRUE, safety care; pools: leaf litter 1, buttress root 1, rotting log 1
+- Nicaragua through the Amazon Basin; humid woodland and rainforest; 1.5 to 2 m. <https://animaldiversity.org/accounts/Epicrates_cenchria>
+- Terrestrial; iridescent sheen from structural colour. <https://en.wikipedia.org/wiki/Rainbow_boa>
+- Older snakes darker and spend more time on the ground; live young 2 to 15; newborns 40 to 50 cm. <https://kids.britannica.com/students/article/rainbow-boa/313131>
+- Live young (2 to 35); medium-sized snake. <https://seaworld.org/animals/facts/reptiles/brazilian-rainbow-boa>
+- Brazilian subspecies mainly along the Amazon Basin; three black head stripes and rings down the back. <https://buffalozoo.org/animal/brazilian-rainbow-boa/>
+- Heat-sensing pits between the lip scales; eats small mammals, birds, lizards (search summary of the pages above).
+- Card bits: Its scales shine like a rainbow in the light. / Its babies are born alive, not hatched. / A newborn can be 40 centimetres long. / Pits on its lips feel the heat of animals. / It hunts warm animals in the dark. / Older snakes spend more time on the ground.
+- Safety note: It has no venom, but it can bite if it is picked up. (General boa biology; precaution.)
+
+### Amazonian Black Scorpion (`amazonian-black-scorpion`, *Tityus obscurus*, species)
+
+- mm 80 (body incl. tail; 65 to 100 mm), mount photo, rare false, safety observe; pools: rotting log 2, tree trunk 3
+- One of the largest Tityus, 65 to 100 mm; Brazil, French Guiana, Suriname. <https://en.wikipedia.org/wiki/Tityus_obscurus>
+- One of the largest scorpions in the Amazon Basin; arboreal; stings during manual work with fruit and wood. <https://doi.org/10.1016/j.toxicon.2023.107125>
+- Terrestrial, nocturnal; hides by day under stones, logs or loose bark; hunts insects at night. <https://www.ntnu.no/ub/scorpion-files/t_obscurus_biography.pdf>
+- Scorpion mothers carry newborns on their backs (general). <https://museumsvictoria.com.au/article/scorpion-facts-and-fallacies/>
+- Scorpions fluoresce blue under UV (general). <https://www.thisiscolossal.com/2021/07/scorpion-uv-light/>
+- Card bits: It is one of the biggest Amazon scorpions. / By day it hides under logs and bark. / It comes out at night to hunt insects. / It can climb up into the trees. / Mothers carry their babies on their backs. / Scorpions glow blue under ultraviolet light.
+- Safety note: Its sting can make people very sick, so never touch it.
+
+### Actaeon Beetle (`actaeon-beetle`, *Megasoma actaeon*, species)
+
+- mm 90 (adult body; 5 to 12 cm), mount pin, rare TRUE, no safety; pools: rotting log 1, fallen fruit 1
+- Range incl. Brazil (primarily Amazonia); larvae probably develop in rotting logs. <https://unsm-ento.unl.edu/Guide/Scarabaeoidea/Scarabaeidae/Dynastinae/Dynastinae-Tribes/Dynastini/Megasoma/Megasoma%20actaeon/Mactaeon.html>
+- Larvae can exceed 200 g. <https://www.britannica.com/animal/Megasoma-actaeon>
+- Megasoma larvae take 3 to 4 years, developing in large rotting logs. <https://www.britannica.com/animal/Megasoma>
+- 5 to 12 cm; heaviest larva recorded 228 g; females hornless with rough, wrinkled elytra and pronotum; captive development about 1,035 days. <https://en.wikipedia.org/wiki/Actaeon_beetle>
+- "Likely the largest and heaviest beetle known" (Jacques 1951, quoted). <https://entnemdept.ufl.edu/walker/ufbir/chapters/chapter_30.shtml>
+- Card bits: It is one of the heaviest insects on Earth. / Its grub can weigh over 200 grams. / Its grubs grow inside big rotting logs. / Growing up takes about three years. / Males have horns. Females have none. / Females have rough, wrinkled backs.
+
+### Giant Cave Cockroach (`giant-cave-cockroach`, *Blaberus giganteus*, species)
+
+- mm 75 (body length), mount pin, rare false, no safety; pools: tree trunk 2, buttress root 2, rotting log 2
+- Males to 7.5 cm, females to 10 cm; caves, tree hollows, near bat roosts; eats bat guano, rotting wood, fruit, seeds, dead insects. <https://en.wikipedia.org/wiki/Blaberus_giganteus>
+- Range Central America to northern Brazil. <https://buffalozoo.org/animal/brazilian-giant-cockroach/>
+- One of the largest cockroaches; has wings but does not fly. <https://entnemdept.ufl.edu/projex/gallery/dl/cockroaches/text/giant_cave_cockroach.htm>
+- Keeps the egg case inside the abdomen until hatching; only adults winged; nocturnal scavenger. <https://earthpedia.earth.com/animal-encyclopedia/arthropoda/blaberidae/blaberus-giganteus>
+- Range Costa Rica/Panama to north-west South America (conflicting). <https://www.torontozoo.com/animals/Brazilian%20giant%20cockroach>
+- Card bits: It is one of the world's biggest cockroaches. / Females can be 10 centimetres long. / It lives in caves and hollow trees. / It often lives near bats. / It eats bat droppings and rotting wood. / Its eggs hatch inside the mother's body.
+
+### Nasute Termite (`nasute-termite`, *Nasutitermes*, genus; soldier drawn)
+
+- mm 4 (soldier, ESTIMATE), mount jar, rare false, no safety; pools: tree trunk 3, rotting log 2
+- Nasutitermite soldiers eject adhesive jets; head oscillation makes lasso-like strands up to twice body length; filmed in the Peruvian Amazon. <https://meetings-archive.aps.org/mar/2024/k40/10>
+- N. princeps soldiers immobilise enemies with sticky secretion; workers finish them off. <https://pherobase.com/literature/data/details/A/25102>
+- Secretion repels ants (N. octopilis, Guyana). <https://link.springer.com/content/pdf/10.1007%2FBF02225658.pdf>
+- Secretion irritates enemies (N. exitiosus). <https://link.springer.com/article/10.1007/BF00299954>
+- Nasute soldiers have vestigial mandibles and a nozzle-shaped head projection. <https://pmc.ncbi.nlm.nih.gov/articles/PMC5362239>
+- N. corniger and N. ephratae build arboreal carton nests. <https://groups.csail.mit.edu/mac/projects/psyche/89/89-081.html>
+- "Wood-eating Nasutitermes". <https://archive.org/download/biostor-194502/biostor-194502.pdf>
+- Card bits: Soldiers have a squirt nozzle on their heads. / They spray sticky glue at enemies. / The glue can swing out like a lasso. / Their jaws are too tiny to bite. / Some colonies build big nests up in trees. / Workers finish off enemies stuck in glue.
+
+### Giant Cicada (`giant-cicada`, *Quesada gigas*, species)
+
+- mm 60 (to folded wing tips), mount pin, rare false, no safety; pools: tree trunk 3, buttress root 2
+- Loudest insect in the Western Hemisphere. <https://bugguide.net/node/view/302420>
+- Central Texas to central Argentina; nymphs at least four years underground on tree roots; over 60 mm to wing tips. <https://www.texasento.net/Cicada.htm>
+- Amazon: pest of parica; exuviae on trunks and at tree bases; newly emerged adult on a trunk (figure captions). <https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1186201/1/Embrapa-2026-Quesada-gigas-cap-56.pdf>
+- Song like a siren/train whistle. <https://tpwmagazine.com/archive/2018/aug/scout5_wildthing_cicadas>
+- Widest-ranging cicada in the Western Hemisphere. <https://en.wikipedia.org/wiki/Giant_cicada>
+- Card bits: It is one of the loudest insects in the Americas. / Its song sounds like a siren or whistle. / Its young live underground for at least four years. / The young drink juice from tree roots. / It leaves its old skin stuck on tree trunks. / It lives from Texas all the way to Argentina.
+
+### Eighty-eight Butterfly (`eighty-eight-butterfly`, *Diaethria clymena*, species)
+
+- mm 15 (body, ESTIMATE; drawing shows ~4 cm wingspan), mount pin, rare false, no safety; pools: fallen fruit 2, leaf litter 2
+- Wingspan 3.8 to 4.4 cm; forewing underside red; hindwing underside white with black-outlined 88. <https://butterfliesandmoths.org/node/5563>
+- D. c. clymena listed from Guyana and Brazil (Amazonas); Mexico to Peru and Brazil. <https://en.wikipedia.org/wiki/Diaethria_clymena>
+- Upperside black with iridescent blue bands; underside base pinkish red. <https://faculty.ucr.edu/~legneref/butterfl/lep155.htm>
+- Larval host Trema micrantha (D. c. janeira, Sao Paulo state). <https://scielo.br/j/zool/a/4xKGjhsqBJ6cvM4scmPxB6w/?lang=en>
+- Photo of D. c. janeira puddling on sweat on a wooden hand-rail (anecdote). <https://rcannon992.com/2016/03/10/see-you-down-the-puddle-puddling-in-butterflies/>
+- Puddling supplies sodium and nitrogen. <https://www.ebsco.com/articles/zoology/0364f977-aa22-5adc-9869-b5fc8cb96de7/puddling-in-butterflies-current-knowledge-and-new-directions>
+- Card bits: Its wings show the number 88 underneath. / It sips salty sweat, even from hand-rails. / Its wings are about 4 centimetres across. / Its caterpillars munch on Trema tree leaves. / On top, its wings are black with blue bands. / Underneath, its front wings are red.
+- Drawing shows the upperside (wings open), so the 88 is not visible in the picture.
+
+### Giant Amazonian Earthworm (`giant-amazonian-earthworm`, *Rhinodrilus priollii*, species)
+
+- mm 1200 (TOTAL length, ESTIMATE; drawing clamped), mount jar, rare TRUE, no safety; pools: leaf litter 1, rotting log 1
+- Among the largest terrestrial invertebrates known worldwide, over 2 m. <https://complete.bioone.org/journals/the-american-midland-naturalist/volume-167/issue-2/0003-0031-167.2.384/Phylogeny-and-Clitellar-Morphology-of-the-Giant-Amazonian-Earthworm-Rhinodrilus/10.1674/0003-0031-167.2.384.full>
+- "Minhocoçu" studied in an urban forest fragment in Manaus; records up to 70 km from Manaus. <https://dialnet.unirioja.es/descarga/articulo/9423032.pdf>
+- Water limits Central Amazon earthworm distribution (general). <https://repositorio.inpa.gov.br/bitstream/1/14181/1/artigo-inpa.pdf>
+- Minhocucu name for Brazilian giant earthworms. <https://www.artensterben.de/en/giant-brazilian-earthworm/>
+- Card bits: It can grow more than 2 metres long. / It is one of the world's biggest earthworms. / It lives in forest near the city of Manaus. / In Brazil it is called a minhocuçu. / It needs damp soil to live.
+- Not sourced: diet, young and colour (general earthworm biology).
+
+### Giant Forest Snail (`giant-forest-snail`, *Megalobulimus*, genus)
+
+- mm 100 (shell length; genus 50 to 160 mm), mount jar, rare false, no safety; pools: leaf litter 2, rotting log 2
+- Nocturnal, leaf litter, frequently burrow; shells 50 to 160 mm. <https://en.wikipedia.org/wiki/Megalobulimus>
+- Among the largest living land snails, exceeded only by some African Achatinidae; M. popelairianus eggs about pigeon-egg size; occurs in Ecuador and Brazil. <https://conchsoc.org/node/6263>
+- Largest eggs of any land snail, 51 x 35 mm. <https://en.wikipedia.org/wiki/Megalobulimus_popelairianus>
+- Brazilian Megalobulimus spawn 2 to 5 eggs per batch. <https://scielo.br/j/isz/a/DCP6VWNSH7VGzdQknsmYtQL/?lang=en>
+- M. conicus listed from Amazonas state. <https://treatment.plazi.org/GgServer/html/C50987BA9A70234B4380FF37FBFD2C21>
+- Para photos/specimens (cf. maximus). <https://jaxshells.org/mega.htm>
+- Card bits: Its shell can be 16 centimetres long. / One kind lays eggs as big as a pigeon's. / It lays only a few eggs at a time. / It comes out at night. / It lives in the dead leaves. / It often burrows into the soil.
+- Not sourced: diet (general snail biology); shell colour and pink lip in the drawing (memory of photos).

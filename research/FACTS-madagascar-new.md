@@ -107,3 +107,87 @@
 - Up to about 1 m: https://en.wikipedia.org/wiki/Langaha_madagascariensis
 - Rear-fanged; bite is very painful but not deadly: https://www.draytonmanor.co.uk/animal-details/malagasy-leaf-nose-snake, https://snakesarelong.blogspot.com/2013/02/malagasy-leaf-nosed-snakes.html?m=1
 - Males brown above and yellow below; females mottled grey: https://www.inaturalist.org/guide_taxa/566827
+
+## Second batch: 12 more Madagascar animals
+
+**Read this first.** As for the first batch, page fetching was blocked (amphibiaweb.org and en.wikipedia.org did not resolve from WebFetch). Every fact below comes from WebSearch result summaries that quote or paraphrase the listed pages. No page was opened and read in full.
+
+### Swaps and roster decisions
+- **Rare (2)**: brookesia-micra, parsons-chameleon. This world already had 5 rare animals (comet-moth, blue-stick-insect, satanic-leaf-tailed-gecko, golden-mantella, leaf-nosed-snake), so only 2 more were marked; rainbow-frog (Endangered) is not marked rare but appears at one site only.
+- **Mantis**: no endemic Malagasy mantis (Brancsikia, Hyalomantis, Cornucollis) had sourced size, habitat and behaviour. Used the **ghost mantis** (*Phyllocrania paradoxa*), whose range includes Madagascar.
+- **Firefly / click beetle**: not sourceable at species level; dropped.
+- **Madagascar giant stick insect**: dropped (the existing blue-stick-insect is already *Achrioptera*; no other giant species sourced).
+- **Gromphadorhina oblongonota**: dropped, not distinct enough from the two hissing cockroaches already in the book.
+- **Harvestman / pill millipede relative**: nothing distinct sourced; dropped.
+- **Ground-nesting bee or wasp**: not sourced (Madagascar's *Liotrigona* stingless bees nest in bamboo and cavities, not soil: https://zoologie.umons.ac.be/Hymenoptera/pagetaxon.aspx?tx_id=6817). Dropped. Replaced by the **Dracula ant** (*Adetomyrma venatrix*).
+- **Malagasy litterhopper** (*Valalyllum folium*) considered and dropped: known from one specimen (https://treatment.plazi.org/GgServer/html/45EFED130339508AA55AD86E2BB1A48E).
+- **Pogonostoma tiger beetle**: done as a genus record; speed and jaw facts are general tiger-beetle facts.
+- **Grosphus**: done as a genus record, drawn as the almost-black *G. grandidieri*.
+
+### Nosy Hara Leaf Chameleon (`brookesia-micra`, *Brookesia micra*), rare
+- Endemic to Nosy Hara, a small limestone (tsingy) island; one of the smallest reptiles; adults up to about 29 mm total; juvenile photographed on a match head; described 2012; *B. nana* (2021) is smaller: https://en.wikipedia.org/wiki/Brookesia_micra, https://discovermagazine.com/planet-earth/miniature-chameleon-sits-on-the-head-of-a-match, https://news.mongabay.com/2012/02/photo-worlds-smallest-chameleon-discovered-in-madagascar/
+- Max male snout-vent length 16 mm; mostly dark brown, beige in front of the eyes; adult tail orange (dark brown at base, orange in middle, yellowish at tip); juveniles lack bright orange: https://pmc.ncbi.nlm.nih.gov/articles/PMC3279364
+- Found in leaf litter and tsingy forest; roosts at night in low vegetation: https://www.researchgate.net/profile/Andrew-Villeneuve/publication/319456344_Habitat_Selection_and_Population_Density_of_the_World's_Smallest_Chameleon_Brookesia_micra_on_Nosy_Hara_Madagascar/links/59ac114d458515d09cd89828/Habitat-Selection-and-Population-Density-of-the-Worlds-Smallest-Chameleon-Brookesia-micra-on-Nosy-Hara-Madagascar.pdf
+- **Weak**: diet (springtails, mites, tiny insects) only from https://a-z-animals.com/animals/brookesia-micra/; "hatch from eggs" is the general chameleon pattern, not a species record.
+
+### Parson's Chameleon (`parsons-chameleon`, *Calumma parsonii*), rare
+- Eastern Madagascar rainforests; *C. p. parsonii* up to 68 cm, *C. p. cristifer* up to 47 cm; generalist insectivore preferring large prey: https://animaldiversity.org/accounts/Calumma_parsonii/
+- Males 500 to 700 g; ridges above the eyes run to the nose and end in two fleshy horns; males green or turquoise, often with yellow or orange eyelids: https://en.wikipedia.org/wiki/Parson%27s_chameleon, https://eol.org/pages/1056572/articles, https://www.jungledragon.com/specie/1351/parsons-chameleon.html
+- Female digs a hole and leaves 20 to 60 eggs; incubation up to about two years (569 days at a zoo; a case report "781 days in the egg"): https://www.edinburghnews.scotsman.com/read-this/zoo-successfully-breeds-worlds-largest-chameleon-for-the-first-time-in-the-uk-3878947, https://africageographic.com/stories/chameleon-size-cat-7-fascinating-facts/
+- **mm 300 is an estimate** (body without tail); sources give total length only.
+
+### Madagascar Tree Boa (`madagascar-tree-boa`, *Sanzinia madagascariensis*)
+- Endemic; heat-sensing pits between the lip scales; nocturnal; live young; newborns bright red (about 38 cm), turning greenish; adults 122 to 152 cm, females larger; pregnant females darken: https://en.wikipedia.org/wiki/Sanzinia_madagascariensis, https://media.eol.org/pages/795591/articles, https://www.draytonmanor.co.uk/animal-details/madagascar-tree-boa, https://www.eriezoo.org/animal-areas/kiboka-outpost/madagascar-tree-boa
+- Trees and shrubs near streams, rivers, ponds and swamps; birds, bats, small mammals: https://peoriazoo.org/?p=537, https://www.welshmountainzoo.org/zoo-features/madagascar-tree-boa-sanzinia-madagascariensis/
+
+### Malagasy Giant Hognose Snake (`giant-hognose-snake`, *Leioheterodon madagascariensis*)
+- 130 to 180 cm; largest hognose species; active by day; eats small mammals, lizards, amphibians and eggs; sweeps snout through sandy soil for buried eggs; 6 to 12 eggs in burrows: https://en.wikipedia.org/wiki/Leioheterodon_madagascariensis, https://www.draytonmanor.co.uk/animal-details/malagasy-hognose-snake
+- Thick as a forearm; upturned shovel-like snout: https://static1.squarespace.com/static/666f16c7538ff80c8403c5a5/t/67b89b3ec65316503142b77d/1740151614859/MadagascarHognose.pdf
+- Hissing, neck flattening, feigned strikes, death feigning; mild local envenomation after bites: https://jvat.biomedcentral.com/track/pdf/10.1186/s40409-015-0047-2
+- **Colour uncertain**: solid black back with black-and-yellow belly (https://blog.wcs.org/photo/2016/06/06/mad-about-hognose-snakes-madagasar-reptile/) vs light brown to orange-brown with dark-edged scales (care sheet above). No card text mentions colour.
+
+### Baron's Mantella (`barons-mantella`, *Mantella baroni*)
+- 22 to 30 mm; head, back and flanks black, yellowish snout stripe, yellow-green forelimbs and thighs running into a flank blotch, lower hind legs orange with irregular black stripes; colour varies: https://amphibiaweb.org/species/4560, https://en.wikipedia.org/wiki/Mantella_baroni
+- Diurnal; mostly ants, also beetles, spiders, mites; most alkaloids from mites; up to 130 eggs on land near water; tadpoles washed into water by rain: https://amphibiaweb.org/species/4560, https://scholarworks.smith.edu/chm_facpubs/50, https://animals.sandiegozoo.org/node/105
+- Open areas with deep leaf litter near valley streams (Vohimana): https://kar.kent.ac.uk/id/document/2972
+
+### Malagasy Rainbow Frog (`rainbow-frog`, *Scaphiophryne gottlebei*)
+- Isalo Massif canyons; SVL females 26 to 40 mm, males 20 to 34 mm; white, orange-red, green and black pattern; adhesive discs on the forefeet for canyon walls; Endangered; threats habitat loss and pet trade: https://en.wikipedia.org/wiki/Scaphiophryne_gottlebei, https://amphibiaweb.org/species/2074
+- Hides in sand or holes in canyon walls (radio tracking): https://news.mongabay.com/2013/03/frogs-radio-tracked-for-first-time-in-madagascar/, https://complete.bioone.org/journals/herpetologica/volume-69/issue-1/HERPETOLOGICA-D-12-00005/Spatial-Ecology-of-iScaphiophryne-gottlebei-i-in-the-Canyons-of/10.1655/HERPETOLOGICA-D-12-00005.full
+- Digs with hind legs; climbs rock walls at night; breeds after the first heavy rains: https://exoticskeeper.com/blog/weird-wonderful-vol-7-malagasy-rainbow-frog-scaphiophryne-gottlebei/
+- Diet only genus-level ("mainly insects"): https://encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/madagascaran-toadlets-scaphiophrynidae
+
+### Lined Day Gecko (`lined-day-gecko`, *Phelsuma lineata*)
+- Diurnal; northern and eastern Madagascar; 10 to 15 cm total: https://en.wikipedia.org/wiki/Phelsuma_lineata
+- Wild diet insects, nectar, fruit juice: https://reptifiles.com/wp-content/uploads/2022/01/Lined-Day-Gecko-Care-Sheet-PDF-1.pdf, https://www.gbif.org/species/144103618
+- Dark lateral band, pale line below; males with red splotches on head and lower back: https://joshsfrogs.com/sp/lined-day-gecko-phelsuma-lineata-captive-bred-geck039, https://reptco.co.uk/images/files/Lined%20Day%20Gecko%20Care%20Sheet.pdf, https://animalia.bio/phelsuma-lineata
+- SVL 6 cm (life-history database, in search summary).
+
+### Ocelot Gecko (`ocelot-gecko`, *Paroedura picta*)
+- Crepuscular ground-dwelling gecko of leaf litter; hides in crevices or under rocks by day: https://en.wikipedia.org/wiki/Ocelot_gecko, https://www.wikiwand.com/en/articles/Paroedura_picta
+- Arid west and south; large skull, eats large insects; large eyes with vertical pupils: https://reptilesmagazine.com/?p=7834
+- 10 to 15 cm total; named for ocelot-like outlined bands and mottling: https://joshsfrogs.com/care-sheet/pictus-ground-gecko-paroedura-pictus-care-sheet, https://www.reptilecentre.com/pages/info-madagascan-ground-gecko-care-sheet
+- Clutches of one or two eggs: https://asu.elsevierpure.com/en/publications/thermal-dependence-of-reproductive-allocation-in-a-tropical-lizar/
+- **mm 60 is an estimate** (SVL not found).
+
+### Grosphus Scorpion (`grosphus-scorpion`, *Grosphus*, genus)
+- Madagascar and Mayotte only; 35 to 120 mm total: https://zenodo.org/records/4539425/files/treatment.html
+- *G. grandidieri* 85 to 90 mm, almost entirely blackish, dry forests of the southwest, collected by leaf-litter sampling and pitfalls: https://www.cenak.uni-hamburg.de/forschung/sektionen/entomologie/zeitschrift/pdfs-publikationen/2009/15-180-75.pdf, https://www.ub.ntnu.no/scorpion-files/g_grandidieri_biography.pdf
+- *G. madagascariensis* not considered medically important; juveniles subdue crickets up to 150% of their size: https://www.ntnu.no/ub/scorpion%2Dfiles/g_madagascarensis_biography.pdf
+- General scorpion facts (most glow under UV; babies ride on the mother until the first moult): https://ucanr.edu/node/155468, https://www.thisiscolossal.com/2021/07/scorpion-uv-light/, https://petapixel.com/2021/07/21/watch-a-scorpion-and-its-young-glow-different-colors-under-uv-light
+
+### Madagascar Tree Tiger Beetle (`tree-tiger-beetle`, *Pogonostoma*, genus)
+- Endemic genus, about 113 species: https://en.wikipedia.org/wiki/Pogonostoma
+- "Silvicolous and strictly arboreal"; specimen "on tree trunk in forest"; 11.1 to 12.6 mm: https://tb.plazi.org/GgServer/html/43757D07FFF6FFFDFF62ABA3E19BFAC3
+- Black with white setae, 8 to 8.8 mm: https://tb.plazi.org/GgServer/html/03EC87D06262E236FF40702CFC995B5B; shiny black with whitish-yellow setae: https://treatment.plazi.org/GgServer/html/038E87CBD31ACD01FF21F89D8306B66A; pitchy-black, 9.5 to 11 mm: https://tb.plazi.org/GgServer/html/824987FADA5BFFCCFF0EFEB5FDDCFE2C
+- General tiger beetles: sickle jaws, fast runners, effectively blind while sprinting: https://britannica.com/EBchecked/topic/595469/tiger-beetle, https://entnemdept.ufl.edu/walker/ufbir/chapters/chapter_39.shtml
+- **Not sourced**: Pogonostoma larvae; the "nip" safety note follows the existing six-spotted tiger beetle record.
+
+### Dracula Ant (`dracula-ant`, *Adetomyrma venatrix*)
+- Endangered, endemic to Madagascar; adults drink larval hemolymph, larvae survive; workers blind; long sting; first colony in a rotting log; up to 10,000 workers and several queens; workers stun prey for larvae: https://en.wikipedia.org/wiki/Adetomyrma_venatrix, https://www.wikipedia.com/wiki/Larval_hemolymph_feeding, https://scienceblogs.com/myrmecos/2008/10/23/dracula-ants-at-myrmecosnet
+- Sting larger relative to body than any other known ant; workers pale light yellow-brown with narrow darker bands; type workers under a rotten log in dry forest, Zombitse: https://treatment.plazi.org/id/EE591FBB-99FF-3F17-FA31-106EFA39D0A6, https://antwiki.org/wiki/Adetomyrma_venatrix, https://zenodo.org/records/5874347
+- **mm 3 is an estimate** from head length 0.48 to 0.56 mm and Weber's length 0.73 mm.
+
+### Ghost Mantis (`ghost-mantis`, *Phyllocrania paradoxa*)
+- Looks like dead, dried leaf; elongated head, flattened prothorax, leaf-like limb flaps; colour very dark brown to greenish grey, changes between moults; can hang upside down under branches; mobile head; range much of Africa including Madagascar: https://en.wikipedia.org/wiki/Phyllocrania_paradoxa, https://espacepourlavie.ca/en/insects-arthropods/ghost-mantis?mode=d, https://a-z-animals.com/articles/the-art-of-deception-how-the-ghost-mantis-masters-leaf-mimicry/
+- Female 4 to 5 cm; eats insects caught with sharp forelegs: https://keepinginsects.com/?p=98, https://www.earth.com/animal-encyclopedia/arthropoda/Hymenopodidae/phyllocrania-paradoxa/en/

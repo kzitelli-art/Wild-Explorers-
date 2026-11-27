@@ -55,7 +55,18 @@
     "ring-necked-snake": 2,
     "woolly-bear": 2,
     "cherry-millipede": 2,
-    "six-spotted-tiger-beetle": 1
+    "six-spotted-tiger-beetle": 1,
+    "northern-slimy-salamander": 2,
+    "wehrles-salamander": 1,
+    "four-toed-salamander": 1,
+    "american-toad": 2,
+    "wood-frog": 1,
+    "eastern-garter-snake": 2,
+    "dekays-brownsnake": 2,
+    "burying-beetle": 2,
+    "hammerhead-flatworm": 1,
+    "firefly-larva": 1,
+    "woodlouse-spider": 1
    },
    "cover": "log",
    "wide": true
@@ -111,7 +122,13 @@
     "spotted-salamander": 1,
     "ring-necked-snake": 1,
     "red-velvet-mite": 2,
-    "woolly-bear": 1
+    "woolly-bear": 1,
+    "northern-slimy-salamander": 2,
+    "wehrles-salamander": 1,
+    "eastern-garter-snake": 1,
+    "dekays-brownsnake": 2,
+    "hammerhead-flatworm": 2,
+    "woodlouse-spider": 2
    },
    "cover": "stone"
   },
@@ -166,7 +183,14 @@
     "six-spotted-tiger-beetle": 2,
     "eastern-box-turtle": 1,
     "hickory-horned-devil": 1,
-    "luna-moth": 1
+    "luna-moth": 1,
+    "four-toed-salamander": 1,
+    "american-toad": 2,
+    "wood-frog": 3,
+    "eastern-garter-snake": 1,
+    "blacklegged-tick": 2,
+    "burying-beetle": 1,
+    "firefly-larva": 3
    },
    "cover": "leaves"
   }

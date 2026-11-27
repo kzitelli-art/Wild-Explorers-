@@ -39,7 +39,12 @@
     "western-banded-gecko": 3,
     "desert-spiny-lizard": 2,
     "desert-blister-beetle": 2,
-    "blue-death-feigning-beetle": 3
+    "blue-death-feigning-beetle": 3,
+    "western-diamondback-rattlesnake": 2,
+    "sonoran-coral-snake": 1,
+    "sonoran-desert-tortoise": 1,
+    "western-black-widow": 2,
+    "stripe-tailed-scorpion": 3
    },
    "cover": "stone"
   },
@@ -54,7 +59,8 @@
     "arizona-bark-scorpion": 3,
     "giant-desert-centipede": 3,
     "cactus-longhorn-beetle": 3,
-    "giant-agave-bug": 2
+    "giant-agave-bug": 2,
+    "desert-termite": 2
    },
    "cover": "cactus",
    "wide": true
@@ -78,7 +84,9 @@
     "desert-spiny-lizard": 2,
     "giant-mesquite-bug": 3,
     "blue-death-feigning-beetle": 2,
-    "apache-cicada": 2
+    "apache-cicada": 2,
+    "western-black-widow": 2,
+    "desert-termite": 3
    },
    "cover": "log",
    "wide": true
@@ -103,7 +111,12 @@
     "desert-blister-beetle": 2,
     "harvester-ant": 3,
     "thistledown-velvet-ant": 1,
-    "antlion-larva": 3
+    "antlion-larva": 3,
+    "couchs-spadefoot": 2,
+    "desert-iguana": 2,
+    "tiger-whiptail": 3,
+    "zebra-tailed-lizard": 3,
+    "desert-sand-cockroach": 3
    },
    "cover": "sand"
   },
@@ -123,7 +136,14 @@
     "gila-monster": 1,
     "sonoran-desert-toad": 2,
     "harvester-ant": 3,
-    "thistledown-velvet-ant": 1
+    "thistledown-velvet-ant": 1,
+    "western-diamondback-rattlesnake": 2,
+    "sonoran-coral-snake": 1,
+    "sonoran-desert-tortoise": 1,
+    "couchs-spadefoot": 2,
+    "desert-iguana": 2,
+    "desert-recluse": 2,
+    "desert-sand-cockroach": 2
    },
    "cover": "burrow"
   }

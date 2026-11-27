@@ -6,7 +6,10 @@ import { rOf } from '../research.js';
 import { makeCrit, rollSize, SHADOW } from '../field.js';
 import { SFX } from '../sound.js';
 
-let cupEl = null, shadowEl = null, dirty = true, pending = null, freezeT = null;
+let cupEl = null, shadowEl = null, dirty = true, pending = null, freezeT = null, stungOnce = false;
+/** animals that sting, bite or pinch warn before they defend themselves (their record has a safety field) */
+const defends = s => s.safety === 'care' || s.safety === 'observe';
+const nextWarn = () => TUNING.warnEvery[0] + Math.random() * (TUNING.warnEvery[1] - TUNING.warnEvery[0]);
 const cup = { x: -999, y: -999, ready: true };
 
 function buildCup(F) {
@@ -42,6 +45,15 @@ function pounce(F, tx, ty) {
     let hit = null, best = 1e9;
     F.crits.forEach(c => { if (c.state !== 'live') return;
       const d = Math.hypot(c.x - tx, c.y - ty); if (d < F.GRAB + c.s.move.size * F.SCALE && d < best) { best = d; hit = c; } });
+    if (hit && hit.warn > 0) {                  // grabbed while it was warning: it defends itself
+      cup.ready = false; dirty = true;
+      F.stage.classList.remove('stung'); void F.stage.offsetWidth; F.stage.classList.add('stung');
+      SFX.nope(); F.pop(tx, ty, hit.s.safety === 'observe' ? 'Ouch! Wait for it to calm down' : 'It nipped the cup! Wait', true);
+      if (!stungOnce) { stungOnce = true; F.say('When it glows red, wait. Grab it when it calms down.'); }
+      F.crits.forEach(c => { if (c.state === 'live' && Math.hypot(c.x - tx, c.y - ty) < 160 * F.SCALE) { c.t = 99; c.boost = TUNING.spook; } });
+      setTimeout(() => { cup.ready = true; dirty = true; }, TUNING.stingMs);
+      return;
+    }
     if (hit) {
       hit.state = 'caught'; hit.el.classList.add('gone'); SFX.pop();
       if (hit.s.sound && SFX[hit.s.sound]) setTimeout(SFX[hit.s.sound], 260);
@@ -72,6 +84,7 @@ export const scatter = {
       const mul = rollSize();
       const c = makeCrit(s, W / 2 + Math.cos(ang) * sp, H / 2 + Math.sin(ang) * sp * .8, ang, critArt(s, big * mul, false), big * mul, mul);
       c.burstT = 0; c.running = true; c.curled = false;
+      if (defends(s)) { c.warn = 0; c.warnIn = .4 + Math.random() * 1.2; }
     });
     cup.ready = true; dirty = true;
     F.say(F.hasRare ? 'Wait — something under there is bigger than the rest.' : 'Freeze — look before you grab.');
@@ -83,7 +96,11 @@ export const scatter = {
     F.crits.forEach(c => {
       if (c.state !== 'live') return; alive++; c.t += dt;
       const m = c.s.move;
-      if (F.phase === 'run' && c.t > m.startle / F.pace && !c.curled) {
+      if (c.warnIn != null && F.phase === 'run') {               // stop, rear up, glow red: then calm again
+        if (c.warn > 0) { c.warn -= dt; if (c.warn <= 0) { c.el.classList.remove('warn'); c.warnIn = nextWarn(); } }
+        else if ((c.warnIn -= dt) <= 0) { c.warn = TUNING.warnFor; c.el.classList.add('warn'); SFX.buzz(); }
+      }
+      if (F.phase === 'run' && c.t > m.startle / F.pace && !c.curled && !(c.warn > 0)) {
         if (m.burst) { c.burstT -= dt; if (c.burstT <= 0) { c.running = !c.running;
           c.burstT = c.running ? .5 + Math.random() * .4 : .25 + Math.random() * .3; } }
         if (c.running) {
@@ -95,7 +112,7 @@ export const scatter = {
         const e = 40;
         if (c.x < -e || c.x > W + e || c.y < -e || c.y > H + e) F.spotted(c);
       }
-      const moving = F.phase === 'run' && c.t > m.startle / F.pace && !c.curled && c.running;
+      const moving = F.phase === 'run' && c.t > m.startle / F.pace && !c.curled && c.running && !(c.warn > 0);
       if (moving !== c.moving) { c.moving = moving; c.el.classList.toggle('run', moving); }      // legs going
       c.el.style.transform = `translate(${c.x}px,${c.y}px) translate(-50%,-50%) rotate(${c.dir * 180 / Math.PI + 90}deg)`;
     });

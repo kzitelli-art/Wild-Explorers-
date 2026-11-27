@@ -876,5 +876,751 @@
   ],
   "checked": "search-extract",
   "notes": "WEAKEST SOURCING OF THE SET. Range \"Virginia to western Connecticut and Montreal\" (cavac.at, a Wikipedia mirror) spans PA and NJ, and a popular site lists the black-and-gold flat millipede in PA, but no county record for PA or NJ was read. Also listed as Apheloria virginiensis corrugata; a 2025 study treats corrugata as its own species. The six-mice figure is from Wikipedia only. quick.Young (hatch from eggs as tiny millipedes) not confirmed by an extract. Colour pattern (yellow, sometimes orange or pink, on black) from bugswithmike.com. mm is body length."
+ },
+ {
+  "id": "northern-slimy-salamander",
+  "name": "Northern Slimy Salamander",
+  "sci": "Plethodon glutinosus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 150,
+  "move": {
+   "dash": 45,
+   "startle": 1.8,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Ants, beetles, centipedes, worms, slugs and snails",
+   "Job": "Hunter",
+   "Young": "Hatch from eggs on land as tiny salamanders, no swimming stage"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its sticky slime is hard to wash off.",
+   "The slime can glue a hunter’s jaws together.",
+   "Its shiny black skin has silvery white spots.",
+   "Babies hatch from eggs as tiny salamanders.",
+   "By day it hides under logs and stones."
+  ],
+  "fact": "A big shiny black salamander sprinkled with white spots. Grab it and your fingers get covered in glue-like slime.",
+  "more": [
+   "Its skin makes a sticky mucus that is very hard to wash off.",
+   "When attacked it lashes its tail and oozes glue that can stick a hunter’s jaws together.",
+   "It eats ants, beetles, centipedes, earthworms, flies, slugs and snails.",
+   "Eggs are laid in damp hidden places, such as rotting logs, and hatch as tiny salamanders.",
+   "Adults are about 11 to 17 cm long, including the tail."
+  ],
+  "clues": [
+   "Its young skip the swimming stage and hatch on land.",
+   "By day it hides under rotting logs and stones.",
+   "Pick it up and your fingers get gluey.",
+   "Shiny black, sprinkled with white spots."
+  ],
+  "legs": 4,
+  "safety": "care",
+  "safetyNote": "Its slime is sticky and hard to get off your hands, so look without holding it.",
+  "releaseNote": "It breathes through damp skin and needs the wet under its log.",
+  "sources": [
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/pasalamanders_allpages-summer2012.pdf",
+   "https://Portal.CT.gov/-/media/deep/wildlife/pdf_files/outreach/fact_sheets/slimysalpdf.pdf",
+   "https://en.wikipedia.org/wiki/Northern_slimy_salamander",
+   "https://tn.gov/twra/wildlife/amphibians/salamanders/northern-slimy-salamander.html",
+   "https://nationalzoo.si.edu/animals/northern-slimy-salamander",
+   "https://dwr.virginia.gov/wildlife/information/northern-slimy-salamander/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including tail (4.5 to 6.5 in in the Connecticut sheet). PA Fish and Boat Commission: common throughout the state, under rocks and rotting logs. Slimy salamanders are a group of look-alike species; P. glutinosus is the one in PA. \"Breathes through damp skin\" in releaseNote is the family trait (lungless plethodontids); not extracted for this species specifically."
+ },
+ {
+  "id": "wehrles-salamander",
+  "name": "Wehrle’s Salamander",
+  "sci": "Plethodon wehrlei",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 140,
+  "rare": true,
+  "move": {
+   "dash": 45,
+   "startle": 1.6,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Ants, mites, spiders, beetles and other small animals",
+   "Job": "Night hunter",
+   "Young": "Hatch from eggs in damp logs, moss or cave cracks"
+  },
+  "chips": {
+   "eats": "Ants and spiders",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "Scientists first described it from western Pennsylvania.",
+   "It has no lungs at all.",
+   "It hunts ants and spiders at night.",
+   "In summer it hides underground by day.",
+   "Some lay their eggs in cracks inside caves."
+  ],
+  "fact": "A slim dark salamander of the Allegheny Plateau, flecked with pale spots along its sides. It was first described from Indiana County, Pennsylvania.",
+  "more": [
+   "Its type locality, the place it was first described from, is Two Lick Hills in Indiana County, Pennsylvania.",
+   "It lives on forested hillsides of the Allegheny Plateau, from New York through western Pennsylvania to West Virginia.",
+   "It hides under stones by day and comes out on damp nights to hunt.",
+   "It eats ants, mites, spiders, beetles and other small animals.",
+   "Eggs are laid in damp logs, soil or moss, and sometimes in cave crevices."
+  ],
+  "clues": [
+   "It was named from a hillside in Indiana County, Pennsylvania.",
+   "It lives in drier spots than most salamanders.",
+   "It comes out on damp nights to hunt ants and spiders.",
+   "A slim dark salamander with pale flecks on its sides."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a special find of these hills and needs its cool, damp stone.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Plethodon_wehrlei",
+   "https://dwr.virginia.gov/wildlife/information/wehrles-salamander/",
+   "https://bio.davidson.edu/herpcons/herps_of_NC/salamanders/Pleweh/Ple_weh.html",
+   "https://virginiaherpetologicalsociety.com/amphibians/salamanders/wehrles-salamander/index.php",
+   "https://en.wikipedia.org/wiki/Wehrle%27s_salamander",
+   "https://repositories.lib.utexas.edu/bitstream/2152/45305/1/0402_Plethodon_wehrlei.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including tail (up to 6.5 in, Virginia DWR). Marked rare: a western-PA specialty of the Allegheny Plateau, named from Indiana County. Colour (dark brown to black with white, bluish-white or yellowish blotches on the sides) from the Davidson College page; colour varies by population and the complex has been split (P. jacksoni, P. pauleyi). Egg timing differs between sources (early summer vs mid-winter/early spring in a PA study), so no timing is stated. Lifespan unknown (ADW), left out."
+ },
+ {
+  "id": "four-toed-salamander",
+  "name": "Four-toed Salamander",
+  "sci": "Hemidactylium scutatum",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 75,
+  "rare": true,
+  "move": {
+   "dash": 40,
+   "startle": 1.4,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": true,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Tiny animals in moss and leaf litter",
+   "Job": "Hunter",
+   "Young": "Eggs in moss over water; larvae drop into the pond"
+  },
+  "chips": {
+   "eats": "Tiny bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It has four toes on every foot, even the back.",
+   "Its tail can snap off so it can escape.",
+   "The dropped tail keeps wiggling to fool hunters.",
+   "Its belly is bright white with black speckles.",
+   "Mothers stay with their eggs in a mossy nest.",
+   "Babies drop from the moss into the water."
+  ],
+  "fact": "A tiny salamander with four toes on every foot and a bright white, black-speckled belly. Its tail has a pinch near the base where it snaps off.",
+  "more": [
+   "It is the only land salamander in the northeast with four toes on all four feet.",
+   "Its tail breaks at a pinch near the base, and the loose tail wiggles while it escapes.",
+   "Females make nests in moss mats, often hanging over water, and stay with the eggs.",
+   "When the larvae hatch they drop into the water below to grow.",
+   "Adults live under logs and leaf litter in damp woods near bogs and sphagnum moss."
+  ],
+  "clues": [
+   "Its babies wriggle out of a mossy nest and drop into a pond.",
+   "It lives in damp woods near bogs and sphagnum moss.",
+   "Its tail has a narrow pinch near the base.",
+   "Count its toes: four on every foot."
+  ],
+  "legs": 4,
+  "releaseNote": "It is tiny and fragile, and its tail breaks off easily.",
+  "sources": [
+   "https://www.tn.gov/twra/wildlife/amphibians/salamanders/four-toed-salamander.html",
+   "https://val.vtecostudies.org/projects/vermont-vernal-pool-atlas/four-toed-salamander-hemidactylium-scutatum/",
+   "https://mdc.mo.gov/discover-nature/field-guide/four-toed-salamander",
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/four-toed-salamander",
+   "https://a2gov.org/departments/Parks-Recreation/NAP/Herps/salamanders/Pages/Four-ToedSalamander.aspx",
+   "https://www.fishandboat.com/Education/ActivitiesAndEducationPortal/AmphibiansReptiles/Documents/ColoringPages.May2022revisions/colorAR-FourtoedSalamander.pdf",
+   "https://extapps.dec.ny.gov/fs/programs/dfw/SWAP2025/Amphibians/Four-toed%20salamander.pdf",
+   "https://amphibiaweb.org/species/4069"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including tail (2 to 4 in, Tennessee). Marked rare: small, secretive and tied to boggy woods; PA dropped it from its conservation-need list in 2015 as apparently secure (NY SWAP sheet), so \"rare\" here means a rare find, not endangered. PA Fish and Boat coloring page: adults in leaf litter of damp forests with a pond nearby. \"Only land salamander in the northeast with four toes on all feet\" is from the Vermont atlas. Back colour (orange-brown to reddish-brown, greyer sides) is drawn from general knowledge, not an extract. curl:true for coiling defence (Missouri)."
+ },
+ {
+  "id": "american-toad",
+  "name": "Eastern American Toad",
+  "sci": "Anaxyrus americanus americanus",
+  "rank": "subspecies",
+  "mount": "photo",
+  "mm": 70,
+  "move": {
+   "dash": 40,
+   "startle": 1.6,
+   "jitter": 0.5,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Insects, slugs, worms, spiders and snails",
+   "Job": "Hunter",
+   "Young": "Eggs in long jelly strings in spring pools; tadpoles"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Touching a toad cannot give you warts.",
+   "Big bumps behind its eyes make poison.",
+   "It may eat up to 1,000 insects a day.",
+   "It digs into soil backwards with its back feet.",
+   "Its long trill sounds like a ringing phone.",
+   "A mother can lay up to 20,000 eggs."
+  ],
+  "fact": "A brown, bumpy toad that hops through the woods all summer eating insects. Big glands behind its eyes make a poison that tastes awful to hunters.",
+  "more": [
+   "Human warts come from a virus, not from toads. The toad’s bumps are glands.",
+   "The big parotoid glands behind its eyes make bufotoxin. Garter snakes are not bothered by it.",
+   "It eats insects, slugs, worms, spiders and snails, perhaps up to 1,000 insects in a day.",
+   "In spring males sing a high trill lasting 6 to 30 seconds.",
+   "Females lay up to 20,000 eggs in long jelly strings in shallow pools.",
+   "To dig in, it backs into the soil, pushing dirt with its back feet."
+  ],
+  "clues": [
+   "In spring it lays eggs in long jelly strings, thousands at a time.",
+   "It backs into the soil to dig itself in.",
+   "Its spring song is a long trill like a telephone.",
+   "Brown and bumpy, with two big lumps behind its eyes."
+  ],
+  "legs": 4,
+  "safety": "care",
+  "safetyNote": "The bumps behind its eyes make a poison that can sting cuts and eyes, so wash your hands after touching it.",
+  "releaseNote": "It is a wild animal and belongs back in its hiding place.",
+  "sources": [
+   "https://extension.umaine.edu/signs-of-the-seasons/indicator-species/american-toad-fact-sheet/",
+   "https://www.chesapeakebay.net/discover/field-guide/entry/eastern-american-toad",
+   "https://en.wikipedia.org/wiki/American_toad",
+   "https://animaldiversity.org/accounts/Anaxyrus_americanus/",
+   "https://maine.gov/ifw/fish-wildlife/wildlife/species-information/reptiles-amphibians/american-toad.html",
+   "https://wildlifeprairiepark.org/animal/american-toad",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8731828/",
+   "https://wonderopolis.org/wonder/do-toads-really-give-you-warts",
+   "https://en.wikipedia.org/wiki/Parotoid_gland"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is snout-vent body length (adults about 5 to 9 cm). The 1,000 insects a day figure is a maximum from a single popular source, written as \"may eat up to\". No PA-specific extract, but the range covers the whole eastern US. Lifespan left out (sources disagree)."
+ },
+ {
+  "id": "wood-frog",
+  "name": "Wood Frog",
+  "sci": "Lithobates sylvaticus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 50,
+  "move": {
+   "dash": 75,
+   "startle": 0.6,
+   "jitter": 0.9,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Small insects, spiders and other small animals",
+   "Job": "Hunter",
+   "Young": "Tadpoles in spring vernal pools"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It can survive being frozen all winter.",
+   "While it is frozen, its heart stops beating.",
+   "Sugar in its body works like antifreeze.",
+   "It wears a dark mask across its eyes.",
+   "Its spring call sounds like quacking ducks.",
+   "It sleeps through winter under the forest leaves."
+  ],
+  "fact": "A tan frog with a dark robber’s mask that lives on the forest floor. In winter it freezes under the leaves, its heart stops, and in spring it thaws and hops away.",
+  "more": [
+   "In winter, up to about two-thirds of the water in its body can turn to ice.",
+   "While frozen its heart stops and its blood stops flowing. In spring the heart starts again by itself.",
+   "Sugar (glucose) and urea in its cells stop ice forming inside them, like antifreeze.",
+   "In early spring wood frogs gather at vernal pools; males make a quacking call.",
+   "It is the most common vernal pool frog in Pennsylvania, about 3.5 to 5 cm long."
+  ],
+  "clues": [
+   "In winter its heart stops, and in spring it starts again.",
+   "It lays eggs in pools that dry up by summer.",
+   "Its spring chorus sounds like a flock of ducks.",
+   "A tan frog with a dark mask across its eyes."
+  ],
+  "legs": 4,
+  "releaseNote": "Its skin must stay damp and it lives right here on the forest floor.",
+  "sources": [
+   "https://naturalheritage.dcnr.pa.gov/VernalPool_Amphibians.aspx",
+   "https://www.usgs.gov/media/images/wood-frog",
+   "https://pawilds.com/frozen-frogs-a-miraculous-winter-strategy",
+   "https://www.pbs.org/wgbh/nova/article/costanzo-cryobiology/",
+   "https://www.nationalgeographic.com/animals/article/animals-freeze-then-thaw-explained",
+   "https://pubmed.ncbi.nlm.nih.gov/24737762/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4331536",
+   "https://srelherp.uga.edu/frogs-and-toads/wood-frog",
+   "https://vernalpool.org/wood-frog"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is snout-vent length (PA Natural Heritage: 1 3/8 to 2 in; other guides up to 3 in). \"Frozen\" is written carefully: sources say up to about 65 to 70 percent of body water freezes, so we avoid \"frozen solid\". Quacking call from a PA vernal pool source; PA Fish and Boat compares it to laughter. Diet not extracted; kept general. Also listed as Rana sylvatica."
+ },
+ {
+  "id": "eastern-garter-snake",
+  "name": "Eastern Garter Snake",
+  "sci": "Thamnophis sirtalis sirtalis",
+  "rank": "subspecies",
+  "mount": "photo",
+  "mm": 560,
+  "move": {
+   "dash": 95,
+   "startle": 0.7,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Earthworms, toads, frogs, slugs, salamanders and fish",
+   "Job": "Hunter",
+   "Young": "Born alive, often dozens at a time"
+  },
+  "chips": {
+   "eats": "Worms and toads",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Three pale stripes run down its back.",
+   "Babies are born alive, not hatched from eggs.",
+   "A mother may have three dozen babies at once.",
+   "It can eat toads, poison and all.",
+   "Grabbed, it gives off a stinky musk.",
+   "It lives almost everywhere in Pennsylvania."
+  ],
+  "fact": "Pennsylvania’s familiar striped snake, with three pale stripes on a dark back. It is harmless, but grabbed it may nip and give off a smelly musk.",
+  "more": [
+   "It is common throughout Pennsylvania in almost any habitat.",
+   "It eats toads, frogs, slugs, salamanders, fish and worms, and the toad’s poison does not stop it.",
+   "Garter snakes give birth to live young; a litter can be three or four dozen.",
+   "If handled it often releases a foul-smelling but harmless musk, and it may bite.",
+   "Adults are usually 46 to 66 cm long."
+  ],
+  "clues": [
+   "Toad poison does not stop it from eating toads.",
+   "Its babies are born alive, often dozens at once.",
+   "Pick it up and it may leave a stinky smell on you.",
+   "A dark snake with three pale stripes running its length."
+  ],
+  "legs": 0,
+  "safety": "care",
+  "safetyNote": "It may bite if grabbed; the bite is like a scratch, but watch it instead of picking it up.",
+  "releaseNote": "Snakes are wild animals that need to go straight back where they were found.",
+  "sources": [
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/pasnakes_allpages-winter2012.pdf",
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/reptiles-amphibians/factsnake.pdf",
+   "https://ncwildlife.gov/species/eastern-garter-snake",
+   "https://mdc.mo.gov/discover-nature/field-guide/eastern-gartersnake",
+   "https://srelherp.uga.edu/snakes/eastern-garter-snake",
+   "https://en.wikipedia.org/wiki/American_toad",
+   "https://www.fairfaxcounty.gov/publicworks/sites/publicworks/files/assets/fieldguide/files/basic-html/page121.html"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length (usually 18 to 26 in, Missouri and Georgia SREL). Litter size \"three to four dozen\" from the PA Fish and Boat fact sheet. Immunity to toad poison from the American toad article (Wikipedia, via search extract). Stripes are often yellowish but colour varies; drawn yellow-cream on dark olive with a checker of dark spots."
+ },
+ {
+  "id": "dekays-brownsnake",
+  "name": "DeKay’s Brownsnake",
+  "sci": "Storeria dekayi",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 280,
+  "move": {
+   "dash": 55,
+   "startle": 1.4,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Slugs, snails, earthworms and insects",
+   "Job": "Hunter",
+   "Young": "Born alive in late summer"
+  },
+  "chips": {
+   "eats": "Slugs and snails",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It pulls snails right out of their shells.",
+   "In one study, three of four meals were slugs.",
+   "Two rows of dark dots run down its back.",
+   "Babies are born alive in late summer.",
+   "It even lives in cities and backyards.",
+   "Scared, it makes a strong smell instead of biting."
+  ],
+  "fact": "A small brown snake with two rows of dark dots down its back. It hunts slugs and can tug a snail right out of its shell.",
+  "more": [
+   "Its blunt head and long teeth grip a snail and tug until the snail comes out.",
+   "One study found its diet was 75 percent slugs and 25 percent earthworms.",
+   "It hides under rocks, logs, boards and piles of junk.",
+   "Females give birth to live young from mid-July to September, 3 to 41 at a time.",
+   "Adults are about 23 to 33 cm long."
+  ],
+  "clues": [
+   "It can tug a snail out of its shell.",
+   "Its babies are born alive at the end of summer.",
+   "It turns up under boards and stones, even in towns.",
+   "A small brown snake with two rows of dark dots."
+  ],
+  "legs": 0,
+  "releaseNote": "It eats slugs and belongs back under its stone.",
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/dekays-brownsnake",
+   "https://www.maine.gov/ifw/fish-wildlife/wildlife/species-information/reptiles-amphibians/dekays-brownsnake.html",
+   "https://herpneb.unl.edu/dekays-brownsnake",
+   "https://tn.gov/twra/wildlife/reptiles/snakes/dekays-brownsnake.html",
+   "https://en.wikipedia.org/wiki/DeKay%27s_brown_snake",
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/reptiles-amphibians/factsnake.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length (9 to 13 in, Missouri). PA presence: the PA Fish and Boat snake fact sheet names the northern brown snake (S. d. dekayi). \"Does not bite\" is from the Wikipedia extract; kept softer on the card (\"instead of biting\"). No safety field: harmless."
+ },
+ {
+  "id": "blacklegged-tick",
+  "name": "Blacklegged Tick",
+  "sci": "Ixodes scapularis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 3,
+  "move": {
+   "dash": 25,
+   "startle": 2.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 2
+  },
+  "quick": {
+   "Group": "Arachnid",
+   "Eats": "Blood of mice, deer, birds and people",
+   "Job": "Parasite",
+   "Young": "Six-legged larvae, then eight-legged nymphs"
+  },
+  "chips": {
+   "eats": "Blood",
+   "job": "Parasite"
+  },
+  "bits": [
+   "A young tick is as small as a poppy seed.",
+   "It waits in leaf litter for animals to pass.",
+   "It holds out its front legs to grab on.",
+   "It has no wings, so it cannot fly.",
+   "Babies have six legs; grown-ups have eight.",
+   "Always check for ticks after a forest walk."
+  ],
+  "fact": "A tiny eight-legged blood drinker also called the deer tick. It can spread Lyme disease, which is why we check for ticks after every walk in the woods.",
+  "more": [
+   "Nymphs are about the size of a poppy seed, so people often do not notice them.",
+   "Larvae and nymphs live in leaf litter in summer; adults wait on low plants, even on warm winter days.",
+   "It climbs a grass stem, stretches out its front legs and waits for a host to pass.",
+   "The adult female is orange-red behind a black shield.",
+   "If one is attached, an adult pulls it out with fine tweezers. The sooner, the better."
+  ],
+  "clues": [
+   "Most Lyme disease comes from its tiny young in June and July.",
+   "It waits with front legs stretched out for something to brush past.",
+   "Its babies are as small as poppy seeds and hide in leaf litter.",
+   "A tiny dark-legged tick; the female is orange-red behind a black shield."
+  ],
+  "legs": 8,
+  "safety": "observe",
+  "safetyNote": "It can carry Lyme disease, so do not touch it, and ask an adult to check you for ticks after the woods.",
+  "releaseNote": "Never pick up a tick: leave it and tell an adult.",
+  "sources": [
+   "https://www.pa.gov/agencies/dep/programs-and-services/integration/vector-management/ticks/blacklegged-tick",
+   "https://www.franklincountypa.gov/black-legged-tick-nymph-the-unseen-lyme-culprit",
+   "https://extension.psu.edu/ticked-off-about-ticks",
+   "https://cals.cornell.edu/integrated-pest-management/outreach-education/whats-bugging-you/ticks/tick-biology",
+   "https://www.health.mn.gov/diseases/tickborne/ticks.html",
+   "https://extension.umaine.edu/ticks/?p=95",
+   "https://web.uri.edu/tickencounter/species/blacklegged-tick/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is an unfed adult female body length, about 3 mm (approximate; sources gave nymph \"poppy seed\" and larva \"under 1 mm\" only). Teaching animal: check for ticks after hikes. quick.Eats hosts (mice, deer, birds) are general knowledge, not extracted; \"people\" is supported by the Lyme transmission sources. Drawn as an adult female."
+ },
+ {
+  "id": "burying-beetle",
+  "name": "Burying Beetle",
+  "sci": "Nicrophorus orbicollis",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 22,
+  "move": {
+   "dash": 70,
+   "startle": 1,
+   "jitter": 0.5,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect",
+   "Eats": "Dead mice, birds and other small dead animals",
+   "Job": "Recycler",
+   "Young": "Grubs raised on a buried carcass, fed by both parents"
+  },
+  "chips": {
+   "eats": "Dead animals",
+   "job": "Recycler"
+  },
+  "bits": [
+   "It buries dead mice to feed its babies.",
+   "Mom and dad both look after their young.",
+   "Parents spit up food into the babies’ mouths.",
+   "It can smell a dead mouse from far away.",
+   "Tiny mites ride on it and help guard food.",
+   "Its antennae end in orange-tipped clubs."
+  ],
+  "fact": "A black beetle with bright orange bands that buries small dead animals. Both parents stay underground and feed their grubs.",
+  "more": [
+   "A pair hides a small dead animal, such as a mouse, underground as food for their young.",
+   "Both parents feed the grubs by bringing up food. In this species the grubs die without that care.",
+   "Mites often ride on burying beetles and help keep flies off the food.",
+   "It is about 2 to 2.5 cm long and is active mostly after sunset."
+  ],
+  "clues": [
+   "Its grubs die if their parents stop feeding them.",
+   "It is busiest after sunset, following its nose.",
+   "A dead mouse in the woods may vanish underground because of it.",
+   "A black beetle with orange bands and orange-tipped antennae."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5181846",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11336061/",
+   "https://wikipedia.com/wiki/Nicrophorus_orbicollis",
+   "https://ffnaturesearch.org/round-necked-sexton-beetle",
+   "https://mdc.mo.gov/discover-nature/field-guide/carrion-beetles-burying-beetles",
+   "https://www.wildlifetrusts.org/node/6271333",
+   "https://coleoptera.fzp.czu.cz/Silph/Scott1998AnnuRevEntomol_Nicrophorus_review.pdf",
+   "https://cosmosmagazine.com/nature/the-parental-urges-of-the-burying-beetle/"
+  ],
+  "checked": "search-extract",
+  "notes": "Also called the roundneck sexton beetle. mm is body length (about 25 mm total length in one source; Missouri says burying beetles reach up to 20 mm) so 22 is a middle value. The mile figure is from the UK Wildlife Trusts page on burying beetles in general. Mites (Poecilochirus) guarding food from flies: Missouri. Habitat: found at forest edges and woods; no PA county record was read, but the species is described as widespread in eastern North America. Mount pin like the carrion beetle."
+ },
+ {
+  "id": "hammerhead-flatworm",
+  "name": "Hammerhead Flatworm",
+  "sci": "Bipalium",
+  "rank": "genus",
+  "mount": "photo",
+  "mm": 100,
+  "move": {
+   "dash": 25,
+   "startle": 2.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Flatworm",
+   "Eats": "Earthworms, snails, slugs and soft insects",
+   "Job": "Invader",
+   "Young": "New worms from eggs or from pieces that break off"
+  },
+  "chips": {
+   "eats": "Earthworms",
+   "job": "Invader"
+  },
+  "bits": [
+   "Its head is shaped like a hammer.",
+   "It is an invader in Pennsylvania.",
+   "It hunts and eats earthworms.",
+   "A piece that breaks off can grow a new worm.",
+   "Its slime has the same poison as pufferfish.",
+   "Some kinds grow longer than a ruler."
+  ],
+  "fact": "A flat, slimy worm with a half-moon head, brought to North America by people. It eats earthworms, the forest’s soil makers.",
+  "more": [
+   "Hammerhead flatworms are the most often seen land flatworms in Pennsylvania. Nine kinds are found or likely here.",
+   "It wraps earthworms in slime and eats them. It also eats snails, slugs and soft insects.",
+   "It can break off pieces of its tail end, and each piece grows into a new worm.",
+   "Its slime can contain tetrodotoxin, the poison of pufferfish, and can irritate skin.",
+   "It lives in damp places under rocks, logs and leaf litter, and spreads in moved soil."
+  ],
+  "clues": [
+   "Chop it up and you get more of them.",
+   "It is not from here; it travels in potted plants and soil.",
+   "It wraps earthworms in slime and eats them.",
+   "A long flat worm with a head like a half moon."
+  ],
+  "legs": 0,
+  "safety": "observe",
+  "safetyNote": "Its slime can irritate skin, so do not touch it; an adult can report it to iMapInvasives.",
+  "releaseNote": "It is an invader, so do not move it anywhere: leave it for an adult to report.",
+  "sources": [
+   "https://extension.psu.edu/hammerhead-flatworms-and-other-land-planaria-of-eastern-north-america",
+   "https://www.purdue.edu/fnr/extension/keep-an-eye-out-for-hammerhead-worms-purdue-landscape-report/",
+   "https://www.cbsnews.com/sacramento/news/meet-but-dont-touch-the-toxic-invasive-worm-that-experts-say-has-been-hiding-in-plain-sight/",
+   "https://vtinvasives.org/node/815",
+   "https://extension.illinois.edu/invasives/hammerhead-worm",
+   "https://www.natlands.org/news/happy-halloween/",
+   "https://a-z-animals.com/articles/hammerhead-worms-genetically-primed-for-massive-multiplication/",
+   "https://fieldreport.caes.uga.edu/news/shovel-headed-garden-worms-rare-harmless-oddities/"
+  ],
+  "checked": "search-extract",
+  "notes": "Genus-level record (several Bipalium species occur in PA; B. adventitium and B. kewense are common ones). mm 100 is a typical mid size; some species exceed 30 cm (\"longer than a ruler\" is from that). Teaching moment: invasive, report rather than release. Penn State advises bagging it and adding salt or alcohol; the card leaves that to adults. Drawn as a yellowish worm with a dark mid-back stripe (Penn State: yellow with a dark stripe)."
+ },
+ {
+  "id": "firefly-larva",
+  "name": "Firefly Larva",
+  "sci": "Photuris (larva)",
+  "rank": "genus",
+  "mount": "jar",
+  "mm": 13,
+  "move": {
+   "dash": 35,
+   "startle": 1.8,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": true,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Insect",
+   "Eats": "Snails, slugs and earthworms",
+   "Job": "Hunter",
+   "Young": "Hatches from a glowing egg in damp soil"
+  },
+  "chips": {
+   "eats": "Snails and slugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It glows long before it grows wings.",
+   "Its glow warns hunters that it tastes bad.",
+   "It hunts snails, slugs and earthworms.",
+   "Hollow jaws squirt juice that melts its prey.",
+   "It lives in leaf litter for up to two years.",
+   "Pennsylvania’s state insect is a firefly."
+  ],
+  "fact": "The young of a firefly, a flat, armoured hunter of the leaf litter. Two tiny lights near its tail glow in the dark.",
+  "more": [
+   "Its two light organs sit underneath, near the tail end. The glow probably warns hunters that it is toxic.",
+   "It injects juices through hollow jaws that paralyse snails, slugs and worms and turn them to soup.",
+   "It spends one to two years in soil and leaf litter before becoming a flying firefly.",
+   "The Pennsylvania firefly, Photuris pensylvanica, is the state insect.",
+   "Thick leaf litter shelters fireflies and the soft-bodied animals they eat."
+  ],
+  "clues": [
+   "It turns snails into soup through hollow jaws.",
+   "It may spend two years in the leaf litter before it flies.",
+   "Look at night: two tiny lights near its tail.",
+   "A flat dark grub with armour plates and pale spots."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://extension.psu.edu/natures-quiet-fireworks",
+   "https://www.dcnr.pa.gov/GoodNatured/Pages/Article.aspx?post=132",
+   "https://carnegiemnh.org/fourth-of-july-and-the-firefly/",
+   "https://www.brandywine.org/conservancy/blog/jewels-night",
+   "https://archive.org/download/biostor-6700/biostor-6700.pdf",
+   "https://media.eol.org/pages/1173778/articles",
+   "https://archive.org/download/biostor-119165/biostor-119165.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm about 13: field-collected Photuris pennsylvanica larvae were at least half an inch (biostor 119165); not a confirmed maximum. Not the same animal as glowworm-beetle (Phengodes), whose larvae are also called glowworms. data/master-list.json already has a \"firefly\" id, presumably the adult; this id is the larva. quick.Young (glowing egg) is from Penn State: \"some species’ eggs and larvae glow\". Light organs placement: P. pennsylvanica, ventral, next-to-last segment."
+ },
+ {
+  "id": "woodlouse-spider",
+  "name": "Woodlouse Spider",
+  "sci": "Dysdera crocata",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 13,
+  "move": {
+   "dash": 70,
+   "startle": 0.9,
+   "jitter": 0.5,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Arachnid",
+   "Eats": "Pill bugs and sowbugs",
+   "Job": "Night hunter",
+   "Young": "Eggs kept in the mother’s silk retreat"
+  },
+  "chips": {
+   "eats": "Pill bugs",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It hunts pill bugs and sowbugs.",
+   "Its huge fangs pierce a pill bug’s armour.",
+   "It has six eyes, not eight.",
+   "It builds no web; it hunts at night.",
+   "By day it hides in a little silk room.",
+   "It is the only one of its family here."
+  ],
+  "fact": "A red-and-cream spider with enormous fangs, made for hunting armoured pill bugs and sowbugs under stones.",
+  "more": [
+   "Its long fangs stick out in front of its head and can pierce a woodlouse’s hard shell.",
+   "It has six eyes instead of the usual eight.",
+   "It builds no web. It hunts at night and rests by day in a silk retreat.",
+   "Females are 11 to 15 mm long; males 9 to 10 mm.",
+   "Penn State says it is the only member of its family known in Pennsylvania."
+  ],
+  "clues": [
+   "It has six eyes, not eight.",
+   "By day it rests in a silk bag under a stone.",
+   "Its fangs are built to pierce armour.",
+   "Dark red front, cream body and giant forward fangs."
+  ],
+  "legs": 8,
+  "safety": "care",
+  "safetyNote": "It can bite if handled; the bite may itch for a while but is not dangerous.",
+  "releaseNote": "It needs its damp stone and the pill bugs that live there.",
+  "sources": [
+   "https://extension.psu.edu/woodlouse-hunter-spider",
+   "https://extension.usu.edu/planthealth/ipm/notes_nuisance/woodlouse-spider",
+   "https://webdoc.agsci.colostate.edu/bspm/Arachnida%20(Arachnids)/Dysdera%20crocata.pdf",
+   "https://en.wikipedia.org/wiki/Woodlouse_spider",
+   "https://britishspiders.org.uk/sites/default/files/2022-04/Woodlouse%20WEBSITE.pdf",
+   "https://a-z-animals.com/animals/woodlouse-spider",
+   "https://www.iucngisd.org/gisd/pdf.php?sc=1465"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is female body length (11 to 15 mm, Penn State). Introduced from Europe and widespread. No-web and night-hunting claims are from secondary sites plus Wikipedia; six eyes from Utah State Extension. Legs drawn orange-red: colour from general knowledge (sources confirm a reddish front and cream-grey abdomen, not leg colour)."
  }
 ]

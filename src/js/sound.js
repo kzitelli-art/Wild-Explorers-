@@ -48,6 +48,7 @@ export const SFX = {
   nope: () => { tone(300, 240, 0.12, 0.16, 'triangle'); tone(240, 190, 0.16, 0.16, 'triangle', 0.13); },
   yawn: () => tone(520, 240, 0.7, 0.12, 'sine'),
   squeak: () => { for (let i = 0; i < 3; i++) tone(2300 + i * 140, 1700, 0.07, 0.11, 'sawtooth', i * 0.09); },
+  buzz: () => { tone(150, 140, 0.32, 0.12, 'sawtooth'); tone(300, 280, 0.32, 0.05, 'square'); },
   cricket: () => { for (let i = 0; i < 3; i++) tone(4300, 4200, 0.035, 0.05, 'sine', i * 0.055); },
 };
 

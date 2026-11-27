@@ -796,3 +796,11 @@ button.whofig.big{position:relative;border:0;padding:0;cursor:pointer}
 .namebtn svg{color:#a8842c}
 #map #hshint{margin-bottom:2px}
 body.choosing nav h1{display:none!important}
+
+/* an animal warning: it rears up and glows red until it calms down */
+.crit.warn .art{animation:rear .18s infinite alternate ease-in-out}
+.crit.warn::before{content:'';position:absolute;left:50%;top:50%;width:130%;height:130%;transform:translate(-50%,-50%);border-radius:50%;z-index:-1;
+ background:radial-gradient(closest-side,rgba(230,40,30,.55),rgba(230,40,30,0));animation:beat .45s infinite}
+@keyframes rear{from{transform:scale(1.12) rotate(-4deg)}to{transform:scale(1.18) rotate(4deg)}}
+.closeup.stung .cup svg{animation:knock .5s ease-out}
+@keyframes knock{20%{transform:translate(-14px,-6px) rotate(-18deg)}50%{transform:translate(10px,4px) rotate(12deg)}}
