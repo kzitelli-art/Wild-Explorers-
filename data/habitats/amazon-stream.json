@@ -1,0 +1,101 @@
+{
+ "id": "amazon-stream",
+ "region": "amazon",
+ "name": "Blackwater Stream",
+ "encounter": "drift",
+ "backdrop": {
+  "bg": [
+   "#7a5a34",
+   "#4f3a22",
+   "#2a1e12"
+  ],
+  "litter": [
+   "#6a4a2a",
+   "#8a6a3a",
+   "#4a3420",
+   "#9a7a4a",
+   "#3a2a18"
+  ],
+  "kind": "water"
+ },
+ "blurb": "A tea-coloured forest stream. Lift a root and net what washes down.",
+ "unlock": {
+  "habitat": "amazon",
+  "n": 6
+ },
+ "kit": {
+  "id": "dipnet",
+  "name": "Dip net",
+  "blurb": "A long-handled net for tea-coloured forest streams."
+ },
+ "nothing": "That is fine. Watch the lines in the water. They show where the current will carry things.",
+ "tip": "Hold the net where the water will carry it.",
+ "sites": {
+  "amz-stream-roots": {
+   "name": "tangled roots",
+   "verb": "Lift them",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "root",
+   "pool": {
+    "amazon-river-crab": 3,
+    "amazon-river-prawn": 3,
+    "amazon-giant-water-bug": 2,
+    "cayenne-caecilian": 2,
+    "amazon-puffer": 2
+   }
+  },
+  "amz-stream-leafpack": {
+   "name": "sunken leaf pack",
+   "verb": "Lift it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "leaves",
+   "pool": {
+    "skimmer-dragonfly-nymph": 3,
+    "amazon-river-crab": 2,
+    "amazon-river-prawn": 2,
+    "amazon-leaffish": 1,
+    "surinam-toad": 1
+   }
+  },
+  "amz-stream-log": {
+   "name": "sunken log",
+   "verb": "Roll it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "log",
+   "pool": {
+    "amazon-apple-snail": 3,
+    "cory-catfish": 3,
+    "cayenne-caecilian": 2,
+    "amazon-giant-water-bug": 2,
+    "giant-diving-beetle": 2,
+    "surinam-toad": 1
+   }
+  },
+  "amz-stream-surface": {
+   "name": "still water",
+   "verb": "Sweep it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "ripple",
+   "pool": {
+    "cardinal-tetra": 3,
+    "amazon-apple-snail": 2,
+    "giant-diving-beetle": 2,
+    "amazon-puffer": 2,
+    "cory-catfish": 2,
+    "amazon-leaffish": 1
+   }
+  }
+ }
+}

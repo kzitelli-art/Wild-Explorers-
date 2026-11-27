@@ -1,0 +1,281 @@
+[
+ {
+  "id": "queensnake",
+  "name": "Queensnake",
+  "sci": "Regina septemvittata",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 600,
+  "water": null,
+  "move": {
+   "dash": 70,
+   "startle": 0.8,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Reptile (snake)",
+   "Eats": "Crayfish, mostly soft ones that just shed",
+   "Job": "Crayfish hunter",
+   "Young": "Born alive in late summer or fall, about 5 to 23 at a time"
+  },
+  "chips": {
+   "eats": "Soft crayfish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It eats crayfish that just shed their hard shells.",
+   "It sniffs out crayfish that are shedding.",
+   "It hunts under rocks underwater.",
+   "A yellow stripe runs along each side.",
+   "Its babies are born alive.",
+   "Dirty water means no crayfish and no queensnakes."
+  ],
+  "fact": "A slim olive-brown water snake with a yellow stripe on each side. It eats almost nothing but crayfish, mostly soft ones that have just shed.",
+  "more": [
+   "Crayfish make up over 90 percent of its food.",
+   "It finds shedding crayfish by a chemical they give off while shedding.",
+   "It needs clean, rocky streams. Pollution kills its crayfish, and then the snakes go too.",
+   "Its belly has four brown stripes.",
+   "In Pennsylvania it is against the law to take or keep one."
+  ],
+  "clues": [
+   "It finds its food by smelling a chemical made during shedding.",
+   "Its babies are born alive in late summer or fall.",
+   "It hunts under rocks in clean, rocky streams.",
+   "A slim olive-brown snake that eats soft crayfish."
+  ],
+  "legs": 0,
+  "releaseNote": "It is protected in Pennsylvania and needs its own clean creek.",
+  "sources": [
+   "https://core.ac.uk/works/69340536/",
+   "https://jackrellab.biosci.ucsd.edu/wp-content/uploads/2021/04/behavioral-responses-of-a-dietary-specialist-the-queen-snake-regina-septemvittata-to-potential-chemoattractants-released-by-its-prey.pdf",
+   "https://animaldiversity.org/accounts/Regina_septemvittata/",
+   "https://www.tn.gov/twra/wildlife/reptiles/snakes/queen-snake.html",
+   "https://extapps.dec.ny.gov/docs/wildlife_pdf/sgcnqueensnake.pdf",
+   "https://www.floridamuseum.ufl.edu/florida-snake-id/snake/queensnake/",
+   "https://www.law.cornell.edu/regulations/pennsylvania/58-Pa-Code-SS-79-3",
+   "https://www.eregulations.com/pennsylvania/fishing/reptiles-and-amphibians",
+   "https://www.paherps.com/counties/westmoreland-county/",
+   "https://www.paherps.com/counties/fayette-county/"
+  ],
+  "notes": "mm is total length; 600 mm (about 2 ft) is my estimate: no length was in the extracts. Verified in Westmoreland and Fayette (paherps lists); a TribLIVE piece names it among snakes residents are likely to meet. Not marked rare: it is protected in PA (no open season, limit 0, 58 Pa. Code 79.3) but locally one of the more often reported snakes. Freshly molted crayfish, over 90 percent of diet, ecdysone cue, hunts under rocks: dietary studies and ADW extracts. Live young, 5 to 23 (Tennessee), four brown belly stripes, yellow side stripe: Tennessee / Florida Museum. Decline from pollution reducing prey: thesis extract (core.ac.uk). water null as briefed; drift copied from the northern water snake (dart)."
+ },
+ {
+  "id": "painted-turtle",
+  "name": "Painted Turtle",
+  "sci": "Chrysemys picta",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 150,
+  "water": null,
+  "move": {
+   "dash": 45,
+   "startle": 1,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": true,
+   "size": 7
+  },
+  "drift": {
+   "style": "burst",
+   "speed": 1.25,
+   "sway": 0.9,
+   "burst": 1
+  },
+  "quick": {
+   "Group": "Reptile (turtle)",
+   "Eats": "Water plants, insects, crayfish, snails and small fish",
+   "Job": "Omnivore",
+   "Young": "Hatchlings can survive being frozen"
+  },
+  "chips": {
+   "eats": "Plants, bugs",
+   "job": "Omnivore"
+  },
+  "bits": [
+   "Its shell edge has bright red marks.",
+   "It suns itself on logs and rocks.",
+   "It spends winter in mud under the ice.",
+   "Under ice it soaks up oxygen through its skin.",
+   "Baby painted turtles can survive freezing."
+  ],
+  "fact": "A smooth, dark-shelled turtle with red marks around the edge of its shell. It suns itself on logs and rocks in quiet water.",
+  "more": [
+   "Grown ones have a shell about 4 to 7 inches long.",
+   "It eats water plants, insects, crayfish, snails and small fish.",
+   "It can stay under the ice for months without coming up for air.",
+   "Hatchlings can survive freezing, but adults cannot.",
+   "The painted turtles around here are the midland kind."
+  ],
+  "clues": [
+   "Its hatchlings can survive being frozen.",
+   "In winter it buries itself in mud under the ice.",
+   "It suns itself on logs and rocks in calm water.",
+   "A smooth dark turtle with red marks around its shell edge."
+  ],
+  "legs": 4,
+  "releaseNote": "Pennsylvania lets a native turtle go only where it was caught, so it goes straight back here.",
+  "sources": [
+   "https://dwr.virginia.gov/wildlife/information/midland-painted-turtle/",
+   "https://herpetology.inhs.illinois.edu/resources/species-lists/ilspecies/painted-turtle/",
+   "https://blog.nature.org/2017/01/30/turtles-under-ice-winter-survival-hibernation-adaptation/",
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/play2014winterwherego-allpages.pdf",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/regulations",
+   "https://www.paherps.com/counties/westmoreland-county/"
+  ],
+  "notes": "mm is top-shell length (4 to 7.4 in, Virginia DWR). Westmoreland: paherps lists 'Midland Painted Turtle'; the eastern form intergrades with the midland across much of PA, so the record is at species level. Red marks on marginal scutes, basking, diet: Virginia DWR / Illinois NHS. Overwintering in mud under ice, oxygen through skin, months without air: The Nature Conservancy blog. Hatchlings only freeze tolerant: PA Fish and Boat Play 2014 winter issue. Release rule (native turtles only at point of capture, within 30 days): PFBC regulations. Yellow head and neck stripes and red leg stripes are drawn from the real animal but not claimed in text (not in an extract). Placed in still water and bank roots; it prefers slow, weedy water."
+ },
+ {
+  "id": "eastern-musk-turtle",
+  "name": "Eastern Musk Turtle",
+  "sci": "Sternotherus odoratus",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 90,
+  "water": null,
+  "move": {
+   "dash": 30,
+   "startle": 1.6,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": true,
+   "size": 5
+  },
+  "drift": {
+   "style": "cling",
+   "speed": 0.45,
+   "sway": 0.1,
+   "hold": 1
+  },
+  "quick": {
+   "Group": "Reptile (turtle)",
+   "Eats": "Small animals on the bottom",
+   "Job": "Bottom walker",
+   "Young": "Hatch from 2 to 9 hard-shelled eggs"
+  },
+  "chips": {
+   "eats": "Small animals",
+   "job": "Bottom walker"
+  },
+  "bits": [
+   "Its nickname is the stinkpot.",
+   "Picked up, it gives off a bad smell.",
+   "It is one of the world's smallest turtles.",
+   "It walks along the bottom instead of swimming.",
+   "It has little skin bumps called barbels on its chin.",
+   "Two yellow stripes run along each side of its head."
+  ],
+  "fact": "A small, dark turtle that walks along the bottom of creeks and ponds. Handled, it gives off a stinky musk, so people call it the stinkpot.",
+  "more": [
+   "It is a weak swimmer and spends most of its time walking on the bottom.",
+   "A grown one has a shell only about 2 to 4 and a half inches long.",
+   "It spends most of the day buried in mud or resting on the bottom.",
+   "Females often lay eggs in stump holes, under dead leaves or in rotten logs.",
+   "It is Pennsylvania's only musk turtle."
+  ],
+  "clues": [
+   "Females often lay their eggs in old stump holes or rotten logs.",
+   "It walks along the bottom because it is a weak swimmer.",
+   "Picked up, it makes a stink, which gave it a funny nickname.",
+   "A tiny dark turtle with two yellow stripes on each side of its head."
+  ],
+  "legs": 4,
+  "releaseNote": "Pennsylvania lets a native turtle go only where it was caught, so it goes straight back here.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/turtles",
+   "https://www.mass.gov/info-details/learn-about-eastern-musk-turtles",
+   "https://mdc.mo.gov/discover-nature/field-guide/eastern-musk-turtle",
+   "https://www.tn.gov/twra/wildlife/reptiles/turtle/eastern-musk-turtle.html",
+   "https://virginiaherpetologicalsociety.com/reptiles/turtles/stinkpot/index.php",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/regulations",
+   "https://www.paherps.com/counties/westmoreland-county/"
+  ],
+  "notes": "Swapped in because three animals on the brief already exist. mm is top-shell length (2 to 4.5 in, Missouri). Westmoreland: paherps list. Only PA musk turtle, mostly aquatic, musk glands: PA Fish and Boat turtles page. One of the world's smallest turtles, barbels, two yellow head stripes, crawls on the bottom, daylight buried in mud: Missouri MDC. Weak swimmer: Massachusetts extract. Eggs 2 to 9 in stump holes, leaves, rotten logs: Tennessee / encyclopedia extract. Climbing over water appeared only in a cut-off Illinois extract, so not used. Diet not in the extracts, so quick.Eats is kept general. No safety field: biting was not in an extract."
+ },
+ {
+  "id": "eastern-spiny-softshell",
+  "name": "Eastern Spiny Softshell",
+  "sci": "Apalone spinifera spinifera",
+  "rank": "subspecies",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 250,
+  "water": null,
+  "move": {
+   "dash": 80,
+   "startle": 0.6,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Reptile (turtle)",
+   "Eats": "Small animals that swim past",
+   "Job": "Ambush hunter",
+   "Young": "Females grow about twice as big as males"
+  },
+  "chips": {
+   "eats": "Small animals",
+   "job": "Ambusher"
+  },
+  "bits": [
+   "Its shell is soft and leathery, not hard.",
+   "Its nose is a long snorkel.",
+   "It hides buried in sand in shallow water.",
+   "Its long neck shoots out to grab food.",
+   "Little spines line the front of its shell.",
+   "Mothers grow about twice as big as fathers."
+  ],
+  "fact": "A flat, round turtle with a soft, leathery shell and a snorkel nose. It lies buried in sand or mud and snaps up food with its long neck.",
+  "more": [
+   "Instead of hard plates, its shell is covered with leathery skin.",
+   "Small bumps or spines line the front edge of its top shell.",
+   "A female's shell is 7 to 19 inches long; a male's only 5 to 10.",
+   "It basks on sandbars and logs and likes rivers with sandy bottoms.",
+   "It has strong jaws and tries to bite when caught."
+  ],
+  "clues": [
+   "Females grow about twice as big as males.",
+   "It hides buried in sand and shoots out its long neck to grab food.",
+   "Its nose is a long tube, like a snorkel.",
+   "A flat, pancake-shaped turtle with a soft, leathery shell."
+  ],
+  "legs": 4,
+  "safety": "observe",
+  "safetyNote": "It has strong jaws and tries to bite when caught, so just watch it.",
+  "releaseNote": "Pennsylvania lets a native turtle go only where it was caught, so it goes straight back here.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/turtles",
+   "https://mdc.mo.gov/discover-nature/field-guide/northern-spiny-softshell",
+   "https://cpw.state.co.us/species/spiny-softshell-turtle",
+   "https://www.ncwildlife.gov/species/eastern-spiny-softshell",
+   "https://www.nps.gov/bica/learn/nature/spiny-softshell-turtle.htm",
+   "https://www.tn.gov/twra/wildlife/reptiles/turtle/spiny-softshell.html",
+   "https://en.wikipedia.org/wiki/Spiny_softshell_turtle",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/regulations",
+   "https://www.paherps.com/counties/westmoreland-county/"
+  ],
+  "notes": "Swapped in because three animals on the brief already exist. mm is top-shell length of a typical adult (males 5 to 10 in, females 7 to 19 in, Missouri MDC); 250 mm is about 10 in. Westmoreland: paherps list. New York now calls this subspecies the northern spiny softshell. Snorkel snout and webbed toes: PA Fish and Boat. Leathery shell without scutes: NPS. Spines at the front of the carapace, strong jaws, bites when captured, females about twice males: Missouri MDC. Buried in mud with long neck snapping prey: Colorado; buried in sand in shallow water, basks on sandbars: North Carolina. Sandy bottoms: Wikipedia (with NC). PA status is unclear in the extracts (one list says special concern, another abundant), so not marked rare. Lives in bigger creeks and rivers (Loyalhanna Creek, Youghiogheny); placed at the pool stone and still water with weight 1. quick.Young holds a size fact because no young/egg fact was in the extracts."
+ }
+]

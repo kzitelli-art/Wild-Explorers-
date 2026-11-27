@@ -132,11 +132,12 @@ for (const [region, vp] of [['amazon', TABLET], ['sonoran', PHONE], ['madagascar
   await tap(h, page.locator(`#map [data-go=${region}]`));
   await page.waitForSelector('#field.trail .tme .avatar');
   assert.equal(await page.locator('#field').getAttribute('data-region'), region);
-  const t = await page.evaluate(() => { const T = window.__cc.trail; return { n: T.spots.length, hab: [...new Set(T.spots.map(s => s.habitat))] }; });
-  assert.deepEqual(t.hab, [region], 'every log here belongs to this place');
-  assert.equal(t.n, 11);
+  const t = await page.evaluate(r => { const T = window.__cc.trail; return { n: T.spots.filter(s => s.habitat === r).length, hab: [...new Set(T.spots.map(s => s.habitat))].sort() }; }, region);
+  const habs = { amazon: ['amazon', 'amazon-river', 'amazon-stream'] }[region] || [region];
+  assert.deepEqual(t.hab, habs, 'every spot here belongs to this place');
+  assert.equal(t.n, region === 'amazon' ? 9 : 11, 'logs to turn over: fewer where a river takes up room');
   // walk to the nearest log and touch it
-  const s = await page.evaluate(() => { const T = window.__cc.trail; const s = [...T.spots].sort((a, b) => Math.hypot(a.x - T.me.x, a.y - T.me.y) - Math.hypot(b.x - T.me.x, b.y - T.me.y))[0]; T.me.x = s.x - 40; T.me.y = s.y + 50; return { x: s.x, y: s.y }; });
+  const s = await page.evaluate(() => { const T = window.__cc.trail; const s = [...T.spots].filter(x => x.habitat === T.region || x.habitat === document.querySelector('#field').dataset.region).sort((a, b) => Math.hypot(a.x - T.me.x, a.y - T.me.y) - Math.hypot(b.x - T.me.x, b.y - T.me.y))[0]; T.me.x = s.x - 40; T.me.y = s.y + 50; return { x: s.x, y: s.y }; });
   await page.waitForTimeout(400);
   const box = await page.locator('#field').boundingBox(), cam = await page.evaluate(() => window.__cc.trail.cam);
   await page.mouse.click(box.x + s.x - cam.x, box.y + s.y - cam.y);

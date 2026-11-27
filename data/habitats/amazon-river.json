@@ -1,0 +1,100 @@
+{
+ "id": "amazon-river",
+ "region": "amazon",
+ "name": "River Fishing",
+ "encounter": "fish",
+ "backdrop": {
+  "bg": [
+   "#9a7a4e",
+   "#6e5434",
+   "#3c2c1a"
+  ],
+  "litter": [
+   "#6a4a2a",
+   "#8a6a3a",
+   "#4a3420",
+   "#9a7a4a",
+   "#3a2a18"
+  ],
+  "kind": "water"
+ },
+ "blurb": "Pick a bait, cast into the big river, and wait for the bobber.",
+ "unlock": {
+  "habitat": "amazon-stream",
+  "n": 4
+ },
+ "kit": {
+  "id": "riverrod",
+  "name": "River rod",
+  "blurb": "A strong rod and wire leader. Piranha teeth cut ordinary line."
+ },
+ "nothing": "Nothing bit. River fish can be slow. Try another bait or another spot.",
+ "tip": "When the bobber goes under, tap. Then hold to reel, and let go when the line pulls too hard.",
+ "sites": {
+  "amz-dock": {
+   "name": "village dock",
+   "verb": "Fish it",
+   "n": [
+    1,
+    1
+   ],
+   "cover": "ripple",
+   "pool": {
+    "red-bellied-piranha": 5,
+    "tambaqui": 3,
+    "black-piranha": 3,
+    "matrinxa": 3,
+    "oscar": 2
+   }
+  },
+  "amz-flooded": {
+   "name": "flooded forest",
+   "verb": "Fish it",
+   "n": [
+    1,
+    1
+   ],
+   "cover": "ripple",
+   "pool": {
+    "silver-arowana": 4,
+    "oscar": 4,
+    "tambaqui": 3,
+    "matrinxa": 3,
+    "red-bellied-piranha": 2
+   }
+  },
+  "amz-lagoon": {
+   "name": "blackwater lagoon",
+   "verb": "Fish it",
+   "n": [
+    1,
+    1
+   ],
+   "cover": "ripple",
+   "pool": {
+    "peacock-bass": 5,
+    "black-piranha": 3,
+    "silver-arowana": 2,
+    "oscar": 2,
+    "payara": 1,
+    "arapaima": 1
+   }
+  },
+  "amz-sandbar": {
+   "name": "sandbar",
+   "verb": "Fish it",
+   "n": [
+    1,
+    1
+   ],
+   "cover": "ripple",
+   "pool": {
+    "redtail-catfish": 3,
+    "tiger-sorubim": 3,
+    "ocellate-river-stingray": 3,
+    "peacock-bass": 2,
+    "arapaima": 1
+   }
+  }
+ }
+}

@@ -61,11 +61,19 @@ function layout() {
   const put = (r, ok, tries = 80) => { for (let i = 0; i < tries; i++) { const p = { x: R(90, W - 90), y: R(100, H - 90) }; if (ok(p) && free(p, r)) { taken.push({ ...p, r }); return p; } } return null; };
   const shuffle = a => a.map(v => [rng(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 
+  const ave = [];                                                  // baobabs lining the red road, placed first so they get their places
+  if (WD.avenue) for (let x = 160; x < W - 120; x += 210) for (const k of [-1, 1]) {
+    const p = { x: x + R(-20, 20) + (k > 0 ? 100 : 0), y: creekY(x) + k * (CREEK_HALF + 75) };
+    if (free(p, 60)) { taken.push({ ...p, r: 60 }); ave.push({ ...p, r: R(78, 96), tone: 0 }); } }
   T.spots = [];
   const fk = Object.keys(HABITATS[WD.land].sites), ck = WD.water ? Object.keys(HABITATS[WD.water].sites) : [];
   const nLand = WD.water ? TRAIL_TUNE.landSpots : TRAIL_TUNE.landSpotsDry;
   const ftypes = [...shuffle(fk), ...shuffle(fk), ...shuffle(fk)].slice(0, nLand);
   ftypes.forEach((type, i) => {
+    if (WD.wash && SITES[type].cover === 'sand') {                   // sandy-wash spots sit in the wash
+      for (let k = 0; k < 40; k++) { const x = R(200, W - 200), p = { x, y: creekY(x) + R(-40, 40) };
+        if (free(p, 95) && dist(p, CAMP) > 300) { taken.push({ ...p, r: 95 }); T.spots.push({ ...p, type, habitat: WD.land }); return; } }
+    }
     const far = WD.water && i >= nLand - 2;                         // two wait on the far bank, for when he has waders
     const p = put(95, q => !inCreek(q.x, q.y, 90) && (!WD.water || (far ? side(q) > 0 : side(q) < 0)));
     if (p) T.spots.push({ ...p, type, habitat: WD.land });
@@ -87,7 +95,8 @@ function layout() {
   T.beams = [];
   for (let i = 0; i < TRAIL_TUNE.sunbeams; i++) { const p = put(80, q => !inCreek(q.x, q.y, 60) && dist(q, CAMP) > 520); if (p) T.beams.push({ ...p, found: false, used: false }); }
   T.trees = [];
-  for (let i = 0; i < TRAIL_TUNE.trees; i++) { const p = put(62, q => !inCreek(q.x, q.y, 70), 30); if (p) T.trees.push({ ...p, r: R(58, 92) * (WD.trees === 'canopy' ? 1.18 : WD.trees === 'desert' ? .8 : 1), tone: Math.floor(R(0, 3)) }); }
+  T.trees.push(...ave);
+  for (let i = 0; i < TRAIL_TUNE.trees; i++) { const p = put(62, q => !inCreek(q.x, q.y, 70) && !((WD.wash || WD.avenue) && Math.abs(side(q)) < CREEK_HALF + 30), 30); if (p) T.trees.push({ ...p, r: R(58, 92) * (WD.trees === 'canopy' ? 1.18 : WD.trees === 'desert' ? .8 : 1), tone: Math.floor(R(0, 3)) }); }
   T.decor = [];
   for (let i = 0; i < 46; i++) { const p = { x: R(40, W - 40), y: R(40, H - 40) }; if (!inCreek(p.x, p.y, 20)) T.decor.push({ ...p, kind: Math.floor(R(0, 4)), s: R(.7, 1.3) }); }
   T.spots.forEach(s => { s.rec = { type: s.type, el: null, done: false }; s.rustleAt = R(.6, 3.5); });
@@ -120,8 +129,12 @@ function groundSvg() {
   const tiles = `<svg width="${W}" height="${H}" viewBox="0 0 1000 1000" preserveAspectRatio="none">${sceneSvg(bd.kind || 'leaf', bd.litter, .6)}</svg>`;
   let creek = '';
   for (let i = -1; i <= 46; i++) { const c = along(i / 45); creek += `${i < 0 ? 'M' : ' L'}${c.x.toFixed(1)} ${c.y.toFixed(1)}`; }
+  const [wEdge, wMid, wLine] = WD.avenue ? ['#8a3e1e', '#cf7444', '#9a4a28'] : ['#c9a06a', '#e6c896', '#b88f5c'];
+  const wash = WD.wash || WD.avenue ? `<path d="${creek}" fill="none" stroke="${wEdge}" stroke-width="${CREEK_HALF * 2 + 30}" stroke-linecap="round" opacity=".55"/>
+   <path d="${creek}" fill="none" stroke="${wMid}" stroke-width="${CREEK_HALF * 1.5}" stroke-linecap="round" opacity=".75"/>
+   ${[-.45, .1, .5].map(k => `<path d="${creek}" fill="none" stroke="${wLine}" stroke-width="2.5" stroke-dasharray="22 30" opacity=".55" transform="translate(${k * 30} ${k * CREEK_HALF * 1.2})"/>`).join('')}` : '';
   let path;
-  if (across()) {                                   // the trail from the cabin along the near bank to the causeway
+  if (across() && WD.water) {                                   // the trail from the cabin along the near bank to the causeway
     const end = (WD.causeway || .9) * W, pts = [];
     for (let x = CAMP.x + 60; x <= end; x += 60) pts.push([x, creekY(x) + CREEK_HALF + 150 + Math.sin(x / 170) * 40]);
     pts.push([end, creekY(end) + CREEK_HALF + 30]);
@@ -132,12 +145,13 @@ function groundSvg() {
   }
   const kinds = DECOR[WD.decor] || DECOR.woods;
   const decor = T.decor.map(d => G(d.x, d.y, d.s, kinds[d.kind % kinds.length]())).join('');
-  const water = WD.water ? `<path d="${creek}" fill="none" stroke="#3b3528" stroke-width="${CREEK_HALF * 2 + 26}" opacity=".5"/>
-   <path d="${creek}" fill="none" stroke="#3f7f8c" stroke-width="${CREEK_HALF * 2}"/><path d="${creek}" fill="none" stroke="#5aa3ad" stroke-width="${CREEK_HALF * 1.3}" opacity=".8"/>
+  const [wBank, wDeep, wShallow] = WD.waterColors || ['#3b3528', '#3f7f8c', '#5aa3ad'];
+  const water = WD.water ? `<path d="${creek}" fill="none" stroke="${wBank}" stroke-width="${CREEK_HALF * 2 + 26}" opacity=".5"/>
+   <path d="${creek}" fill="none" stroke="${wDeep}" stroke-width="${CREEK_HALF * 2}"/><path d="${creek}" fill="none" stroke="${wShallow}" stroke-width="${CREEK_HALF * 1.3}" opacity=".8"/>
    <path d="${creek}" class="flowline" style="stroke-width:3"/><path d="${creek}" class="flowline" style="stroke-width:2;animation-delay:-.7s" transform="translate(34 0)"/><path d="${creek}" class="flowline" style="stroke-width:2;animation-delay:-.3s" transform="translate(-36 0)"/>` : '';
   return `<svg class="tground" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${WD.ground}"/>${tiles}
    <path d="${path}" fill="none" stroke="${WD.path}" stroke-width="56" stroke-linecap="round" opacity=".38"/><path d="${path}" fill="none" stroke="${WD.path}" stroke-width="30" stroke-linecap="round" opacity=".32"/>
-   ${water}${WD.water && WD.causeway ? causewaySvg() : ''}${WD.water && WD.boulder ? boulderSvg() : ''}${decor}</svg>`;
+   ${wash}${water}${WD.water && WD.causeway ? causewaySvg() : ''}${WD.water && WD.boulder ? boulderSvg() : ''}${decor}</svg>`;
 }
 /* trees, cactus and the like. Each takes a radius r and a variety 0-2, and is centred on its canopy. */
 const GREENS = [['#2f5a34', '#3f7442'], ['#356238', '#4a8048'], ['#2a5230', '#3a6a3c']];
@@ -249,7 +263,8 @@ function tick(now) {
       if (inCreek(nx, ny) && !hasWaders()) {                     // the water's edge stops him until he has earned waders
         nx = me.x; if (inCreek(nx, ny)) ny = me.y;
         if (now - bumpT > 2600) { bumpT = now; T.target = null; SFX.nope(); meEl.classList.add('shake'); setTimeout(() => meEl.classList.remove('shake'), 500);
-          const lock = lockOf(WD.water); F.say(lock ? 'The creek is too deep for shoes. ' + lock.text : 'The creek is too deep for shoes.'); }
+          const lock = lockOf(WD.water); const what = WD.flow === 'across' && WD.water !== 'creek' ? 'The water' : 'The creek';
+          F.say(lock ? `${what} is too deep for shoes. ${lock.text}` : `${what} is too deep for shoes.`); }
       }
       const moved = Math.hypot(nx - me.x, ny - me.y);
       if (moved > .2) { walking = true; if (Math.abs(dx) > 2) me.face = dx < 0 ? -1 : 1; D.t = Math.min(1.2, D.t + moved * TRAIL_TUNE.dayPerPx);
@@ -368,7 +383,7 @@ export function worldOf(region) {
   return { land, water: t.water && region.habitats.includes(t.water) ? t.water : null,
     fish: t.fishing && region.habitats.includes(t.fishing) ? t.fishing : null, trees: t.trees || 'deciduous', decor: t.decor || 'woods',
     ground: t.ground || '#5b4a31', path: t.path || '#c9b283', tent: t.tent || '#c9783a', night: t.night || 'fireflies',
-    flow: t.flow || 'down', camp: t.camp ? t.camp.kind : 'tent', campAt: t.camp ? t.camp.at : null, causeway: t.causeway || 0, boulder: t.boulder || 0, holes: t.holes || null };
+    flow: t.flow || 'down', camp: t.camp ? t.camp.kind : 'tent', campAt: t.camp ? t.camp.at : null, causeway: t.causeway || 0, boulder: t.boulder || 0, holes: t.holes || null, wash: !!t.wash, avenue: !!t.avenue, waterColors: t.waterColors || null };
 }
 export function enterTrail(region) {
   T.on = true; F.trail = true;

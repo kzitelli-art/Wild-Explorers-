@@ -35,7 +35,12 @@
     "millipede-assassin-bug": 2,
     "giant-hognose-snake": 2,
     "grosphus-scorpion": 2,
-    "dracula-ant": 2
+    "dracula-ant": 2,
+    "plated-leaf-chameleon": 2,
+    "madagascar-girdled-lizard": 3,
+    "ground-boa": 2,
+    "halloween-hisser": 3,
+    "neptune-pill-millipede": 2
    },
    "cover": "log",
    "wide": true
@@ -62,7 +67,18 @@
     "giant-hognose-snake": 2,
     "barons-mantella": 3,
     "ocelot-gecko": 3,
-    "grosphus-scorpion": 2
+    "grosphus-scorpion": 2,
+    "plated-leaf-chameleon": 3,
+    "madagascar-girdled-lizard": 2,
+    "ground-boa": 2,
+    "cat-eyed-snake": 2,
+    "spider-tortoise": 1,
+    "radiated-tortoise": 1,
+    "painted-mantella": 2,
+    "marbled-rain-frog": 2,
+    "halloween-hisser": 2,
+    "pelican-spider": 1,
+    "neptune-pill-millipede": 2
    },
    "cover": "leaves"
   },
@@ -87,7 +103,11 @@
     "parsons-chameleon": 1,
     "madagascar-tree-boa": 2,
     "lined-day-gecko": 3,
-    "tree-tiger-beetle": 3
+    "tree-tiger-beetle": 3,
+    "fringed-leaf-tailed-gecko": 3,
+    "gold-dust-day-gecko": 3,
+    "collared-iguana": 3,
+    "malagasy-lantern-bug": 3
    },
    "cover": "bark"
   },
@@ -106,7 +126,13 @@
     "giant-helicophanta-snail": 3,
     "barons-mantella": 2,
     "rainbow-frog": 2,
-    "ocelot-gecko": 2
+    "ocelot-gecko": 2,
+    "madagascar-girdled-lizard": 3,
+    "painted-mantella": 3,
+    "cowans-mantella": 1,
+    "green-bright-eyed-frog": 2,
+    "grandidiers-stream-frog": 3,
+    "neptune-pill-millipede": 3
    },
    "cover": "moss"
   },
@@ -135,7 +161,16 @@
     "parsons-chameleon": 1,
     "madagascar-tree-boa": 2,
     "lined-day-gecko": 2,
-    "ghost-mantis": 3
+    "ghost-mantis": 3,
+    "gold-dust-day-gecko": 2,
+    "oustalets-chameleon": 2,
+    "short-horned-chameleon": 3,
+    "carpet-chameleon": 3,
+    "blue-reed-frog": 3,
+    "green-bright-eyed-frog": 3,
+    "marbled-rain-frog": 2,
+    "suraka-silk-moth": 3,
+    "spiny-orb-weaver": 3
    },
    "cover": "branch",
    "wide": true

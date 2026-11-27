@@ -27,7 +27,9 @@
   "decor": "mada",
   "ground": "#6a3e28",
   "path": "#d09060",
-  "tent": "#e0a030"
+  "tent": "#e0a030",
+  "flow": "across",
+  "avenue": true
  },
  "trailBlurb": "Baobabs, moss and fallen logs. Listen for rustling."
 }

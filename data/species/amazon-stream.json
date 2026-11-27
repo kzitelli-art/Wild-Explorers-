@@ -1,0 +1,801 @@
+[
+ {
+  "id": "amazon-river-crab",
+  "name": "Amazon River Crab",
+  "sci": "Trichodactylidae",
+  "rank": "family",
+  "mount": "photo",
+  "mm": 40,
+  "rare": false,
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.6,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Crab",
+   "Eats": "Algae and tiny bits of dead plants",
+   "Job": "Recycler",
+   "Young": "Hatch from the egg as tiny crabs, with no swimming larva"
+  },
+  "chips": {
+   "eats": "Algae, plant bits",
+   "job": "Recycler"
+  },
+  "bits": [
+   "Its babies hatch as tiny crabs, not larvae.",
+   "It lays only a few hundred big eggs.",
+   "Mom holds her eggs under her tummy flap.",
+   "It hides in sunken leaves, sticks and logs.",
+   "Brazil has about 29 kinds of these crabs."
+  ],
+  "fact": "A crab that lives its whole life in Amazon fresh water. Its eggs hatch straight into tiny crabs.",
+  "more": [
+   "Sea crabs lay hundreds of thousands of eggs. This crab lays a few hundred big ones.",
+   "The young grow inside the egg, so they skip the floating larva stage that sea crabs have.",
+   "The mother's wide tummy flap makes a pouch that holds her eggs.",
+   "Brazil has about 29 kinds in this crab family, most of them in the Amazon."
+  ],
+  "clues": [
+   "Its babies skip the floating larva stage and hatch as tiny copies of the grown-up.",
+   "The mother keeps her few big eggs in a pouch under her tummy flap.",
+   "It hides among sunken leaves, sticks and logs in the stream.",
+   "It is a crab that never goes to the sea."
+  ],
+  "legs": 10,
+  "safety": "care",
+  "safetyNote": "It can pinch with its claws, so let it sit in the net and just watch it.",
+  "releaseNote": "It goes back under the leaves where it lives.",
+  "sources": [
+   "https://scielo.br/j/nau/a/jTrwJLPcgcCrL3TLsz9BH4b/?lang=en",
+   "https://www.ebsco.com/articles/history/37e1fae9-c3f9-50eb-b190-b9f30ee36b13/habitat-integrity-and-interspecific-relationships-affect-the-diversity-of-freshwater-crabs-decapoda-brachyura-pseudothelphusidae-trichodactylidae-in-eastern-amazon-streams",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6511909",
+   "https://en.wikipedia.org/wiki/Freshwater_crab",
+   "https://hal.umontpellier.fr/hal-02942293/document",
+   "https://research.nhm.org/pdfs/27703/27703.pdf",
+   "https://repositorio.museu-goeldi.br/bitstream/mgoeldi/1279/1/Description%20of%20the%20fi%20%20rst%20juvenile.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "Family-level record (Trichodactylidae, the Neotropical river crabs). Habitat (submerged leaf litter, branches, logs), 10 genera and 29 species in Brazil mostly Amazonian: SciELO Nauplius overview. Direct development, few hundred eggs about 1 mm, brood pouch: general true-freshwater-crab sources, with a Trichodactylidae source saying hatchlings lack free larvae. Diet (algae and fine organic matter, little animal tissue) is from Trichodactylus fluviatilis in a non-Amazon Brazilian stream, so Eats is an extrapolation to the family. mm 40 (carapace width) is an estimate NOT found in a source this session. The pinch safety note is a precaution, not sourced. No page opened in full."
+ },
+ {
+  "id": "amazon-river-prawn",
+  "name": "Amazon River Prawn",
+  "sci": "Macrobrachium amazonicum",
+  "rank": "species",
+  "mount": "jar",
+  "mm": 50,
+  "rare": false,
+  "water": null,
+  "move": {
+   "dash": 80,
+   "startle": 0.6,
+   "jitter": 0.9,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Crustacean",
+   "Eats": "Small bits of food it picks up",
+   "Job": "Scavenger",
+   "Young": "Most are born in the rainy season"
+  },
+  "chips": {
+   "eats": "Food bits",
+   "job": "Scavenger"
+  },
+  "bits": [
+   "It lives in eleven South American countries.",
+   "It is Brazil's most-caught wild river prawn.",
+   "Most babies come in the rainy season.",
+   "Grown-up males come in different body shapes."
+  ],
+  "fact": "A small freshwater prawn found across South America. People in Brazil catch more of it than any other wild river prawn.",
+  "more": [
+   "It lives in eleven countries, from Venezuela and the Guianas down to Argentina.",
+   "Near the mouth of the Amazon it breeds most in the rainy season, from about November to April.",
+   "Grown males come in several body types, like the giant river prawn of Asia.",
+   "Females measured near the Amazon mouth were about 57 mm long on average."
+  ],
+  "clues": [
+   "Grown males come in several different body types.",
+   "It breeds most when the rainy season comes.",
+   "Fishers in Brazil catch more of it than any other wild river prawn.",
+   "A small freshwater prawn of South American rivers and streams."
+  ],
+  "legs": 10,
+  "sources": [
+   "https://revistas.ucr.ac.cr/index.php/rrbt/article/view/1032",
+   "https://doaj.org/article/f780949a818e492dad7a1c1135954f8b",
+   "https://agris.fao.org/search/en/records/68caab17f61e5b80b5e8ebfd",
+   "https://en.wikipedia.org/wiki/Macrobrachium_amazonicum"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is body (standard) length: females averaged 56.85 mm at the Amazon mouth and 43.57 mm in the lower Amazon (2025 study via AGRIS); 50 is between. WEAK RECORD: the search budget ran out before diet or behaviour could be sourced, so quick.Eats and Job ('small bits of food', 'scavenger') are general prawn knowledge, NOT sourced; check or edit. Range (11 countries), most of Brazil's wild freshwater-prawn harvest, male morphotypes, rainy-season breeding peak: sourced. It is mainly a river and floodplain prawn; presence in small igarapes is plausible but not confirmed this session. No page opened in full."
+ },
+ {
+  "id": "amazon-apple-snail",
+  "name": "Apple Snail",
+  "sci": "Pomacea",
+  "rank": "genus",
+  "mount": "jar",
+  "mm": 50,
+  "rare": false,
+  "water": null,
+  "move": {
+   "dash": 25,
+   "startle": 2.6,
+   "jitter": 0.1,
+   "burst": false,
+   "curl": true,
+   "size": 5
+  },
+  "drift": {
+   "style": "tumble",
+   "speed": 1,
+   "sway": 0.25
+  },
+  "quick": {
+   "Group": "Snail",
+   "Eats": "Water plants",
+   "Job": "Grazer",
+   "Young": "Hatch from pink eggs laid above the water"
+  },
+  "chips": {
+   "eats": "Water plants",
+   "job": "Grazer"
+  },
+  "bits": [
+   "It has a gill and a lung.",
+   "It breathes air through a snorkel tube.",
+   "It lays bright pink eggs above the water.",
+   "It climbs out at night to lay eggs.",
+   "One egg clump can hold about 1,000 eggs.",
+   "Each snail is either a boy or a girl."
+  ],
+  "fact": "A big water snail with a gill and a lung. At night it climbs out to lay bright pink eggs above the water.",
+  "more": [
+   "Its gill and its lung sit side by side, so it can live in water or on land.",
+   "When the water is low in oxygen, it stretches a breathing tube up to the air like a snorkel.",
+   "Eggs laid above the water are safe from stale water and from hungry water animals.",
+   "The spike-topped apple snail comes from Brazil, Bolivia, Paraguay and Peru."
+  ],
+  "clues": [
+   "Inside its shell it has both a gill and a lung.",
+   "When the water gets stale, it pokes a breathing tube up like a snorkel.",
+   "At night it crawls out of the water to lay its eggs.",
+   "Its eggs are bright pink clumps stuck above the water."
+  ],
+  "legs": 0,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Apple_snail",
+   "https://wikiwand.com/en/articles/Ampullariidae",
+   "https://en.wikipedia.org/wiki/Pomacea_bridgesii",
+   "https://giasipartnership.myspecies.info/en/taxonomy/term/23467/descriptions",
+   "https://lucec.loyno.edu/natural-history-writings/island-apple-snail"
+  ],
+  "checked": "search-extract",
+  "notes": "Genus-level record. Gill plus lung, snorkel siphon, pink calcareous egg masses of about 1000 eggs laid above the waterline at night, separate sexes (one source says hermaphrodite; the majority say gonochoristic, used here): search extracts. P. bridgesii native to Bolivia, Brazil, Paraguay, Peru. mm 50 (shell height) and the diet 'water plants' are general knowledge NOT confirmed in a source this session (search budget ran out). No page opened in full."
+ },
+ {
+  "id": "amazon-giant-water-bug",
+  "name": "Amazon Giant Water Bug",
+  "sci": "Belostoma",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 25,
+  "rare": false,
+  "water": null,
+  "move": {
+   "dash": 55,
+   "startle": 1.4,
+   "jitter": 0.4,
+   "burst": true,
+   "curl": true,
+   "size": 5
+  },
+  "drift": {
+   "style": "burst",
+   "speed": 1.25,
+   "sway": 0.9,
+   "burst": 1
+  },
+  "quick": {
+   "Group": "True bug",
+   "Eats": "Insects, snails, tadpoles and small fish",
+   "Job": "Hunter",
+   "Young": "Eggs ride on the father's back until they hatch"
+  },
+  "chips": {
+   "eats": "Small animals",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Dad carries the eggs on his back.",
+   "Dad lifts the eggs up for fresh air.",
+   "The eggs hatch in about three weeks.",
+   "Its nickname is toe-biter.",
+   "Brazil has about 52 kinds of giant water bugs."
+  ],
+  "fact": "A flat brown water bug. The mother lays her eggs on the father's back, and he looks after them until they hatch.",
+  "more": [
+   "Dad lifts the eggs into the air or pumps his legs, so mould cannot grow.",
+   "The eggs hatch in about three weeks, sooner when the water is warm.",
+   "Its bite is painful but not poisonous, which is why people call it a toe-biter.",
+   "Scientists in Manaus listed 52 kinds of giant water bugs known from Brazil."
+  ],
+  "clues": [
+   "A father is carrying a patch of eggs on his back.",
+   "He pumps his legs underwater to give the eggs fresh water.",
+   "People call it the toe-biter.",
+   "A flat brown bug that grabs small animals with its front legs."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Its bite really hurts, so keep it in the net and never hold it in your hand.",
+  "sources": [
+   "https://www.nps.gov/articles/giant-water-bug.htm",
+   "https://faculty.ucr.edu/~legneref/identify%5Cbelostom.htm",
+   "https://mdc.mo.gov/node/218889",
+   "https://uwm.edu/field-station/giant-water-bug/",
+   "https://doaj.org/article/849504fa6067452dba1477427e02f7c4",
+   "https://repositorio.inpa.gov.br/bitstream/1/15550/1/Belostomatidae.pdf",
+   "https://treatment.plazi.org/GgServer/html/03939345FFC4FF94B0E1FC58A7E3F882",
+   "https://repositorio.inpa.gov.br/bitstream/1/3412/1/pibic_inpa.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "Genus-level record (Belostoma, whose males carry the eggs; Lethocerus males guard eggs on plants instead: NPS). Amazon: INPA (Manaus) collection holds 33 of the 52 Belostomatidae species known from Brazil; B. minusculum collected from a stream near the Rio Negro; a central-Amazon survey found 12 Belostoma species. mm 25 is a typical Belostoma body length, an estimate (the existing creek giant-water-bug, also Belostoma, uses 22). Brood pumping, three-week hatching, painful nontoxic bite: NPS and UC Riverside. Quick fields copied from the existing giant-water-bug record. No page opened in full."
+ },
+ {
+  "id": "skimmer-dragonfly-nymph",
+  "name": "Skimmer Dragonfly Nymph",
+  "sci": "Libellulidae",
+  "rank": "family",
+  "mount": "jar",
+  "mm": 20,
+  "rare": false,
+  "stage": "young",
+  "water": null,
+  "move": {
+   "dash": 55,
+   "startle": 1.2,
+   "jitter": 0.5,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "drift": {
+   "style": "burst",
+   "speed": 1.25,
+   "sway": 0.9,
+   "burst": 1
+  },
+  "quick": {
+   "Group": "Dragonfly, young",
+   "Eats": "Mosquito larvae, tadpoles and tiny fish",
+   "Job": "Ambush hunter",
+   "Young": "This is the young stage"
+  },
+  "chips": {
+   "eats": "Mosquito larvae",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It breathes with gills inside its bottom.",
+   "It squirts water out its rear to zoom.",
+   "Its lower lip shoots out to grab food.",
+   "Its grab can take one hundredth of a second.",
+   "It eats mosquito larvae, tadpoles and tiny fish.",
+   "Skimmers are the commonest kind in these streams."
+  ],
+  "fact": "The young of a skimmer dragonfly. It waits on the bottom, then shoots out its hinged lower lip to grab food.",
+  "more": [
+   "It breathes with gills hidden inside the end of its body.",
+   "To escape, it squirts water out of its back end and jets forward.",
+   "Its lip strike can take just 10 to 30 thousandths of a second.",
+   "In forest streams near Manaus, skimmers were the most common dragonfly family scientists found."
+  ],
+  "clues": [
+   "Its gills are hidden inside the end of its body.",
+   "To escape, it squirts water out of its back end and jets away.",
+   "It shoots out its lower lip to grab mosquito larvae and tadpoles.",
+   "When it grows up it will be a dragonfly."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/dragonfly-larvae",
+   "https://www.iflscience.com/dragonfly-babies-breathe-through-their-butts-but-thats-not-all-76934",
+   "https://aatishb.com/noticing/the-thrill-of-the-gill/",
+   "https://www.watereducation.org/sites/main/files/file-attachments/mcromahm-_dragonfly.pdf",
+   "https://projetos.extras.ufg.br/conpeex/2011/pibic/NELSON_S.PDF",
+   "https://worlddragonfly.org/?p=9339",
+   "https://www.locus.ufv.br/bitstream/123456789/4001/1/texto%20completo.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "Family-level record. Rectal gills, jet escape, hinged labium striking in 10 to 30 ms, prey (mosquito larvae, tadpoles, small fish): general dragonfly-larva sources, not Amazon-specific. Amazon link: Pinto, Juen and De Marco sampled 24 igarapes in Reserva Ducke near Manaus and found Libellulidae the most abundant family; Juen (2006) sampled 24 central-Amazon igarapes. mm 20 is a typical skimmer nymph body length, an estimate not confirmed this session. 'One hundredth of a second' = the 10 ms end of the range. No page opened in full."
+ },
+ {
+  "id": "giant-diving-beetle",
+  "name": "Giant Diving Beetle",
+  "sci": "Megadytes",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 35,
+  "rare": false,
+  "water": null,
+  "move": {
+   "dash": 100,
+   "startle": 0.6,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "drift": {
+   "style": "burst",
+   "speed": 1.25,
+   "sway": 0.9,
+   "burst": 1
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Water insects, sometimes tadpoles and small fish",
+   "Job": "Predator",
+   "Young": "Fierce hunting larvae called water tigers"
+  },
+  "chips": {
+   "eats": "Water insects",
+   "job": "Predator"
+  },
+  "bits": [
+   "It is one of the biggest diving beetles.",
+   "The world's biggest diving beetle came from Brazil.",
+   "It carries its air under its wing covers.",
+   "Its back legs are hairy oars.",
+   "Its babies are called water tigers.",
+   "Big ones are almost five centimetres long."
+  ],
+  "fact": "One of the biggest diving beetles in the world. It carries a bubble of air under its wing covers when it dives.",
+  "more": [
+   "Grown-ups in this group are about 1.6 to 4.7 centimetres long, depending on the kind.",
+   "The biggest diving beetle known, about 47 mm long, was first collected in Brazil before 1882.",
+   "Its babies are fierce hunters called water tigers.",
+   "It lives in still or slow fresh water from Mexico down to Argentina."
+  ],
+  "clues": [
+   "It rows with flat, hairy back legs.",
+   "It pokes its tail end up to refill its air bubble.",
+   "Its babies are hunters called water tigers.",
+   "It is one of the biggest diving beetles in the world."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "It can bite if held; the bite is not dangerous, so watch it in the net.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Megadytes",
+   "https://mapress.com/zt/article/download/zootaxa.4586.3.8/23758/24650",
+   "https://ri.conicet.gov.ar/handle/11336/258697",
+   "https://tb.plazi.org/GgServer/html/082F1226FFB5FFEAC1B06D51FB924A0D",
+   "https://mdc.mo.gov/discover-nature/field-guide/predaceous-diving-beetles-water-tigers",
+   "https://www.britannica.com/animal/predaceous-diving-beetle",
+   "https://texasinsects.tamu.edu/diving-beetle/"
+  ],
+  "checked": "search-extract",
+  "notes": "Genus-level record in the OLD wide sense of Megadytes. A 2024 revision (CONICET record) moved most species to a new genus, Metaxydytes, leaving two species in Megadytes; check the name. Size 1.65 to 4.75 cm for the genus (Wikipedia); M. ducalis about 47 mm, 'the largest species of diving beetle in the world', holotype from 'Brazil' before 1882 (Zootaxa 2019, extract). mm 35 is a mid-to-large value. Range: Neotropics from Florida/Mexico to central Argentina; M. lherminieri listed from Venezuela, Bolivia, Peru, French Guiana, Surinam and southern Brazil. NO record specific to Amazonas state was found. Air under wing covers, hairy oar legs, water-tiger larvae, bite: family-level facts from the sources of the existing predaceous-diving-beetle record. No page opened in full."
+ },
+ {
+  "id": "cardinal-tetra",
+  "name": "Cardinal Tetra",
+  "sci": "Paracheirodon axelrodi",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 30,
+  "rare": false,
+  "water": null,
+  "move": {
+   "dash": 95,
+   "startle": 0.5,
+   "jitter": 1.2,
+   "burst": true,
+   "curl": false,
+   "size": 2
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Water fleas, copepods, eggs and algae",
+   "Job": "Plankton eater",
+   "Young": "Grow up fast: wild ones live about a year"
+  },
+  "chips": {
+   "eats": "Water fleas",
+   "job": "Plankton eater"
+  },
+  "bits": [
+   "It has a glowing blue stripe.",
+   "Below the blue stripe it is deep red.",
+   "In the wild it lives about one year.",
+   "It eats tiny water fleas.",
+   "A whole Amazon town catches them for aquariums."
+  ],
+  "fact": "A tiny fish with a glowing blue stripe over a deep red belly. It comes from blackwater streams of the Rio Negro.",
+  "more": [
+   "It is the most-sold aquarium fish caught in the Rio Negro basin of Brazil.",
+   "The town of Barcelos on the Rio Negro calls itself the ornamental fish capital.",
+   "In the wild it lives about a year, but in a tank it can live about five years.",
+   "It eats tiny water fleas, copepods, eggs and algae."
+  ],
+  "clues": [
+   "In the wild it usually lives for only about one year.",
+   "It eats tiny water fleas and copepods.",
+   "Fishers on the Rio Negro catch it for aquariums all over the world.",
+   "A tiny fish with a glowing blue stripe over a red belly."
+  ],
+  "legs": 0,
+  "releaseNote": "Wild fish go back into the stream they came from.",
+  "sources": [
+   "https://fishbase.org/summary/8195",
+   "https://www.scielo.br/j/aa/a/Bzq3fRCHNRSWpdwfWnDwfQr/",
+   "https://atlasobscura.com/articles/the-tiny-amazonian-city-that-supplies-aquarium-fish-to-the-world",
+   "https://projectpiaba.org/wp-content/uploads/2024/08/Chao-Universidade-do-Amazonas-2001-The-Fishery-Diversity-Conservation-of-Ornamental-Fishes-of-the-Rio-Negro.pdf",
+   "https://animaldiversity.org/accounts/Paracheirodon_axelrodi",
+   "https://www.practicalfishkeeping.co.uk/features/cardinal-tetra-paracheirodon-axelrodi/",
+   "https://en.wikipedia.org/wiki/Cardinal_tetra"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is adult standard length; sources give 2.5 to 5 cm, 30 is in the lower middle. Most intensively traded Rio Negro ornamental fish; Barcelos the self-proclaimed ornamental fish capital; wild diet of cladocerans, copepods, eggs, algae (INPA study via Practical Fishkeeping); about 1 year wild and about 5 in captivity (ADW). Netted, not hooked. No page opened in full."
+ },
+ {
+  "id": "cory-catfish",
+  "name": "Cory Catfish",
+  "sci": "Corydoras",
+  "rank": "genus",
+  "mount": "photo",
+  "mm": 50,
+  "rare": false,
+  "water": null,
+  "move": {
+   "dash": 70,
+   "startle": 1,
+   "jitter": 0.8,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Small animals it finds on the bottom",
+   "Job": "Bottom sifter",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Bottom critters",
+   "job": "Sifter"
+  },
+  "bits": [
+   "It gulps air at the surface.",
+   "It breathes swallowed air with its gut.",
+   "It gulps more air when water is stale.",
+   "Air and food share the same part of its gut."
+  ],
+  "fact": "A small catfish of the stream bottom. When the water is low in oxygen, it darts up, gulps air and breathes it with its gut.",
+  "more": [
+   "The end of its gut is thin and full of blood, so it takes oxygen from air.",
+   "When it is gulping lots of air, less food fits in that part of its gut.",
+   "It gulps air more often when the water is low in oxygen."
+  ],
+  "clues": [
+   "The last part of its gut works like a lung.",
+   "When the water gets stale, it darts up to gulp air.",
+   "It swallows air at the surface, then swims back down to the bottom.",
+   "A little catfish that breathes air with its gut."
+  ],
+  "legs": 0,
+  "releaseNote": "Wild fish go back into the stream they came from.",
+  "sources": [
+   "https://www.practicalfishkeeping.co.uk/features/why-do-corydoras-take-gulps-from-the-surface",
+   "https://uwispace.sta.uwi.edu/bitstreams/96e4eee3-1e11-4ba3-941e-4301d2fbb5fd/download",
+   "https://www.journals.uchicago.edu/doi/10.1086/physzool.54.2.30155819",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7673363"
+  ],
+  "checked": "search-extract",
+  "notes": "Genus-level record. Intestinal air-breathing (posterior intestine air-filled, thin-walled, highly vascular; 94% less digesta when air-breathing prevented; more air breaths in hypoxia): Practical Fishkeeping, UWI thesis (Persaud et al. 2006), J Exp Biol 2020 (C. aeneus). NOT sourced this session (search budget ran out): Amazon/Brazil range of the genus, diet, size (mm 50 is an estimate), armour plates and spines. These are well known but should be checked. No page opened in full."
+ },
+ {
+  "id": "amazon-leaffish",
+  "name": "Amazon Leaffish",
+  "sci": "Monocirrhus polyacanthus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 80,
+  "rare": true,
+  "water": null,
+  "move": {
+   "dash": 30,
+   "startle": 2.4,
+   "jitter": 0.2,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "drift": {
+   "style": "tumble",
+   "speed": 1,
+   "sway": 0.25
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Mostly small fish, some insects and shrimp",
+   "Job": "Ambush hunter",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Small fish",
+   "job": "Ambusher"
+  },
+  "bits": [
+   "It looks just like a dead leaf.",
+   "Its chin thread looks like a leaf stalk.",
+   "It drifts head-down toward its prey.",
+   "Its mouth shoots out like a tube.",
+   "It can swallow fish almost its own size.",
+   "It can change colour to match its spot."
+  ],
+  "fact": "A fish that looks exactly like a dead leaf. It drifts head-down toward little fish, then sucks them in.",
+  "more": [
+   "A fleshy thread on its chin looks like a leaf stalk. Its name means 'with one thread'.",
+   "When it strikes, its whole mouth shoots out into a tube, in a fifth of a second or less.",
+   "About two thirds of its food is fish. The rest is mostly insects and some shrimp.",
+   "It lives in still, shallow water where lots of dead leaves have fallen."
+  ],
+  "clues": [
+   "Its whole mouth shoots out like a tube to suck in prey.",
+   "It drifts slowly, head-down, toward small fish.",
+   "A thread on its chin looks like a leaf stalk.",
+   "This fish is pretending to be a dead leaf."
+  ],
+  "legs": 0,
+  "releaseNote": "It goes back among the dead leaves where it hides.",
+  "sources": [
+   "https://www.seriouslyfish.com/species/monocirrhus-polyacanthus",
+   "https://www.practicalfishkeeping.co.uk/features/predators-the-leaf-fish/",
+   "https://www.britannica.com/animal/Monocirrhus-polyacanthus",
+   "https://www.aquariumglaser.de/en/25-perchlike-fishes/25a-perchlike-fishes-1-labyrinth-fishes/monocirrhus_polyacanthus_en/",
+   "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?genusname=Monocirrhus&speciesname=polyacanthus&c_code=170",
+   "https://www.fishbase.se/Map/OccurrenceMapList.php?genus=Monocirrhus&species=polyacanthus",
+   "https://en.wikipedia.org/wiki/Amazon_leaffish"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is standard length: FishBase max 8 cm SL, Britannica about 7.5 cm, Seriously Fish up to 10 cm. Range: Amazon basin in Brazil, Peru, Venezuela, Colombia, Bolivia; FishBase occurrence includes an igarape tributary (Rio Preto da Eva drainage near Manaus). Diet 64% fish, 36% invertebrates by gut content. Strike 0.2 s or less. Rare is a game choice (a trophy because it is so hard to spot): no source calls it rare in the wild. quick.Young 'hatch from eggs' is the bare minimum; breeding details not sourced this session. No page opened in full."
+ },
+ {
+  "id": "amazon-puffer",
+  "name": "Amazon Puffer",
+  "sci": "Colomesus asellus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 70,
+  "rare": false,
+  "water": null,
+  "move": {
+   "dash": 50,
+   "startle": 1.2,
+   "jitter": 0.9,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Small crustaceans, tiny fish and plants",
+   "Job": "Hunter",
+   "Young": "Tiny babies drift in open water first"
+  },
+  "chips": {
+   "eats": "Little crustaceans",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is a pufferfish that lives in rivers.",
+   "Its teeth grow very fast.",
+   "Its flesh is poisonous to eat.",
+   "It has little skin flaps under its chin.",
+   "Its babies start out drifting like plankton.",
+   "It eats small crustaceans, tiny fish and plants."
+  ],
+  "fact": "A pufferfish that lives in fresh water all through the Amazon. Its teeth grow very fast.",
+  "more": [
+   "Its teeth grow so fast that in a tank it needs crunchy food to wear them down.",
+   "Puffer flesh is poisonous and can make people very sick.",
+   "Its eggs are tiny, and the babies drift in open water before they look like real fish.",
+   "A row of little skin flaps across its chin tells it apart from its close cousins."
+  ],
+  "clues": [
+   "Its babies drift as tiny plankton before they look like fish.",
+   "Its teeth keep growing very fast.",
+   "Its flesh is poisonous to eat.",
+   "It is a pufferfish, but it lives in the river, not the sea."
+  ],
+  "legs": 0,
+  "releaseNote": "Wild fish go back into the stream they came from.",
+  "sources": [
+   "https://www.fws.gov/sites/default/files/documents/Ecological-Risk-Screening-Summary-Amazon-Puffer.pdf",
+   "https://www.seriouslyfish.com/species/colomesus-asellus",
+   "https://en.wikipedia.org/wiki/Colomesus_asellus",
+   "https://www.theaquariumwiki.com/wiki/Amazon_Puffer",
+   "https://historianatural.unal.edu.co/expo1/globo_eng.html"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is adult length, 6.4 to 7.6 cm (Aquarium Wiki). Also called Brazilian puffer. Range Amazon, Essequibo and Orinoco basins. Wild diet: benthic crustaceans, fish, planktonic invertebrates, plants. Fast-growing teeth (Seriously Fish), toxic flesh, chin flaps (FWS/Wikipedia), tiny eggs and planktonic larvae. Puffing up was NOT sourced this session, so it is left out of the text. Whether it enters small igarapes (versus larger rivers) was not checked. No page opened in full."
+ },
+ {
+  "id": "cayenne-caecilian",
+  "name": "Cayenne Caecilian",
+  "sci": "Typhlonectes compressicauda",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 450,
+  "rare": false,
+  "water": null,
+  "move": {
+   "dash": 45,
+   "startle": 1.2,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Small water animals",
+   "Job": "Hunter",
+   "Young": "Born alive, with gills that soon fall off"
+  },
+  "chips": {
+   "eats": "Small animals",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is an amphibian with no legs.",
+   "Its babies are born alive.",
+   "Newborns lose their gills in a day or two.",
+   "A mother has 6 to 14 babies.",
+   "It lives in rivers and marshes.",
+   "It can grow about half a metre long."
+  ],
+  "fact": "A legless amphibian that lives in Amazon rivers and marshes. Its babies are born alive, with gills that drop off soon after.",
+  "more": [
+   "It looks like an eel or a big worm, but it is an amphibian with no legs.",
+   "Six to fourteen babies grow inside the mother. Their gills fall off a day or two after birth.",
+   "Babies are born at the end of the dry season.",
+   "The longest one measured was 523 mm."
+  ],
+  "clues": [
+   "Its babies are born near the end of the dry season.",
+   "Its babies are born alive, with gills that soon fall off.",
+   "It lives its whole life in rivers and marshes.",
+   "It looks like an eel, but it is an amphibian with no legs."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a wild amphibian, so it goes back into the stream.",
+  "sources": [
+   "https://amphibiaweb.org/species/1962",
+   "https://en.wikipedia.org/wiki/Typhlonectes_compressicauda",
+   "https://tb.plazi.org/GgServer/html/3E0BA8424D7E2A7DBD96D2981B6FFDCA",
+   "https://amphibiaweb.org/lists/Typhlonectidae.shtml"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length; AmphibiaWeb max 523 mm (Taylor 1968); 450 is below the maximum. Aquatic, permanent rivers and marshes in lowland forest in Amazonian Brazil, Peru, Colombia and the Guianas. Viviparous, 6 to 14 young with gills that fall off within 24 to 48 hours; birth at the end of the dry season. Diet NOT sourced this session (quick.Eats/Job are general). No page opened in full."
+ },
+ {
+  "id": "surinam-toad",
+  "name": "Surinam Toad",
+  "sci": "Pipa pipa",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 120,
+  "rare": true,
+  "water": null,
+  "move": {
+   "dash": 35,
+   "startle": 2,
+   "jitter": 0.3,
+   "burst": true,
+   "curl": false,
+   "size": 7
+  },
+  "drift": {
+   "style": "tumble",
+   "speed": 1,
+   "sway": 0.25
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Small animals it swallows whole",
+   "Job": "Hunter",
+   "Young": "Grow in pockets in the mother's back skin"
+  },
+  "chips": {
+   "eats": "Small animals",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its babies grow inside mom's back.",
+   "Babies pop out of her back as tiny toads.",
+   "It has no tongue and no teeth.",
+   "Its fingertips are shaped like tiny stars.",
+   "The babies take about 80 days to grow.",
+   "Each egg gets its own pocket of skin."
+  ],
+  "fact": "A toad that lives in the water. Its eggs sink into pockets in the mother's back, and tiny toads climb out.",
+  "more": [
+   "As the eggs are laid, they are pressed onto the female's back, and her skin grows over each one.",
+   "After about 80 days the young climb out as tiny toads. They skip the tadpole stage.",
+   "It has no tongue and no teeth, so it swallows its food whole.",
+   "Each finger ends in a tiny star shape, so it is also called the star-fingered toad."
+  ],
+  "clues": [
+   "It has no tongue and no teeth.",
+   "Each of its fingertips ends in a little star.",
+   "Its babies skip the tadpole stage.",
+   "Its babies grow in pockets in their mother's back."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild amphibian, so it goes back into the stream.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Pipa_pipa",
+   "https://animals.sandiegozoo.org/node/124",
+   "https://www.britannica.com/animal/Surinam-toad",
+   "https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/documents/ogatt/Pipa_pipa%20-%20Suriname%20Toad.pdf",
+   "https://annex.exploratorium.edu/frogs/mainstory/surinam.html"
+  ],
+  "checked": "search-extract",
+  "notes": "mm 120 (snout-vent) is an estimate NOT confirmed in a source this session (search budget ran out). Back-skin egg pockets, about 80 days, direct development, 60 to 100+ eggs, star-tipped fingers, no tongue or teeth: search extracts (ADW, San Diego Zoo, Britannica). Its Amazon-basin range including Brazil is well known but was not seen in an extract this session; the extracts came from pages about the species without quoting range. Flat body shape in the drawing is from memory of photos. No page opened in full."
+ }
+]

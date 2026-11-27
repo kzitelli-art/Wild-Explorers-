@@ -50,7 +50,12 @@
     "giant-cave-cockroach": 2,
     "nasute-termite": 2,
     "giant-amazonian-earthworm": 1,
-    "giant-forest-snail": 2
+    "giant-forest-snail": 2,
+    "bushmaster": 1,
+    "sabertooth-longhorn-beetle": 1,
+    "yellow-footed-tortoise": 2,
+    "giant-ameiva": 2,
+    "boa-constrictor": 2
    },
    "cover": "log",
    "wide": true
@@ -83,7 +88,17 @@
     "rainbow-boa": 1,
     "eighty-eight-butterfly": 2,
     "giant-amazonian-earthworm": 1,
-    "giant-forest-snail": 2
+    "giant-forest-snail": 2,
+    "yellow-footed-tortoise": 2,
+    "red-worm-lizard": 2,
+    "brazilian-pygmy-gecko": 3,
+    "brazil-nut-poison-frog": 2,
+    "south-american-pipe-snake": 2,
+    "amazon-coral-snake": 2,
+    "giant-ameiva": 3,
+    "rio-mamore-robber-frog": 3,
+    "brilliant-thighed-poison-frog": 3,
+    "giant-amazon-ant": 2
    },
    "cover": "leaves"
   },
@@ -108,7 +123,12 @@
     "smoky-jungle-frog": 2,
     "rainbow-boa": 1,
     "giant-cave-cockroach": 2,
-    "giant-cicada": 2
+    "giant-cicada": 2,
+    "bushmaster": 1,
+    "bridled-forest-gecko": 2,
+    "collared-tree-runner": 2,
+    "giant-amazon-ant": 3,
+    "boa-constrictor": 2
    },
    "cover": "root"
   },
@@ -129,7 +149,9 @@
     "headlight-beetle": 1,
     "gold-tegu": 2,
     "actaeon-beetle": 1,
-    "eighty-eight-butterfly": 2
+    "eighty-eight-butterfly": 2,
+    "yellow-footed-tortoise": 3,
+    "brazil-nut-poison-frog": 2
    },
    "cover": "fruit"
   },
@@ -152,7 +174,18 @@
     "amazonian-black-scorpion": 3,
     "giant-cave-cockroach": 2,
     "nasute-termite": 3,
-    "giant-cicada": 3
+    "giant-cicada": 3,
+    "emerald-tree-boa": 1,
+    "white-witch-moth": 1,
+    "sabertooth-longhorn-beetle": 1,
+    "amazon-tree-boa": 2,
+    "parrot-snake": 2,
+    "bridled-forest-gecko": 3,
+    "collared-tree-runner": 3,
+    "amazon-milk-frog": 2,
+    "giant-monkey-frog": 2,
+    "green-iguana": 2,
+    "pinktoe-tarantula": 3
    },
    "cover": "bark"
   }

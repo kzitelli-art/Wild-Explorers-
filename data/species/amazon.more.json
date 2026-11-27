@@ -1,0 +1,1353 @@
+[
+ {
+  "id": "emerald-tree-boa",
+  "name": "Emerald Tree Boa",
+  "sci": "Corallus batesii",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 1800,
+  "rare": true,
+  "move": {
+   "dash": 45,
+   "startle": 1.8,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": true,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Reptile (snake, boa family)",
+   "Eats": "Mostly small mammals",
+   "Job": "Night-time ambush hunter",
+   "Young": "Not sourced here"
+  },
+  "chips": {
+   "eats": "Small mammals",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "It lives only in the Amazon River basin.",
+   "It is very rarely seen.",
+   "It hunts at night.",
+   "It waits very still, then ambushes its food.",
+   "Heat sensors on its lips find warm animals.",
+   "It can grow longer than a tall grown-up."
+  ],
+  "fact": "A bright green boa of the Amazon treetops that is very rarely seen. At night it waits in ambush and finds warm prey with heat sensors around its mouth.",
+  "more": [
+   "It is found only in the basin of the Amazon River.",
+   "It lives high in pristine lowland rainforest and is rarely seen.",
+   "It eats mainly mammals and uses heat sensors to find them.",
+   "Scientists split it from the northern emerald tree boa in 2009."
+  ],
+  "clues": [
+   "Scientists only gave it back its own name in 2009.",
+   "It has heat sensors around its mouth.",
+   "It hunts at night, waiting very still in ambush.",
+   "A bright green boa with white marks, from the Amazon treetops."
+  ],
+  "legs": 0,
+  "safety": "care",
+  "safetyNote": "Like any big wild snake it can bite if grabbed, so look but do not touch.",
+  "releaseNote": "It is a rare wild snake, so take a photo and let it climb away.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Corallus_batesii",
+   "https://www.reptilesofecuador.com/corallus_batesii.html",
+   "https://livingrainforest.org/learning-resources/emerald-tree-boa",
+   "https://dwazoo.com/animal/emerald-tree-boa/"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is total length, an ESTIMATE from the 1.2 to 2.7 m figures sources give (they disagree). 'Longer than a tall grown-up' rests on lengths of 2.1 to 2.7 m for Amazon basin animals. Nest/young not sourced, so quick.Young says so. Range (Amazon basin only) from Wikipedia; canopy, night ambush and rarely seen from Reptiles of Ecuador; heat sensors from the Living Rainforest page. It is a canopy snake: the trunk site is a stretch for a low find, which is one reason it is rare (weight 1). The bite in the safety note is a general precaution, not sourced. White crossbars drawn from general knowledge of the species' look; colour was not described in the extracts."
+ },
+ {
+  "id": "bushmaster",
+  "name": "Bushmaster",
+  "sci": "Lachesis muta",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 2000,
+  "rare": true,
+  "move": {
+   "dash": 40,
+   "startle": 2.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Reptile (snake, pit viper)",
+   "Eats": "Mostly rats, mice and other rodents",
+   "Job": "Sit-and-wait ambush hunter",
+   "Young": "Hatchlings from eggs the mother may guard"
+  },
+  "chips": {
+   "eats": "Rodents",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "It is the longest venomous snake in the Americas.",
+   "The record one was over 3.6 metres long.",
+   "It can wait in one spot for weeks.",
+   "It hides by logs and big tree roots.",
+   "It lays eggs, unlike its viper cousins here.",
+   "The mother may stay with her eggs."
+  ],
+  "fact": "The longest venomous snake in the Americas. It coils by a fallen branch or a buttress root and can wait there for weeks for a rodent to pass.",
+  "more": [
+   "The longest one ever measured was about 3.65 metres.",
+   "It is the only pit viper in the Americas that lays eggs.",
+   "It waits in ambush along fallen limbs, buttress roots and trails.",
+   "It mostly eats rats, mice and other rodents."
+  ],
+  "clues": [
+   "It is the only pit viper in the Americas that lays eggs.",
+   "It can wait in the same spot for several weeks.",
+   "It waits by rodent trails, logs and buttress roots.",
+   "The longest venomous snake in the Americas."
+  ],
+  "legs": 0,
+  "safety": "observe",
+  "safetyNote": "It is very venomous: stay well back, never go near it, and tell a grown-up.",
+  "releaseNote": "It is a dangerous wild snake, so it is only ever photographed from far away.",
+  "sources": [
+   "https://www.britannica.com/animal/bushmaster",
+   "https://animaldiversity.org/accounts/Lachesis_muta",
+   "https://www.guinnessworldrecords.com/world-records/106234-longest-species-of-viper",
+   "https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/documents/ogatt/Lachesis_muta%20-%20Bushmaster%20or%20Mapepire%20Zanana.pdf",
+   "https://en.wikipedia.org/wiki/Lachesis_muta"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is a typical total length, an ESTIMATE; the 3.65 m record is from Guinness. 'Longest venomous snake in the New World' and egg-laying, eggs guarded, and the weeks-long ambush at fallen limbs and buttresses are from Britannica. Rodent diet and sit-and-wait from ADW and the UWI guide. Kept honest and calm: only observe, rare (weight 1). Colour (yellowish to reddish-brown with dark dorsal blotches, pale-centred at the sides) from Wikipedia extract."
+ },
+ {
+  "id": "white-witch-moth",
+  "name": "White Witch Moth",
+  "sci": "Thysania agrippina",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 60,
+  "rare": true,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 1.4,
+   "burst": true,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Insect (moth)",
+   "Eats": "Caterpillar food plants not known for sure",
+   "Job": "Night flyer",
+   "Young": "Caterpillars (rarely found)"
+  },
+  "chips": {
+   "eats": "Not known",
+   "job": "Night flyer"
+  },
+  "bits": [
+   "Its wings are the widest of any moth.",
+   "The record one, from Brazil, spanned 30 centimetres.",
+   "Its wings can be 28 centimetres across.",
+   "Its pale wings match pale grey tree bark.",
+   "Its caterpillar has hardly ever been seen."
+  ],
+  "fact": "The moth with the widest wings in the world. Its pale, wavy-lined wings blend in on grey-white tree trunks.",
+  "more": [
+   "Its wings can reach about 28 to 31 centimetres across.",
+   "The record specimen was caught in Brazil in 1934.",
+   "Its wing pattern helps it hide against grey-white tree trunks.",
+   "Scientists are still not sure what its caterpillars eat."
+  ],
+  "clues": [
+   "Scientists are still not sure what its caterpillars eat.",
+   "It hides on pale grey-white tree trunks.",
+   "The record one was caught in Brazil in 1934.",
+   "The moth with the widest wings in the world."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://entnemdept.ufl.edu/walker/ufbir/chapters/chapter_32.shtml",
+   "https://www.guinnessworldrecords.com/world-records/341663-longest-wingspan-for-a-moth",
+   "https://en.wikipedia.org/wiki/Thysania_agrippina",
+   "https://artsandculture.google.com/asset/thysania-agrippina-zhao-li/zwHpSEdYk7xhvg?hl=en"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is body length, an ESTIMATE (no body length found); the drawing is sized by its spread wings. Widest wingspan of any Lepidoptera (up to 280 mm) from the University of Florida Book of Insect Records; 30.8 cm Brazilian specimen (1934) from Guinness. Camouflage on grey-white trunks is from a museum caption (Google Arts and Culture), and resting on trunks is inferred from it, not directly sourced. Host plants unknown (probably woody legumes, inferred from its sister species). Not protected, so pin. A 2016 paper split off a similar species, so some records may mix two species."
+ },
+ {
+  "id": "sabertooth-longhorn-beetle",
+  "name": "Sabertooth Longhorn Beetle",
+  "sci": "Macrodontia cervicornis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 130,
+  "rare": true,
+  "move": {
+   "dash": 35,
+   "startle": 2.0,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Insect (longhorn beetle)",
+   "Eats": "Larvae chew rotting wood",
+   "Job": "Wood recycler",
+   "Young": "Huge brown grubs that tunnel in dead wood for up to 10 years"
+  },
+  "chips": {
+   "eats": "Rotting wood",
+   "job": "Wood recycler"
+  },
+  "bits": [
+   "Its jaws look like a pair of sabres.",
+   "With jaws, the longest one was 17.7 cm.",
+   "Its grub can live inside wood for 10 years.",
+   "The grubs can grow 21 centimetres long.",
+   "Its grub tunnels can be over a metre long.",
+   "It is listed as Vulnerable."
+  ],
+  "fact": "One of the biggest beetles in the world, with enormous sabre-like jaws. It spends most of its life as a giant grub tunnelling in rotting wood.",
+  "more": [
+   "Males average 13 to 14 centimetres long, females 10 to 11.",
+   "Eggs are laid under the bark of dead or dying trees.",
+   "The grubs dig tunnels over a metre long in rotting wood.",
+   "Unlike most beetle grubs, its grubs are brown, not white.",
+   "The IUCN lists it as Vulnerable, partly because forests are cut down."
+  ],
+  "clues": [
+   "Its grubs are brown, not white like most beetle grubs.",
+   "It can spend up to 10 years as a grub inside wood.",
+   "It lays its eggs under the bark of dead trees.",
+   "A huge beetle with giant, toothed, sabre-shaped jaws."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Its big jaws may pinch, so look and take a photo instead of picking it up.",
+  "releaseNote": "It is a Vulnerable species, so it stays in the forest.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Macrodontia_cervicornis",
+   "https://www.animalia.bio/macrodontia-cervicornis",
+   "https://www.ebsco.com/research-starters/anatomy-and-physiology/sabertooth-longhorn-beetle",
+   "https://extinctandendangered.com/gallery/macrodontia-cervicornis/info"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is a typical male length; sources do not make clear whether the 13 to 14 cm average includes the jaws. 17.7 cm with jaws is from Wikipedia. Larval facts (10 years, 21 cm, brown, galleries over a metre) from Animalia/EBSCO extracts and Wikipedia; these are popular sources, so treat them as less certain. IUCN Vulnerable per extracts; not checked on the IUCN site itself. Mount is photo, not pin, because the species is Vulnerable. The pinch in the safety note is a precaution, not sourced. Range includes Brazil (Amazon basin) per Wikipedia."
+ },
+ {
+  "id": "yellow-footed-tortoise",
+  "name": "Yellow-footed Tortoise",
+  "sci": "Chelonoidis denticulatus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 450,
+  "rare": false,
+  "move": {
+   "dash": 25,
+   "startle": 2.6,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": true,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Reptile (tortoise)",
+   "Eats": "Mostly fallen fruit, plus mushrooms, insects and dead animals",
+   "Job": "Fruit eater and seed spreader",
+   "Young": "Hatchlings from eggs"
+  },
+  "chips": {
+   "eats": "Fallen fruit",
+   "job": "Fruit eater"
+  },
+  "bits": [
+   "It mostly eats fruit that falls from trees.",
+   "It also eats mushrooms.",
+   "Big ones hide under fallen trees.",
+   "Little ones hide under the leaves.",
+   "Some grow almost a metre long."
+  ],
+  "fact": "A forest tortoise that walks the rainforest floor eating fallen fruit. Big ones shelter under fallen trees; little ones hide in the leaf litter.",
+  "more": [
+   "It mainly eats fruit, plus some insects and dead animals.",
+   "Mushrooms can make up to a fifth of its food.",
+   "Most adults are about 40 to 50 centimetres long.",
+   "In a Central Amazon study, most big tortoises hid under fallen trees."
+  ],
+  "clues": [
+   "Mushrooms can be a big part of what it eats.",
+   "Little ones hide under the leaf litter.",
+   "Big ones shelter under fallen tree trunks.",
+   "A forest tortoise that eats fallen fruit."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild tortoise, so take a photo and let it plod on.",
+  "sources": [
+   "https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/documents/ogatt/Chelonoidis_denticulata%20-%20Yellow-footed%20Tortoise%20or%20Morocoy.pdf",
+   "https://aqua.org/explore/animals/south-american-yellow-footed-tortoise",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6386306",
+   "https://en.wikipedia.org/wiki/Yellow-footed_tortoise"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is shell length; most adults 40 to 50 cm (UWI guide). 'Almost a metre' rests on Georgia Aquarium's 'up to 36 inches' (91 cm) for rare individuals. Frugivory, fungi up to 22 percent, and the Central Amazon shelter study (large under fallen trees 85 percent, small under litter 66 percent) from the PMC paper extract. 'A fifth' rounds 22 percent. Seed spreading in quick.Job is the usual role of a fruit eater, not separately sourced. curl true: it pulls in when grabbed at."
+ },
+ {
+  "id": "red-worm-lizard",
+  "name": "Red Worm Lizard",
+  "sci": "Amphisbaena alba",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 500,
+  "rare": false,
+  "move": {
+   "dash": 30,
+   "startle": 1.6,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": true,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Reptile (worm lizard)",
+   "Eats": "Beetle grubs and other small animals in ant nests",
+   "Job": "Underground hunter",
+   "Young": "From eggs, perhaps laid in ant nests"
+  },
+  "chips": {
+   "eats": "Beetle grubs",
+   "job": "Burrower"
+  },
+  "bits": [
+   "It is a lizard with no legs.",
+   "It lives inside leafcutter ant nests.",
+   "It follows ant trails by smell.",
+   "Its tail looks just like its head.",
+   "Scared, it lifts its head and tail up.",
+   "In Brazil it is called 'mother of leafcutter ants'."
+  ],
+  "fact": "A legless burrowing lizard that moves into leafcutter ant nests and eats the beetle grubs living there. Its tail looks like its head, which fools attackers.",
+  "more": [
+   "It follows leafcutter ant trails, probably by smell, to their nests.",
+   "It hides in the ants' rubbish chambers, where the ants leave it alone.",
+   "When threatened it bends into a horseshoe and lifts head and tail.",
+   "An attacker may bite the tail end and miss the head."
+  ],
+  "clues": [
+   "Its Brazilian name means 'mother of leafcutter ants'.",
+   "It follows ant trails by smell.",
+   "When scared it lifts both its head and its tail.",
+   "A legless lizard whose tail looks like its head."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a wild reptile that lives underground, so it goes back where it was dug up.",
+  "sources": [
+   "https://media.eol.org/pages/1055991/articles",
+   "https://reptilesofecuador.com/amphisbaena_alba.html",
+   "https://archive.org/download/biostor-76747/biostor-76747.pdf",
+   "https://www.redalyc.org/pdf/575/57531721013.pdf",
+   "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/wormlizards-amphisbaenidae"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is total length, an ESTIMATE: no size was found in the extracts. Name: sources call it red worm lizard and white worm lizard; colour in the drawing (pinkish-red) follows 'red worm lizard', not described in the extracts. Ant-nest life, refuse chambers, horseshoe display from EOL; tail-like-head from Reptiles of Ecuador; Atta sexdens nests in Brazil and the Brazilian name from the biostor paper; trail-following by smell from the 2014 Redalyc study. Eggs in ant nests is uncertain (sources differ), so quick.Young says 'perhaps'. Put in leaf litter because leafcutter nests open there."
+ },
+ {
+  "id": "brazilian-pygmy-gecko",
+  "name": "Brazilian Pygmy Gecko",
+  "sci": "Chatogekko amazonicus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 20,
+  "rare": false,
+  "move": {
+   "dash": 75,
+   "startle": 0.5,
+   "jitter": 1.2,
+   "burst": true,
+   "curl": false,
+   "size": 2
+  },
+  "quick": {
+   "Group": "Reptile (gecko)",
+   "Eats": "Springtails, mites and other tiny animals",
+   "Job": "Tiny hunter",
+   "Young": "Hatchlings from eggs"
+  },
+  "chips": {
+   "eats": "Springtails, mites",
+   "job": "Tiny hunter"
+  },
+  "bits": [
+   "It is one of the tiniest lizards in the forest.",
+   "It lives in the dead leaves.",
+   "It eats springtails and mites.",
+   "Its skin is so waterproof it can float.",
+   "Raindrops roll off its skin."
+  ],
+  "fact": "A tiny brown gecko that lives in the leaf litter and eats springtails and mites. Its skin repels water so well it can float.",
+  "more": [
+   "It was the smallest of four leaf-litter geckos in a 2005 study.",
+   "It lives only in the leaf litter of undisturbed forest.",
+   "Its water-repellent skin keeps it from drowning in rainstorms.",
+   "It used to be called Coleodactylus amazonicus."
+  ],
+  "clues": [
+   "It used to be called Coleodactylus amazonicus.",
+   "Its skin is so water-repellent that it can float.",
+   "It hunts springtails and mites in the dead leaves.",
+   "A tiny brown gecko from the leaf litter."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a tiny wild lizard, so it goes back into the leaves.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Brazilian_pygmy_gecko",
+   "https://animaldiversity.org/accounts/Coleodactylus/",
+   "https://bioone.org/journals/herpetological-monographs/volume-19/issue-1/0733-1347(2005)019[0137:SIABWE]2.0.CO;2/SMALL-IN-A-BIG-WORLD--ECOLOGY-OF-LEAF-LITTER/10.1655/0733-1347(2005)019[0137:SIABWE]2.0.CO;2.full",
+   "https://novataxa.blogspot.com/2015/08/2011-chatogekko.html"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is snout-vent length, an ESTIMATE: sources say only that it is very small (smallest of four leaf-litter geckos in the 2005 study). 'One of the tiniest lizards in the forest' is worded from that. Leaf-litter life, springtails and mites, and water-repellent skin from Wikipedia and ADW extracts. Moved to Chatogekko in 2011 (novataxa). Colour (brown) not described in extracts; drawn plain brown."
+ },
+ {
+  "id": "amazon-tree-boa",
+  "name": "Amazon Tree Boa",
+  "sci": "Corallus hortulana",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 1500,
+  "rare": false,
+  "move": {
+   "dash": 50,
+   "startle": 1.4,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": true,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Reptile (snake, boa family)",
+   "Eats": "Small animals it finds by heat and sight",
+   "Job": "Night hunter",
+   "Young": "Not sourced here"
+  },
+  "chips": {
+   "eats": "Small animals",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "Few snakes come in so many colours.",
+   "Grey-brown with diamonds is the most common look.",
+   "It hunts in the trees at night.",
+   "Big heat pits on its lips sense warm prey.",
+   "It can also hunt by day using its eyes."
+  ],
+  "fact": "A thin tree snake with huge heat-sensing pits on its lips. Hardly any two look the same: they come in many colours and patterns.",
+  "more": [
+   "A study of 112 snakes from the southern Amazon found six colour types.",
+   "Grey-brown with long diamond shapes was the most common.",
+   "It is active at night and finds warm prey with its large heat pits.",
+   "It lives across Amazonian Brazil and beyond."
+  ],
+  "clues": [
+   "Scientists found six different colour types in one study.",
+   "Its heat pits are especially large.",
+   "It hunts in trees at night.",
+   "A thin tree snake that comes in many colours."
+  ],
+  "legs": 0,
+  "safety": "care",
+  "safetyNote": "It can bite if grabbed, so look but do not touch.",
+  "releaseNote": "It is a wild snake, so take a photo and let it climb away.",
+  "sources": [
+   "https://www.scielo.br/j/aa/a/LgrCyzhn3pxw8vt8FMyF8Yz/",
+   "https://acta.inpa.gov.br/fasciculos/45-4/PDF/AA-2015-0060.pdf",
+   "https://journals.ku.edu/iguana/article/download/17684/15946/42226"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is total length, an ESTIMATE (no length found before the search budget ran out). Colour variation, six morphotypes in 112 southern-Amazon specimens, grey-brown with elongated diamonds most common, nocturnal and arboreal: Acta Amazonica 2015 (INPA). Large infrared pits and day hunting by sight from the IRCF (journals.ku.edu) extract. Diet details not sourced, kept general. Sources spell it hortulana or hortulanus. The bite is a precaution, not sourced."
+ },
+ {
+  "id": "parrot-snake",
+  "name": "Parrot Snake",
+  "sci": "Leptophis ahaetulla",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 1200,
+  "rare": false,
+  "move": {
+   "dash": 105,
+   "startle": 0.5,
+   "jitter": 0.8,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile (snake)",
+   "Eats": "Mostly tree frogs, also lizards, insects, birds and eggs",
+   "Job": "Frog hunter",
+   "Young": "Not sourced here"
+  },
+  "chips": {
+   "eats": "Tree frogs",
+   "job": "Frog hunter"
+  },
+  "bits": [
+   "Nine out of ten of its meals are tree frogs.",
+   "Scared, it opens its mouth very wide.",
+   "It puffs up its neck and hisses.",
+   "It makes pretend strikes to scare you off.",
+   "Its venom is weak, made for small prey."
+  ],
+  "fact": "A thin, bright green snake that hunts frogs in the trees. When scared it gapes its mouth wide, puffs its neck and makes pretend strikes.",
+  "more": [
+   "A study in northern Brazil found tree frogs were 90 percent of its diet.",
+   "It also eats lizards, insects, birds and their eggs.",
+   "Its weak venom works on small prey but is little danger to people.",
+   "If handled it bites readily, and a bite can be painful."
+  ],
+  "clues": [
+   "Its pretend strikes stop short on purpose.",
+   "Tree frogs are almost all of what it eats.",
+   "When scared it opens its mouth very wide and hisses.",
+   "A slim, bright green snake named after a bird."
+  ],
+  "legs": 0,
+  "safety": "care",
+  "safetyNote": "It bites if handled, and its weak venom can make the bite sore and swollen, so do not touch it.",
+  "releaseNote": "It is a wild snake, so take a photo and let it slide away.",
+  "sources": [
+   "https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/documents/ogatt/Leptophis_ahaetulla%20-%20Parrot%20Snake%20or%20Lora.pdf",
+   "https://mexican-terrestrial-life.org/green-parrot-snake/",
+   "https://scielo.br/j/bn/a/Q3BW9QrFLcs6SzKD67KZjCC/?lang=en",
+   "https://www.lamar.edu/arts-sciences/biology/study-abroad-belize/jungle-critters/jungle-critters-3/green-tree-snake.html"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is total length, an ESTIMATE. Threat display and dummy strikes from the Mexican Terrestrial Life extract; 90 percent Hylidae in northern Brazil and the prey list from the Biota Neotropica (scielo) extract; weak Duvernoy's-gland venom and possible pain and swelling from UWI and Lamar extracts (sources disagree on how much a bite hurts; the safety note is the cautious version). Black eye stripe drawn from general knowledge of the species. Placed on trunks for low branches."
+ },
+ {
+  "id": "south-american-pipe-snake",
+  "name": "South American Pipe Snake",
+  "sci": "Anilius scytale",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 700,
+  "rare": false,
+  "move": {
+   "dash": 35,
+   "startle": 1.4,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile (snake)",
+   "Eats": "Mostly worm lizards, also other snakes and caecilians",
+   "Job": "Underground hunter",
+   "Young": "Not sourced here"
+  },
+  "chips": {
+   "eats": "Worm lizards",
+   "job": "Burrower"
+  },
+  "bits": [
+   "It looks like a coral snake, but is harmless.",
+   "It squeezes its food instead of using venom.",
+   "It mostly eats legless worm lizards.",
+   "It hides under leaves and soil by day.",
+   "Its belly is all red, with no black."
+  ],
+  "fact": "A red-and-black banded snake that copies the look of a coral snake but has no venom. It burrows under the leaves and eats legless worm lizards.",
+  "more": [
+   "In a study of 162 snakes from Brazilian Amazonia, 81 percent of prey were worm lizards.",
+   "It also eats other snakes and caecilians.",
+   "It hides under forest-floor litter or in the soil during the day.",
+   "It kills by squeezing, because it has no venom."
+  ],
+  "clues": [
+   "Four out of five of its meals are worm lizards.",
+   "It hides under the leaf litter or in the soil by day.",
+   "It squeezes its food because it has no venom.",
+   "A red and black banded snake that is not a coral snake."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a wild snake, so it goes back under the leaves.",
+  "sources": [
+   "https://www.scielo.br/j/zool/a/cYDdnCTj78gRbzFGwrpqwWK/?lang=en",
+   "https://pesquisa.bvsalud.org/bvs-vet/resource/pt/vti-690125",
+   "https://www.britannica.com/animal/Aniliidae",
+   "https://en.wikipedia.org/wiki/Anilius"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is total length: Wikipedia about 70 cm; Britannica up to 1 m, most under 60 cm. Diet from the 2010 Brazilian Amazonia study (162 specimens, amphisbaenians 81.25 percent). Hiding under litter or soil by day and coral-snake confusion from Britannica; constriction from EBSCO extract; red belly and about 50 black bands from Wikipedia/Encyclopedia.com extracts. Its harmless coral-snake look makes a pair with amazon-coral-snake."
+ },
+ {
+  "id": "amazon-coral-snake",
+  "name": "Amazon Coral Snake",
+  "sci": "Micrurus spixii",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 1000,
+  "rare": false,
+  "move": {
+   "dash": 45,
+   "startle": 1.2,
+   "jitter": 0.7,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile (snake, coral snake)",
+   "Eats": "Not sourced for this species; coral snakes eat long thin animals",
+   "Job": "Hunter",
+   "Young": "Not sourced here"
+  },
+  "chips": {
+   "eats": "Long thin animals",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is the biggest kind of coral snake.",
+   "It has a black cap on its head.",
+   "Black rings come in sets of three.",
+   "Red rings separate each set of three.",
+   "Doctors in Amazonas count it as dangerous."
+  ],
+  "fact": "The largest of the coral snakes. Its rings come in sets of three black rings with light rings between, and each set is separated by red.",
+  "more": [
+   "Adults are usually 80 centimetres to 1.2 metres long.",
+   "The black rings come in threes with white or yellow rings between.",
+   "In Amazonas, Brazil, it is one of six medically important coral snakes.",
+   "It has a black cap on its head."
+  ],
+  "clues": [
+   "Doctors in Amazonas, Brazil, list it as medically important.",
+   "It is the largest species of coral snake.",
+   "Its black rings come in sets of three.",
+   "A red, black and white ringed snake that is truly venomous."
+  ],
+  "legs": 0,
+  "safety": "observe",
+  "safetyNote": "It is venomous: never touch it, just look from a few steps away.",
+  "releaseNote": "It is a venomous wild snake, so it is only photographed.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Micrurus_spixii",
+   "https://tb.plazi.org/GgServer/html/0392C527C746FF97ADF3FF2F2752BBF1",
+   "https://ppbio.inpa.gov.br/sites/default/files/Tese_Pedro_Ferreira_Bisneto_2022.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is total length, middle of 0.8 to 1.2 m (Wikipedia). Largest in its genus, triad pattern and narrowest black rings from Wikipedia; black cephalic cap from the Plazi (Zootaxa 2019) treatment; medically important in Amazonas from the INPA thesis extract. Diet NOT sourced for M. spixii (related species eat eels, caecilians, lizards, snakes), so quick.Eats says so. Its habitat on the forest floor is not sourced for this species; placed in leaf litter as for coral snakes generally. Pairs with south-american-pipe-snake (the harmless look-alike)."
+ },
+ {
+  "id": "giant-ameiva",
+  "name": "Giant Ameiva",
+  "sci": "Ameiva ameiva",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 150,
+  "rare": false,
+  "move": {
+   "dash": 110,
+   "startle": 0.4,
+   "jitter": 0.7,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile (lizard, whiptail family)",
+   "Eats": "Insects, spiders, termites and other lizards",
+   "Job": "Daytime hunter",
+   "Young": "Hatchlings from eggs"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is also called the Amazon racerunner.",
+   "It hunts in the daytime.",
+   "It scratches noisily in the leaves for food.",
+   "It hides under logs and leaf litter.",
+   "It eats grasshoppers, roaches, spiders and termites.",
+   "It even eats other lizards."
+  ],
+  "fact": "A fast forest-floor lizard that hunts by day, scratching noisily through the leaves for insects. It shelters under logs and leaf litter.",
+  "more": [
+   "It is an active forager that hunts mainly insects.",
+   "It eats grasshoppers, beetles, roaches, spiders, termites and other lizards.",
+   "It lives on the forest floor and shelters under logs and leaves.",
+   "It also likes cleared and disturbed places."
+  ],
+  "clues": [
+   "It seems to like forest that has been recently cut.",
+   "You may hear it scratching noisily in the leaves.",
+   "It hides under logs and leaf litter.",
+   "A fast daytime lizard, also called the Amazon racerunner."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard, so take a photo and let it race off.",
+  "sources": [
+   "https://www.animaldiversity.org/accounts/Ameiva_ameiva/",
+   "https://en.wikipedia.org/wiki/Ameiva_ameiva",
+   "https://www.reptilesofecuador.com/ameiva_ameiva.html",
+   "https://kaieteurnewsonline.com/2015/05/10/the-giant-ameiva-ameiva-ameiva/"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is snout-vent length, an ESTIMATE (no size found). Diet, diurnal, forest floor under logs and litter, disturbed forest: ADW and Wikipedia extracts; noisy scratching from a Guyana newspaper nature column (Kaieteur), a weak source. Colour (brown front, green back, light spots) drawn from general knowledge; not described in the extracts. Amazonian forests confirmed by the extract; Brazil within range."
+ },
+ {
+  "id": "bridled-forest-gecko",
+  "name": "Bridled Forest Gecko",
+  "sci": "Gonatodes humeralis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 35,
+  "rare": false,
+  "move": {
+   "dash": 90,
+   "startle": 0.5,
+   "jitter": 1.2,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Reptile (gecko)",
+   "Eats": "Small insects (not sourced in detail)",
+   "Job": "Daytime hunter",
+   "Young": "Hatchlings from eggs"
+  },
+  "chips": {
+   "eats": "Small insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Unlike most geckos, it is awake in the daytime.",
+   "It lives on tree trunks.",
+   "Males have red, yellow and blue marks.",
+   "Females are plain grey or brown.",
+   "It is often the commonest lizard you meet."
+  ],
+  "fact": "A small gecko that is busy in the daytime on tree trunks. Males are painted with red, yellow and bluish squiggles; females are grey or brown.",
+  "more": [
+   "It is the most widespread of its genus in Amazonia.",
+   "It lives on trunks and other vertical surfaces.",
+   "It is one of the smallest geckos in its group, about 3 centimetres body length.",
+   "It is often the most common lizard encountered."
+  ],
+  "clues": [
+   "It is the most widespread of its kind in the Amazon.",
+   "It is awake by day, unlike most geckos.",
+   "It runs up and down tree trunks.",
+   "A tiny gecko; the male has a bright red and yellow head."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard, so it goes back on its tree.",
+  "sources": [
+   "https://reptilesofecuador.com/gonatodes_humeralis.html",
+   "https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/documents/ogatt/Gonatodes_humeralis%20-%20Spotted%20Gecko.pdf",
+   "https://biozoojournals.ro/nwjz/content/v19n1/nwjz_232501_Pinto.pdf",
+   "https://reptile-database.reptarium.cz/Gonatodes/humeralis"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is snout-vent length at maturity (about 3.1 cm, UWI). Common name 'Bridled Forest Gecko' is the Reptile Database English name as I remember it; the extract did not quote it (other names: Trinidad gecko, spotted gecko). Diurnal, arboreal, most common lizard, male colours: Reptiles of Ecuador and the Pinto field study; female grey/brown from the field study. Diet not sourced (geckos of this size eat small arthropods). Drawn as a male."
+ },
+ {
+  "id": "collared-tree-runner",
+  "name": "Collared Tree Runner",
+  "sci": "Plica plica",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 150,
+  "rare": false,
+  "move": {
+   "dash": 95,
+   "startle": 0.6,
+   "jitter": 1.0,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile (lizard)",
+   "Eats": "Mostly ants; also roaches, beetles, spiders, millipedes and scorpions",
+   "Job": "Sit-and-wait hunter",
+   "Young": "Hatchlings from eggs"
+  },
+  "chips": {
+   "eats": "Ants",
+   "job": "Ant hunter"
+  },
+  "bits": [
+   "It spends its life pressed flat on tree trunks.",
+   "It lives on the biggest trees in the forest.",
+   "Ants are most of its food.",
+   "It even eats scorpions.",
+   "Its flat body helps it grip trunks.",
+   "It sits still and waits for food."
+  ],
+  "fact": "A flat-bodied lizard that lives pressed against the trunks of big rainforest trees, waiting for ants to walk by.",
+  "more": [
+   "It prefers smooth trunks wider than half a metre, with no strangler vines.",
+   "In Brazilian Amazon studies it lived on the largest trees.",
+   "Ants are its main food, plus roaches, beetles, spiders and scorpions.",
+   "It sleeps in the trees at night."
+  ],
+  "clues": [
+   "It picks smooth trunks with no strangler vines.",
+   "Ants are most of what it eats.",
+   "It sits flat against big tree trunks, waiting.",
+   "A flat green lizard with a dark collar, on a tree trunk."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard, so it goes back on its tree.",
+  "sources": [
+   "https://reptilesofecuador.com/plica_plica.html",
+   "https://tb.plazi.org/GgServer/html/7B70CD37F937FF85FF10F824D047FD5C",
+   "https://zenodo.org/records/4716400/files/Maciel%20et%20al%202021.pdf",
+   "https://rattlesnakesolutions.com/fieldherper/category/lizards/tropiduridae/plica/plica-plica"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is snout-vent length, an ESTIMATE (no size found). Trunk life, flat body, ants, sit-and-wait and trunk preferences (Vitt 1991, Amazonian Brazil, cited in secondary summaries) from Reptiles of Ecuador, Plazi and Maciel et al. 2021 extracts; broader diet incl. scorpions from Reptiles of Ecuador. Sleeping in trees from a field-herping site (weak). Colour and collar drawn from general knowledge of the species; the name 'collared' supports the collar."
+ },
+ {
+  "id": "green-iguana",
+  "name": "Green Iguana (young)",
+  "sci": "Iguana iguana",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 90,
+  "rare": false,
+  "move": {
+   "dash": 90,
+   "startle": 0.6,
+   "jitter": 0.6,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile (lizard)",
+   "Eats": "Mostly plants; young ones may eat insects too",
+   "Job": "Plant eater",
+   "Young": "Hatchlings from eggs"
+  },
+  "chips": {
+   "eats": "Leaves",
+   "job": "Plant eater"
+  },
+  "bits": [
+   "Young ones are bright green.",
+   "Their colour gets duller as they grow up.",
+   "It lives in trees above water.",
+   "To escape, it dives into the water.",
+   "It swims with its tail, legs tucked in.",
+   "Young iguanas eat grown-ups' poo to digest plants."
+  ],
+  "fact": "A young iguana is bright green and lives in branches above water. When danger comes, it drops into the water and swims away with its tail.",
+  "more": [
+   "Adults mostly eat plants.",
+   "Young iguanas eat droppings from adults to get the gut microbes that digest plants.",
+   "It swims with its legs held against its sides, pushed by its tail.",
+   "It lives from Mexico to southern Brazil."
+  ],
+  "clues": [
+   "Young ones eat adult droppings to help digest leaves.",
+   "It swims with its legs tucked against its sides.",
+   "It drops from branches into water to escape.",
+   "A bright green young lizard with a spiky crest."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard, so take a photo and let it climb away.",
+  "sources": [
+   "https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/documents/ogatt/Iguana_iguana%20-%20Green%20Iguana.pdf",
+   "https://ask.ifas.ufl.edu/publication/UW485",
+   "https://www.zoo-leipzig.de/en/animal/iguana/",
+   "https://pantanalescapes.com/wildlife/reptiles/iguana.html",
+   "https://en.wikipedia.org/wiki/Green_iguana"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is the snout-vent length of a young iguana, an ESTIMATE (no juvenile size found). Bright green young: UF/IFAS; trees above water, diving, swimming with tail: Wikipedia and Pantanal Escapes extracts; juvenile feces-eating: Wikipedia extract; Zoo Leipzig says young eat mainly insects, so quick.Eats hedges. No Amazon-specific source: range given as southern Brazil to Mexico, which includes the Amazon. Lives in trees by water, so it belongs at the trunk site rather than the deep forest floor."
+ },
+ {
+  "id": "boa-constrictor",
+  "name": "Boa Constrictor",
+  "sci": "Boa constrictor",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 2000,
+  "rare": false,
+  "move": {
+   "dash": 35,
+   "startle": 2.2,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Reptile (snake, boa family)",
+   "Eats": "Mostly small mammals, including bats, and birds",
+   "Job": "Ambush hunter",
+   "Young": "Born live, 10 to 64 at a time"
+  },
+  "chips": {
+   "eats": "Mammals, birds",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "It gives birth to live babies, not eggs.",
+   "It can have 64 babies at once.",
+   "It can snatch bats from a branch.",
+   "By day it hides in old logs.",
+   "It hunts from dusk until dawn.",
+   "Its tail is reddish with dark rings."
+  ],
+  "fact": "A big, heavy snake that gives birth to live young. By day it rests in hollow trees, old logs and burrows; at night it ambushes animals.",
+  "more": [
+   "A mother has 10 to 64 babies, about 25 on average.",
+   "It eats mostly small mammals, including bats, and birds.",
+   "It can strike fast at an animal passing its branch.",
+   "It is active from dusk to dawn."
+  ],
+  "clues": [
+   "It gives birth to up to 64 live babies.",
+   "It rests in hollow trees and old logs by day.",
+   "It squeezes the animals it catches.",
+   "A big brown boa with a reddish, ringed tail."
+  ],
+  "legs": 0,
+  "safety": "care",
+  "safetyNote": "A big boa can bite hard if grabbed, so watch it from a few steps away.",
+  "releaseNote": "It is a wild snake, so take a photo and let it go its way.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Boa_constrictor/",
+   "https://nationalzoo.si.edu/animals/boa-constrictor",
+   "https://www.britannica.com/animal/boa-constrictor",
+   "https://seaworld.org/animals/facts/reptiles/boa-constrictor"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is total length, an ESTIMATE (sources give up to about 4 m). Live birth from SeaWorld/Discover Wildlife extracts; litter 10 to 64, mean 25 from National Zoo and ADW; diet incl. bats and striking from a branch from ADW; nocturnal, shelters in hollows, logs and burrows from Britannica. Heat pits: sources disagree (ADW and National Zoo say B. constrictor lacks them), so no heat-pit claim. Reddish tail: the Brazilian red-tailed boa form; drawn from general knowledge, not in extracts. Range Argentina to Mexico (ADW) includes the Amazon. 'Squeezes' in a clue: constriction is in the species name; not separately sourced. The bite is a precaution."
+ },
+ {
+  "id": "brazil-nut-poison-frog",
+  "name": "Brazil-nut Poison Frog",
+  "sci": "Adelphobates castaneoticus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 21,
+  "rare": false,
+  "move": {
+   "dash": 70,
+   "startle": 0.8,
+   "jitter": 0.9,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Amphibian (poison frog)",
+   "Eats": "Not sourced here",
+   "Job": "Hunter",
+   "Young": "Tadpoles carried by dad to pools, even empty nut shells"
+  },
+  "chips": {
+   "eats": "Tiny bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It lives only in Pará, in Brazil.",
+   "Its tadpoles can grow in empty Brazil-nut shells.",
+   "Agoutis empty the shells, then rain fills them.",
+   "Dad guards the eggs on the ground.",
+   "It is shiny black with yellow spots.",
+   "It is only about 2 centimetres long."
+  ],
+  "fact": "A tiny black poison frog found only in Pará, Brazil. Dad carries the tadpoles to small pools, even rain-filled Brazil-nut shells that agoutis have emptied.",
+  "more": [
+   "It is only 18 to 23 millimetres long.",
+   "Eggs are laid on the ground and guarded by the male.",
+   "He carries tadpoles to tree holes and water-filled nut cases on the forest floor.",
+   "A tree drops the nut, an agouti eats the seeds, and rain fills the shell."
+  ],
+  "clues": [
+   "An agouti has to eat first before its nursery is ready.",
+   "Dad carries the tadpoles to tiny pools of rainwater.",
+   "Its tadpoles can grow inside empty Brazil-nut shells.",
+   "A tiny shiny black frog with yellow spots."
+  ],
+  "legs": 4,
+  "safety": "observe",
+  "safetyNote": "It belongs to the poison frog family, so look at it but do not touch it.",
+  "releaseNote": "It is a tiny wild frog found in only one part of Brazil, so it stays.",
+  "sources": [
+   "https://amphibiaweb.org/species/1629",
+   "https://en.wikipedia.org/wiki/Brazil-nut_poison_frog",
+   "https://www.eol.org/pages/314796/articles",
+   "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Dendrobatoidea/Dendrobatidae/Dendrobatinae/Adelphobates/Adelphobates-castaneoticus"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is snout-vent length, middle of 18 to 23 mm (AmphibiaWeb). Endemic to Para state, male guards eggs, tadpole transport to tree holes and nut cases, the agouti-and-rain chain: AmphibiaWeb, Wikipedia and EOL extracts (Wikipedia hedges that tadpoles 'sometimes' develop in capsules; bits say 'can'). Colour: glossy black with white to yellow spots, orange-yellow spots at the arm and knee (AmphibiaWeb). Toxicity of this species not sourced: safety note says only that it is in the poison frog family. Diet not sourced."
+ },
+ {
+  "id": "amazon-milk-frog",
+  "name": "Amazon Milk Frog",
+  "sci": "Trachycephalus resinifictrix",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 80,
+  "rare": false,
+  "move": {
+   "dash": 80,
+   "startle": 1.0,
+   "jitter": 0.8,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Amphibian (tree frog)",
+   "Eats": "Not sourced here",
+   "Job": "Hunter",
+   "Young": "Tadpoles in water-filled tree holes"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It lays its eggs in water inside tree holes.",
+   "Its tadpoles grow up in the tree hole.",
+   "Scared, it oozes a milky goo.",
+   "The milky goo can make a hunter sick.",
+   "Young ones have stronger colours than adults.",
+   "Its golden eyes have a black cross."
+  ],
+  "fact": "A big tree frog that breeds only in rainwater pooled inside tree holes. When it is scared it oozes a toxic milky goo.",
+  "more": [
+   "Males call from water-filled tree holes 2 to 32 metres up.",
+   "Eggs float in the tree-hole water, and tadpoles grow up there.",
+   "Adults are pale grey with brown and black bands.",
+   "It is about 6 to 10 centimetres long; females are bigger."
+  ],
+  "clues": [
+   "It calls on dry, clear nights in the rainy season.",
+   "Its tadpoles grow up in water inside a tree hole.",
+   "When grabbed it oozes a milky goo.",
+   "A big pale frog with brown bands and golden eyes."
+  ],
+  "legs": 4,
+  "safety": "observe",
+  "safetyNote": "Its milky slime has toxins, so look but do not touch it.",
+  "releaseNote": "It is a wild frog with delicate skin, so it goes back on its tree.",
+  "sources": [
+   "https://amphibiaweb.org/species/1024",
+   "https://reptilesmagazine.com/breeding-amazon-milk-frogs/",
+   "https://oaklandzoo.org/animals/amazon-milk-tree-frog",
+   "https://www.beardsleyzoo.org/amazon-milk-frog.html",
+   "https://adventureaquarium.com/Explore/Animals/Milk-Frog"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is snout-vent length, an ESTIMATE within the 6.4 to 10.2 cm zoo figure. Tree-hole breeding, calling on rainless cloudless nights (AmphibiaWeb), hole heights 2 to 32 m (Reptiles Magazine summary of field work). Milky toxic secretion and colour from zoo pages (Oakland, Beardsley, Adventure Aquarium). Golden eye with black cross: from its other name 'mission golden-eyed tree frog' and general knowledge; not described in the extracts. Amazonian (Goeldi described it in 1907); 2013 paper split off T. cunauaru from the Amazon. Diet not sourced."
+ },
+ {
+  "id": "giant-monkey-frog",
+  "name": "Giant Monkey Frog",
+  "sci": "Phyllomedusa bicolor",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 110,
+  "rare": false,
+  "move": {
+   "dash": 40,
+   "startle": 1.8,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Amphibian (leaf frog)",
+   "Eats": "Not sourced here",
+   "Job": "Hunter",
+   "Young": "Tadpoles that drop from a leaf nest into a pool"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It climbs branch to branch like a monkey.",
+   "It grips with its hands instead of jumping.",
+   "Mum and dad fold a leaf nest over water.",
+   "Its tadpoles drop from the nest into the pool.",
+   "It spreads a waxy slime to keep from drying.",
+   "A big female is about 12 centimetres long."
+  ],
+  "fact": "A big lime-green frog that climbs slowly hand over hand like a monkey. Mum and dad make a leaf nest over a pool, and the tadpoles drop into the water.",
+  "more": [
+   "Females are 11 to 12 centimetres long, males a bit smaller.",
+   "It lays nearly 900 eggs, the biggest clutch of the Amazon's tree-nesting frogs.",
+   "The eggs hatch in about 8 to 14 days.",
+   "Its skin slime holds strong chemicals that cause heavy vomiting."
+  ],
+  "clues": [
+   "Its eggs sit in a leaf nest about 70 centimetres above water.",
+   "Its skin slime makes people throw up.",
+   "It walks and grips branches instead of jumping.",
+   "A big lime-green frog that climbs like a monkey."
+  ],
+  "legs": 4,
+  "safety": "observe",
+  "safetyNote": "Its skin slime has strong chemicals that make people sick, so do not touch it.",
+  "releaseNote": "It is a wild frog with delicate skin, so it goes back on its branch.",
+  "sources": [
+   "https://amphibiaweb.org/species/642",
+   "https://en.wikipedia.org/wiki/Phyllomedusa_bicolor",
+   "https://api.eol.org/pages/1048381/articles",
+   "https://www.draytonmanor.co.uk/zoo/giant-waxy-monkey",
+   "https://agris.fao.org/search/en/records/6759a5720ce2cede71c8b794"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is snout-vent length; AmphibiaWeb: females 111 to 119 mm, males 91 to 113 mm. Climbing like monkeys, waxy secretion: Drayton Manor zoo and EOL extracts. Both parents build the leaf nest, about 70 cm above water, mean clutch 859.5 (largest of Amazonian arboreal nesters): the FAO/AGRIS western Amazon study and EOL. Hatching 8 to 10 or about 14 days (sources differ). Opioid peptides and induced vomiting: Wikipedia/EOL. Range includes Brazil (AmphibiaWeb). Diet not sourced. White spots on the legs drawn from general knowledge (the extract did not mention them)."
+ },
+ {
+  "id": "rio-mamore-robber-frog",
+  "name": "Rio Mamore Robber Frog",
+  "sci": "Pristimantis fenestratus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 30,
+  "rare": false,
+  "move": {
+   "dash": 85,
+   "startle": 0.5,
+   "jitter": 1.2,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Amphibian (rain frog)",
+   "Eats": "Not sourced here",
+   "Job": "Hunter",
+   "Young": "Froglets hatch straight from eggs, no tadpoles"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It has no tadpoles at all.",
+   "Babies hatch from eggs as tiny frogs.",
+   "It lays eggs in soil under fallen leaves.",
+   "Males call from just above the ground.",
+   "It breeds in the rainy season."
+  ],
+  "fact": "A small brown frog of the forest floor that skips the tadpole stage. Its eggs sit in the soil under fallen leaves and hatch as tiny frogs.",
+  "more": [
+   "It lays 10 to 20 eggs in soil under the leaf litter.",
+   "The young develop inside the eggs and hatch as froglets.",
+   "Males guard a territory and call 10 to 60 centimetres off the ground.",
+   "It is common in central Amazon forests that do not flood."
+  ],
+  "clues": [
+   "It breeds only in the rainy season.",
+   "Males call from leaves and twigs just off the ground.",
+   "Its eggs hatch as tiny frogs, with no tadpoles.",
+   "A small brown frog of the leaf litter."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild frog with delicate skin, so it goes back into the leaves.",
+  "sources": [
+   "https://amphibiaweb.org/species/2917",
+   "https://ppbio.inpa.gov.br/sites/default/files/Waldez_et_al_2011.pdf",
+   "https://amphibiaweb.org/lists/faminfo/Strabomantidae_long.html",
+   "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Brachycephaloidea/Craugastoridae/Pristimantinae/Pristimantis/Pristimantis-fenestratus"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is snout-vent length (AmphibiaWeb: males 25 to 32, females 35 to 45 mm). Common name Rio Mamore robber frog (Amphibian Species of the World). Eggs in soil under leaves, direct development, territorial males calling 10 to 60 cm up: AmphibiaWeb. Common in non-flooded central Amazon forest and rainy-season breeding: Waldez et al. 2011 (INPA), which calls it P. aff. fenestratus, so the central Amazon population may be a related species. Type locality in Rondonia, Brazil. Colour: brown tones with a dark stripe over the eardrum (AmphibiaWeb). Diet not sourced."
+ },
+ {
+  "id": "brilliant-thighed-poison-frog",
+  "name": "Brilliant-thighed Poison Frog",
+  "sci": "Allobates femoralis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 28,
+  "rare": false,
+  "move": {
+   "dash": 75,
+   "startle": 0.7,
+   "jitter": 1.0,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Amphibian (frog)",
+   "Eats": "Not sourced here",
+   "Job": "Hunter",
+   "Young": "Tadpoles carried by dad to several pools"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "The pair does a courtship march together.",
+   "About 20 eggs are laid in the leaf litter.",
+   "The eggs take 15 to 20 days to hatch.",
+   "Dad carries the tadpoles on his back.",
+   "He spreads them over several pools.",
+   "He finds pools by smelling rotting leaves."
+  ],
+  "fact": "A small leaf-litter frog with bright flashes on its thighs. Dad carries the tadpoles on his back and spreads them over several pools, finding them by smell.",
+  "more": [
+   "Males hold territories, and courtship happens there.",
+   "After a courtship march, about 20 eggs are laid in the leaf litter.",
+   "Fathers carry the tadpoles; mothers do no caring.",
+   "Tadpoles need 40 to 50 days in water to become frogs."
+  ],
+  "clues": [
+   "It may find pools by the smell of rotting leaves in water.",
+   "The pair walks a courtship march before laying eggs.",
+   "Dad spreads the tadpoles over several pools.",
+   "A small dark frog with bright orange on its thighs."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild frog with delicate skin, so it goes back into the leaves.",
+  "sources": [
+   "https://amphibiaweb.org/species/1661",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616149",
+   "https://boris.unibe.ch/177194/1/Peignier_et_al._HerpetologyNotes.pdf",
+   "https://link.springer.com/doi/10.1186/1742-9994-10-67"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is snout-vent length, an ESTIMATE (no size found). Courtship march, about 20 eggs in leaf litter, 15 to 20 days, territorial males, male-only tadpole transport, distribution over several pools, 40 to 50 days to metamorphosis, cues from decomposing litter: AmphibiaWeb and PMC extracts. Brazil: the species is widely studied in the Brazilian Amazon (e.g. near Manaus), but the extracts I saw did not state Brazil explicitly; flag for checking. Toxicity uncertain (one source treats it as a possible model for mimics), so no toxin claims and no safety field. Orange thigh flashes and pale side stripe drawn from the common name and general knowledge; not in the extracts."
+ },
+ {
+  "id": "pinktoe-tarantula",
+  "name": "Pinktoe Tarantula",
+  "sci": "Avicularia avicularia",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 50,
+  "rare": false,
+  "move": {
+   "dash": 70,
+   "startle": 0.7,
+   "jitter": 0.8,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Arachnid (tarantula)",
+   "Eats": "Not sourced here",
+   "Job": "Hunter",
+   "Young": "Spiderlings"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It lives up in trees, not in a burrow.",
+   "It spins a silk tent on a tree trunk.",
+   "Scared, it may squirt its poo at you!",
+   "It cannot flick its itchy hairs like other tarantulas.",
+   "It may hide itchy hairs in its silk tent.",
+   "Its feet have pinkish tips."
+  ],
+  "fact": "A tree-living tarantula with pink-tipped feet that spins a silk tent on a tree trunk. Instead of flicking itchy hairs, it may squirt its droppings at an attacker.",
+  "more": [
+   "It lives from Venezuela and the Guianas to Peru, Bolivia and Brazil.",
+   "Wild ones build silk retreats on tall trees.",
+   "When threatened it may squirt droppings, raise its legs, or bite.",
+   "Its itchy hairs only work by touch, and may be woven into its silk."
+  ],
+  "clues": [
+   "It cannot kick its itchy hairs like other tarantulas.",
+   "It spins a silk tent high on a tree trunk.",
+   "When scared it may squirt its droppings.",
+   "A dark hairy tree spider with pink-tipped feet."
+  ],
+  "legs": 8,
+  "safety": "care",
+  "safetyNote": "It may bite, and its hairs can itch, so look but do not touch.",
+  "releaseNote": "It is a wild tarantula, so take a photo and leave it on its tree.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Avicularia_avicularia",
+   "https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/images/Avicularia%20avicularia%20-%20Pink-toed%20Tarantula.pdf",
+   "https://archive.org/download/biostor-214533/biostor-214533.pdf",
+   "https://a-z-animals.com/animals/pink-toed-tarantula/"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is body length, an ESTIMATE (no size found). Range incl. Brazil from Wikipedia; cannot kick hairs and throws feces from the UWI guide and A-Z Animals (popular); hairs in retreats from Marshall and Uetz 1990 (a Trinidad observation); silk retreat on a tall tree from a recent field study extract. Pink tips are the common name; drawn from general knowledge. Diet not sourced."
+ },
+ {
+  "id": "giant-amazon-ant",
+  "name": "Giant Amazon Ant",
+  "sci": "Dinoponera gigantea",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 33,
+  "rare": false,
+  "move": {
+   "dash": 80,
+   "startle": 0.6,
+   "jitter": 1.0,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect (ant)",
+   "Eats": "Mostly dead bugs it finds, plus live prey, seeds and fruit",
+   "Job": "Scavenger and hunter",
+   "Young": "Grubs raised in a small underground nest"
+  },
+  "chips": {
+   "eats": "Dead bugs",
+   "job": "Scavenger"
+  },
+  "bits": [
+   "It is one of the biggest ants in the world.",
+   "It can be over 3 centimetres long.",
+   "Its nest is usually at the base of a tree.",
+   "A whole colony is only about 40 ants.",
+   "It mostly eats dead bugs it finds.",
+   "Its sting can make people quite ill."
+  ],
+  "fact": "One of the largest ants in the world, up to 3.6 centimetres long. It nests in the soil at the base of trees, in colonies of only about 40 workers.",
+  "more": [
+   "Colonies are small, about 41 workers on average.",
+   "It mostly scavenges dead invertebrates, and also eats live prey, seeds and fruit.",
+   "Its venom has 60 to 75 different proteins.",
+   "It is found in the Brazilian states of Amazonas, Para, Mato Grosso and Maranhao."
+  ],
+  "clues": [
+   "Its whole colony may be only about 40 ants.",
+   "Its venom has dozens of different proteins.",
+   "It nests in the soil at the base of a tree.",
+   "One of the biggest ants in the world, shiny black."
+  ],
+  "legs": 6,
+  "safety": "observe",
+  "safetyNote": "Its sting is very painful and can make a person ill, so watch it but never touch it.",
+  "sources": [
+   "https://antwiki.org/wiki/Dinoponera_gigantea",
+   "https://en.wikipedia.org/wiki/Dinoponera_gigantea",
+   "https://tb.plazi.org/GgServer/html/096C6310A11AFFDAFDB1A28AFD1DF392",
+   "https://antwiki.org/wiki/Dinoponera"
+  ],
+  "checked": "search-extract",
+  "notes": "Not verified by reading the pages: facts come from WebSearch result extracts only (page fetching was blocked in this session; the search budget ran out before every gap could be filled). mm is worker body length, below the 3.6 cm maximum (Wikipedia). One of the world's largest ants, nests at tree bases, soil nesting, colonies averaging 41: AntWiki/Wikipedia. Diet: AntWiki (D. gigantea and D. quadriceps). Sting symptoms and 60 to 75 venom components are genus-level (Wikipedia Dinoponera); 'quite ill' is worded from that. Gamergates (no queen) left out: not confirmed. Brazilian states from Wikipedia extract. Mount pin: not a stinging wasp, but a big stinging ant; observe safety. Pairs with bullet-ant (different, smaller species)."
+ }
+]

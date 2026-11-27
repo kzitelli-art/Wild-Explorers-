@@ -1,0 +1,887 @@
+[
+ {
+  "id": "red-bellied-piranha",
+  "name": "Red-bellied Piranha",
+  "sci": "Pygocentrus nattereri",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 250,
+  "lengthIn": [
+   5,
+   11
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Dead and sick fish, insects, worms, crabs, seeds",
+   "Job": "Scavenger",
+   "Young": "Hatch from eggs in a nest"
+  },
+  "chips": {
+   "eats": "Dead fish",
+   "job": "Cleaner-upper"
+  },
+  "bits": [
+   "Its top and bottom teeth lock together.",
+   "It loses all teeth on one side at once.",
+   "New teeth wait underneath the old ones.",
+   "Piranhas bark when they face each other.",
+   "It swims in schools to stay safe.",
+   "It mostly eats dead or sick fish."
+  ],
+  "fact": "A silver piranha with a red belly. It is a timid fish that swims in schools and mostly cleans up dead and sick animals.",
+  "more": [
+   "Piranhas school together for safety from cormorants, caimans and river dolphins.",
+   "Bites on people are rare and usually small, often when someone steps near a nest.",
+   "All the teeth on one side of its mouth fall out together, and a new set moves in.",
+   "When two piranhas face off, they make a barking sound."
+  ],
+  "clues": [
+   "When it meets another piranha face to face, it makes a barking sound.",
+   "All the teeth on one side of its mouth are replaced at the same time.",
+   "It swims in a school so cormorants and caimans are less likely to catch it.",
+   "A piranha with a bright red belly."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.0,
+   "bait": {
+    "worm": 1.4,
+    "minnow": 2,
+    "fly": 0.4,
+    "spinner": 1.0
+   }
+  },
+  "safety": "care",
+  "safetyNote": "Its teeth are very sharp, so a grown-up takes it off the hook.",
+  "releaseNote": "It goes back to its school in the river.",
+  "sources": [
+   "https://www.nationalzoo.si.edu/animals/red-bellied-piranha",
+   "https://kids.nationalgeographic.com/animals/fish/facts/red-bellied-piranha",
+   "https://www.livescience.com/16525-piranhas-bark-bite-communication.html",
+   "https://theconversation.com/piranhas-have-a-bark-to-match-their-bite-3873",
+   "https://wikipedia.com/wiki/Piranha",
+   "https://washington.edu/news/2019/10/15/piranha-fish-swap-old-teeth-for-new-simultaneously",
+   "https://www.discoverwildlife.com/animal-facts/fish/piranha-facts",
+   "https://adventureaquarium.com/explore/animals/red-bellied-piranha"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is a typical adult total length, an estimate: sources quoted FishBase-derived maxima from about 33 to 51 cm and the Georgia Aquarium 15 to 20 cm; 250 sits in the common range. Mostly scavenger, preys mainly on wounded and diseased fish (zoo and aquarium extracts); diet list from Discover Wildlife. Schools for protection from cormorants, caimans, dolphins (research cited on Wikipedia). Bites rare, usually minor, often near nests. Barking when confronted by another piranha (Millot et al., via Live Science and The Conversation). Teeth on one side replaced together, interlocking, new teeth in a crypt beneath (UW 2019, 40 species). The 'row of tiny triangles' wording was NOT confirmed, so it is not used. Bait values are angler practice, not measured. No page opened in full."
+ },
+ {
+  "id": "black-piranha",
+  "name": "Black Piranha",
+  "sci": "Serrasalmus rhombeus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 300,
+  "lengthIn": [
+   7,
+   15
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Fish, insects and dead animals",
+   "Job": "Hunter",
+   "Young": "Light-coloured when young, dark as adults"
+  },
+  "chips": {
+   "eats": "Fish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It has bright red eyes.",
+   "It is one of the biggest piranhas.",
+   "Big ones live in deep river channels.",
+   "Big ones can weigh almost 4 kilograms.",
+   "It is also called the redeye piranha.",
+   "Its teeth lock into one strong block."
+  ],
+  "fact": "A big, dark piranha with bright red eyes. Big ones live in the deep channels of large rivers.",
+  "more": [
+   "FishBase lists one 41.5 cm long and one weighing 3.8 kilograms.",
+   "Its sharp teeth lock together, and piranhas replace a whole side of teeth at once.",
+   "It lives in the Amazon and Orinoco basins and in rivers of the Guianas.",
+   "The names 'white' and 'black' piranha get muddled, and some fish called this may be separate kinds."
+  ],
+  "clues": [
+   "Young ones are lighter. Adults turn dark and move into deep river channels.",
+   "It is one of the biggest kinds of piranha.",
+   "Fishers also call it the redeye piranha.",
+   "A dark piranha with bright red eyes."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.2,
+   "bait": {
+    "worm": 1.0,
+    "minnow": 2,
+    "fly": 0.4,
+    "spinner": 1.4
+   }
+  },
+  "confuse": {
+   "who": "red-bellied-piranha",
+   "how": "The red-bellied piranha is silver with a red belly. The black piranha is dark all over, with bright red eyes."
+  },
+  "safety": "care",
+  "safetyNote": "Its teeth are very sharp, so a grown-up takes it off the hook.",
+  "releaseNote": "It goes back in the river so it can grow and be caught again.",
+  "sources": [
+   "https://www.fishbase.se/summary/11970",
+   "https://seriouslyfish.com/species/serrasalmus-rhombeus",
+   "https://thetropicaltank.co.uk/Fishindx/black-piranha.htm",
+   "https://www.aquaticrepublic.com/serrasalmus_rhombeus",
+   "https://www.practicalfishkeeping.co.uk/features/definitive-guide-to-piranhas-part-one/",
+   "https://wikiwand.com/en/articles/Redeye_piranha",
+   "https://washington.edu/news/2019/10/15/piranha-fish-swap-old-teeth-for-new-simultaneously",
+   "https://www.discoverwildlife.com/animal-facts/fish/piranha-guide"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is a typical adult length, an estimate: Practical Fishkeeping gives an average 18 cm SL, A-Z Animals about 13 in, FishBase max 41.5 cm SL and 3.8 kg. Red eye from The Tropical Tank (a semi-adult 'starting to show darker colouration and the distinctive red eye'). Adults prefer large, deep channels (Wikiwand). Diet 'fish, insects and dead animals' is from general piranha sources, not species-specific. Name muddle noted by Seriously Fish and Practical Fishkeeping. No page opened in full."
+ },
+ {
+  "id": "peacock-bass",
+  "name": "Peacock Bass",
+  "sci": "Cichla",
+  "rank": "genus",
+  "mount": "photo",
+  "mm": 450,
+  "lengthIn": [
+   12,
+   26
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Smaller fish",
+   "Job": "Daytime hunter",
+   "Young": "Both parents guard the eggs and babies for weeks"
+  },
+  "chips": {
+   "eats": "Small fish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It has an eye-spot on its tail.",
+   "It chases fish in the daytime.",
+   "It rests at night.",
+   "Both parents guard the babies for weeks.",
+   "Parents carry new babies in their mouths.",
+   "Some are among the biggest cichlids."
+  ],
+  "fact": "A strong, barred hunter called tucunaré in Brazil. It chases fish by day, and both parents guard their babies.",
+  "more": [
+   "Its tail has a big black spot with a pale ring, like the eye on a peacock feather.",
+   "It hunts by day, chasing small fish at high speed, and rests at night.",
+   "After the eggs hatch, the parents carry the babies in their mouths to a pit on the bottom.",
+   "Anglers say its fight after being hooked is legendary."
+  ],
+  "clues": [
+   "Parents carry their new babies in their mouths to a pit nest.",
+   "It chases little fish at high speed, but only in the daytime.",
+   "Its name comes from eye-like spots, like a peacock's feathers.",
+   "A barred, bass-like fish called tucunaré in Brazil."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.6,
+   "bait": {
+    "worm": 0.5,
+    "minnow": 2,
+    "fly": 1.2,
+    "spinner": 2
+   }
+  },
+  "releaseNote": "It goes back in the river so it can grow and be caught again.",
+  "sources": [
+   "https://www.fws.gov/sites/default/files/documents/Ecological-Risk-Screening-Summary-Butterfly-Peacock-Bass.pdf",
+   "https://www.fws.gov/sites/default/files/documents/Ecological-Risk-Screening-Summary-Royal-Peacock-Bass.pdf",
+   "https://www.fws.gov/sites/default/files/documents/Ecological-Risk-Screening-Summary-Tucunare-Amarela.pdf",
+   "https://www.fishbase.se/summary/457",
+   "https://www.iucngisd.org/gisd/species.php?sc=982",
+   "https://en.wikipedia.org/wiki/Cichla_temensis",
+   "https://fishbase.se/summary/Cichla-temensis",
+   "https://kariyushi-aquarium.com/en/animals/detail/?id=328"
+  ],
+  "checked": "search-extract",
+  "notes": "Genus-level record (tucunare: several Cichla species in Brazil, e.g. C. temensis and C. monoculus). mm is a typical adult length, an estimate (C. temensis matures at 31 to 36 cm and the rod record is 27 lb). Tail ocellus with halo (FWS, C. ocellaris), diurnal piscivore by high-speed pursuit, inactive at night (FWS ERSS for C. ocellaris and C. intermedia), biparental care, larvae moved by mouth to pits (IUCN GISD / FWS), one of the largest cichlids (Wikipedia on C. temensis), legendary fight (FWS for C. kelberi). Peacock-feather name origin from a popular source. No page opened in full."
+ },
+ {
+  "id": "tambaqui",
+  "name": "Tambaqui",
+  "sci": "Colossoma macropomum",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 700,
+  "lengthIn": [
+   12,
+   30
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Fruits and seeds that fall in the flooded forest",
+   "Job": "Seed planter",
+   "Young": "Hatch from eggs; many are now farmed in Brazil"
+  },
+  "chips": {
+   "eats": "Fruit and seeds",
+   "job": "Seed planter"
+  },
+  "bits": [
+   "It eats fruit that falls into the water.",
+   "Its teeth look like our back teeth.",
+   "It crunches hard nuts and seeds.",
+   "It poops out seeds that grow into trees.",
+   "It smells fruit with flaps on its nose.",
+   "It can grow over a metre long."
+  ],
+  "fact": "A big round fish that eats fruit. When the forest floods, it swims among the trees and spreads their seeds.",
+  "more": [
+   "Its teeth are shaped like molars for crushing nuts and seeds.",
+   "It can swallow seeds whole and pass them out alive far away, so new trees grow.",
+   "Bigger tambaqui carry seeds farther. Overfishing has left fewer big ones.",
+   "It is one of the biggest scaled fish in the Amazon, over a metre long and 30 kilograms."
+  ],
+  "clues": [
+   "Seeds it swallows can come out alive far away and grow into trees.",
+   "Its teeth look like your back teeth, for crushing nuts.",
+   "When the forest floods, it swims among the trees eating fallen fruit.",
+   "A huge round fish that eats fruit."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.6,
+   "bait": {
+    "worm": 1.2,
+    "minnow": 0.4,
+    "fly": 0.8,
+    "spinner": 0.3
+   }
+  },
+  "releaseNote": "It goes back in the river so it can grow and be caught again.",
+  "sources": [
+   "https://aquaticecology.tamu.edu/wp-content/uploads/sites/3/2012/07/Correa-et-al.-BioScience-07.pdf",
+   "https://www.sciencenews.org/article/fruit-eating-fish-does-far-flung-forestry",
+   "https://news.mongabay.com/2011/04/giant-fish-help-grow-the-amazon-rainforest/",
+   "https://britannica.com/animal/Vegetarian-Piranhas-and-Other-Seed-dispersing-Fish-of-the-Amazon-753752",
+   "https://scielo.br/j/rbzool/a/gQRV47qdG65ttvNgnDzb6cd/?lang=en",
+   "https://en.wikipedia.org/wiki/Tambaqui",
+   "https://thewire.in/environment/amazon-rainforest-tambaqui-frugivorous-fish-manaus-dams"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is typical total length: Wikipedia gives 0.7 m typical, up to 1.1 m and 44 kg; SciELO review says at least 1 m and 30 kg, second-largest scaled fish after arapaima. Molar-like teeth for nuts and seeds; swallows and passes intact seeds of up to 100 plant species; larger fish disperse farther; nasal flaps to smell fruit (The Wire, from research). The game has no fruit bait, so worm and fly are its best of the four; bait values are a game choice, not measured. lengthIn is a guess at line-caught fish. No page opened in full."
+ },
+ {
+  "id": "silver-arowana",
+  "name": "Silver Arowana",
+  "sci": "Osteoglossum bicirrhosum",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 600,
+  "lengthIn": [
+   16,
+   32
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Insects, crustaceans, small fish and things on the surface",
+   "Job": "Surface hunter",
+   "Young": "Dad carries the eggs and babies in his mouth"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Leaping hunter"
+  },
+  "bits": [
+   "It can leap almost two metres high.",
+   "It snatches insects off branches.",
+   "Dad carries the babies in his mouth.",
+   "He keeps them there about two months.",
+   "It has two whiskers on its chin.",
+   "It hides beside fallen trees."
+  ],
+  "fact": "A long silver fish that swims at the surface. It can leap out of the water to grab insects from branches.",
+  "more": [
+   "It waits beside fallen trees, then jumps out of the water to catch prey.",
+   "It eats insects, crustaceans, little fish and animals floating on the surface. A few had eaten birds or bats.",
+   "The father holds the eggs and then the babies in his mouth for about two months.",
+   "Bicirrhosum means 'two tendrils', for the two whiskers on its lower jaw."
+  ],
+  "clues": [
+   "The father keeps the eggs and babies safe inside his mouth.",
+   "It waits beside fallen trees near the surface.",
+   "It leaps out of the water to snatch insects off branches.",
+   "A long silver fish with two whiskers on its chin."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.3,
+   "bait": {
+    "worm": 0.7,
+    "minnow": 1.2,
+    "fly": 2,
+    "spinner": 1.5
+   }
+  },
+  "releaseNote": "It goes back in the river so it can grow and be caught again.",
+  "sources": [
+   "https://www.nationalzoo.si.edu/animals/silver-arowana",
+   "https://flic.kr/photos/cas_docents/15725361451",
+   "https://seriouslyfish.com/species/osteoglossum-bicirrhosum",
+   "https://dwazoo.com/animal/silver-arowana/",
+   "https://en.wikipedia.org/wiki/Silver_arowana"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is a typical adult length, an estimate below the about 90 cm maximum (reports to 1.2 m). Leap 1.8 to 2 m depending on source (California Academy docents say some 2 m), so 'almost two metres'. Hides parallel to downed trees then jumps (Smithsonian National Zoo). Diet and bird/bat/mouse/snake remains (Wikipedia). Paternal mouthbrooding about two months (Seriously Fish). Barbels on lower jaw, name meaning (Wikipedia). The claim that barbels sense prey in darkness is from a zoo page only, so it is not used. No page opened in full."
+ },
+ {
+  "id": "oscar",
+  "name": "Oscar",
+  "sci": "Astronotus ocellatus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 300,
+  "lengthIn": [
+   6,
+   13
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Small fish, crayfish and other small animals",
+   "Job": "Hunter",
+   "Young": "Both parents guard the eggs and young"
+  },
+  "chips": {
+   "eats": "Crayfish, small fish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its tail spot has a bright red ring.",
+   "Both parents guard the eggs.",
+   "Mom coats her eggs with germ-fighting slime.",
+   "Parents move babies to a pit in the sand.",
+   "Its eggs hatch in three or four days.",
+   "Parents may care for young almost a year."
+  ],
+  "fact": "A chunky cichlid with a red-ringed spot near its tail. Both parents guard their eggs and babies.",
+  "more": [
+   "The female fans the eggs and mouths them to coat them with germ-fighting slime.",
+   "After hatching, the parents move the babies to a shallow pit in the sand for about a week.",
+   "Oscars may care for their young until they are almost a year old.",
+   "A female can lay from a few hundred to about three thousand eggs."
+  ],
+  "clues": [
+   "The mother mouths her eggs to coat them with germ-fighting slime.",
+   "After the eggs hatch, the parents move the babies to a pit in the sand.",
+   "It likes slow water with sunken branches and logs.",
+   "A chunky cichlid with a red-ringed spot near its tail."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 0.9,
+   "bait": {
+    "worm": 2,
+    "minnow": 1.2,
+    "fly": 0.8,
+    "spinner": 0.9
+   }
+  },
+  "releaseNote": "It goes back in the river so it can grow and be caught again.",
+  "sources": [
+   "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/oscar/",
+   "https://www.fishbase.se/summary/Astronotus-ocellatus.html",
+   "https://animaldiversity.org/accounts/Astronotus_ocellatus/",
+   "https://seriouslyfish.com/species/astronotus-ocellatus",
+   "https://en.wikipedia.org/wiki/Oscar_(fish)"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is typical adult length: guides give 30 to 40 cm max, wild average 14 to 15 in; 300 is a middle estimate. Tail spot: 'black spot with a bright red halo just above the midline of the caudal fin base' (Florida Museum). Biparental guarding (FishBase, ADW), female fans and mouths eggs with antibacterial mucus (ADW), hatch in 3 to 4 days, fry moved to a sand pit for 6 or 7 days (FishBase), care until almost a year old (ADW), 300 to 3000 eggs (ADW). Slow water with sunken branches and logs; preys on crayfish (Florida Museum, in its introduced range). Omnivore (Wikipedia). No page opened in full."
+ },
+ {
+  "id": "redtail-catfish",
+  "name": "Redtail Catfish",
+  "sci": "Phractocephalus hemioliopterus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 600,
+  "lengthIn": [
+   14,
+   40
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Fish, crabs and fruit",
+   "Job": "Big hunter",
+   "Young": "Hatch from eggs in the river"
+  },
+  "chips": {
+   "eats": "Fish, crabs, fruit",
+   "job": "Big hunter"
+  },
+  "bits": [
+   "It has a bright red tail.",
+   "It eats fish, crabs and even fruit.",
+   "In Brazil it is called pirarara.",
+   "It is the last living kind in its group.",
+   "It can grow over 1.3 metres long."
+  ],
+  "fact": "A huge catfish with a bright red tail. It eats fish, crabs and fruit that falls into the river.",
+  "more": [
+   "FishBase records one 135 cm long and one weighing 44 kilograms, but most are about 60 cm.",
+   "It is the only living species in its genus, Phractocephalus.",
+   "In Brazil it is called pirarara.",
+   "It lives in the Amazon and Orinoco river basins."
+  ],
+  "clues": [
+   "It is the only living kind left in its whole genus.",
+   "Along with fish and crabs, it eats fruit.",
+   "In Brazil people call it pirarara.",
+   "A giant catfish with a bright red tail."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.8,
+   "bait": {
+    "worm": 1.6,
+    "minnow": 2,
+    "fly": 0.3,
+    "spinner": 0.4
+   }
+  },
+  "releaseNote": "It goes back in the river so it can grow and be caught again.",
+  "sources": [
+   "https://fishbase.se/summary/6421",
+   "https://en.wikipedia.org/wiki/Redtail_catfish",
+   "https://www.planetcatfish.com/Phractocephalus%20hemioliopterus"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is FishBase common length 60 cm TL; max 135 cm TL and 44.2 kg (Wikipedia cites larger, exceptionally rare). Diet fish, crabs and fruits (FishBase). Only extant species of Phractocephalus. Red tail is the name; the white side band in the drawing is from photos and not sourced this session. quick.Young is the bare minimum. No page opened in full."
+ },
+ {
+  "id": "tiger-sorubim",
+  "name": "Tiger Sorubim",
+  "sci": "Pseudoplatystoma tigrinum",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 700,
+  "lengthIn": [
+   18,
+   40
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Fish, crabs and shrimp",
+   "Job": "Night hunter",
+   "Young": "Young ones live in the flooded forest"
+  },
+  "chips": {
+   "eats": "Fish",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It hunts at night.",
+   "It has bold tiger stripes.",
+   "Its young grow up in the flooded forest.",
+   "It even eats electric knifefish.",
+   "One lived to be 18 years old.",
+   "It can grow 1.3 metres long."
+  ],
+  "fact": "A long catfish with a flat shovel nose and bold dark stripes. It hunts fish at night.",
+  "more": [
+   "It is mostly active at night, in slow and fast parts of the main river.",
+   "Young ones live in the flooded forests.",
+   "It eats fish such as electric knifefish, cichlids and armoured catfish, and also crabs and shrimp.",
+   "The oldest one on record was 18 years old."
+  ],
+  "clues": [
+   "The oldest one on record was 18 years old.",
+   "Its young grow up among the trees of the flooded forest.",
+   "It hunts at night and even eats electric knifefish.",
+   "A long, striped catfish with a flat shovel nose."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.6,
+   "bait": {
+    "worm": 1.3,
+    "minnow": 2,
+    "fly": 0.3,
+    "spinner": 0.8
+   }
+  },
+  "releaseNote": "It goes back in the river so it can grow and be caught again.",
+  "sources": [
+   "https://fishbase.se/summary/8695",
+   "https://en.wikipedia.org/wiki/Pseudoplatystoma_tigrinum",
+   "https://acuteangling.com/sorubim-species-guide"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is a typical adult length, an estimate: FishBase max 130 cm TL and 17 kg, most smaller (Wikipedia). Nocturnal, main bed and flooded forests especially juveniles, piscivorous plus crabs and shrimp, max age 18 years (FishBase). Prey list (Wikipedia). Bold bars and curved stripes (angling guide). IUCN Least Concern. 'Shovel nose' is the group's common name (tiger shovelnose). No page opened in full."
+ },
+ {
+  "id": "payara",
+  "name": "Payara",
+  "sci": "Hydrolycus",
+  "rank": "genus",
+  "mount": "photo",
+  "mm": 500,
+  "lengthIn": [
+   12,
+   30
+  ],
+  "rare": true,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Smaller fish",
+   "Job": "Hunter",
+   "Young": "Hatch from eggs in the river"
+  },
+  "chips": {
+   "eats": "Smaller fish",
+   "job": "Fang hunter"
+  },
+  "bits": [
+   "Two long fangs stick up from its lower jaw.",
+   "It stabs small fish with its fangs.",
+   "People call it the vampire fish.",
+   "It is also called the saber-tooth barracuda.",
+   "Big ones can weigh about 18 kilograms."
+  ],
+  "fact": "A silver hunter with two long fangs in its lower jaw. It stabs small fish with them, so people call it the vampire fish.",
+  "more": [
+   "Its two long lower fangs are used to stab its prey, mostly smaller fish.",
+   "Other names include vampire fish, vampire tetra and saber-tooth barracuda.",
+   "A Colombian natural history museum says payara can reach 120 cm and about 18 kilograms.",
+   "Most are smaller. The very biggest may be a close cousin with the same name."
+  ],
+  "clues": [
+   "It is also called the saber-tooth barracuda.",
+   "It stabs small fish with its teeth.",
+   "Its two longest teeth stick up from its lower jaw like a vampire's.",
+   "People call it the vampire fish."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.7,
+   "bait": {
+    "worm": 0.4,
+    "minnow": 2,
+    "fly": 0.6,
+    "spinner": 1.8
+   }
+  },
+  "safety": "care",
+  "safetyNote": "Its fangs are long and sharp, so a grown-up takes it off the hook.",
+  "releaseNote": "It goes back in the river so it can grow and be caught again.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hydrolycus_scomberoides",
+   "https://historianatural.unal.edu.co/expo1/payara_eng.html",
+   "https://en.wikipedia.org/wiki/Payara",
+   "https://www.theflyshop.com/travel/payara.html"
+  ],
+  "checked": "search-extract",
+  "notes": "Genus-level record: 'payara' covers Hydrolycus scomberoides and the larger H. armatus. Wikipedia: H. scomberoides typically about 30 cm SL, up to 51 cm; IGFA reports to 1.17 m and 17.8 kg likely involve H. armatus. Colombian national university natural history museum: up to 120 cm and about 18 kg. mm 500 is a mid estimate for a line-caught payara. Fangs used to impale prey, mostly smaller fish; names vampire fish, vampire tetra, saber-tooth barracuda. The claim that the fangs fit into holes in the upper jaw came only from a hobby site, so it is not used. Rare: a trophy catch. No page opened in full."
+ },
+ {
+  "id": "arapaima",
+  "name": "Arapaima (Pirarucu)",
+  "sci": "Arapaima gigas",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 2000,
+  "lengthIn": [
+   36,
+   84
+  ],
+  "rare": true,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Animals it crushes with its toothy tongue",
+   "Job": "Giant hunter",
+   "Young": "Babies stay by their father's dark head"
+  },
+  "chips": {
+   "eats": "Other animals",
+   "job": "Giant hunter"
+  },
+  "bits": [
+   "It must swim up to breathe air.",
+   "It gulps air every 10 to 20 minutes.",
+   "Piranha teeth crack on its scales.",
+   "Its tongue has teeth on it.",
+   "Dad's head turns dark to hide his babies.",
+   "Pirarucu means red fish."
+  ],
+  "fact": "One of the biggest freshwater fish in the world. It breathes air, so it rises for a gulp every 10 to 20 minutes.",
+  "more": [
+   "Pirarucu means 'red fish', maybe for the red on the scales near its tail.",
+   "Its scales are so tough that piranha teeth crack on them.",
+   "The babies stay close to their father's head, which turns dark so they can hide.",
+   "It is protected. In managed reserves, communities count them and may catch only some adults.",
+   "In this game it always goes back in the water."
+  ],
+  "clues": [
+   "Its tongue is covered in teeth for crushing food.",
+   "Its father's head turns dark so the babies can hide near it.",
+   "It has to swim up for a gulp of air every 10 to 20 minutes.",
+   "The giant 'red fish' of the Amazon, called pirarucu."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.8,
+   "bait": {
+    "worm": 0.6,
+    "minnow": 2,
+    "fly": 0.5,
+    "spinner": 1.0
+   }
+  },
+  "releaseNote": "It is protected, so it always goes back. Your photo is the trophy.",
+  "sources": [
+   "https://www.britannica.com/animal/pirarucu",
+   "https://www.nationalgeographic.com/science/article/this-giant-fish-has-adaptable-piranha-proof-armour",
+   "https://www.discoverwildlife.com/animal-facts/fish/arapaima",
+   "https://www.npr.org/2022/12/07/1139978552/brazil-amazon-fish-pirarucu-conservation",
+   "https://cites.org/sites/default/files/eng/prog/Livelihoods/case_studies/3.%20Brazil_Arapaima_long_Aug2.pdf",
+   "https://www.nwf.org/Magazines/National-Wildlife/2003/Tapioca-Saves-the-Giant-Fish",
+   "https://nationalzoo.si.edu/animals/news/creature-feature-meet-freshwater-giant-arapaima",
+   "https://wikipedia.com/wiki/Arapaima_gigas",
+   "https://www.dictionary.com/browse/pirarucu",
+   "https://www.fishbase.se/summary/SpeciesSummary.php?id=2076"
+  ],
+  "checked": "search-extract",
+  "notes": "mm 2000 is an estimate for a big adult: Britannica nearly 3 m and 220 kg; CITES case study over 3 m and over 220 kg; average size has fallen with overfishing. lengthIn is a guess at fish caught in managed catch-and-release or harvest, not sourced. Air breathing every 10 to 20 min (about 15 in NWF), swim bladder works as a lung. Toothed tongue (Britannica: Osteoglossidae crush prey with a toothed tongue; Eats kept vague because diet details were not in the extracts). Piranha teeth crack on scales (National Geographic lab test). Father's head turns greyish black to camouflage young (Britannica). Name means red fish (dictionary.com: Tupi pira-rucu); red on scales toward the tail (Wikipedia, National Zoo; red stronger in mature males). Management: Mamiraua and other reserves count fish and take up to 30% of adults in a short non-breeding season (NPR 2022); illegal fishing outside reserves. Rare: the giant trophy. No page opened in full."
+ },
+ {
+  "id": "ocellate-river-stingray",
+  "name": "Ocellate River Stingray",
+  "sci": "Potamotrygon motoro",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 400,
+  "lengthIn": [
+   10,
+   20
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (ray)",
+   "Eats": "Small animals on the river bottom",
+   "Job": "Bottom hunter",
+   "Young": "Born alive, ready to look after themselves"
+  },
+  "chips": {
+   "eats": "Bottom critters",
+   "job": "Bottom hunter"
+  },
+  "bits": [
+   "It hides by burying itself in sand.",
+   "It breathes through holes on its back.",
+   "Its tail has a venomous spine.",
+   "Its babies are born, not laid as eggs.",
+   "Mom feeds unborn babies a kind of milk.",
+   "Newborns are about 10 centimetres long."
+  ],
+  "fact": "A round, spotted river stingray. It lies buried in the sand, and its tail has a venomous spine.",
+  "more": [
+   "Holes on top of its body, called spiracles, let it breathe while it is buried.",
+   "Inside the mother, the babies first live on yolk, then on a kind of milk she makes.",
+   "A mother has a few pups or up to about twenty. They swim off on their own at birth.",
+   "Its round body, called a disc, can be about 50 cm across."
+  ],
+  "clues": [
+   "Before birth, its babies drink a kind of milk inside their mother.",
+   "It breathes through holes on its back while buried in sand.",
+   "Its babies are born ready to look after themselves.",
+   "A round, spotted ray with a venomous spine on its tail."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.4,
+   "bait": {
+    "worm": 1.8,
+    "minnow": 1.4,
+    "fly": 0.3,
+    "spinner": 0.3
+   }
+  },
+  "safety": "observe",
+  "safetyNote": "Its tail spine is venomous and very painful, so nobody touches it and only a grown-up unhooks it.",
+  "releaseNote": "It goes back to the sandy river bottom.",
+  "sources": [
+   "https://dwazoo.com/animal/ocellate-river-stingray/",
+   "https://www.torontozoo.com/animals/Spotted%20river%20stingray",
+   "https://animaldiversity.org/accounts/Potamotrygon_motoro/",
+   "https://www.georgiaaquarium.org/animal/motoro-ray-2/",
+   "https://www.nausicaa.fr/en/my-visit/animals/ocellate-river-stingray",
+   "https://en.wikipedia.org/wiki/Ocellate_river_stingray"
+  ],
+  "checked": "search-extract",
+  "notes": "mm and lengthIn are DISC WIDTH (the ray's round body), not total length: Wikipedia and Toronto Zoo give up to about 50 cm disc width; Georgia Aquarium's 1 m is an outlier. Venomous tail spine, buries in sandy sediment, spiracles for breathing when buried, yolk then uterine milk (histotroph), litters 2 to 21 by source (ADW typical 7), newborns about 96.8 mm long and independent (ADW). Diet NOT sourced this session (quick.Eats/Job are general). Bait values are a game choice. No page opened in full."
+ },
+ {
+  "id": "matrinxa",
+  "name": "Matrinxã",
+  "sci": "Brycon amazonicus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 450,
+  "lengthIn": [
+   10,
+   20
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Fruits, seeds, flowers and insects",
+   "Job": "Fruit eater",
+   "Young": "Hatch from eggs in the river"
+  },
+  "chips": {
+   "eats": "Fruit and seeds",
+   "job": "Fruit eater"
+  },
+  "bits": [
+   "It eats fruit, seeds, flowers and insects.",
+   "Its food changes when the river rises.",
+   "Many have empty stomachs.",
+   "It likes trees hanging over the water.",
+   "It likes fruits and seeds best."
+  ],
+  "fact": "A silver fish of the flooded forest. It eats fruit, seeds, flowers and insects, and its food changes with the water level.",
+  "more": [
+   "Scientists checking matrinxã stomachs found seeds, fruits, flowers, plant bits and insects.",
+   "Many stomachs were empty, and the food changed as the water rose and fell.",
+   "Adults like fruits and seeds best.",
+   "Anglers find it where trees hang over the water and in flooded forests."
+  ],
+  "clues": [
+   "Many have empty stomachs when scientists look inside.",
+   "What it eats changes as the river rises and falls.",
+   "It feeds on fallen fruit where trees hang over the water.",
+   "A silver Amazon fish that Brazilians call matrinxã."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.3,
+   "bait": {
+    "worm": 1.2,
+    "minnow": 1.0,
+    "fly": 1.6,
+    "spinner": 1.4
+   }
+  },
+  "releaseNote": "It goes back in the river so it can grow and be caught again.",
+  "sources": [
+   "https://www.scielo.br/j/aa/a/pTXbCswJY37PxWb8QcxG4tm/abstract/?lang=en",
+   "https://en.aguasamazonicas.org/fish/matrinxa",
+   "https://agris.fao.org/search/fr/records/647477f84b06f713fc5c5ebd",
+   "https://acuteangling.com/jaturana-species-guide"
+  ],
+  "checked": "search-extract",
+  "notes": "mm 450: Aguas Amazonicas (WCS) lists matrinxa in its Medium 40 to 60 cm length category (search extract; the page itself would not load). Diet study (Acta Amazonica 2001) was on Brycon cephalus, a close relative; Aguas Amazonicas says both matrinxa species (B. amazonicus and B. cephalus) are omnivores preferring fruits and seeds as adults. Overhanging vegetation and flooded forest from an angling guide. No page opened in full."
+ }
+]

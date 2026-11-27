@@ -1,0 +1,1443 @@
+[
+ {
+  "id": "desert-horned-lizard",
+  "name": "Desert Horned Lizard",
+  "sci": "Phrynosoma platyrhinos",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 80,
+  "move": {
+   "dash": 45,
+   "startle": 1.8,
+   "jitter": 0.3,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Lizard",
+   "Eats": "Mostly ants, also beetles and crickets",
+   "Job": "Ant eater",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Ants",
+   "job": "Ant eater"
+  },
+  "bits": [
+   "About nine of every ten things it eats are ants.",
+   "It cuts into sand with sharp chin scales.",
+   "It shimmies into the soil until it nearly vanishes.",
+   "Its stomach is huge for its size.",
+   "A swarm of angry ants can kill it.",
+   "It hides from the midday heat underground."
+  ],
+  "fact": "It eats mostly ants, so it has a very big stomach for its size. To hide, it cuts into the sand with its chin scales and shimmies under.",
+  "more": [
+   "Ants make up about 90 percent of its food; it also eats beetles and crickets.",
+   "Its stomach is about 13 percent of its body weight, more than in other desert lizards.",
+   "It escapes the midday heat by burying itself or slipping into an old burrow.",
+   "When ants swarm it, it hurries away: they can kill an adult.",
+   "In Arizona it lives in Sonoran, Mohave and Great Basin desert scrub."
+  ],
+  "clues": [
+   "It runs from a swarm of ants, which could kill it.",
+   "Its stomach is very large for a lizard its size.",
+   "It vibrates its head to cut into the sand with its chin.",
+   "A flat, spiky desert lizard that eats mostly ants."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard, so it is photographed and let go where it was found.",
+  "sources": [
+   "https://desertmuseum.org/books/nhsd_horned_lizard.php",
+   "https://reptilesofaz.org/lizards-subpages/h-p-platyrhinos/",
+   "https://www.bio.utexas.edu/faculty/pianka/phryno2.html",
+   "https://en.wikipedia.org/wiki/Desert_horned_lizard"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is snout-to-vent length, a typical adult; no length was in the search extracts I saw, so 80 mm is from general knowledge, not a cited source. In SW Arizona these lizards are sometimes split off as Goode's horned lizard (P. goodei); not checked in a source. Blood-squirting was not claimed for this species."
+ },
+ {
+  "id": "common-chuckwalla",
+  "name": "Common Chuckwalla",
+  "sci": "Sauromalus ater",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 200,
+  "move": {
+   "dash": 50,
+   "startle": 1.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Lizard",
+   "Eats": "Creosote bush flowers, leaves and fruit; sometimes insects",
+   "Job": "Plant eater",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Flowers, leaves",
+   "job": "Plant eater"
+  },
+  "bits": [
+   "It puffs up with air to jam itself in rocks.",
+   "Its baggy skin lets its body swell up.",
+   "It eats creosote bush flowers and leaves.",
+   "It turns darker when cold to soak up heat.",
+   "Grown males have black heads and legs.",
+   "It is a big lizard that mostly eats plants."
+  ],
+  "fact": "When danger comes it squeezes into a rock crack and gulps air until it is wedged tight. Its loose, folded skin lets its body swell.",
+  "more": [
+   "Predators find it almost impossible to pull it out of the crack.",
+   "It mostly eats creosote bush flowers, leaves and fruit, and sometimes insects.",
+   "In most of Arizona big males have black heads and orange-red bodies; south of Phoenix many are all black.",
+   "It can turn darker when cold to soak up more heat.",
+   "Its body can be up to 23 centimetres long, not counting the tail."
+  ],
+  "clues": [
+   "It turns darker when it is cold.",
+   "It eats the flowers and leaves of the creosote bush.",
+   "Its loose, baggy skin is folded around its neck and shoulders.",
+   "A big rock lizard that puffs itself up to get stuck in a crack."
+  ],
+  "legs": 4,
+  "releaseNote": "It needs its own rock crack to hide in, so it is photographed and left there.",
+  "sources": [
+   "https://www.nps.gov/para/learn/nature/common-chuckwalla.htm",
+   "https://animaldiversity.org/accounts/Sauromalus_ater/",
+   "https://reptilesofaz.org/lizards-subpages/h-s-ater/",
+   "https://desertmuseum.org/books/nhsd_chuckwalla.php",
+   "https://www.desertusa.com/reptiles/chuckwalla.html",
+   "https://en.wikipedia.org/wiki/Sauromalus_ater"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is snout-to-vent length; the Arizona field guide gives up to 229 mm, I used 200 for a typical big adult. Sources use both S. ater and S. obesus for this lizard. Drawn as a big Arizona male: black head and limbs, orange-red body, pale tail (Arizona field guide)."
+ },
+ {
+  "id": "common-side-blotched-lizard",
+  "name": "Common Side-blotched Lizard",
+  "sci": "Uta stansburiana",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 50,
+  "move": {
+   "dash": 95,
+   "startle": 0.6,
+   "jitter": 0.9,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Lizard",
+   "Eats": "Not confirmed in sources",
+   "Job": "Daytime lizard",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Not known yet",
+   "job": "Day lizard"
+  },
+  "bits": [
+   "It has a dark blotch behind each front leg.",
+   "Males have orange, yellow or blue throats.",
+   "Its three kinds of males play rock-paper-scissors.",
+   "It warms up fast, so it comes out in winter.",
+   "Hundreds can live in one acre.",
+   "Most live only one or two years."
+  ],
+  "fact": "Males come with orange, yellow or blue throats, and each kind beats one other kind, like rock-paper-scissors. Its small size lets it warm up fast, even on winter days.",
+  "more": [
+   "Orange-throated males are bossy, blue ones guard a mate, and yellow ones sneak.",
+   "Orange beats blue, blue beats yellow, and yellow beats orange.",
+   "Throat colour is passed down from parents.",
+   "Where it is common it is often the most plentiful reptile around.",
+   "It lives across most of Arizona except the high mountains."
+  ],
+  "clues": [
+   "Scientists say its males play rock-paper-scissors.",
+   "It can be out on a warm winter day while other lizards sleep.",
+   "Most live only one or two years.",
+   "A small lizard with a dark spot behind each front leg."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard, so it is photographed and let go where it was found.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Common_side-blotched_lizard",
+   "https://www.smithsonianmag.com/science-nature/the-lizards-that-live-rock-paper-scissors-118219795/",
+   "https://reptilesofaz.org/lizards-subpages/h-u-stansburiana/",
+   "https://www.desertusa.com/reptiles/side-blotched-lizard.html",
+   "https://animaldiversity.org/accounts/Uta_stansburiana/",
+   "https://mynpn.usanpn.org/npnapps/species/Uta/stansburiana",
+   "https://home.nps.gov/subjects/islandofthebluedolphins/side-blotched-lizard.htm"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is snout-to-vent length from general knowledge (about 5 cm); not in the extracts. Diet was not in the extracts, so Eats is left unconfirmed. Drawn as a blue-throated male is NOT attempted: top-down view shows the back; the dark side blotch behind the front leg is drawn."
+ },
+ {
+  "id": "ornate-tree-lizard",
+  "name": "Ornate Tree Lizard",
+  "sci": "Urosaurus ornatus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 55,
+  "move": {
+   "dash": 90,
+   "startle": 0.7,
+   "jitter": 0.8,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Lizard",
+   "Eats": "Mainly insects and spiders",
+   "Job": "Perch hunter",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Insects, spiders",
+   "job": "Perch hunter"
+  },
+  "bits": [
+   "It spends its days climbing trees and rocks.",
+   "Males have two blue patches on the belly.",
+   "Females have no blue belly patches.",
+   "It waits very still on a perch for bugs.",
+   "Its colours help it vanish against bark.",
+   "Most live less than three years."
+  ],
+  "fact": "This little climber waits very still on a branch for insects to come close. Males have two bright blue patches on their bellies.",
+  "more": [
+   "It often lives in mesquite, cottonwood and other trees near water, and also on rocks.",
+   "Males also have a throat patch that can be blue, green, yellow or orange.",
+   "It eats mainly insects and spiders.",
+   "Camouflage and climbing help it hide from snakes and owls."
+  ],
+  "clues": [
+   "Snakes and owls hunt it, so it climbs away.",
+   "Most live less than three years.",
+   "It ambushes insects and spiders from a perch.",
+   "A small tree-climbing lizard; males have blue belly patches."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard, so it is photographed and let go on its own tree.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Urosaurus_ornatus",
+   "https://www.desertmuseum.org/books/nhsd_tree_lizard.php",
+   "https://peecnature.org/learn/nature-guides/featured-critters/ornate-tree-lizard/",
+   "https://en.wikipedia.org/wiki/Urosaurus_ornatus"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is snout-to-vent length: ADW says typically under about 2.5 inches. Blue belly patches are underneath, so the top-down drawing shows grey-brown bark camouflage with dark crossbars (general appearance, not from an extract)."
+ },
+ {
+  "id": "long-nosed-leopard-lizard",
+  "name": "Long-nosed Leopard Lizard",
+  "sci": "Gambelia wislizenii",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 110,
+  "move": {
+   "dash": 100,
+   "startle": 0.8,
+   "jitter": 0.5,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Lizard",
+   "Eats": "Insects, lizards, snakes and small mammals",
+   "Job": "Lizard hunter",
+   "Young": "Up to 11 eggs; babies hatch in August"
+  },
+  "chips": {
+   "eats": "Lizards, insects",
+   "job": "Lizard hunter"
+  },
+  "bits": [
+   "It hunts and eats other lizards.",
+   "It will even eat its own kind.",
+   "It also eats insects, snakes and small mammals.",
+   "Females carrying eggs get bright orange spots.",
+   "It can lay up to 11 eggs.",
+   "Its babies hatch in August."
+  ],
+  "fact": "This spotted hunter eats other lizards, even ones of its own kind. Females carrying eggs grow bright orange or red marks.",
+  "more": [
+   "It eats insects, other lizards, snakes and small mammals.",
+   "The orange marks show up on the neck, sides and under the tail.",
+   "It mates in spring and lays up to 11 eggs in spring or summer.",
+   "In Arizona the babies hatch out in August."
+  ],
+  "clues": [
+   "Its babies hatch in Arizona in August.",
+   "Some females wear orange marks on the neck and sides.",
+   "It may eat a lizard of its own kind.",
+   "A spotted desert lizard that hunts other lizards."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard, so it is photographed and let go where it was found.",
+  "sources": [
+   "https://reptilesofaz.org/lizards-subpages/h-g-wislizenii/",
+   "https://www.nps.gov/whsa/learn/nature/long-nosed-leopard-lizard.htm",
+   "https://en.wikipedia.org/wiki/Long-nosed_leopard_lizard"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is snout-to-vent length from general knowledge (adults roughly 8 to 14 cm); not in the extracts. The \"jumps two feet\" claim on Wikipedia is marked citation needed and was left out."
+ },
+ {
+  "id": "sidewinder",
+  "name": "Sidewinder",
+  "sci": "Crotalus cerastes",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 600,
+  "move": {
+   "dash": 55,
+   "startle": 1.6,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Snake",
+   "Eats": "Pocket mice, kangaroo rats, lizards, sometimes birds",
+   "Job": "Night hunter",
+   "Young": "Young ones lure lizards with their tail tip"
+  },
+  "chips": {
+   "eats": "Mice, lizards",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "Pointy scales stick up over its eyes.",
+   "Its nickname is the horned rattler.",
+   "It moves sideways, throwing its body across sand.",
+   "Moving sideways works well on loose sand.",
+   "Babies wiggle their tails to lure lizards.",
+   "It eats kangaroo rats, pocket mice and lizards."
+  ],
+  "fact": "It crosses loose sand by throwing its body sideways in flat S- or J-shaped curves. Upturned scales over its eyes earn it the name horned rattler.",
+  "more": [
+   "It is most common on sand dunes and loose, sandy ground in southwestern Arizona.",
+   "Young ones eat mostly lizards; adults switch to rodents.",
+   "It is out at night in hot months and by day in cool months.",
+   "Adults are about 43 to 76 centimetres long, small for a rattlesnake."
+  ],
+  "clues": [
+   "Its babies wiggle their tail tip to lure lizards close.",
+   "It hunts at night when the summer is hot.",
+   "Pointy scales stick up over its eyes.",
+   "A small rattlesnake that moves sideways across loose sand."
+  ],
+  "legs": 0,
+  "safety": "observe",
+  "safetyNote": "It is a venomous rattlesnake: never touch it, and step back slowly if you see one.",
+  "releaseNote": "It is a venomous wild snake, so it is only photographed from far away.",
+  "sources": [
+   "https://www.nps.gov/museum/exhibits/jotr/Discovering-the-Desert/Gaining-Understanding/JOTR-17122_Sidewinder.html",
+   "https://www.nps.gov/deva/learn/nature/sidewinder.htm",
+   "https://www.desertusa.com/reptiles/sidewinder.html",
+   "https://reptilesofaz.org/?p=226",
+   "https://www.desertmuseum.org/books/nhsd_rattlesnakes3.php",
+   "https://en.wikipedia.org/wiki/Crotalus_cerastes",
+   "https://animaldiversity.org/accounts/Crotalus_cerastes",
+   "https://www.zooamerica.com/animals/sidewinder-rattlesnake"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length, middle of the 43 to 76 cm range (Wikipedia). \"Ambushes buried in sand\" was not found in a source and was left out. \"Smallest rattlesnake\" was not confirmed and was not claimed."
+ },
+ {
+  "id": "sonoran-gopher-snake",
+  "name": "Sonoran Gopher Snake",
+  "sci": "Pituophis catenifer affinis",
+  "rank": "subspecies",
+  "mount": "photo",
+  "mm": 1200,
+  "move": {
+   "dash": 50,
+   "startle": 1.4,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Snake",
+   "Eats": "Not confirmed in sources",
+   "Job": "Squeezer",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Not known yet",
+   "job": "Squeezer"
+  },
+  "bits": [
+   "It hisses loudly when it is scared.",
+   "It flattens its head into a triangle.",
+   "It shakes its tail like a rattlesnake.",
+   "It has no rattle and no venom.",
+   "It squeezes its food to kill it.",
+   "Dark tail bands look a bit like a rattle."
+  ],
+  "fact": "When scared it rears up, flattens its head, hisses loudly and shakes its tail, so it looks a lot like a rattlesnake. But it has no venom and no rattle.",
+  "more": [
+   "A recording at the Desert Museum caught one buzzing its tail like a rattle.",
+   "Dark bands near its tail look a bit like a rattle.",
+   "It kills its food by wrapping around it and squeezing.",
+   "Scientists still argue whether this is true copying or just a warning."
+  ],
+  "clues": [
+   "Scientists argue whether it copies rattlesnakes on purpose.",
+   "It squeezes its food to death.",
+   "It rears up and hisses very loudly.",
+   "A big blotched snake that acts like a rattlesnake but has no rattle."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a wild snake, so it is photographed and let go where it was found.",
+  "sources": [
+   "https://www.desertmuseum.org/books/nhsd_gopher_snake.php",
+   "https://reptilesofaz.org/?p=259",
+   "https://acousticatlas.org/item.php?id=1107",
+   "https://www.nps.gov/grca/learn/nature/gopher-snake.htm",
+   "https://www.californiaherps.com/noncal/southwest/swsnakes/pages/p.c.affinis.html",
+   "https://en.wikipedia.org/wiki/Gophersnake"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length from general knowledge (adults often 0.9 to 1.8 m); not in the extracts. Diet was not in the extracts I saw, so Eats is unconfirmed. \"No venom\" rests on search summaries calling it a non-venomous constrictor."
+ },
+ {
+  "id": "red-racer",
+  "name": "Red Racer",
+  "sci": "Masticophis flagellum piceus",
+  "rank": "subspecies",
+  "mount": "photo",
+  "mm": 1200,
+  "move": {
+   "dash": 115,
+   "startle": 0.5,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Snake",
+   "Eats": "Lizards, snakes and other animals it can overpower",
+   "Job": "Speedy chaser",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Lizards",
+   "job": "Speedy chaser"
+  },
+  "bits": [
+   "It is an extremely fast snake.",
+   "It hunts in the hottest part of the day.",
+   "It lifts its head high to look around.",
+   "It chases down speedy lizards.",
+   "It even eats other snakes.",
+   "Many have some red colour, but not all."
+  ],
+  "fact": "This fast, sharp-eyed snake hunts by day, even in the hottest hours. It lifts its head high to look around, then chases down speedy lizards.",
+  "more": [
+   "Its name comes from the red colour that many, but not all, have.",
+   "It eats almost anything it can catch and overpower, including other snakes.",
+   "It may climb into bushes while it is out hunting.",
+   "At night it hides underground.",
+   "It can stand more heat than most snakes."
+  ],
+  "clues": [
+   "By day it hunts in the heat; at night it goes underground.",
+   "It eats other snakes as well as lizards.",
+   "It lifts its head high to scan around.",
+   "A long, very fast snake, often reddish."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a wild snake, so it is photographed and let go where it was found.",
+  "sources": [
+   "https://www.fws.gov/species/red-coachwhip-masticophis-flagellum-piceus",
+   "https://californiaherps.com/snakes/pages/m.f.piceus.html",
+   "https://pubs.usgs.gov/publication/70193335",
+   "https://animaldiversity.org/accounts/Masticophis_flagellum",
+   "https://www.floridamuseum.ufl.edu/florida-snake-id/snake/eastern-coachwhip/",
+   "https://www.californiaherps.com/snakes/pages/c.f.piceus.html",
+   "https://srelherp.uga.edu/snakes/coachwhip"
+  ],
+  "checked": "search-extract",
+  "notes": "Red racer is the subspecies of the coachwhip; head-raising, speed and keen eyesight come from coachwhip pages (Florida Museum: eastern subspecies), not red-racer pages. mm is total length from general knowledge; not in the extracts. Coachwhips often bite if handled, but that was not in a source I saw, so no safety field."
+ },
+ {
+  "id": "western-patch-nosed-snake",
+  "name": "Western Patch-nosed Snake",
+  "sci": "Salvadora hexalepis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 750,
+  "move": {
+   "dash": 105,
+   "startle": 0.6,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Snake",
+   "Eats": "Lizards, mice, reptile eggs and birds",
+   "Job": "Egg digger",
+   "Young": "Up to 12 eggs; babies hatch from July"
+  },
+  "chips": {
+   "eats": "Eggs, lizards",
+   "job": "Egg digger"
+  },
+  "bits": [
+   "A big flat scale covers the tip of its nose.",
+   "It sniffs out buried reptile eggs.",
+   "It digs the eggs up with its nose.",
+   "It pins prey under loops of its body.",
+   "It hunts by day and moves fast.",
+   "It sometimes climbs into bushes."
+  ],
+  "fact": "A big patch-shaped scale covers the tip of its snout. It smells out buried reptile eggs and digs them up with its nose.",
+  "more": [
+   "It also hunts lizards, mice and birds.",
+   "It does not squeeze its prey; it throws loops of its body on top of it.",
+   "It lays up to 12 eggs, and babies hatch from July.",
+   "It sleeps through the cold months of late fall and winter."
+  ],
+  "clues": [
+   "It lays up to 12 eggs; babies hatch from July.",
+   "It pins prey under loops of its body without squeezing.",
+   "It finds buried eggs by smell.",
+   "A fast daytime snake with a big patch-like scale on its nose."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a wild snake, so it is photographed and let go where it was found.",
+  "sources": [
+   "https://www.desertmuseum.org/books/nhsd_patchnose_snake.php",
+   "https://reptilesofaz.org/snakes-subpages/h-s-hexalepis",
+   "https://en.wikipedia.org/wiki/Salvadora_hexalepis",
+   "https://fws.gov/species/western-patch-nosed-snake-salvadora-hexalepis"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length from general knowledge (the Arizona guide gives a maximum of about 40 inches). Pale back stripe with dark side stripes drawn from the real animal, not from an extract."
+ },
+ {
+  "id": "long-nosed-snake",
+  "name": "Long-nosed Snake",
+  "sci": "Rhinocheilus lecontei",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 700,
+  "rare": true,
+  "move": {
+   "dash": 45,
+   "startle": 1.4,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Snake",
+   "Eats": "Not confirmed in sources",
+   "Job": "Night burrower",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Not known yet",
+   "job": "Night burrower"
+  },
+  "bits": [
+   "It looks a bit like a coral snake.",
+   "It spends most of its time buried.",
+   "It comes out at night.",
+   "Cream speckles dot its black patches.",
+   "It hardly ever bites.",
+   "Scared, it smears itself with smelly musk and blood."
+  ],
+  "fact": "A shy night snake that spends most of its life buried. If grabbed it rarely bites; instead it gives off a stinky musk and sometimes blood.",
+  "more": [
+   "Its back has black and red saddles on cream or yellow.",
+   "Its black patches are speckled with cream or white.",
+   "It is not venomous.",
+   "It lives from Arizona and nearby states south into Mexico."
+  ],
+  "clues": [
+   "If grabbed it may smear itself with blood and stinky musk.",
+   "It spends most of its time buried underground.",
+   "It comes out only at night.",
+   "A red, black and cream night snake that hardly ever bites."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a wild snake, so it is photographed and let go where it was found.",
+  "sources": [
+   "https://cpw.state.co.us/species/long-nosed-snake",
+   "https://en.wikipedia.org/wiki/Long-nosed_snake",
+   "https://californiaherps.com/noncal/southwest/swsnakes/pages/r.l.lecontei.html"
+  ],
+  "checked": "search-extract",
+  "notes": "Rare in the game because it is nocturnal and spends most of its time buried, so it is seldom met; its population is not known to be rare. mm is total length from general knowledge. The blood-from-the-cloaca defence is from Colorado Parks and Wildlife and Wikipedia (which cites McCoy and Bianculli 1966). Diet not in the extracts."
+ },
+ {
+  "id": "western-shovel-nosed-snake",
+  "name": "Western Shovel-nosed Snake",
+  "sci": "Chionactis occipitalis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 300,
+  "move": {
+   "dash": 70,
+   "startle": 0.8,
+   "jitter": 1.0,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Snake",
+   "Eats": "Insects, spiders, centipedes and scorpions",
+   "Job": "Sand swimmer",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Scorpions, bugs",
+   "job": "Sand swimmer"
+  },
+  "bits": [
+   "It swims through sand instead of digging tunnels.",
+   "Valves close its nostrils to keep sand out.",
+   "Its lower jaw is tucked in, out of the sand.",
+   "It eats scorpions and centipedes.",
+   "It hides under the sand all day.",
+   "Smooth scales help it slide through sand."
+  ],
+  "fact": "It wiggles through loose sand as if swimming. Valves shut its nostrils and its lower jaw is tucked under, so sand stays out.",
+  "more": [
+   "Its smooth scales and flat snout help it slip through sand.",
+   "It hunts at night for insects, spiders, centipedes and scorpions.",
+   "It may sometimes eat reptile eggs.",
+   "It has dark bands across its body."
+  ],
+  "clues": [
+   "Valves in its nose close to keep sand out.",
+   "It hunts scorpions and centipedes at night.",
+   "By day it hides under the sand.",
+   "A small banded snake that swims through sand."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a wild snake, so it is photographed and let go where it was found.",
+  "sources": [
+   "https://desertmuseum.org/books/nhsd_shovelnose_snake.php",
+   "https://reptilesofaz.org/?p=233",
+   "https://cabezaprieta.org/reptile_page.php?id=1295",
+   "https://en.wikipedia.org/wiki/Western_shovelnose_snake"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length from general knowledge (adults about 25 to 40 cm). Drawn with the black bands and orange-red saddles on cream of Arizona populations (e.g. the Colorado Desert and Tucson forms); saddle colour was not in an extract. The Arizona guide mentions mildly toxic saliva; harmless to people, so no safety field."
+ },
+ {
+  "id": "sonoran-mud-turtle",
+  "name": "Sonoran Mud Turtle",
+  "sci": "Kinosternon sonoriense",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 130,
+  "move": {
+   "dash": 25,
+   "startle": 2.0,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": true,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile (turtle)",
+   "Eats": "Insects, snails, fish, frogs, dead animals and some plants",
+   "Job": "Pond scavenger",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Bugs, snails",
+   "job": "Scavenger"
+  },
+  "bits": [
+   "It lives in desert streams, ponds and cattle tanks.",
+   "It gives off a stinky musk when grabbed.",
+   "It eats bugs, snails, fish and frogs.",
+   "It even eats dead animals.",
+   "In winter it rests in mud under water.",
+   "Some were seen eating lizards and snakes."
+  ],
+  "fact": "A small turtle of desert creeks, ponds and cattle tanks. Grab it and it lets out a stinky musk from glands on its sides.",
+  "more": [
+   "It eats insects, snails, fish, frogs and dead animals, plus some water plants.",
+   "Scientists in Arizona watched some catch and eat lizards and snakes.",
+   "Through late fall and winter it rests in the soil under the water.",
+   "Mud turtles have hinges on the bottom shell so they can close up tight."
+  ],
+  "clues": [
+   "It spends the winter in the mud under the water.",
+   "Its musk glands are on the sides of its body.",
+   "It lives in streams, ponds and cattle tanks.",
+   "A small desert turtle that makes a stinky smell."
+  ],
+  "legs": 4,
+  "releaseNote": "It needs its own pool of water, so it is photographed and put straight back.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Kinosternon_sonoriense",
+   "https://reptilesofaz.org/turtle-amphibs-subpages/h-k-sonoriense",
+   "https://www.usgs.gov/publications/reptilian-prey-sonora-mud-turtle-kinosternon-sonoriense-comments-saurophagy-and",
+   "https://www.fws.gov/species/sonoyta-mud-turtle-kinosternon-sonoriense-longifemorale"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is shell length from general knowledge (about 10 to 16 cm); not in the extracts. Placed in the sandy wash at weight 1 for a wash pool or stock tank at dusk; it lives in and beside water, not in dry sand. Hinged shell is stated for mud turtles in general (FWS), not this species by name."
+ },
+ {
+  "id": "tiger-rattlesnake",
+  "name": "Tiger Rattlesnake",
+  "sci": "Crotalus tigris",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 600,
+  "rare": true,
+  "move": {
+   "dash": 45,
+   "startle": 1.8,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Snake",
+   "Eats": "Not confirmed in sources",
+   "Job": "Rock dweller",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Not known yet",
+   "job": "Rock dweller"
+  },
+  "bits": [
+   "Its head looks tiny for its body.",
+   "Many thin bands make it look striped like a tiger.",
+   "Its name tigris means tiger.",
+   "It lives in rocky canyons and foothills.",
+   "Its venom is very strong.",
+   "It is very hard to find."
+  ],
+  "fact": "A small rattlesnake of rocky canyons, with a tiny head and many thin crossbands like a tiger. Its venom is very strong.",
+  "more": [
+   "It lives in foothills, rocky canyons and ravines from south-central Arizona into Sonora, Mexico.",
+   "The biggest ones ever measured were about 97 centimetres long.",
+   "Scientists found a part in its venom that attacks nerves.",
+   "Its scientific name tigris refers to its many narrow crossbands."
+  ],
+  "clues": [
+   "Scientists found a nerve-attacking part in its venom.",
+   "It lives only from Arizona south into Mexico.",
+   "It lives among rocks in canyons and foothills.",
+   "A small rattlesnake with a tiny head and tiger-like bands."
+  ],
+  "legs": 0,
+  "safety": "observe",
+  "safetyNote": "Its venom is very strong: never go near it, and back away slowly if you hear a rattle.",
+  "releaseNote": "It is a venomous wild snake, so it is only photographed from far away.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Crotalus_tigris/",
+   "https://a-z-animals.com/animals/tiger-rattlesnake",
+   "https://a-z-animals.com/articles/the-most-venomous-rattlesnake-in-the-us-is-surprisingly-hard-to-find/",
+   "https://snakeradar.com/?p=4628",
+   "https://en.wikipedia.org/wiki/Tiger_rattlesnake"
+  ],
+  "checked": "search-extract",
+  "notes": "Rare pick. mm is total length, typical adult from general knowledge (largest recorded 38.4 inches, A-Z Animals). \"Strongest venom of any rattlesnake\" appears only on popular sites (SnakeRadar, A-Z Animals), so the card says \"very strong\" instead. Diet not in the extracts. Range end \"into Sonora\" per ADW; it may reach further south, not checked."
+ },
+ {
+  "id": "western-threadsnake",
+  "name": "Western Threadsnake",
+  "sci": "Rena humilis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 250,
+  "move": {
+   "dash": 40,
+   "startle": 1.0,
+   "jitter": 1.2,
+   "burst": false,
+   "curl": false,
+   "size": 2
+  },
+  "quick": {
+   "Group": "Snake",
+   "Eats": "Ants and termites, with their eggs, larvae and pupae",
+   "Job": "Ant-nest raider",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Ants, termites",
+   "job": "Nest raider"
+  },
+  "bits": [
+   "It eats ants, termites and their babies.",
+   "It follows ant scent trails to their nests.",
+   "Sometimes it lives right inside ant nests.",
+   "Stuff on its skin keeps ants calm.",
+   "Scared, it coils and oozes a stinky liquid.",
+   "It is thin enough to slide through ant tunnels."
+  ],
+  "fact": "A thin, worm-like snake that hunts ants and termites underground. It follows ant scent trails to their nests and eats the eggs, larvae and pupae.",
+  "more": [
+   "Its slender body lets it slip through the tunnels of its prey.",
+   "Stuff on its skin calms ants so it can move through their nests.",
+   "When attacked it coils tight and gives off a stinky fluid that drives ants away.",
+   "It lives where the soil is loose enough to burrow."
+  ],
+  "clues": [
+   "Its skin makes angry ants calm down.",
+   "It follows ant scent trails back to the nest.",
+   "It eats ant and termite eggs, larvae and pupae.",
+   "A tiny, thin snake that looks like a shiny worm."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a tiny wild snake, so it is photographed and let go where it was found.",
+  "sources": [
+   "https://www.desertmuseum.org/books/nhsd_blind_snake.php",
+   "https://en.wikipedia.org/wiki/Rena_humilis",
+   "https://a-z-animals.com/animals/western-blind-snake/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length from general knowledge (about 18 to 30 cm). Put under dead cactus because it hunts termites, which live there in this game; no source names dead cactus for it. Pinkish-brown shiny colour drawn from the real animal."
+ },
+ {
+  "id": "desert-kingsnake",
+  "name": "Desert Kingsnake",
+  "sci": "Lampropeltis splendida",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 900,
+  "move": {
+   "dash": 55,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Snake",
+   "Eats": "Rodents, lizards and snakes, even rattlesnakes",
+   "Job": "Snake eater",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Snakes, rodents",
+   "job": "Snake eater"
+  },
+  "bits": [
+   "It eats rattlesnakes.",
+   "Rattlesnake venom hardly harms it.",
+   "It bites behind the head, then squeezes.",
+   "It also eats rodents and lizards.",
+   "Its black back is speckled with yellow.",
+   "It has no venom."
+  ],
+  "fact": "A glossy black snake speckled with yellow that eats other snakes, even rattlesnakes. Rattlesnake venom hardly harms it.",
+  "more": [
+   "It grabs a rattlesnake behind the head and squeezes it.",
+   "It also eats rodents and lizards.",
+   "Scientists say it is highly tolerant of, and maybe immune to, rattlesnake venom.",
+   "It lives in Arizona, New Mexico and Texas."
+  ],
+  "clues": [
+   "It grabs its prey behind the head and squeezes.",
+   "Rattlesnake venom hardly harms it.",
+   "It eats other snakes, even rattlesnakes.",
+   "A glossy black snake speckled with yellow."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a wild snake, so it is photographed and let go where it was found.",
+  "sources": [
+   "https://desertmuseum.org/books/nhsd_kingsnake.php",
+   "https://en.wikipedia.org/wiki/Desert_kingsnake"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length from general knowledge. The Desert Museum page covers the \"common kingsnake\" of the Sonoran Desert, then lumped with this species; rattlesnake-eating is described for kingsnakes in that sense. Western Arizona kingsnakes are now often called California kingsnake (L. californiae); this record is the speckled desert kingsnake of southeastern Arizona."
+ },
+ {
+  "id": "red-spotted-toad",
+  "name": "Red-spotted Toad",
+  "sci": "Anaxyrus punctatus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 55,
+  "move": {
+   "dash": 40,
+   "startle": 1.0,
+   "jitter": 0.9,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Mainly insects",
+   "Job": "Dusk hunter",
+   "Young": "Breeds from about March to June"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Dusk hunter"
+  },
+  "bits": [
+   "Tiny red dots cover its back.",
+   "The bumps behind its eyes are small and round.",
+   "No other North American toad has round ones.",
+   "It sings a high trill up to 10 seconds.",
+   "It hides in rock cracks by day.",
+   "It comes out at dusk to eat insects."
+  ],
+  "fact": "A small, flat toad covered in tiny red dots. It is the only North American toad with small, round glands about the size of its eye.",
+  "more": [
+   "Adults are about 4 to 7.5 centimetres long.",
+   "Males call with a high trill that lasts 4 to 10 seconds.",
+   "It breeds from about March to June.",
+   "It lives almost all over Arizona, except the high mountains and the Yuma Desert."
+  ],
+  "clues": [
+   "Males sing a high trill 4 to 10 seconds long.",
+   "By day it hides in cracks in the rocks.",
+   "Its glands behind the eyes are small and round, not long.",
+   "A small grey toad covered in tiny red dots."
+  ],
+  "legs": 4,
+  "releaseNote": "Its skin is delicate and needs to stay damp, so it is photographed and let go.",
+  "sources": [
+   "https://www.nps.gov/grca/learn/nature/Red-Spotted_Toad.htm",
+   "https://amphibiaweb.org/species/260",
+   "https://en.wikipedia.org/wiki/Red-spotted_toad",
+   "https://herpatlas.sdnhm.org/species/overview/red-spotted-toad/5/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is snout-to-vent length, middle of the 3.7 to 7.5 cm range. Its glands are the parotoids; the card avoids calling them poisonous because the extracts did not say so."
+ },
+ {
+  "id": "great-plains-toad",
+  "name": "Great Plains Toad",
+  "sci": "Anaxyrus cognatus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 80,
+  "move": {
+   "dash": 40,
+   "startle": 1.0,
+   "jitter": 0.8,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Not confirmed in sources",
+   "Job": "Loud singer",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Not known yet",
+   "job": "Loud singer"
+  },
+  "bits": [
+   "Its trill can last more than 20 seconds.",
+   "Its call is loud and metallic.",
+   "Big dark spots are edged with cream.",
+   "Its belly has no spots.",
+   "In Arizona it grows up to 5 inches."
+  ],
+  "fact": "Males make a loud, metallic trill that can last over 20 seconds. Its back has big dark spots outlined in cream.",
+  "more": [
+   "Some calls go on for 10 to 50 seconds.",
+   "In Arizona adults are about 5.5 to 12.5 centimetres long.",
+   "It lives mostly in grasslands.",
+   "Near the lower Colorado River, Woodhouse's toads seem to be pushing it out."
+  ],
+  "clues": [
+   "Woodhouse's toads seem to be pushing it out in some places.",
+   "Its call can last nearly a minute.",
+   "Its belly has no spots.",
+   "A toad with big dark spots outlined in cream."
+  ],
+  "legs": 4,
+  "releaseNote": "Its skin is delicate and needs to stay damp, so it is photographed and let go.",
+  "sources": [
+   "https://amphibiaweb.org/species/145",
+   "https://reptilesofaz.org/?p=278",
+   "https://herpneb.unl.edu/great-plains-toad/",
+   "https://www.dnr.state.mn.us/reptiles_amphibians/frogs_toads/toads/greatplains.html",
+   "https://en.wikipedia.org/wiki/Great_Plains_toad"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is snout-to-vent length inside the Arizona range of 2.2 to 5 inches. Weakest habitat fit of my set: sources say grasslands; the Arizona guide places it in the lower Colorado River valley and croplands west of Phoenix. Placed at the sandy wash after rain; burrowing was not confirmed. Diet not in the extracts."
+ },
+ {
+  "id": "sonoran-green-toad",
+  "name": "Sonoran Green Toad",
+  "sci": "Anaxyrus retiformis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 50,
+  "rare": true,
+  "move": {
+   "dash": 35,
+   "startle": 1.2,
+   "jitter": 0.8,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Not confirmed in sources",
+   "Job": "Rain singer",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Not known yet",
+   "job": "Rain singer"
+  },
+  "bits": [
+   "It spends most of its life underground.",
+   "It comes out after big summer rains.",
+   "Males may sing for only a few nights a year.",
+   "Its buzz sounds like an alarm clock.",
+   "Its green skin has a black net pattern.",
+   "In the US it lives in just two counties."
+  ],
+  "fact": "This little green toad with a black net pattern stays underground about ten months of the year. After big monsoon rains, males buzz like alarm clocks for just a few nights.",
+  "more": [
+   "Its yellow-green skin has black or brown net-like markings and black-tipped warts.",
+   "It grows to only about 5.7 centimetres long.",
+   "In the United States it lives only in Pima and Pinal counties, Arizona.",
+   "It breeds in rain-filled puddles, ditches and washes, not in permanent water."
+  ],
+  "clues": [
+   "In the US it lives only in two Arizona counties.",
+   "Its buzz lasts 2 to 4 seconds.",
+   "It hides underground about ten months a year.",
+   "A small green toad with a black net pattern."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a rare find with delicate skin, so it is photographed and let go.",
+  "sources": [
+   "https://desertmuseum.org/books/nhsd_green_toad.php",
+   "https://reptilesofaz.org/turtle-amphibs-subpages/h-a-retiformis/",
+   "https://en.wikipedia.org/wiki/Sonoran_green_toad",
+   "https://acousticatlas.org/item.php?id=631",
+   "https://www.tucsonherpsociety.info/?p=885"
+  ],
+  "checked": "search-extract",
+  "notes": "Rare pick: sources do not call it endangered (Wikipedia: population believed stable), but it is above ground only a few weeks a year and lives in a small range. mm is snout-to-vent length (to 57 mm, Desert Museum; males 38 to 48 and females 46 to 58 mm, Arizona guide)."
+ },
+ {
+  "id": "horse-lubber-grasshopper",
+  "name": "Western Horse Lubber",
+  "sci": "Taeniopoda eques",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 60,
+  "move": {
+   "dash": 35,
+   "startle": 1.5,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect (grasshopper)",
+   "Eats": "Not confirmed in sources",
+   "Job": "Toxic warner",
+   "Young": "Wingless black-and-yellow nymphs"
+  },
+  "chips": {
+   "eats": "Not known yet",
+   "job": "Toxic warner"
+  },
+  "bits": [
+   "It is one of North America's biggest grasshoppers.",
+   "Its black and yellow body is toxic.",
+   "Most hunters leave it alone.",
+   "Grasshopper mice eat it anyway.",
+   "Its babies have no working wings.",
+   "A big female weighs about 9 grams."
+  ],
+  "fact": "One of the biggest grasshoppers in North America. Its black-and-yellow body is toxic, and few animals will eat it.",
+  "more": [
+   "A female can be 7 centimetres long and weigh 9 grams.",
+   "Only some invertebrates and grasshopper mice have been shown to ignore its toxins.",
+   "Its young have no working wings but already wear black and yellow.",
+   "It lives from southern Arizona to the Big Bend area of Texas."
+  ],
+  "clues": [
+   "Grasshopper mice are among the few hunters that eat it.",
+   "Its young have no working wings.",
+   "Most animals leave it alone because it is toxic.",
+   "A huge black-and-yellow grasshopper."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Taeniopoda_eques",
+   "https://bugguide.net/node/view/1954195/bgimage"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is body length of a big adult (female to 7 cm). Nearly all facts rest on the Wikipedia article (which cites primary studies); BugGuide and EOL only confirmed identity and photos. Hissing and foaming defences are real for lubbers but were not confirmed in a source, so left out. Placed at the sandy wash at dusk; it walks on open ground but no source named a site."
+ },
+ {
+  "id": "white-lined-sphinx-caterpillar",
+  "name": "White-lined Sphinx Caterpillar",
+  "sci": "Hyles lineata",
+  "rank": "species",
+  "mount": "jar",
+  "mm": 70,
+  "move": {
+   "dash": 25,
+   "startle": 2.0,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect (caterpillar)",
+   "Eats": "Sand verbena and other plants",
+   "Job": "Leaf muncher",
+   "Young": "This is the young stage of a sphinx moth"
+  },
+  "chips": {
+   "eats": "Leaves",
+   "job": "Leaf muncher"
+  },
+  "bits": [
+   "It grows up to be a white-lined sphinx moth.",
+   "Tohono O'odham people collected and ate them.",
+   "Some years, huge numbers appear at once.",
+   "It can be green or black.",
+   "It eats sand verbena and other plants."
+  ],
+  "fact": "In some years huge numbers of these caterpillars appear. The Tohono O'odham and Cahuilla people collected the nearly grown ones to eat.",
+  "more": [
+   "They were gathered while feeding on sand verbena in the Sonoran Desert.",
+   "Caterpillars can be green with spots or black with stripes.",
+   "How many there are changes a lot from year to year.",
+   "Big population booms send the moths flying north to new places."
+  ],
+  "clues": [
+   "Its numbers boom in some years and drop in others.",
+   "People in the Sonoran Desert once gathered it as food.",
+   "It munches sand verbena.",
+   "A plump caterpillar that becomes a sphinx moth."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://hort.extension.wisc.edu/articles/white-lined-sphinx-moth-hyles-lineata/",
+   "https://www.butterfliesandmoths.org/species/Hyles-lineata",
+   "https://en.wikipedia.org/wiki/Hyles_lineata"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is length of a big caterpillar from general knowledge (up to about 7 to 8 cm). Drawn as the green form with a row of yellow-edged spots and the tail horn, from the real animal; the horn was not confirmed in an extract, so no card text mentions it."
+ },
+ {
+  "id": "jerusalem-cricket",
+  "name": "Jerusalem Cricket",
+  "sci": "Stenopelmatidae",
+  "rank": "family",
+  "mount": "jar",
+  "mm": 45,
+  "move": {
+   "dash": 30,
+   "startle": 1.6,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect",
+   "Eats": "Not confirmed in sources",
+   "Job": "Digger",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Not known yet",
+   "job": "Digger"
+  },
+  "bits": [
+   "It drums its belly on the ground to find mates.",
+   "Each kind drums its own song.",
+   "It has very strong jaws.",
+   "It may play dead when picked up.",
+   "It lives under rocks in loose soil."
+  ],
+  "fact": "A big-headed, wingless digger that lives under rocks in loose soil. To find a mate it drums its belly on the ground.",
+  "more": [
+   "Each kind has its own drumming song.",
+   "One kind, the Navajo Jerusalem cricket, lives only in Arizona.",
+   "Scientists are still sorting out how many kinds there are.",
+   "Nobody is sure where the name Jerusalem came from."
+  ],
+  "clues": [
+   "Each kind drums a different rhythm.",
+   "Nobody is sure how it got its name.",
+   "It drums its belly on the ground to find a mate.",
+   "A big-headed digger found under rocks."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "It has very strong jaws and can give a hard nip, so let it walk off rather than picking it up.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jerusalem_cricket",
+   "https://en.wikipedia.org/wiki/Ammopelmatus_navajo",
+   "https://www.earth.com/animal-encyclopedia/Arthropoda/Stenopelmatidae/stenopelmatus-navajo/en/",
+   "https://cales.arizona.edu/backyards/sites/cals.arizona.edu.backyards/files/b11summer_p6.pdf",
+   "https://www.usgs.gov/publications/generic-relationships-new-world-jerusalem-crickets-orthoptera-stenopelmatoidea"
+  ],
+  "checked": "search-extract",
+  "notes": "Identified to family only: Arizona has several kinds and their genera are being revised (Stenopelmatus, Ammopelmatus). mm is body length from general knowledge. \"Hard nip\" is my reading of \"very strong jaws\" in the Arizona extension newsletter; the same writer held one in her palm and it played dead. Wingless body and big head drawn from the real animal."
+ },
+ {
+  "id": "pacific-cicada-killer",
+  "name": "Pacific Cicada Killer",
+  "sci": "Sphecius convallis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 30,
+  "move": {
+   "dash": 80,
+   "startle": 0.7,
+   "jitter": 1.2,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Wasp",
+   "Eats": "Its grubs eat cicadas",
+   "Job": "Cicada hunter",
+   "Young": "Grubs that eat a stung, still cicada"
+  },
+  "chips": {
+   "eats": "Cicadas",
+   "job": "Cicada hunter"
+  },
+  "bits": [
+   "It hunts cicadas.",
+   "Its sting makes a cicada stop moving.",
+   "It flies home carrying a whole cicada.",
+   "It lays an egg on the cicada.",
+   "Its baby eats the cicada.",
+   "People mistake it for a giant hornet."
+  ],
+  "fact": "The mother wasp stings a cicada so it cannot move, then flies it home to her burrow. She lays an egg on it, and her grub eats the cicada.",
+  "more": [
+   "She puts the cicada in a nest cell, lays an egg on it and seals the cell.",
+   "A big group has nested at Ruby, Arizona, since at least the 1950s.",
+   "People sometimes mistake cicada killers for Asian giant hornets.",
+   "Scientists have studied it in the Sonoran Desert."
+  ],
+  "clues": [
+   "One town in Arizona has had a big colony since the 1950s.",
+   "People sometimes mistake it for a giant hornet.",
+   "It seals its egg in a burrow with a cicada.",
+   "A big wasp that flies cicadas home to its burrow."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "A female can sting if she is grabbed or stepped on, so watch her from a step away.",
+  "releaseNote": "It is a stinging wasp, so it is photographed and left to its burrow.",
+  "sources": [
+   "https://extension.arizona.edu/sites/extension.arizona.edu/files/programs/mistaken-identity-cicada-killer-wasp-asian-giant-hornet.pdf",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6364288",
+   "https://en.wikipedia.org/wiki/Sphecius_convallis",
+   "https://bugeric.blogspot.com/2010/07/wasp-wednesday-pacific-cicada-killer.html"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is body length from general knowledge (about 2.5 to 3.5 cm). The extension paper describes cicada killers in general alongside this species. \"Males are harmless\" was not confirmed and is not claimed. The safety note reflects that females carry the sting they use on cicadas."
+ },
+ {
+  "id": "giant-crab-spider",
+  "name": "Giant Crab Spider",
+  "sci": "Olios giganteus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 25,
+  "move": {
+   "dash": 100,
+   "startle": 0.5,
+   "jitter": 1.0,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Spider",
+   "Eats": "Insects",
+   "Job": "Night stalker",
+   "Young": "Guarded by their mother"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Night stalker"
+  },
+  "bits": [
+   "It hides in dead saguaros by day.",
+   "It hunts at night without a web.",
+   "It stalks and chases its prey.",
+   "Its legs stick out sideways like a crab.",
+   "Mothers guard their egg sacs and babies.",
+   "It sometimes walks into houses."
+  ],
+  "fact": "A big, long-legged hunter that hides in dead saguaros and under rocks by day. At night it stalks and chases insects instead of building a web.",
+  "more": [
+   "It lives all over Arizona and Sonora.",
+   "It holds its thick, hairy legs out sideways, like a crab.",
+   "A mother guards her egg sac and her young.",
+   "It sometimes wanders into houses."
+  ],
+  "clues": [
+   "A mother guards her egg sac and babies.",
+   "It does not spin a web to catch food.",
+   "By day it hides inside dead saguaros.",
+   "A big spider whose legs stick out sideways like a crab."
+  ],
+  "legs": 8,
+  "safety": "care",
+  "safetyNote": "It can bite if trapped; bites are rare and usually mild, but let it walk away.",
+  "releaseNote": "It is a big biting spider, so it is photographed and left in its cactus.",
+  "sources": [
+   "https://desertmuseum.org/books/nhsd_giantcrab_spider.php",
+   "https://bugeric.blogspot.com/2012/01/spider-sunday-giant-crab-spider.html",
+   "https://en.wikipedia.org/wiki/Olios_giganteus",
+   "https://bugswithmike.com/guide/arthropoda/chelicerata/arachnida/araneae/araneomorphae/sparassidae/olios",
+   "https://spideridentifications.com/giant-crab.html"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is body length from general knowledge (about 2 to 2.5 cm; leg span much more). Sources disagree on how painful the bite is (Wikipedia: harmless; one page: can be painful), so the note says rare and usually mild."
+ },
+ {
+  "id": "agave-snout-weevil",
+  "name": "Agave Snout Weevil",
+  "sci": "Scyphophorus acupunctatus",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 13,
+  "move": {
+   "dash": 30,
+   "startle": 1.6,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Beetle (weevil)",
+   "Eats": "Agave plants",
+   "Job": "Agave borer",
+   "Young": "Legless white grubs inside agaves"
+  },
+  "chips": {
+   "eats": "Agave",
+   "job": "Agave borer"
+  },
+  "bits": [
+   "It has a snout with jaws at the tip.",
+   "Mothers lay eggs in the base of agaves.",
+   "Its grubs eat the agave from inside.",
+   "Its grubs can turn a plant to mush.",
+   "It picks agaves that are about to flower.",
+   "Its grubs have no legs."
+  ],
+  "fact": "A dull black weevil with a snout. Its legless grubs eat the heart of an agave until the plant rots to mush.",
+  "more": [
+   "Females lay eggs at the base of the plant.",
+   "It often attacks agaves at the end of their life, ready to flower.",
+   "Its grubs are creamy white with a reddish head.",
+   "Adults are about 12 to 15 millimetres long."
+  ],
+  "clues": [
+   "It likes agaves that are about to flower.",
+   "Its grubs are creamy white and legless.",
+   "Its grubs can turn an agave to mush.",
+   "A dull black beetle with a snout."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://cales.arizona.edu/yavapai/anr/hort/byg/archive/agavesnoutweevil.html",
+   "https://cales.arizona.edu/yavapai/anr/hort/byg/archive/pestsofagavesandyuccas.html"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is adult body length including snout (12 to 15 mm). Agave is a succulent, not a cactus: it is placed under \"dead cactus\" as the game's dead-succulent site. Check with the lead if the site should be cacti only."
+ },
+ {
+  "id": "cactus-hover-fly-maggot",
+  "name": "Hover Fly Maggot",
+  "sci": "Syrphidae (larva)",
+  "rank": "family",
+  "mount": "jar",
+  "mm": 15,
+  "move": {
+   "dash": 25,
+   "startle": 1.8,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Insect (fly larva)",
+   "Eats": "Rotting cactus",
+   "Job": "Recycler",
+   "Young": "This is the young stage; it becomes a hover fly"
+  },
+  "chips": {
+   "eats": "Rotting cactus",
+   "job": "Recycler"
+  },
+  "bits": [
+   "It lives in rotting saguaro cactus.",
+   "It helps turn dead cactus back into soil.",
+   "One chunk of rotten cactus held 413 tiny animals.",
+   "It grows up to be a hover fly.",
+   "Pseudoscorpions in the rot hunt fly babies."
+  ],
+  "fact": "When a saguaro dies and rots, it becomes a home for many tiny animals. Hover fly maggots like this one help recycle the soggy cactus.",
+  "more": [
+   "Rotting cactus is full of beetles, flies and the animals that hunt them.",
+   "In about one cubic foot of rotten saguaro, scientists counted 413 small animals.",
+   "Tiny pseudoscorpions in the rot eat fly larvae and mites.",
+   "Rot can start when a germ called Erwinia attacks the cactus."
+  ],
+  "clues": [
+   "Pseudoscorpions in the rot hunt animals like it.",
+   "Rot often starts when a germ attacks a saguaro.",
+   "It recycles rotting cactus.",
+   "A maggot found inside a dead, soggy saguaro."
+  ],
+  "legs": 0,
+  "sources": [
+   "https://desertmuseum.org/books/nhsd_insects_saguaro_new.php",
+   "https://arizonadailyindependent.com/?p=40772",
+   "https://www.cambridge.org/core/journals/canadian-entomologist/article/abs/arthropod-diversity-in-necrotic-tissue-of-three-species-of-columnar-cacti-cactaceae/443C27FD9B53FF941E21CF117D280774"
+  ],
+  "checked": "search-extract",
+  "notes": "Identified to family only (syrphid fly larvae named by the Desert Museum page on insects in rotting saguaro). mm is length of a grown larva from general knowledge. Drawn as a cream, segmented maggot with a short dark breathing tube at the rear, like the cactus-breeding Copestylum larvae (general knowledge, not from an extract)."
+ }
+]

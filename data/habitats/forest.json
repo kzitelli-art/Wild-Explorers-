@@ -72,7 +72,17 @@
     "fall-field-cricket": 2,
     "spider-wasp": 1,
     "flat-backed-millipede": 2,
-    "blow-fly-maggot": 2
+    "blow-fly-maggot": 2,
+    "eastern-milksnake": 2,
+    "eastern-ratsnake": 1,
+    "red-bellied-snake": 2,
+    "smooth-greensnake": 1,
+    "northern-racer": 1,
+    "mountain-earthsnake": 1,
+    "northern-copperhead": 1,
+    "common-five-lined-skink": 2,
+    "eastern-fence-lizard": 2,
+    "wood-turtle": 1
    },
    "cover": "log",
    "wide": true
@@ -105,7 +115,9 @@
     "luna-moth": 1,
     "green-salamander": 1,
     "hickory-tussock-caterpillar": 1,
-    "flat-backed-millipede": 2
+    "flat-backed-millipede": 2,
+    "common-five-lined-skink": 1,
+    "eastern-fence-lizard": 1
    },
    "cover": "bark"
   },
@@ -141,7 +153,12 @@
     "green-salamander": 1,
     "jefferson-salamander": 1,
     "northern-ravine-salamander": 2,
-    "fall-field-cricket": 3
+    "fall-field-cricket": 3,
+    "eastern-milksnake": 2,
+    "red-bellied-snake": 2,
+    "mountain-earthsnake": 1,
+    "northern-copperhead": 1,
+    "timber-rattlesnake": 1
    },
    "cover": "stone"
   },
@@ -165,7 +182,9 @@
     "elephant-stag-beetle": 1,
     "eastern-hercules-beetle": 1,
     "eyed-click-beetle": 1,
-    "spotted-lanternfly": 1
+    "spotted-lanternfly": 1,
+    "eastern-ratsnake": 2,
+    "common-five-lined-skink": 2
    },
    "cover": "stump"
   },
@@ -210,7 +229,12 @@
     "hickory-tussock-caterpillar": 3,
     "spider-wasp": 2,
     "flat-backed-millipede": 3,
-    "blow-fly-maggot": 2
+    "blow-fly-maggot": 2,
+    "red-bellied-snake": 2,
+    "smooth-greensnake": 2,
+    "northern-racer": 2,
+    "mountain-earthsnake": 1,
+    "wood-turtle": 1
    },
    "cover": "leaves"
   }

@@ -28,7 +28,9 @@
   "ground": "#b0805a",
   "path": "#e0c090",
   "tent": "#c84a3a",
-  "night": "stars"
+  "night": "stars",
+  "flow": "across",
+  "wash": true
  },
  "trailBlurb": "Rocks, cactus and sandy washes. Look under things."
 }

@@ -55,7 +55,8 @@
     "crane-fly-larva": 2,
     "fishfly-larva": 2,
     "northern-spring-salamander": 2,
-    "mudpuppy": 1
+    "mudpuppy": 1,
+    "queensnake": 2
    },
    "cover": "stone"
   },
@@ -98,7 +99,10 @@
     "mudpuppy": 1,
     "red-spotted-newt": 2,
     "giant-water-bug": 2,
-    "green-frog-tadpole": 2
+    "green-frog-tadpole": 2,
+    "queensnake": 2,
+    "eastern-musk-turtle": 2,
+    "eastern-spiny-softshell": 1
    },
    "cover": "stone"
   },
@@ -120,7 +124,10 @@
     "seal-salamander": 2,
     "allegheny-mountain-dusky-salamander": 3,
     "northern-red-salamander": 2,
-    "long-tailed-salamander": 2
+    "long-tailed-salamander": 2,
+    "queensnake": 1,
+    "painted-turtle": 1,
+    "eastern-musk-turtle": 1
    },
    "cover": "root"
   },
@@ -140,7 +147,9 @@
     "northern-water-snake": 2,
     "red-spotted-newt": 2,
     "giant-water-bug": 2,
-    "green-frog-tadpole": 2
+    "green-frog-tadpole": 2,
+    "painted-turtle": 2,
+    "eastern-spiny-softshell": 1
    },
    "cover": "ripple"
   }

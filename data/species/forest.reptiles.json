@@ -1,0 +1,688 @@
+[
+ {
+  "id": "eastern-milksnake",
+  "name": "Eastern Milksnake",
+  "sci": "Lampropeltis triangulum",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 760,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Reptile (snake)",
+   "Eats": "Mice, and sometimes other snakes",
+   "Job": "Hunter",
+   "Young": "Hatch from eggs laid in rotting logs or under rocks"
+  },
+  "chips": {
+   "eats": "Mice",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It does not drink milk. That is a myth.",
+   "It visits barns to hunt the mice there.",
+   "Scared, it buzzes its tail in dry leaves.",
+   "It sometimes eats other snakes.",
+   "Its belly looks like a black-and-white checkerboard.",
+   "It is harmless, but people mistake it for a copperhead."
+  ],
+  "fact": "A harmless snake with black-edged, red-brown blotches on a grey-tan back. It hunts mice under logs, boards and rocks, mostly at night.",
+  "more": [
+   "Its name comes from an old tale that it milked cows. No snake drinks milk.",
+   "When scared it shakes its tail in dry leaves, which can sound like a rattle.",
+   "Females lay a dozen or so eggs in rotting logs or under rocks in early summer.",
+   "It has round pupils and a checkered belly. A copperhead's belly is plain cream.",
+   "Grown ones are about two to four feet long."
+  ],
+  "clues": [
+   "It spends most of its time hidden under logs, boards and rocks.",
+   "An old tale says it sneaks milk from cows in barns.",
+   "Scared, it shakes its tail so the dry leaves buzz.",
+   "A grey snake with black-edged red-brown blotches down its back."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a harmless wild snake that eats mice, so it goes back under its log.",
+  "sources": [
+   "https://heritageconservancy.org/know-thy-snake-neighbor-eastern-milksnake-lampropeltis-triangulum/",
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/eastern-milksnake",
+   "https://www.mass.gov/info-details/learn-about-milksnakes",
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/reptiles-amphibians/factsnake.pdf",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/snakes",
+   "https://www.paherps.com/herps/snakes/milksnake/",
+   "https://www.paherps.com/counties/westmoreland-county/",
+   "https://www.paherps.com/counties/fayette-county/"
+  ],
+  "notes": "mm is total length (PA sources: about 24 to 52 in; 760 mm is about 30 in). Verified in both Westmoreland and Fayette (PA Amphibian and Reptile Survey lists via paherps.com county pages, search extracts). Tail-buzzing in dry leaves and eggs in rotting logs: Massachusetts. Eats mice and other snakes: Massachusetts (mostly small mammals and other snakes). Barn and milk myth: Connecticut DEEP. Checkered belly, round pupils, mistaken for copperhead: PA Fish and Boat and Heritage Conservancy extracts. Some PA milksnakes look more brown than red; drawn with red-brown saddles and the pale V on the neck. No safety field: no extract described it biting."
+ },
+ {
+  "id": "eastern-ratsnake",
+  "name": "Eastern Ratsnake",
+  "sci": "Pantherophis alleghaniensis",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 1300,
+  "move": {
+   "dash": 55,
+   "startle": 1.6,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Reptile (snake)",
+   "Eats": "Eggs and baby birds from nests, and other small animals",
+   "Job": "Climbing hunter",
+   "Young": "Hatch from 5 to 27 eggs; young are grey with dark blotches"
+  },
+  "chips": {
+   "eats": "Bird eggs",
+   "job": "Climber"
+  },
+  "bits": [
+   "It is Pennsylvania's biggest snake.",
+   "It climbs trees to find bird nests.",
+   "Its chin and throat are white.",
+   "Babies are grey with dark blotches, not black.",
+   "A mother may lay 27 eggs at once.",
+   "It is not venomous."
+  ],
+  "fact": "Pennsylvania's biggest snake: shiny black with a white chin and throat. It is a great climber and goes up trees looking for bird nests.",
+  "more": [
+   "People also call it the black rat snake.",
+   "Young ones are grey with dark blotches. The pattern fades as they grow.",
+   "Females lay batches of 5 to 27 eggs and do not look after them.",
+   "It climbs trees and shrubs looking for bird nests."
+  ],
+  "clues": [
+   "Its babies are blotched grey but grow up almost all black.",
+   "It is the biggest kind of snake in Pennsylvania.",
+   "It climbs high into trees looking for bird nests.",
+   "A big, shiny black snake with a white chin."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a harmless wild climber that belongs in its own patch of woods.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/snakes",
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/eastern-ratsnake",
+   "https://marylandbiodiversity.com/view/895",
+   "https://ufwildlife.ifas.ufl.edu/snakes/easternratsnake.shtml",
+   "https://www.alleghenycounty.us/files/assets/county/v/1/parks/north-park/latodami/reptiles-of-north-park-brochure.pdf",
+   "https://www.paherps.com/herps/snakes/rat_snake/",
+   "https://www.paherps.com/counties/westmoreland-county/",
+   "https://www.paherps.com/counties/fayette-county/"
+  ],
+  "notes": "mm is total length; 1300 mm (about 4 ft) is my estimate of a typical adult: no extract gave a typical length (a local column said up to nearly 100 in). 'Biggest snake in PA' follows the PA Fish and Boat snakes page, which calls the northern racer the second-largest after the eastern ratsnake. White chin and throat: PA guide extract ('chin and throat areas are a toneless white or cream'). Excellent climber: Maryland Biodiversity / Florida extracts; climbing for bird nests: Allegheny County North Park brochure. Eggs 5 to 27, no care: search extract (Connecticut / a-z summary). Blotched grey young: Maryland Biodiversity and Florida. Verified in Westmoreland and Fayette. Eats field lists only what the extracts support (bird nests); rodents are likely but were not confirmed."
+ },
+ {
+  "id": "red-bellied-snake",
+  "name": "Northern Red-bellied Snake",
+  "sci": "Storeria occipitomaculata occipitomaculata",
+  "rank": "subspecies",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 250,
+  "move": {
+   "dash": 45,
+   "startle": 1.4,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Reptile (snake)",
+   "Eats": "Mostly slugs, also snails and earthworms",
+   "Job": "Slug hunter",
+   "Young": "Born alive, about 7 or 8 at a time, about 3 inches long"
+  },
+  "chips": {
+   "eats": "Slugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its belly is bright red.",
+   "It eats mostly slugs.",
+   "Its hooked teeth hold on to slippery slugs.",
+   "Scared, it curls its lip to show tiny teeth.",
+   "Babies are born alive, about three inches long.",
+   "Three pale spots sit on the back of its neck."
+  ],
+  "fact": "A small, shy snake with a bright red belly. It hides under logs, rocks and leaves by day and hunts slugs at night.",
+  "more": [
+   "Its back can be grey, brown or black, but the belly is red.",
+   "Its slender teeth curve backward to help it hold slippery slugs.",
+   "Bothered, it gives off a musky smell from special glands.",
+   "Adults are only about 8 to 16 inches long.",
+   "It helps keep slugs, snails and worms in check."
+  ],
+  "clues": [
+   "Its back-curving teeth help it hold on to slippery food.",
+   "When it is bothered, it curls its lips to show its teeth.",
+   "It hides under logs by day and hunts slugs at night.",
+   "A small brown snake with a bright red belly."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a tiny wild snake that needs its damp hiding spot back.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Storeria_occipitomaculata",
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/northern-redbelly-snake",
+   "https://www.tn.gov/twra/wildlife/reptiles/snakes/red-bellied-snake.html",
+   "https://www.mass.gov/info-details/learn-about-red-bellied-snakes",
+   "https://www.paherps.com/counties/fayette-county/",
+   "https://express.adobe.com/page/WJZuXkNeUPSws/"
+  ],
+  "notes": "mm is total length (8 to 16 in, Tennessee / ADW extracts). Verified in Fayette County (paherps.com county list from the PA Amphibian and Reptile Survey) and named for the Ackermann Nature Preserve in Westmoreland County (Westmoreland Land Trust story map); the paherps Westmoreland list extract did not name it. Slug diet, backward-curved teeth, lip-curling, three nape spots, live birth, nocturnal: Animal Diversity Web / Tennessee extracts. Musk: Connecticut DEEP. Litter of about 7 to 8 is Connecticut's figure. The drawing shows the red belly as a red edge along both sides so it reads from above."
+ },
+ {
+  "id": "smooth-greensnake",
+  "name": "Smooth Greensnake",
+  "sci": "Opheodrys vernalis",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 400,
+  "move": {
+   "dash": 85,
+   "startle": 0.8,
+   "jitter": 0.7,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile (snake)",
+   "Eats": "Caterpillars, crickets, moth larvae, spiders and slugs",
+   "Job": "Bug hunter",
+   "Young": "Hatch from 3 to 13 eggs, often laid in rotting logs"
+  },
+  "chips": {
+   "eats": "Caterpillars",
+   "job": "Bug hunter"
+  },
+  "bits": [
+   "It is bright green all over its back.",
+   "It eats bugs, mostly caterpillars and crickets.",
+   "It eats spiders and slugs too.",
+   "Mothers may lay eggs inside a rotting log.",
+   "In Pennsylvania, nobody is allowed to keep one.",
+   "After it dies, its green turns bright blue."
+  ],
+  "fact": "A slim, harmless, bright green snake that eats bugs instead of mice: caterpillars, crickets and spiders.",
+  "more": [
+   "Most of what it eats is caterpillars, crickets, moth larvae and spiders.",
+   "Females lay 3 to 13 eggs, often in rotting logs or old mouse burrows.",
+   "Pennsylvania gives it no open season: none may be taken or kept.",
+   "Shortly after it dies, its green colour turns bright blue."
+  ],
+  "clues": [
+   "After it dies, its colour changes to blue.",
+   "It eats caterpillars and crickets, not mice or frogs.",
+   "It lays its eggs in rotting logs or old mouse holes.",
+   "A slim snake that is bright green all over."
+  ],
+  "legs": 0,
+  "releaseNote": "It is protected in Pennsylvania, so a photo is the only way to keep it.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Opheodrys_vernalis",
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/smooth-greensnake",
+   "https://dnr.state.mn.us/reptiles_amphibians/smoothgreensnake.html",
+   "https://mnfi.anr.msu.edu/abstracts/zoology/Opheodrys_vernalis.pdf",
+   "https://www.law.cornell.edu/regulations/pennsylvania/58-Pa-Code-SS-79-3",
+   "https://www.eregulations.com/pennsylvania/fishing/reptiles-and-amphibians",
+   "https://www.paherps.com/counties/westmoreland-county/",
+   "https://www.paherps.com/counties/fayette-county/"
+  ],
+  "notes": "mm is total length; 400 mm (about 16 in) is my estimate: no length was in the extracts this session. Verified in Westmoreland and Fayette (paherps county lists). Diet and eggs: Michigan NFI / ADW / Minnesota DNR extracts (clutch 3 to 13 is ADW). Turns blue after death: Connecticut DEEP only. PA: no open season, possession limit 0 (58 Pa. Code 79.3 via Cornell LII; PFBC summary via eRegulations). Prefers grassy openings more than deep woods; placed under leaves and logs because it nests in rotting logs."
+ },
+ {
+  "id": "northern-racer",
+  "name": "Northern Black Racer",
+  "sci": "Coluber constrictor constrictor",
+  "rank": "subspecies",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 1200,
+  "move": {
+   "dash": 115,
+   "startle": 0.4,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Reptile (snake)",
+   "Eats": "Small animals it chases down; young ones eat more insects",
+   "Job": "Daytime hunter",
+   "Young": "Young ones eat more insects than adults do"
+  },
+  "chips": {
+   "eats": "Small animals",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is Pennsylvania's second-biggest snake.",
+   "It can zoom about 8 to 10 miles an hour.",
+   "It hunts in the daytime.",
+   "Its name says constrictor, but it is not one.",
+   "It pins its food down with its body.",
+   "Left alone, it is harmless."
+  ],
+  "fact": "A long, fast black snake. It hunts in the daytime and usually speeds away from people.",
+  "more": [
+   "People often call it the black snake. Adults are three to five feet long.",
+   "Despite its scientific name, it does not squeeze its food. It pins it and swallows it.",
+   "Young racers eat more insects than the adults do.",
+   "Cornered, it can fight hard, but left alone it is harmless."
+  ],
+  "clues": [
+   "Its scientific name says it squeezes food, but it does not.",
+   "Young ones eat more insects than grown-ups do.",
+   "It hunts by day and can zip away at 8 to 10 miles an hour.",
+   "A long, slim, all-black snake that races away."
+  ],
+  "legs": 0,
+  "safety": "care",
+  "safetyNote": "If it is cornered it can bite hard, so let it race off instead of grabbing it.",
+  "releaseNote": "It is a fast wild snake that wants to get away, so we let it go.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/snakes",
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/northern-black-racer",
+   "https://www.mass.gov/info-details/learn-about-north-american-racers",
+   "https://www.paherps.com/counties/westmoreland-county/",
+   "https://www.paherps.com/counties/fayette-county/"
+  ],
+  "notes": "mm is total length (3 to 5 ft, PA Fish and Boat; 1200 mm is about 4 ft). Verified in Westmoreland and Fayette (paherps lists it as 'Northern Racer'). Second-largest PA snake, 'black snake', diurnal, fierce when cornered, harmless left alone: PA Fish and Boat snakes page. Not a constrictor, pins prey, 8 to 10 mph, young eat more invertebrates: Connecticut DEEP / Massachusetts. The drawing gives it a white chin, which racers have, but that detail was not in an extract, so the text does not claim it."
+ },
+ {
+  "id": "mountain-earthsnake",
+  "name": "Mountain Earthsnake",
+  "sci": "Virginia valeriae pulchra",
+  "rank": "subspecies",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 250,
+  "rare": true,
+  "move": {
+   "dash": 35,
+   "startle": 1.8,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Reptile (snake)",
+   "Eats": "Earthworms, almost nothing else",
+   "Job": "Worm hunter",
+   "Young": "Born alive"
+  },
+  "chips": {
+   "eats": "Earthworms",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It eats almost nothing but worms.",
+   "It is about as long as a school ruler.",
+   "Its babies are born alive.",
+   "It lives only in a few mountain areas.",
+   "Tiny black flecks dot its brown back.",
+   "In Pennsylvania it is against the law to keep one."
+  ],
+  "fact": "A small, plain brown snake of rocky, leafy mountain woods. It eats almost nothing but earthworms.",
+  "more": [
+   "It grows to about 7 to 13 inches long.",
+   "Of the three kinds of smooth earthsnake, this one has the smallest range.",
+   "It lives from Virginia and West Virginia through western Pennsylvania to New York.",
+   "One caught in Pennsylvania pretended to be dead."
+  ],
+  "clues": [
+   "Its whole range is a small patch of mountains from Virginia to New York.",
+   "Its babies are born alive instead of hatching.",
+   "It hides in rocky, leafy woods and eats earthworms.",
+   "A small, plain brown snake with tiny black flecks."
+  ],
+  "legs": 0,
+  "releaseNote": "It is rare and protected in Pennsylvania, so it goes back under its rock.",
+  "sources": [
+   "https://virginiaherpetologicalsociety.com/reptiles/snakes/mountain-earthsnake/index.php",
+   "https://dwr.virginia.gov/wildlife/information/mountain-earthsnake/",
+   "https://journals.ku.edu/jnah/article/download/11918/11247",
+   "https://www.law.cornell.edu/regulations/pennsylvania/58-Pa-Code-SS-79-3",
+   "https://www.eregulations.com/pennsylvania/fishing/reptiles-and-amphibians",
+   "https://www.paherps.com/counties/fayette-county/"
+  ],
+  "notes": "Swapped in because three animals on the brief (ring-necked snake, eastern box turtle, northern water snake) are already in the game. mm is total length (7 to 13 in). Verified in Fayette County (paherps list, PA Amphibian and Reptile Survey); the Westmoreland list extract did not name it, so pools are kept small. Range, smallest range of the three subspecies, worm diet, live birth, flecks: Virginia Herpetological Society / Virginia DWR / Kansas JNAH extracts. 'Pretended to play dead after capture' is one Pennsylvania specimen in a journal extract, so worded as 'one caught'. PA: no open season, limit 0 (58 Pa. Code 79.3). Rare: small range, special-concern listing in Virginia, secretive."
+ },
+ {
+  "id": "northern-copperhead",
+  "name": "Northern Copperhead",
+  "sci": "Agkistrodon contortrix",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 760,
+  "move": {
+   "dash": 30,
+   "startle": 2.4,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": true,
+   "size": 8,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Reptile (snake, venomous)",
+   "Eats": "Mice and other small animals; young lure frogs with their tails",
+   "Job": "Ambush hunter",
+   "Young": "Born alive with working fangs and a bright yellow tail tip"
+  },
+  "chips": {
+   "eats": "Mice",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "It is venomous. Look, but never touch.",
+   "Its brown bands are shaped like hourglasses.",
+   "Babies are born alive, not hatched.",
+   "Babies wiggle a yellow tail tip to lure frogs.",
+   "It often freezes instead of sliding away.",
+   "Its colours hide it in dead leaves."
+  ],
+  "fact": "Pennsylvania's most common venomous snake: a copper-coloured head and hourglass-shaped bands. It often keeps still when people come near.",
+  "more": [
+   "Most bites happen when people try to catch or handle it. Bites are rare in Pennsylvania.",
+   "A bite hurts and swells and needs a doctor right away, but is rarely deadly.",
+   "Its babies are born alive with working fangs and a bright yellow tail tip.",
+   "It likes rocky hillsides, stone walls and old foundations.",
+   "In Pennsylvania you need a permit to catch or kill one."
+  ],
+  "clues": [
+   "Its babies are born with a bright yellow tail tip.",
+   "It often freezes instead of slithering away when people come near.",
+   "It hides on rocky hillsides and by old stone walls.",
+   "A venomous snake with a copper head and hourglass-shaped bands."
+  ],
+  "legs": 0,
+  "safety": "observe",
+  "safetyNote": "It is venomous: stay back, never touch it, and tell a grown-up; a bite needs a doctor right away.",
+  "releaseNote": "It is venomous and protected, so we only look from a distance and leave it be.",
+  "sources": [
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/reptiles-amphibians/factsnake.pdf",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/snakes",
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/northern-copperhead",
+   "https://mdc.mo.gov/node/247929",
+   "https://www.mass.gov/info-details/learn-about-copperheads",
+   "https://nationalzoo.si.edu/node/6855",
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/threatened-and-endangered-species/species-plan-timber-rattlesnake.pdf",
+   "https://events.dcnr.pa.gov/event/venomous-snakes-of-ohiopyle-1775",
+   "https://www.paherps.com/counties/westmoreland-county/",
+   "https://www.paherps.com/counties/fayette-county/"
+  ],
+  "notes": "mm is total length (adults about 24 to 37 in, Connecticut; 760 mm is about 30 in). Verified in Westmoreland and Fayette (paherps lists; DCNR 'Venomous snakes of Ohiopyle' program; a 2010 Herald-Standard report of a bite at Ohiopyle). Most common PA venomous snake, rocky hillsides, stone walls, foundations: PA Fish and Boat fact sheet. Hourglass bands, live birth, yellow tail tip: Connecticut. Tail-lure: Missouri MDC (Massachusetts calls it a hypothesis, so the card says 'to lure frogs', which MDC states). Bites rarely fatal but painful, seek medical attention: Smithsonian National Zoo. Bites rare in PA, usually when handling: PA Fish and Boat. Freezing behaviour: a search extract, not a government page. Permit needed to take or kill copperheads and timber rattlesnakes: PFBC timber rattlesnake action plan citing 58 Pa. Code 79.6. Eats mice is general (sources say it helps control rodents). Taxonomy: PA still calls it the northern copperhead; recent checklists merge subspecies into A. contortrix."
+ },
+ {
+  "id": "timber-rattlesnake",
+  "name": "Timber Rattlesnake",
+  "sci": "Crotalus horridus",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 1100,
+  "rare": true,
+  "move": {
+   "dash": 30,
+   "startle": 2.6,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": true,
+   "size": 8,
+   "curlWord": "coiled"
+  },
+  "quick": {
+   "Group": "Reptile (snake, venomous)",
+   "Eats": "Small warm-blooded animals such as mice",
+   "Job": "Ambush hunter",
+   "Young": "A mother has babies only 3 to 5 times in her life"
+  },
+  "chips": {
+   "eats": "Mice",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "It adds a rattle piece each time it sheds.",
+   "Its tail is solid black.",
+   "Some are yellow, some are almost all black.",
+   "Its head is wide, flat and triangle-shaped.",
+   "Left alone, it is shy and calm.",
+   "Many share an old den all winter."
+  ],
+  "fact": "Pennsylvania's largest venomous snake, with dark V-shaped bands and a solid black tail. It is shy and strikes only when cornered or threatened.",
+  "more": [
+   "It sheds every one to two years and adds a new rattle piece each time.",
+   "Some have yellow heads and some black heads. Yellow ones are less common.",
+   "Many winter together in old dens that snakes have used for generations.",
+   "A mother may have babies only three to five times in her whole life.",
+   "It is protected in Pennsylvania. Catching or killing one needs a permit."
+  ],
+  "clues": [
+   "A mother may have young only a few times in her whole life.",
+   "Many of them spend the winter together in an old den.",
+   "It adds a new piece to its tail each time it sheds.",
+   "A heavy, venomous snake with V-shaped bands, a black tail and a rattle."
+  ],
+  "legs": 0,
+  "safety": "observe",
+  "safetyNote": "It is venomous: stay well back, never touch it, and tell a grown-up; a bite needs a hospital right away.",
+  "releaseNote": "It is rare and protected, so we take a photo from far away and leave it alone.",
+  "sources": [
+   "https://www.pa.gov/agencies/dcnr/conservation/wildlife-biodiversity/biodiversity-managament/timber-rattlesnakes",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/reptiles-amphibians/tr-phase2surveyguidelines.pdf",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/reptiles-amphibians/timberrattlesnakepapamphlet.pdf",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/trattlesnake.pdf",
+   "https://www.fishandboat.com/About-Us/Angler-and-Boater/Angler-and-Boater-2024/Documents/MayJune2024_revrattlers.pdf",
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/threatened-and-endangered-species/species-plan-timber-rattlesnake.pdf",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/snakes/timber-rattlesnake-conservation",
+   "https://blog.nature.org/science/2019/07/09/timber-rattlesnakes-cool-facts-and-an-uncertain-future",
+   "https://monvalleyindependent.com/2024/07/13/dry-hot-weather-brings-out-timber-rattlesnakes",
+   "https://cbsnews.com/pittsburgh/news/rattlesnakes-warning-westmoreland-county-st-clair-township",
+   "https://www.paherps.com/counties/westmoreland-county/",
+   "https://www.paherps.com/counties/fayette-county/"
+  ],
+  "notes": "mm is total length; 1100 mm (about 43 in) is my estimate of an adult (max reported 74.5 in in an extract). Westmoreland: PFBC maps put it in eastern Westmoreland; sightings reported in St. Clair and Seward areas and on Ligonier State Game Lands (news extracts); listed for Westmoreland and Fayette on paherps. PA status: removed from the state Candidate list in 2016 (PFBC 2023 action plan) but still protected: a permit is required to take, catch, kill or possess one (58 Pa. Code 79.6). Shy unless cornered, V-shaped bands, black tail, broad flat triangular head, yellow and black phases told by head colour, yellow less common, ancestral communal dens: PFBC documents. Rattle segment per shed, shed every 1 to 2 years, 3 to 5 litters in a life: The Nature Conservancy blog. Eats field (mice) is general knowledge, not in an extract. Drawn as a yellow-phase snake. Rare: genuinely uncommon and protected."
+ },
+ {
+  "id": "common-five-lined-skink",
+  "name": "Common Five-lined Skink",
+  "sci": "Plestiodon fasciatus",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 70,
+  "move": {
+   "dash": 105,
+   "startle": 0.5,
+   "jitter": 0.9,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile (lizard)",
+   "Eats": "Insects and other small invertebrates",
+   "Job": "Hunter",
+   "Young": "Hatch from 4 to 14 eggs that the mother guards"
+  },
+  "chips": {
+   "eats": "Bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Young ones have a bright blue tail.",
+   "Grabbed, its tail breaks off and wiggles.",
+   "The wiggling tail fools the hunter while it escapes.",
+   "It grows a new tail, shorter and greyer.",
+   "Mom guards her eggs and turns them.",
+   "Grown males get orange-red cheeks in spring."
+  ],
+  "fact": "A shiny lizard of damp woods with five pale stripes. Young ones are almost black with a bright blue tail.",
+  "more": [
+   "The blue tail fades to grey as the skink grows up.",
+   "A female lays her eggs in a rotting log and guards them for one to two months.",
+   "Grown males turn brown with orange-red jaws in the spring.",
+   "It lives in about two-thirds of Pennsylvania, south of a line from Crawford to Bucks County."
+  ],
+  "clues": [
+   "A mother stays with her eggs in a rotting log and turns them.",
+   "If a hunter grabs its tail, the tail drops off and wiggles.",
+   "Grown males get orange-red cheeks in spring.",
+   "A striped lizard; young ones have a bright blue tail."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard whose tail can break off, so we let it go without grabbing.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/lizards",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/skinksandlizards.pdf",
+   "https://mdc.mo.gov/discover-nature/field-guide/common-five-lined-skink",
+   "https://www.tn.gov/twra/wildlife/reptiles/lizards/common-five-lined-skink.html",
+   "https://dnr.illinois.gov/content/dam/soi/en/web/dnr/education/cdindex/commonfivelinedskinkapdf.pdf",
+   "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/five-lined-skink/chapter-6.html",
+   "https://animaldiversity.org/accounts/Plestiodon_fasciatus/",
+   "https://archive.org/download/biostor-214935/biostor-214935.pdf",
+   "https://www.paherps.com/counties/westmoreland-county/",
+   "https://www.paherps.com/counties/fayette-county/"
+  ],
+  "notes": "mm is snout-to-vent body length, about 70 mm, my estimate from a 5 to 7 in total length (sourced) of which the tail is over half. Verified: Fayette (paherps list) and Westmoreland (paherps list; Carnegie Museum record near Waterford, 1927-28). Blue juvenile tail fading to grey, PA range line Crawford to Bucks, humid woodlands: PA Fish and Boat. Tail drop and regrowth: Illinois DNR. Egg guarding and turning, 1 to 2 months, rotting logs: COSEWIC / ADW extracts. Male orange-red jaws in spring: Missouri / Tennessee. Eats field: insects is general knowledge, not in an extract. Drawn as a young skink (nearly black, five cream stripes, bright blue tail), the look a child is most likely to remember."
+ },
+ {
+  "id": "eastern-fence-lizard",
+  "name": "Eastern Fence Lizard",
+  "sci": "Sceloporus undulatus",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 75,
+  "move": {
+   "dash": 100,
+   "startle": 0.5,
+   "jitter": 0.7,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile (lizard)",
+   "Eats": "Insects and spiders",
+   "Job": "Hunter",
+   "Young": "Small copies of the adults"
+  },
+  "chips": {
+   "eats": "Bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Boys have bright blue patches on the belly.",
+   "Its back scales are rough and pointy.",
+   "It is Pennsylvania's only spiny lizard.",
+   "It got its name from old wooden fences.",
+   "It is four to seven inches long."
+  ],
+  "fact": "A rough, spiny, grey-brown lizard. Males have bright blue patches near the throat and on the belly.",
+  "more": [
+   "It is the only spiny lizard in Pennsylvania.",
+   "Its name comes from the days when wooden fences were everywhere on farms.",
+   "Grown ones are about four to seven inches long, tail included.",
+   "It lives in roughly the southern two-thirds of Pennsylvania."
+  ],
+  "clues": [
+   "It is the only lizard of its kind in Pennsylvania.",
+   "It was named back when farms had lots of wooden fences.",
+   "It lives in the southern two-thirds of Pennsylvania.",
+   "A rough grey-brown lizard; the male has blue belly patches."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard that belongs on its own sunny log.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/lizards",
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/palizards_allpages-fall2012.pdf",
+   "https://paherps.com/herps/lizards-skinks/fence_lizard",
+   "https://www.webmd.com/pets/what-to-know-about-eastern-fence-lizards",
+   "https://www.paherps.com/counties/westmoreland-county/"
+  ],
+  "notes": "Swapped in because three animals on the brief already exist. mm is snout-to-vent body length, my estimate from a 4 to 7 in total length (PA sources). Verified in Westmoreland (paherps list); not on the Fayette list extract. Male blue patches, only Sceloporus in PA, rough pointed scales, southern two-thirds of PA: PA Fish and Boat and paherps extracts. Name from wooden fences: a WebMD pet page only (unsurprising fact). One extract says it is a PA species of special concern; not confirmed elsewhere, so not used and not marked rare. quick.Eats and quick.Young are general knowledge, not confirmed by an extract. Lives on sunny rocks, logs and stumps at woods' edges; placed at logs and bark."
+ },
+ {
+  "id": "wood-turtle",
+  "name": "Wood Turtle",
+  "sci": "Glyptemys insculpta",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "search-extract",
+  "mm": 190,
+  "rare": true,
+  "move": {
+   "dash": 28,
+   "startle": 2.4,
+   "jitter": 0.15,
+   "burst": false,
+   "curl": true,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Reptile (turtle)",
+   "Eats": "Slugs, snails, worms, beetles, mushrooms",
+   "Job": "Omnivore",
+   "Young": "Does not grow up until about 17 years old"
+  },
+  "chips": {
+   "eats": "Slugs, worms",
+   "job": "Omnivore"
+  },
+  "bits": [
+   "It stomps the ground to bring up worms.",
+   "Its shell looks carved, like a wood sculpture.",
+   "Its neck and front legs are reddish orange.",
+   "It takes about 17 years to grow up.",
+   "It spends winter at the bottom of a stream.",
+   "In Pennsylvania it is against the law to take one."
+  ],
+  "fact": "A land-and-water turtle with a rough, carved-looking shell and an orange neck. It lives along streams and in the woods beside them.",
+  "more": [
+   "It stamps its feet so the ground shakes like rain, and worms come up.",
+   "Slugs and snails are a big part of what it eats, along with mushrooms.",
+   "It spends most of its time within about 300 feet of its home stream.",
+   "It does not breed until about 17 years old, so it is slow to recover.",
+   "It is against the law to take or keep one in Pennsylvania. Take a photo instead."
+  ],
+  "clues": [
+   "It does not grow up until it is about 17 years old.",
+   "It stomps its feet so worms think it is raining.",
+   "It spends winter at the bottom of a stream, then roams the woods.",
+   "A turtle with a carved-looking brown shell and an orange neck."
+  ],
+  "legs": 4,
+  "releaseNote": "It is against the law to take one in Pennsylvania, so it stays exactly where it was found.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/turtles/wood-turtle-conservation",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/turtles",
+   "https://www.law.cornell.edu/regulations/pennsylvania/58-Pa-Code-SS-79-3",
+   "https://www.mass.gov/info-details/wood-turtle",
+   "https://www.mass.gov/files/documents/2016/08/tm/glyptemys-insculpta.pdf",
+   "https://dwr.virginia.gov/wildlife/information/wood-turtle/",
+   "https://maine.gov/ifw/fish-wildlife/wildlife/species-information/reptiles-amphibians/wood-turtle.html",
+   "https://naturalheritage.state.pa.us/ccvi/Wood%20turtle.pdf",
+   "https://bioone.org/journals/annals-of-carnegie-museum/volume-90/issue-2/007.090.0202/Population-Trends-and-Demography-of-the-Wood-Turtle-Glyptemys-insculpta/10.2992/007.090.0202.full",
+   "https://www.paherps.com/counties/westmoreland-county/"
+  ],
+  "notes": "mm is top-shell length; 190 mm is my estimate (no length was in the extracts). Westmoreland: paherps county list; a 1959-2019 study at Powdermill Nature Reserve (Westmoreland County, near Laurel Ridge) monitored it (Annals of Carnegie Museum). PA law: no open season, daily and possession limit 0 (58 Pa. Code 79.3), and PFBC says it is unlawful to take or possess one. Keeled, sculptured shell, 'sculptured turtle', reddish-orange neck and front legs, most terrestrial PA turtle after the box turtle: PA Fish and Boat. Worm stomping: Massachusetts (front feet; Virginia says chest, so the card says 'stomps the ground'). Diet, 300 ft of streams, maturity at 17: Massachusetts; winter in streams: Virginia DWR. Western wood turtles can be more yellow-orange than red (Harding and Bloomer, in an NPS extract); drawn orange. Forest pools only: it lives near streams, so it is placed at logs and leaf litter, not out in open woods. Rare: PA Natural Heritage S3S4, Immediate Concern."
+ }
+]

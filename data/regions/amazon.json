@@ -4,7 +4,9 @@
  "name": "Amazon Rainforest",
  "where": "Brazil",
  "habitats": [
-  "amazon"
+  "amazon",
+  "amazon-stream",
+  "amazon-river"
  ],
  "badges": 100,
  "place": "Amazon rainforest, Brazil",
@@ -28,7 +30,44 @@
   "decor": "jungle",
   "ground": "#2a3a20",
   "path": "#9a7a4a",
-  "tent": "#3f8a9a"
+  "tent": "#3f8a9a",
+  "water": "amazon-stream",
+  "fishing": "amazon-river",
+  "flow": "across",
+  "holes": [
+   {
+    "site": "amz-dock",
+    "at": 0.2,
+    "label": "Village dock"
+   },
+   {
+    "site": "amz-flooded",
+    "at": 0.42,
+    "label": "Flooded forest"
+   },
+   {
+    "site": "amz-lagoon",
+    "at": 0.64,
+    "label": "Blackwater lagoon"
+   },
+   {
+    "site": "amz-sandbar",
+    "at": 0.86,
+    "label": "Sandbar"
+   }
+  ],
+  "waterColors": [
+   "#1f2a16",
+   "#55532e",
+   "#747249"
+  ],
+  "camp": {
+   "kind": "tent",
+   "at": [
+    0.09,
+    0.72
+   ]
+  }
  },
- "trailBlurb": "Under the giant trees. Listen for rustling."
+ "trailBlurb": "Rainforest along a big brown river. Listen for rustling."
 }

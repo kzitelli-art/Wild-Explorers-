@@ -133,9 +133,9 @@ test('guide: one badge book per region', async () => {
   const { page } = h;
   await tap(h, page.locator('.tab[data-v=guide]'));
   assert.equal(await page.locator('#guidechips .chip').count(), 4);
-  assert.equal(await page.locator('.gcard').count(), 110, 'Chestnut Ridge: 61 forest, 33 creek and 16 at the fishing hole');
+  assert.equal(await page.locator('.gcard').count(), 125, 'Chestnut Ridge: 75 forest, 34 creek and 16 at the fishing hole');
   await tap(h, page.locator('.chip[data-r=madagascar]'));
-  assert.equal(await page.locator('.gcard').count(), 36);
+  assert.equal(await page.locator('.gcard').count(), 60);
   await shot(h, 'guide-madagascar');
   await h.ctx.close();
 });

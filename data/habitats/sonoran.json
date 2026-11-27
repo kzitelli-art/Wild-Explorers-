@@ -44,7 +44,16 @@
     "sonoran-coral-snake": 1,
     "sonoran-desert-tortoise": 1,
     "western-black-widow": 2,
-    "stripe-tailed-scorpion": 3
+    "stripe-tailed-scorpion": 3,
+    "common-chuckwalla": 2,
+    "common-side-blotched-lizard": 3,
+    "ornate-tree-lizard": 2,
+    "tiger-rattlesnake": 1,
+    "western-threadsnake": 2,
+    "desert-kingsnake": 2,
+    "red-spotted-toad": 2,
+    "jerusalem-cricket": 3,
+    "giant-crab-spider": 2
    },
    "cover": "stone"
   },
@@ -60,7 +69,11 @@
     "giant-desert-centipede": 3,
     "cactus-longhorn-beetle": 3,
     "giant-agave-bug": 2,
-    "desert-termite": 2
+    "desert-termite": 2,
+    "western-threadsnake": 2,
+    "giant-crab-spider": 3,
+    "agave-snout-weevil": 3,
+    "cactus-hover-fly-maggot": 3
    },
    "cover": "cactus",
    "wide": true
@@ -86,7 +99,11 @@
     "blue-death-feigning-beetle": 2,
     "apache-cicada": 2,
     "western-black-widow": 2,
-    "desert-termite": 3
+    "desert-termite": 3,
+    "common-side-blotched-lizard": 2,
+    "ornate-tree-lizard": 3,
+    "western-patch-nosed-snake": 1,
+    "jerusalem-cricket": 2
    },
    "cover": "log",
    "wide": true
@@ -116,7 +133,22 @@
     "desert-iguana": 2,
     "tiger-whiptail": 3,
     "zebra-tailed-lizard": 3,
-    "desert-sand-cockroach": 3
+    "desert-sand-cockroach": 3,
+    "desert-horned-lizard": 2,
+    "long-nosed-leopard-lizard": 2,
+    "sidewinder": 2,
+    "sonoran-gopher-snake": 2,
+    "red-racer": 2,
+    "western-patch-nosed-snake": 2,
+    "long-nosed-snake": 1,
+    "western-shovel-nosed-snake": 3,
+    "sonoran-mud-turtle": 1,
+    "red-spotted-toad": 2,
+    "great-plains-toad": 2,
+    "sonoran-green-toad": 1,
+    "horse-lubber-grasshopper": 2,
+    "white-lined-sphinx-caterpillar": 3,
+    "pacific-cicada-killer": 2
    },
    "cover": "sand"
   },
@@ -143,7 +175,14 @@
     "couchs-spadefoot": 2,
     "desert-iguana": 2,
     "desert-recluse": 2,
-    "desert-sand-cockroach": 2
+    "desert-sand-cockroach": 2,
+    "desert-horned-lizard": 2,
+    "sonoran-gopher-snake": 2,
+    "red-racer": 2,
+    "long-nosed-snake": 1,
+    "desert-kingsnake": 1,
+    "sonoran-green-toad": 1,
+    "pacific-cicada-killer": 2
    },
    "cover": "burrow"
   }

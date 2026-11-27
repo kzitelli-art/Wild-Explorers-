@@ -1,0 +1,1451 @@
+[
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "fringed-leaf-tailed-gecko",
+  "name": "Fringed Leaf-tailed Gecko",
+  "sci": "Uroplatus fimbriatus",
+  "mount": "photo",
+  "mm": 160,
+  "move": {
+   "dash": 35,
+   "startle": 2.2,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": true,
+   "size": 7,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects",
+   "Job": "Night hunter",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "Frilly skin fringes hide its outline on bark.",
+   "It has no eyelids, so it licks its eyes.",
+   "It hunts insects at night.",
+   "By day it lies flat on a tree trunk.",
+   "Its flat tail looks like a leaf.",
+   "A scared leaf-tail opens a bright red mouth."
+  ],
+  "fact": "A big leaf-tailed gecko of eastern Madagascar's rainforests. Fringes of skin along its body blur its outline against the bark.",
+  "more": [
+   "Fimbriatus means fringed in Latin.",
+   "It hunts insects after dark with its big night-time eyes.",
+   "One source gives a total length of about 33 cm, tail included.",
+   "It also lives on the small islands Nosy Mangabe and Nosy Boraha.",
+   "A look-alike, the giant leaf-tail gecko, was named as its own species in 2006."
+  ],
+  "clues": [
+   "Its Latin name means fringed.",
+   "It has no eyelids and licks its eyes clean.",
+   "By day it presses flat against a tree trunk.",
+   "A big gecko with a flat tail and frilly skin edges."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild gecko that belongs on its tree. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Common_flat-tail_gecko",
+   "https://lllreptile.com/articles/22-fringed-leaf-tail-gecko",
+   "https://www.wildmadagascar.org/wildlife/uroplatus.html",
+   "https://www.reptifiles.com/uroplatus-leaf-tailed-gecko-care",
+   "https://reptilesmagazine.com/giant-leaf-tailed-gecko-care-sheet/",
+   "https://thekidshouldseethis.com/post/leaf-tailed-gecko-madagascar-video",
+   "https://en.wikipedia.org/wiki/Giant_leaf-tail_gecko"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. Also called common flat-tail gecko and, in the pet trade, giant leaf-tailed gecko; that name is also used for U. giganteus (split off 2006), so size figures may mix the two species. mm 160 is an ESTIMATE of snout-vent length: one source gives total length 330 mm, a dealer about 254 mm. Red-mouth gape is stated for leaf-tailed geckos generally (National Zoo text). Resting head-down was in a cut-off extract, so the card only says it lies flat on a trunk. Egg-laying is general for geckos, not species-sourced."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "gold-dust-day-gecko",
+  "name": "Gold Dust Day Gecko",
+  "sci": "Phelsuma laticauda",
+  "mount": "photo",
+  "mm": 55,
+  "move": {
+   "dash": 85,
+   "startle": 0.7,
+   "jitter": 0.9,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects, nectar, soft fruit and pollen",
+   "Job": "Day hunter and sipper",
+   "Young": "Hatch from eggs, usually two at a time"
+  },
+  "chips": {
+   "eats": "Bugs and nectar",
+   "job": "Day hunter"
+  },
+  "bits": [
+   "It is awake in the daytime.",
+   "It licks nectar and sweet fruit.",
+   "It eats insects too.",
+   "It usually lays two eggs at a time.",
+   "People carried it all the way to Hawaii.",
+   "Despite its name, it is bright green."
+  ],
+  "fact": "A small, bright green day gecko from northern Madagascar. It hunts insects and laps up nectar, pollen and sweet fruit.",
+  "more": [
+   "It is about 10 to 13 cm long, tail included.",
+   "It lays its eggs in sheltered spots such as hollow logs, usually two at a time.",
+   "It has been introduced to Hawaii and other Pacific islands.",
+   "It also lives on the Comoros islands.",
+   "IUCN lists it as Least Concern."
+  ],
+  "clues": [
+   "People have carried it to Hawaii.",
+   "It licks nectar from flowers.",
+   "It is active in the daytime.",
+   "A bright green gecko named after gold dust."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard that belongs in its tree. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gold_dust_day_gecko",
+   "https://reptilesmagazine.com/Lizard-Species/Gold-Dust-Day-Gecko/",
+   "https://geckoweb.org/gold-dust-day-gecko.html",
+   "https://www.animalia.bio/gold-dust-day-gecko",
+   "https://www.jungledragon.com/specie/3865/gold_dust_day_gecko.html"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 55 is an ESTIMATE of snout-vent length: sources give 10 to 13 cm total (one gives 15 to 22 cm, probably wrong). Living in trees is not stated in the extracts beyond being a day gecko; the sites (trunk, low branch) follow the genus. Drawing uses the real field marks: gold-yellow flecks on neck and shoulders, blue eye ring, red bars on the lower back (from general knowledge of the species, not from the extracts)."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "oustalets-chameleon",
+  "name": "Oustalet's Chameleon",
+  "sci": "Furcifer oustaleti",
+  "mount": "photo",
+  "mm": 280,
+  "move": {
+   "dash": 30,
+   "startle": 2.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects, sometimes small birds, and fruit",
+   "Job": "Sit-and-wait hunter",
+   "Young": "Hatch from big clutches of eggs"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Ambusher"
+  },
+  "bits": [
+   "It is one of the longest chameleons.",
+   "With its tail it can reach 68 cm.",
+   "It sometimes catches small birds.",
+   "It lives even in farms and towns.",
+   "A female lays dozens of eggs at once.",
+   "People brought it to Florida."
+  ],
+  "fact": "One of the longest chameleons in the world, up to about 68 cm with its tail. It eats mostly insects but can catch small birds.",
+  "more": [
+   "Males grow much bigger than females.",
+   "It lives in many places, from dry and wet forest to farms and towns.",
+   "It is fairly rare deep inside untouched forest.",
+   "Females in a Florida population laid up to 72 eggs in one clutch."
+  ],
+  "clues": [
+   "A clutch of 72 eggs has been counted.",
+   "It does well on farms and in towns.",
+   "Besides insects, it sometimes catches birds.",
+   "A giant chameleon, longer than your arm with its tail."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild chameleon that belongs on its branch. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Malagasy_giant_chameleon",
+   "https://dwazoo.com/animal/oustalets-chameleon/",
+   "https://eaglehill.us/SENAonline/articles/SENA-sp-8/16-Smith.shtml",
+   "https://bioone.org/journals/southeastern-naturalist/volume-15/issue-sp8/058.015.sp808/Observations-on-Nesting-and-Clutch-Size-in-Furcifer-oustaleti-Oustalets/10.1656/058.015.sp808.full",
+   "https://adcham.com/html/taxonomy/species/foustaleti.html",
+   "https://earthpedia.earth.com/animal-encyclopedia/chordata/chamaeleonidae/furcifer-oustaleti"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 280 is snout-vent length as given by one source (about 11 in); maximum total length 68.5 cm. Clutch sizes (mean 42, max 72) come from an introduced Florida population; little is known from Madagascar. Also called Malagasy giant chameleon."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "short-horned-chameleon",
+  "name": "Short-horned Chameleon",
+  "sci": "Calumma brevicorne",
+  "mount": "photo",
+  "mm": 110,
+  "move": {
+   "dash": 28,
+   "startle": 2.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects",
+   "Job": "Sit-and-wait hunter",
+   "Young": "Hatch from 10 to 30 eggs"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Ambusher"
+  },
+  "bits": [
+   "It has head flaps like elephant ears.",
+   "It lifts its flaps to look bigger.",
+   "Males have a short horn on the nose.",
+   "Scared, it opens its mouth wide.",
+   "It is mostly grey, sometimes greenish.",
+   "It lives only in eastern Madagascar."
+  ],
+  "fact": "A grey chameleon of eastern Madagascar with big flaps at the back of its head, like elephant ears.",
+  "more": [
+   "When threatened it raises its ear flaps and gapes with an open mouth.",
+   "Males have a short bony bump on the snout.",
+   "Some are greener, or have blue legs.",
+   "Females lay about 10 to 30 eggs.",
+   "IUCN lists it as Least Concern."
+  ],
+  "clues": [
+   "Females lay eggs about 40 days after mating.",
+   "When scared, it spreads flaps to look bigger.",
+   "Males carry a short bony bump on the nose.",
+   "A grey chameleon with flaps like elephant ears."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild chameleon that belongs on its branch. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Calumma_brevicorne",
+   "https://earthpedia.earth.com/animal-encyclopedia/chordata/chamaeleonidae/calumma-brevicorne",
+   "https://kids.kiddle.co/Short-horned_chameleon",
+   "https://www.jungledragon.com/specie/5722/short-horned-chameleon.html",
+   "https://flic.kr/photos/42964440@N08/53059865892"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 110 is an ESTIMATE: no length was found in the extracts. \"Elephant eared chameleon\" is a name used in photo captions (Flickr). Sites (low branch) follow chameleon habits generally; a photo caption shows one emerging from leaves."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "carpet-chameleon",
+  "name": "Carpet Chameleon",
+  "sci": "Furcifer lateralis",
+  "mount": "photo",
+  "mm": 100,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects",
+   "Job": "Sit-and-wait hunter",
+   "Young": "Hatch from eggs, grown up in months"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Ambusher"
+  },
+  "bits": [
+   "The females are the colourful ones.",
+   "Females can show blue, yellow and orange.",
+   "Males are mostly green.",
+   "It can be grown up in three months.",
+   "It rarely lives past three years.",
+   "It is also called the jewel chameleon."
+  ],
+  "fact": "A small chameleon whose females wear a carpet of bright patterns. Unusually, the females are the colourful ones.",
+  "more": [
+   "Adults are about 17 to 25 cm long, tail included.",
+   "Females can show blue, yellow, orange and black markings.",
+   "Males are mostly green with whitish or yellowish marks.",
+   "Most sources say it is grown up at about three months old."
+  ],
+  "clues": [
+   "It may be grown up three months after hatching.",
+   "It rarely lives longer than three years.",
+   "In this chameleon, the female is the bright one.",
+   "A small chameleon patterned like a fancy rug."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild chameleon that belongs on its branch. A photograph is the right way to keep it.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Furcifer_lateralis",
+   "https://en.wikipedia.org/wiki/Carpet_chameleon",
+   "https://reptilesmagazine.com/carpet-chameleon-information-and-care/",
+   "https://www.adcham.com/html/taxonomy/species/flateralis.html",
+   "https://earthpedia.earth.com/animal-encyclopedia/chordata/chamaeleonidae/furcifer-lateralis"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 100 is snout-vent length (Reptiles Magazine: about 4 in). Maturity: most sources 3 months, Reptiles Magazine 6 months. Sources disagree on range (east, centre, or most of the island). Drawn as a female (the colourful sex) with the white side stripe."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "plated-leaf-chameleon",
+  "name": "Plated Leaf Chameleon",
+  "sci": "Brookesia stumpffi",
+  "mount": "photo",
+  "mm": 50,
+  "move": {
+   "dash": 25,
+   "startle": 2.6,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": true,
+   "size": 3,
+   "curlWord": "played dead"
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Small insects",
+   "Job": "Leaf-litter hunter",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Litter hunter"
+  },
+  "bits": [
+   "It lives on the forest floor.",
+   "It plays dead to look like a leaf.",
+   "It is only about 9 cm long.",
+   "Scared, it may shiver its body.",
+   "It can even live in plantations.",
+   "It lives on the island of Nosy Be."
+  ],
+  "fact": "A small brown leaf chameleon of north-west Madagascar and Nosy Be. It walks the forest floor and freezes like a dead leaf when scared.",
+  "more": [
+   "It grows to about 9 cm long, tail included.",
+   "It lives in leaf litter and rotting tree trunks on the forest floor.",
+   "It is one of the few leaf chameleons found in plantations.",
+   "When disturbed it may stiffen and play dead, vibrate, or run."
+  ],
+  "clues": [
+   "It is one of few leaf chameleons living in plantations.",
+   "When disturbed it may vibrate its body.",
+   "It hunts among rotting logs on the forest floor.",
+   "A tiny brown chameleon that plays dead like a leaf."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild chameleon that belongs in its leaf litter. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Brookesia_stumpffi",
+   "https://adcham.com/html/taxonomy/species/bstumpffi.html",
+   "https://www.madcham.de/en/?p=9443",
+   "https://wildmadagascar.org/wildlife/brookesia.html",
+   "https://reptile-database.reptarium.cz/Brookesia/stumpffi"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 50 is an ESTIMATE of snout-vent length; total length up to 9 cm (Adcham says 3.5 to 4 in). Playing dead: stated for Brookesia generally (Wild Madagascar) and immobility for almost all Brookesia (Madcham, which names B. stumpffi for vibrating and escape). Diet \"small insects\" is general for leaf chameleons, not species-sourced."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "collared-iguana",
+  "name": "Collared Iguana",
+  "sci": "Oplurus cuvieri",
+  "mount": "photo",
+  "mm": 130,
+  "move": {
+   "dash": 80,
+   "startle": 0.8,
+   "jitter": 0.6,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects, especially ants; a little plant food",
+   "Job": "Hunter",
+   "Young": "Hatch from eggs laid after the first heavy rains"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It plugs its hiding hole with its spiky tail.",
+   "It hides in cracks in tree trunks.",
+   "It picks up ants one by one.",
+   "Its eggs hatch after about two months.",
+   "It is named after the scientist Cuvier.",
+   "It is the biggest of its group."
+  ],
+  "fact": "A tree-climbing lizard of western Madagascar's forests. It hides in a crack in a trunk and blocks the way in with its armoured tail.",
+  "more": [
+   "It is the largest of the six Oplurus lizards.",
+   "It mostly hunts insects and has been seen waiting by ant trails.",
+   "Eggs are laid just after the first heavy rains and hatch after about 61 to 71 days.",
+   "It is named after the French naturalist Georges Cuvier.",
+   "Its forests are burned for farming and cut for timber and charcoal."
+  ],
+  "clues": [
+   "Its eggs take about two months to hatch.",
+   "It has been seen waiting by ant trails.",
+   "It hides in a tree crack with its tail outward.",
+   "An iguana with a spiny tail and a dark collar."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard that belongs on its tree. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Oplurus_cuvieri",
+   "https://en.wikipedia.org/wiki/Oplurus",
+   "https://www.planetscott.com/speciesdetail/11244/cuvier's-madagascar-swift-lizard-oplurus-cuvieri",
+   "https://gbif.org/species/5843908"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 130 is an ESTIMATE of snout-vent length; no length was in the extracts. Most facts come from Wikipedia, which draws on an Arkive/SACZoo profile; source quality is modest. The dark collar is from the common name and general knowledge of the species."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "madagascar-girdled-lizard",
+  "name": "Madagascar Girdled Lizard",
+  "sci": "Zonosaurus madagascariensis",
+  "mount": "photo",
+  "mm": 110,
+  "move": {
+   "dash": 90,
+   "startle": 0.6,
+   "jitter": 0.7,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Insects, spiders, fruit, berries and leaves",
+   "Job": "Day hunter",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Bugs and berries",
+   "job": "Day hunter"
+  },
+  "bits": [
+   "It suns itself on rocks and logs.",
+   "It is busy in the daytime.",
+   "It eats bugs, spiders and berries.",
+   "It grows about 30 cm long.",
+   "It also lives in plantations.",
+   "It is also called a plated lizard."
+  ],
+  "fact": "A sleek ground lizard of Madagascar, also called a plated lizard. By day it basks on rocks and fallen logs, then hunts on the ground.",
+  "more": [
+   "It grows to about 30 cm long, tail included.",
+   "It eats insects, spiders and other small animals, plus fruit, berries and leaves.",
+   "It lays eggs.",
+   "It lives in many habitats at low and middle heights, even plantations."
+  ],
+  "clues": [
+   "It eats berries and leaves as well as bugs.",
+   "It lives in many places, even plantations.",
+   "It basks on rocks and fallen logs.",
+   "A sleek, striped lizard covered in neat plates."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild lizard that belongs on its forest floor. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Madagascar_girdled_lizard",
+   "https://zoo.kyiv.ua/en/madagascar-girdled-lizard/",
+   "https://animalia.bio/index.php/madagascar-girdled-lizard",
+   "https://en.wikipedia.org/wiki/Zonosaurus"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 110 is an ESTIMATE of snout-vent length; total length 30 cm (Wikipedia). Basking on rocks and fallen logs, day activity and diet come from the Kyiv Zoo page. Drawn olive-brown with two pale side stripes, the usual look of this species (general knowledge; the extracts gave no colours)."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "ground-boa",
+  "name": "Madagascar Ground Boa",
+  "sci": "Acrantophis madagascariensis",
+  "mount": "photo",
+  "mm": 2500,
+  "move": {
+   "dash": 30,
+   "startle": 2.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": true,
+   "size": 8,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Small rodents and birds",
+   "Job": "Night ambusher",
+   "Young": "Little snakes"
+  },
+  "chips": {
+   "eats": "Rats and birds",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It is one of Madagascar's biggest snakes.",
+   "It can grow about 3 metres long.",
+   "Its pattern hides it in dead leaves.",
+   "It hunts at night.",
+   "It eats rats and birds.",
+   "By day it hides under fallen trees."
+  ],
+  "fact": "One of Madagascar's biggest snakes, up to about 3 m long. Its brown pattern melts into the leaf litter of the forest floor.",
+  "more": [
+   "It hunts at night for small rodents and birds.",
+   "It shelters in mammal burrows or under fallen trees and debris.",
+   "It can survive in disturbed forest as well as untouched forest.",
+   "IUCN lists it as Least Concern."
+  ],
+  "clues": [
+   "It can survive in disturbed forest.",
+   "It shelters in burrows made by mammals.",
+   "It hunts rodents and birds at night.",
+   "A huge brown snake patterned like dead leaves."
+  ],
+  "legs": 0,
+  "safety": "observe",
+  "safetyNote": "It is not venomous, but it is a big, strong snake that can bite hard, so watch it from a distance.",
+  "releaseNote": "It is a big wild snake that belongs in its forest. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Acrantophis_madagascariensis",
+   "https://www.theanimalfacts.com/reptiles/madagascar-ground-boa",
+   "https://earthpedia.earth.com/animal-encyclopedia/chordata/boidae/acrantophis-madagascariensis",
+   "https://bioparco.it/?p=25026",
+   "https://kids.kiddle.co/Acrantophis_madagascariensis"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 2500 is an ESTIMATE of typical adult length (sources: up to about 3 m; females up to 10 ft, average about 8 ft). One source calls it the largest snake on Madagascar, so the card says one of the biggest. \"Not venomous\" is general for boas. quick.Young kept vague: boas bear live young, but this was not in the extracts for Acrantophis."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "cat-eyed-snake",
+  "name": "Malagasy Cat-eyed Snake",
+  "sci": "Madagascarophis colubrinus",
+  "mount": "photo",
+  "mm": 700,
+  "move": {
+   "dash": 70,
+   "startle": 0.9,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Frogs, lizards, small birds and rodents",
+   "Job": "Dusk and night hunter",
+   "Young": "Little snakes"
+  },
+  "chips": {
+   "eats": "Frogs",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "Its eyes have slit pupils like a cat.",
+   "It is mildly venomous.",
+   "It often eats frogs.",
+   "It hunts at dusk and at night.",
+   "It also catches lizards and birds.",
+   "No two look quite the same."
+  ],
+  "fact": "A small snake found all over Madagascar, named for its big eyes with cat-like slit pupils. It hunts mostly at dusk and at night.",
+  "more": [
+   "Adults are rarely longer than about 100 cm.",
+   "Its colours vary a lot from snake to snake.",
+   "It lives in many habitats, from mountains to rainforest.",
+   "It climbs well but also hunts on the ground.",
+   "IUCN lists it as Least Concern."
+  ],
+  "clues": [
+   "Its colours change a lot from one snake to the next.",
+   "It often eats frogs.",
+   "It is mildly venomous.",
+   "A snake with big eyes and slit pupils like a cat."
+  ],
+  "legs": 0,
+  "safety": "observe",
+  "safetyNote": "It is mildly venomous, so watch it and do not touch.",
+  "releaseNote": "It is a wild snake and mildly venomous. A photograph is the right way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Madagascarophis",
+   "https://en.wikipedia.org/wiki/Madagascarophis_colubrinus",
+   "https://www.draytonmanor.co.uk/animal-details/madagascan-cat-eye-snake",
+   "https://complete.bioone.org/journals/copeia/volume-104/issue-3/CH-15-346/The-Cat-eyed-Snakes-of-Madagascar--Phylogeny-and-Description/10.1643/CH-15-346.full",
+   "https://worldspecies.org/ntaxa/1700529"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 700 is an ESTIMATE of typical adult length (genus rarely over 100 cm). Diet list, \"often eats amphibians\" and \"arboreal but hunts on the ground\" come from a zoo page about the related M. meridionalis; crepuscular and nocturnal habits are stated for the genus. Hiding under logs was NOT found in the extracts, so it is pooled only in leaf litter."
+ },
+ {
+  "rank": "species",
+  "rare": true,
+  "checked": "search-extract",
+  "id": "spider-tortoise",
+  "name": "Spider Tortoise",
+  "sci": "Pyxis arachnoides",
+  "mount": "photo",
+  "mm": 130,
+  "move": {
+   "dash": 25,
+   "startle": 2.6,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": true,
+   "size": 6,
+   "curlWord": "hid in its shell"
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Young leaves, roots, grass and insects",
+   "Job": "Grazer",
+   "Young": "One egg at a time; hatches after about 8 months"
+  },
+  "chips": {
+   "eats": "Young leaves",
+   "job": "Grazer"
+  },
+  "bits": [
+   "Its shell lines look like a spider web.",
+   "A female lays just one egg at a time.",
+   "It sleeps through the long dry season.",
+   "It even eats dung, for the grubs.",
+   "Its shell hinge shuts out danger.",
+   "It is critically endangered."
+  ],
+  "fact": "One of the smallest tortoises in Madagascar, up to about 17 cm long. It lives only in Madagascar and is critically endangered.",
+  "more": [
+   "A female lays only one egg at a time, so numbers recover slowly.",
+   "The egg takes about 220 to 250 days to hatch.",
+   "In the dry season it goes dormant, buried in sand.",
+   "A hinge in its yellow under-shell lets it close the front of its shell.",
+   "It has lost much of its habitat and is taken for the pet trade."
+  ],
+  "clues": [
+   "Its single egg takes about eight months to hatch.",
+   "In the dry season it buries itself and rests.",
+   "It eats young leaves and even dung full of grubs.",
+   "A tiny tortoise whose shell looks like a spider web."
+  ],
+  "legs": 4,
+  "safety": "observe",
+  "safetyNote": "It is critically endangered and protected by law, so look and take a photo, but do not pick it up.",
+  "releaseNote": "Only lives in Madagascar, and its home is disappearing. A photograph is the only way to keep it.",
+  "sources": [
+   "https://nationalzoo.si.edu/animals/spider-tortoise",
+   "https://en.wikipedia.org/wiki/Spider_tortoise",
+   "https://edgeofexistence.org/species/spider-tortoise",
+   "https://sfzoo.org/?p=10693",
+   "https://resourcelibrary.clevelandmetroparks.com/animals/77",
+   "https://www.welshmountainzoo.org/zoo-features/madagascar-spider-tortoise/"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 130 is a typical carapace length (National Zoo: up to about 17 cm). The spider-web shell pattern is the reason for the name and is shown in every photo, but no extract stated it in words (Wikipedia listed). Sites: leaf litter only, as it shelters under vegetation in dry forest. \"Hinge closes the front\" simplified from \"semi-hinged plastron lets it pull its head and front legs in\" (hinge differs by subspecies)."
+ },
+ {
+  "rank": "species",
+  "rare": true,
+  "checked": "search-extract",
+  "id": "radiated-tortoise",
+  "name": "Radiated Tortoise",
+  "sci": "Astrochelys radiata",
+  "mount": "photo",
+  "mm": 380,
+  "move": {
+   "dash": 25,
+   "startle": 2.6,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": true,
+   "size": 8,
+   "curlWord": "hid in its shell"
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Leaves, grass, flowers, fruit and cactus",
+   "Job": "Grazer",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Leaves",
+   "job": "Grazer"
+  },
+  "bits": [
+   "Its shell has a yellow star on each plate.",
+   "It can live 40 to 50 years.",
+   "It loves prickly pear cactus.",
+   "It eats mostly leaves.",
+   "It lives in dry, thorny forest.",
+   "It is critically endangered."
+  ],
+  "fact": "A big tortoise from Madagascar's dry far south, with a yellow star on every dark plate of its high, domed shell. It is critically endangered.",
+  "more": [
+   "Its shell can be up to about 41 cm long.",
+   "Leaves make up most of its food, plus flowers and fruit.",
+   "A favourite wild food is the prickly pear cactus.",
+   "Habitat loss, poaching for food and the pet trade threaten it.",
+   "Zoos breed it to help save it."
+  ],
+  "clues": [
+   "A favourite wild food is prickly pear cactus.",
+   "It can live for 40 to 50 years.",
+   "It lives in dry, thorny forest in the far south.",
+   "A tortoise with yellow stars on its domed shell."
+  ],
+  "legs": 4,
+  "safety": "observe",
+  "safetyNote": "It is critically endangered and protected by law, so look and take a photo, but do not pick it up.",
+  "releaseNote": "Only lives in Madagascar, and its home is shrinking. A photograph is the only way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Radiated_tortoise",
+   "https://www.elpasozoo.org/animals/africa/radiated-tortoise",
+   "https://nationalzoo.si.edu/node/6858",
+   "https://lazoo.org/explore-your-zoo/our-animals/reptiles/madagascar-radiated-tortoise/",
+   "https://sfzoo.org/radiated-tortoise",
+   "https://bioone.org/journals/chelonian-conservation-and-biology/volume-12/issue-1/CCB-0909.1/Habitat-Use-and-Diet-of-iAstrochelys-radiata-i-in-the/10.2744/CCB-0909.1.full",
+   "https://animaldiversity.org/accounts/Astrochelys_radiata"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 380 is a large adult carapace length (sources: up to 15.5 in, 16 in). Lifespan: SF Zoo 40 to 50 years; Paris zoo up to 100 in captivity. Diet: Tsimanampetsotsa study 91% leaves. Lives in spiny forest and scrub, not rainforest: pooled only in leaf litter, rare."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "painted-mantella",
+  "name": "Painted Mantella",
+  "sci": "Mantella madagascariensis",
+  "mount": "photo",
+  "mm": 24,
+  "move": {
+   "dash": 60,
+   "startle": 0.6,
+   "jitter": 1.1,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Tiny insects",
+   "Job": "Day hunter",
+   "Young": "Tadpoles"
+  },
+  "chips": {
+   "eats": "Tiny bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is only about 2.5 cm long.",
+   "It has yellow-green patches by its arms.",
+   "Red flash marks hide on its legs.",
+   "Females are a little bigger than males.",
+   "It might be several look-alike species."
+  ],
+  "fact": "A tiny, bright frog of eastern Madagascar's rainforest: black, with yellow-green patches on its sides and red flash marks on its legs.",
+  "more": [
+   "Males are about 21 to 22 mm long, females 24 to 25 mm.",
+   "Baron's mantella looks similar but has no red flash marks.",
+   "Some scientists think it may be a group of hidden look-alike species.",
+   "IUCN lists it as Vulnerable: it only lives in Madagascar, and its forests are shrinking."
+  ],
+  "confuse": {
+   "who": "barons-mantella",
+   "how": "Baron's mantella is slimmer and has no red flash marks on its legs."
+  },
+  "clues": [
+   "Some scientists think it is several hidden species.",
+   "It is listed as Vulnerable.",
+   "Unlike Baron's mantella, it has red flash marks.",
+   "A tiny black frog with yellow-green side patches."
+  ],
+  "legs": 4,
+  "safety": "observe",
+  "safetyNote": "Mantella frogs can carry skin poisons taken from their food, so just watch it.",
+  "releaseNote": "It is a small, threatened wild frog. A photograph is the right way to keep it.",
+  "sources": [
+   "https://amphibiaweb.org/species/5529",
+   "https://en.wikipedia.org/wiki/Madagascan_mantella",
+   "https://api.eol.org/media/29263059",
+   "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Mantellidae/Mantellinae/Mantella/Mantella-madagascariensis",
+   "https://CalAcademy.org/explore-science/golden-mantella"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 24 is snout-vent length of a female (Wikipedia). Common names: Madagascan mantella, painted mantella (EOL photo title \"Painted Mantella, Mantadia National Park\"); M. baroni is also sometimes called a painted mantella. Red flash marks inferred from AmphibiaWeb comparison (M. baroni has none). Status Vulnerable from the Wikipedia infobox (IUCN 2017). Skin toxins from prey are documented for the genus (golden mantella, CalAcademy), not species-sourced. Day activity and diet are general for Mantella."
+ },
+ {
+  "rank": "species",
+  "rare": true,
+  "checked": "search-extract",
+  "id": "cowans-mantella",
+  "name": "Cowan's Mantella",
+  "sci": "Mantella cowanii",
+  "mount": "photo",
+  "mm": 26,
+  "move": {
+   "dash": 55,
+   "startle": 0.7,
+   "jitter": 1,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Tiny insects",
+   "Job": "Day hunter",
+   "Young": "Tadpoles"
+  },
+  "chips": {
+   "eats": "Tiny bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is black with red at its leg tops.",
+   "It lives high in cool mountains.",
+   "It is called a Malagasy poison frog.",
+   "Some groups have fewer than 140 frogs.",
+   "Too many were taken as pets.",
+   "It is endangered."
+  ],
+  "fact": "A black-and-red mantella of Madagascar's cool highlands. It is endangered, and scientists think it may be even rarer than that.",
+  "more": [
+   "Adults are about 22 to 29 mm long.",
+   "It lives about 1,000 to 2,000 m up, in highland forest, grassland and by rivers.",
+   "Thousands were exported as pets until exports were stopped in 2003.",
+   "At one site its numbers fell by more than 80% from 2015 to 2023.",
+   "It is also called the harlequin mantella."
+  ],
+  "clues": [
+   "Exports of this frog were stopped in 2003.",
+   "It lives 1,000 to 2,000 metres up in the mountains.",
+   "It is a threatened Malagasy poison frog.",
+   "A tiny black frog with red patches at its leg tops."
+  ],
+  "legs": 4,
+  "safety": "observe",
+  "safetyNote": "Mantella frogs can carry skin poisons, and this one is endangered, so just look.",
+  "releaseNote": "Only lives in Madagascar's highlands, and very few are left. A photograph is the only way to keep it.",
+  "sources": [
+   "https://amphibiaweb.org/species/4563",
+   "https://en.wikipedia.org/wiki/Cowan%27s_mantella",
+   "https://doaj.org/article/bfbfa60e70ea4537b2db19bd0ce8243a",
+   "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Mantellidae/Mantellinae/Mantella/Mantella-cowanii"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 26 is snout-vent length (22 to 29 mm). IUCN: Endangered; a 2024 PeerJ study suggests it may qualify as Critically Endangered and found 3 of 11 sites with no frogs. Population counts 13 to 137 adults at three sites. Day activity and diet are general for Mantella. Pooled at mossy stone (highland streams)."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "blue-reed-frog",
+  "name": "Madagascar Reed Frog",
+  "sci": "Heterixalus madagascariensis",
+  "mount": "photo",
+  "mm": 35,
+  "move": {
+   "dash": 70,
+   "startle": 0.5,
+   "jitter": 1.2,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Small insects",
+   "Job": "Night hunter",
+   "Young": "Tadpoles in pools"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "Its back is pale blue, almost white.",
+   "It has bright orange feet.",
+   "It sleeps all day.",
+   "Sunshine turns it paler.",
+   "It always stays near water.",
+   "A dark stripe crosses its face."
+  ],
+  "fact": "A pale blue frog with orange feet. It sleeps by day and wakes at night, never far from water.",
+  "more": [
+   "Males reach about 35 mm long, females about 40 mm.",
+   "A dark stripe runs across its face.",
+   "Its belly fades from yellow to cream.",
+   "Adults turn lighter when sitting in sunlight."
+  ],
+  "clues": [
+   "In bright sun its colour turns paler.",
+   "It sleeps through the day and wakes at night.",
+   "It never strays far from water.",
+   "A pale blue frog with orange feet."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild frog with delicate skin. A photograph is the right way to keep it.",
+  "sources": [
+   "https://amphibiaweb.org/species/491",
+   "https://www.oaklandzoo.org/animals/madagascar-reed-frog/",
+   "https://repository.naturalis.nl/pub/505020/BEAU1982032001001.pdf",
+   "https://en.wikipedia.org/wiki/Heterixalus"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 35 is snout-vent length (AmphibiaWeb: males up to 35, females 40 mm; Oakland Zoo about 1.5 in). Also called blue reed frog or blue-back reed frog. Diet \"small insects\" is general for frogs of this size. Pooled at low branch: reed frogs perch on plants near water."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "green-bright-eyed-frog",
+  "name": "Green Bright-eyed Frog",
+  "sci": "Boophis viridis",
+  "mount": "photo",
+  "mm": 35,
+  "move": {
+   "dash": 65,
+   "startle": 0.5,
+   "jitter": 1.2,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Small insects",
+   "Job": "Night hunter",
+   "Young": "Tadpoles in streams"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "Its name viridis means green.",
+   "Males call at night by streams.",
+   "They call from plants 1 to 2 m up.",
+   "A pair can lay 154 eggs.",
+   "It lays its eggs in streams."
+  ],
+  "fact": "A green tree frog of eastern Madagascar's rainforest. Males call at night from leaves beside streams.",
+  "more": [
+   "It breeds in streams.",
+   "In dry weather males have been heard calling 5 m up.",
+   "It is known from Andasibe, Ranomafana, Ikongo and the Andringitra mountains.",
+   "It is not thought to be threatened."
+  ],
+  "clues": [
+   "In dry weather it may call 5 metres up.",
+   "A pair can lay up to 154 dark eggs.",
+   "Males call at night from bushes beside streams.",
+   "A green tree frog whose name means green."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild frog with delicate skin. A photograph is the right way to keep it.",
+  "sources": [
+   "https://amphibiaweb.org/species/4363",
+   "https://en.wikipedia.org/wiki/Green_bright-eyed_frog",
+   "https://www.earth.com/animal-encyclopedia/chordata/Mantellidae/boophis-viridis/en/",
+   "https://www.jungledragon.com/specie/9704/green-bright-eyed-frog.html"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 35 is an ESTIMATE of snout-vent length: the size line was cut off in the extracts. JungleDragon says \"green\" is not literal for every frog; drawn green with fine speckles. Diet general for small tree frogs."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "grandidiers-stream-frog",
+  "name": "Grandidier's Stream Frog",
+  "sci": "Mantidactylus grandidieri",
+  "mount": "photo",
+  "mm": 85,
+  "move": {
+   "dash": 75,
+   "startle": 0.5,
+   "jitter": 1,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Insects and other small animals",
+   "Job": "Night hunter",
+   "Young": "Tadpoles in streams"
+  },
+  "chips": {
+   "eats": "Bugs",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It is one of Madagascar's big frogs.",
+   "It sits on stream banks at night.",
+   "Females grow bigger than males.",
+   "Females also live longer.",
+   "It is named after Alfred Grandidier."
+  ],
+  "fact": "A big, brown night frog that sits on the banks of rainforest streams in Madagascar.",
+  "more": [
+   "Its giant relatives can be more than 10 cm long.",
+   "Scientists counted growth rings in its toe bones to find its age.",
+   "It lives from sea level up to about 1,500 m.",
+   "IUCN lists it as Least Concern, but its forests are shrinking."
+  ],
+  "clues": [
+   "Scientists aged it by counting rings in toe bones.",
+   "Females are older and bigger than males.",
+   "It waits on stream banks at night.",
+   "A big brown frog of rainforest streams."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a wild frog with delicate skin. A photograph is the right way to keep it.",
+  "sources": [
+   "https://amphibiaweb.org/species/4599",
+   "https://en.wikipedia.org/wiki/Mantidactylus_grandidieri",
+   "https://doaj.org/article/f299f8236ae140df9b6dc02bd9f9c0c6",
+   "https://news.mongabay.com/2020/09/madagascar-giant-frog-is-a-new-species-but-also-a-deep-fried-delicacy/",
+   "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Mantellidae/Mantellinae/Mantidactylus/Mantidactylus-grandidieri"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 85 is an ESTIMATE: the extracts call it large and say giant Mantidactylus exceed 10 cm, but give no figure for this species. Diet and tadpoles general for the genus. Colour (brown, mottled) not sourced; drawn as a plain brown stream frog. Common name chosen here; EOL uses \"Grandidier's Madagascar Frog\"."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "marbled-rain-frog",
+  "name": "Green Burrowing Frog",
+  "sci": "Scaphiophryne marmorata",
+  "mount": "photo",
+  "mm": 40,
+  "move": {
+   "dash": 45,
+   "startle": 1,
+   "jitter": 0.8,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Amphibian",
+   "Eats": "Insects",
+   "Job": "Hunter",
+   "Young": "Tadpoles in rain pools"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is round like a little ball.",
+   "It is bright green with dark spots.",
+   "It hides buried in dead leaves.",
+   "It climbs bushes to catch insects.",
+   "Many breed together after the first rains.",
+   "Its belly is marbled with white."
+  ],
+  "fact": "A round, bright green frog spotted with dark green and black. It hides buried in dead leaves and climbs into bushes to hunt.",
+  "more": [
+   "Females are about 35 to 44 mm long, males a bit smaller.",
+   "In the drier west it is more olive-coloured.",
+   "Frogs gather in new rain pools at the start of the wet season to breed.",
+   "IUCN lists it as Vulnerable: its forest is shrinking."
+  ],
+  "confuse": {
+   "who": "rainbow-frog",
+   "how": "The rainbow frog is patterned red, green and black. The green burrowing frog is green with dark spots."
+  },
+  "clues": [
+   "Many breed at once in new rain pools.",
+   "It is more olive-coloured in the dry west.",
+   "It hides buried in dead leaves.",
+   "A round green frog with dark spots."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a threatened wild frog. A photograph is the right way to keep it.",
+  "sources": [
+   "https://amphibiaweb.org/species/2076",
+   "https://en.wikipedia.org/wiki/Scaphiophryne_marmorata",
+   "https://www.wikiwand.com/en/articles/Marbled_rain_frog",
+   "https://cites.org/sites/default/files/fra/cop/17/prop/F-CoP17-Prop-39.pdf",
+   "https://earthpedia.earth.com/animal-encyclopedia/chordata/microhylidae/scaphiophryne-marmorata"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 40 is snout-vent length of a female (AmphibiaWeb 35 to 44 mm; Wikipedia about 40 mm). Also called marbled rain frog. Rainbow frog description in confuse.how is from the existing rainbow-frog record."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "halloween-hisser",
+  "name": "Halloween Hissing Cockroach",
+  "sci": "Elliptorhina javanica",
+  "mount": "pin",
+  "mm": 45,
+  "move": {
+   "dash": 45,
+   "startle": 1.2,
+   "jitter": 0.6,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Cockroach",
+   "Eats": "Rotting plants and fallen fruit",
+   "Job": "Recycler",
+   "Young": "Nymphs that hatch after 2 to 3 months"
+  },
+  "chips": {
+   "eats": "Rotting plants",
+   "job": "Recycler"
+  },
+  "bits": [
+   "It is striped black and orange.",
+   "It hisses through holes in its sides.",
+   "Its hiss sounds like a snake.",
+   "It has no wings.",
+   "Males hiss to guard their space."
+  ],
+  "fact": "A wingless Madagascar cockroach striped black and orange, like Halloween. It hisses by pushing air out through breathing holes.",
+  "more": [
+   "It is about 35 to 50 mm long.",
+   "The hiss may scare predators, like a snake's warning.",
+   "Males also hiss to defend their space.",
+   "It is one of the most popular pet cockroaches."
+  ],
+  "confuse": {
+   "who": "hissing-cockroach",
+   "how": "The Madagascar hissing cockroach is bigger and mostly brown. The Halloween hisser is smaller and striped black and orange."
+  },
+  "clues": [
+   "Males hiss to defend their space.",
+   "It blows air out of holes in its sides to make a noise.",
+   "It has no wings at all.",
+   "A black-and-orange striped roach that hisses."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Elliptorhina_javanica",
+   "https://espacepourlavie.ca/en/insects-arthropods/halloween-hissing-cockroach",
+   "https://en.wikipedia.org/wiki/Elliptorhina",
+   "https://www.jungledragon.com/specie/26057/halloween_hissing_cockroach.html"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 45 is body length (35 to 50 mm). Despite the name javanica it is from Madagascar (a Kyiv zoo page says Java; treated as wrong). Diet and rotting-log habitat are general for Madagascar hissing cockroaches (as in the existing hissing-cockroach record), not species-sourced. Egg incubation 2 to 3 months from Espace pour la vie."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "suraka-silk-moth",
+  "name": "Suraka Silk Moth",
+  "sci": "Antherina suraka",
+  "mount": "pin",
+  "mm": 35,
+  "move": {
+   "dash": 60,
+   "startle": 1.4,
+   "jitter": 1.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Moth",
+   "Eats": "Caterpillars eat leaves of many plants",
+   "Job": "Leaf eater",
+   "Young": "Caterpillars that spin silk cocoons"
+  },
+  "chips": {
+   "eats": "Leaves",
+   "job": "Leaf eater"
+  },
+  "bits": [
+   "Each back wing has a big eyespot.",
+   "It flashes its eyespots to scare enemies.",
+   "Its wings are 11 to 13 cm across.",
+   "Its caterpillars eat many kinds of plants.",
+   "Its cocoons might make wild silk.",
+   "People in Madagascar eat silk moth pupae."
+  ],
+  "fact": "A big silk moth with a bullseye eyespot on each back wing. When disturbed, it lifts its front wings to flash them.",
+  "more": [
+   "Its wings span about 11 to 13 cm.",
+   "Its caterpillars eat plants from at least 23 families.",
+   "Big caterpillars grow a blue stripe on the back.",
+   "Scientists have suggested farming it for wild silk.",
+   "Wild silk moth pupae have long been a food in Madagascar."
+  ],
+  "clues": [
+   "Its caterpillars eat plants from 23 families.",
+   "Scientists hope its cocoons can make wild silk.",
+   "It flashes hidden eyes when disturbed.",
+   "A big moth with bullseye spots on its back wings."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Antherina",
+   "https://complete.bioone.org/journals/the-journal-of-the-lepidopterists-society/volume-68/issue-2/lepi.v68i2.a6/Host-Plant-Records-of-Antherina-suraka-Boisduval-1833-Saturniidae-in/10.18473/lepi.v68i2.a6.full",
+   "https://breedingbutterflies.com/antherina-suraka-madagascar-bullseye",
+   "https://www.silkmothsandmore.com/species/saturniidae/antherina/antherina-suraka",
+   "https://photos.wildmadagascar.org/images/pictures/madagascar_3828.shtml",
+   "https://orbi.uliege.be/bitstream/2268/153900/1/chap6.pdf"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 35 is an ESTIMATE of body length; wingspan 11 to 13 cm (other listings 95 to 115 mm, 10 to 15 cm). Also called the Madagascar bullseye moth. Wing colours vary a lot; the eyespot-flash defence and colour notes come partly from dealer listings. Drawn with wings spread, hindwing eyespots orange-ringed with black rims."
+ },
+ {
+  "rank": "species",
+  "rare": true,
+  "checked": "search-extract",
+  "id": "pelican-spider",
+  "name": "Pelican Spider",
+  "sci": "Eriauchenius workmani",
+  "mount": "jar",
+  "mm": 5,
+  "move": {
+   "dash": 40,
+   "startle": 1.6,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": true,
+   "size": 2,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Arachnid",
+   "Eats": "Other spiders",
+   "Job": "Spider hunter",
+   "Young": "Spiderlings"
+  },
+  "chips": {
+   "eats": "Other spiders",
+   "job": "Spider hunter"
+  },
+  "bits": [
+   "It hunts only other spiders.",
+   "Its long jaws hold prey far away.",
+   "It follows other spiders' silk lines.",
+   "It hunts at night.",
+   "It was found as a fossil first.",
+   "It is smaller than a grain of rice."
+  ],
+  "fact": "A tiny spider with a long neck and long jaws, like a pelican's beak. It hunts other spiders at night.",
+  "more": [
+   "Pelican spiders are about 2 to 8 mm long.",
+   "It spears prey on its long jaws and holds it at arm's length, safe from a bite.",
+   "Pelican spiders were known from fossils in amber before a living one was found in Madagascar in 1881.",
+   "This is the most widespread pelican spider in Madagascar's eastern rainforests."
+  ],
+  "clues": [
+   "Scientists knew its family from fossils before finding one alive.",
+   "It follows other spiders' draglines.",
+   "It eats only other spiders.",
+   "A tiny spider with a long neck like a pelican."
+  ],
+  "legs": 8,
+  "sources": [
+   "https://si.edu/stories/newly-discovered-pelican-spiders-madagascar",
+   "https://www.smithsonianmag.com/smithsonian-institution/madagascars-ancient-pelican-spiders-are-striking-they-are-strange-180967808/",
+   "https://www.nationalgeographic.com/animals/article/new-species-spiders-animals-madagascar",
+   "https://en.wikipedia.org/wiki/Archaeidae",
+   "https://www.sciencenews.org/article/18-new-species-pelican-spiders-discovered"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 5 is an ESTIMATE: the family is 2 to 8 mm (Wikipedia); no species figure found. \"Smaller than a grain of rice\" (rice about 6 to 7 mm) follows from that. Species chosen: E. workmani, the most widespread (Smithsonian). Habits (night prowling, following draglines, impaling prey) are stated for pelican spiders generally. Pooled in leaf litter: the extracts say they prowl the rainforest at night but do not name leaf litter; this is the least-sourced site placement."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "spiny-orb-weaver",
+  "name": "Spiny Orb-weaver",
+  "sci": "Gasteracantha versicolor",
+  "mount": "jar",
+  "mm": 9,
+  "move": {
+   "dash": 30,
+   "startle": 2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": true,
+   "size": 2,
+   "curlWord": "froze"
+  },
+  "quick": {
+   "Group": "Arachnid",
+   "Eats": "Small flying insects caught in its web",
+   "Job": "Web builder",
+   "Young": "Spiderlings"
+  },
+  "chips": {
+   "eats": "Flying bugs",
+   "job": "Web builder"
+  },
+  "bits": [
+   "The female has six spines on her back.",
+   "Her back is shiny and brightly coloured.",
+   "Males are tiny and have no spines.",
+   "It spins a round web.",
+   "It also lives in mainland Africa."
+  ],
+  "fact": "A small, shiny orb-weaving spider. The female has six spines around the edge of her bright, hard back.",
+  "more": [
+   "Females are about 8 to 10 mm long.",
+   "Males are much smaller, duller and have no spines.",
+   "Two races live in Madagascar and another in mainland Africa.",
+   "Its side spines are longer and slightly curved back."
+  ],
+  "clues": [
+   "Different races live in Madagascar and mainland Africa.",
+   "Its males have no spines at all.",
+   "It builds a round web among plants.",
+   "A tiny spider with six thorns on its back."
+  ],
+  "legs": 8,
+  "safety": "care",
+  "safetyNote": "Like most spiders it could bite if squeezed, so let it walk off a leaf rather than grabbing it.",
+  "sources": [
+   "https://www.wikipedia.org/wiki/Thorn_spider",
+   "https://www.wikiwand.com/en/articles/Thorn_spider",
+   "https://wikipedia.com/wiki/Gasteracantha"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. Sources are Wikipedia and mirrors only (no museum page found before the search budget ran out). mm 9 is female body length (8 to 10 mm). Madagascar races: G. v. avaratrae and G. v. formosa. Colours for Madagascar forms were not described in the extracts; drawn yellow-orange with black spots and dark red spines, a common look of this species (general knowledge). Round web is general for orb-weavers."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "malagasy-lantern-bug",
+  "name": "Malagasy Lantern Bug",
+  "sci": "Zanna tenebrosa",
+  "mount": "pin",
+  "mm": 55,
+  "move": {
+   "dash": 40,
+   "startle": 1.6,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Planthopper",
+   "Eats": "Plant sap",
+   "Job": "Sap sipper",
+   "Young": "Nymphs covered in white wax"
+  },
+  "chips": {
+   "eats": "Plant sap",
+   "job": "Sap sipper"
+  },
+  "bits": [
+   "Its long orange snout looks like a lantern.",
+   "Its lantern does not glow.",
+   "It is dusted with white wax.",
+   "Its babies hide under fluffy wax.",
+   "People roast it and eat it.",
+   "Some say it tastes like bacon."
+  ],
+  "fact": "A big bug with a long, orange, lantern-shaped snout and a coat of white waxy dust. It rests on tree trunks.",
+  "more": [
+   "Despite the name, its snout does not give off light.",
+   "Young nymphs are completely covered with wax.",
+   "Nymphs have been seen at the bases of trees.",
+   "In Madagascar adults are called sakandry and are roasted and eaten."
+  ],
+  "clues": [
+   "Roasted, it is said to taste like bacon.",
+   "Its young hide under white wax.",
+   "It rests on tree trunks.",
+   "A bug with a long orange snout like a lantern."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Zanna_tenebrosa",
+   "https://dialnet.unirioja.es/descarga/articulo/6380378.pdf",
+   "https://www.earth.com/animal-encyclopedia/Arthropoda/Fulgoridae/zanna-madagascariensis/en/",
+   "https://www.jungledragon.com/image/33614/giant_lantern_bug_zanna_genus_nosy_mangabe_madagascar.html"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. Long known as Zanna madagascariensis, now treated as a synonym of Z. tenebrosa (which also lives in mainland Africa). mm 55 is an ESTIMATE of body length including the snout: no size was found. Sap-feeding is general for lantern bugs (Fulgoridae), not in the extracts. Field records (van der Heyden 2014, Dialnet PDF) from Anja Reserve and Isalo."
+ },
+ {
+  "rank": "species",
+  "rare": false,
+  "checked": "search-extract",
+  "id": "neptune-pill-millipede",
+  "name": "Neptune Pill Millipede",
+  "sci": "Zoosphaerium neptunus",
+  "mount": "photo",
+  "mm": 81,
+  "move": {
+   "dash": 25,
+   "startle": 2.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": true,
+   "size": 6,
+   "curlWord": "rolled into a ball"
+  },
+  "quick": {
+   "Group": "Myriapod",
+   "Eats": "Dead leaves and rotting wood",
+   "Job": "Recycler",
+   "Young": "Hatch from eggs"
+  },
+  "chips": {
+   "eats": "Dead leaves",
+   "job": "Recycler"
+  },
+  "bits": [
+   "It is the biggest pill millipede known.",
+   "It rolls into a ball when scared.",
+   "Rolled up, it is tennis-ball size.",
+   "Big groups of them swarm together.",
+   "It lives only in Madagascar."
+  ],
+  "fact": "The largest known pill millipede. A rolled-up female is about the size of a tennis ball or a small orange.",
+  "more": [
+   "One measured female was 80.9 mm long.",
+   "Of more than 60 Malagasy pill millipedes, it is the only one known to swarm.",
+   "Collecting a swarm can wipe out a whole generation in one place.",
+   "It lives mainly in northern Madagascar."
+  ],
+  "confuse": {
+   "who": "giant-pill-millipede",
+   "how": "Both roll into balls. The Neptune pill millipede is the record giant and is known to swarm."
+  },
+  "clues": [
+   "It is the only Malagasy pill millipede known to swarm.",
+   "It lives mainly in the north of the island.",
+   "Its females hold the size record.",
+   "A millipede that rolls into a ball as big as a tennis ball."
+  ],
+  "legs": "many",
+  "releaseNote": "It is a record-breaking giant that only lives in Madagascar. A photograph is the right way to keep it.",
+  "sources": [
+   "https://treatment.plazi.org/GgServer/html/03BF4B62FF9AE0111C36FA798627FBCB",
+   "https://en.wikipedia.org/wiki/Zoosphaerium_neptunus",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7200892",
+   "https://bioone.org/journals/african-invertebrates/volume-51/issue-1/afin.051.0102/Madagascars-Living-Giants--Discovery-of-Five-New-Species-of/10.5733/afin.051.0102.full"
+  ],
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 81 is the measured female length (80.9 mm; Wikipedia says up to 90 mm). Rolled-up size: tennis ball or small orange (papers), baseball (Wikipedia). Diet and leaf-litter/rotting-log sites are general for giant pill millipedes, as in the existing giant-pill-millipede record (genus Zoosphaerium). Colour not sourced: drawn olive-green."
+ }
+]
