@@ -20,13 +20,26 @@ import { $, openSheet, closeSheet, spk, esc } from './ui.js';
 export const TRAIL_TUNE = { walk: 185, wade: 112, reach: 60, hear: 540, reveal: 190,
   dayPerFlip: 0.085, dayPerPx: 1 / 15000, sunbeamGives: 0.16, landSpots: 9, landSpotsDry: 11, waterSpots: 4, sunbeams: 3, trees: 24 };
 
-const W = 1800, H = 1300, CAMP = { x: 210, y: 700 };
+const W = 1800, H = 1300, CAMP = { x: 210, y: 700 };     // CAMP moves per world (Chestnut Ridge: the cabin)
 /* the world being walked: which habitats, how it looks. Set in enterTrail(). */
 let WD = { land: 'forest', water: null, trees: 'deciduous', decor: 'woods', ground: '#5b4a31', path: '#c9b283', tent: '#c9783a' };
+/* The creek runs down the map in most worlds. In Chestnut Ridge it runs across, as the
+   Loyalhanna does past the cabin: cabin and deck on the near (lower) bank, the Sleepy
+   Hollow causeway at the far end of the property. side(p) < 0 is the near bank everywhere. */
 const creekX = y => W * 0.735 + Math.sin(y / 230) * 115;
+const creekY = x => H * 0.42 + Math.sin(x / 260 + .6) * 60 + Math.sin(x / 95) * 10;
 const CREEK_HALF = 74;
+const across = () => WD.flow === 'across';
+const side = p => across() ? creekY(p.x) - p.y : p.x - creekX(p.y);
+const onCauseway = p => !!WD.causeway && Math.abs(p.x - WD.causeway * W) < 44;
+/* the big boulder in the creek that they fish the deep pool from: dry to stand on, reached from the near bank */
+const BOULDER_R = 64;
+const boulderAt = () => { if (!WD.boulder) return null; const x = WD.boulder * W; return { x, y: creekY(x) + CREEK_HALF * .72 }; };
+const onBoulder = p => { const b = boulderAt(); return !!b && Math.hypot(p.x - b.x, (p.y - b.y) * 1.3) < BOULDER_R; };
+/** a point on the creek's centre line, t from 0 to 1 along it */
+const along = t => across() ? { x: t * W, y: creekY(t * W) } : { x: creekX(t * H), y: t * H };
 export const T = { on: false, region: null, me: { x: CAMP.x + 70, y: CAMP.y + 30, face: 1 }, target: null, pending: null, down: false,
-  spots: [], beams: [], trees: [], day: { t: 0, left: false, dark: false, caught: new Set() }, cam: { x: 0, y: 0 }, creekX, W, H, CAMP };
+  spots: [], beams: [], trees: [], day: { t: 0, left: false, dark: false, caught: new Set() }, cam: { x: 0, y: 0 }, creekX, creekY, side: p => side(p), W, H, CAMP };
 let world = null, meEl = null, petEl = null, patchEl = null, last = 0, stepT = 0, bumpT = 0, cricketT = 0, rng = Math.random;
 
 const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -34,7 +47,7 @@ const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.c
 const dayNo = () => { try { return +localStorage.getItem('cc-day') || 0; } catch (e) { return 0; } };
 const R = (a, b) => a + rng() * (b - a);
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-const inCreek = (x, y, pad = 0) => !!WD.water && Math.abs(x - creekX(y)) < CREEK_HALF + pad;
+const inCreek = (x, y, pad = 0) => !!WD.water && Math.abs(side({ x, y })) < CREEK_HALF + pad && !(pad <= 0 && (onCauseway({ x, y }) || onBoulder({ x, y })));
 const hasWaders = () => !WD.water || isOpen(WD.water);
 /** is this point hidden by that tree's canopy? */
 const under = (t, p) => Math.hypot(p.x - t.x, p.y - (t.y - t.r * .55)) < t.r * .95 && p.y < t.y + 2;
@@ -54,13 +67,23 @@ function layout() {
   const ftypes = [...shuffle(fk), ...shuffle(fk), ...shuffle(fk)].slice(0, nLand);
   ftypes.forEach((type, i) => {
     const far = WD.water && i >= nLand - 2;                         // two wait on the far bank, for when he has waders
-    const p = put(95, q => !inCreek(q.x, q.y, 90) && (!WD.water || (far ? q.x > creekX(q.y) : q.x < creekX(q.y))));
+    const p = put(95, q => !inCreek(q.x, q.y, 90) && (!WD.water || (far ? side(q) > 0 : side(q) < 0)));
     if (p) T.spots.push({ ...p, type, habitat: WD.land });
   });
   if (WD.water) shuffle(ck).slice(0, TRAIL_TUNE.waterSpots).forEach((type, i) => {
-    const y = 170 + i * ((H - 340) / (TRAIL_TUNE.waterSpots - 1)) + R(-50, 50), p = { x: creekX(y) + R(-26, 26), y };
+    const t = (170 + i * ((across() ? W : H) - 340) / (TRAIL_TUNE.waterSpots - 1)) / (across() ? W : H) + R(-.03, .03), c = along(t);
+    const p = across() ? { x: c.x, y: c.y + R(-26, 26) } : { x: c.x + R(-26, 26), y: c.y };
     taken.push({ ...p, r: 70 }); T.spots.push({ ...p, type, habitat: WD.water });
   });
+  if (WD.fish && WD.water && WD.holes) {                          // the real fishing spots, where they are on the creek
+    WD.holes.forEach(h => { const x = h.at * W, b = h.on === 'boulder' && boulderAt();
+      const p = b ? { x: b.x, y: b.y - 6 } : { x: x + (h.dx || 0), y: creekY(x) + CREEK_HALF + 40 };
+      taken.push({ ...p, r: 80 }); T.spots.push({ ...p, type: h.site, habitat: WD.fish, fishing: true, label: h.label, rock: !!b }); });
+  } else if (WD.fish && WD.water) {                               // elsewhere: one fishing hole a day on the near bank
+    const fk2 = shuffle(Object.keys(HABITATS[WD.fish].sites));
+    for (let i = 0; i < 40; i++) { const y = R(260, H - 260), p = { x: creekX(y) - CREEK_HALF - 58, y };
+      if (dist(p, CAMP) > 420 && free(p, 70)) { taken.push({ ...p, r: 80 }); T.spots.push({ ...p, type: fk2[0], habitat: WD.fish, fishing: true }); break; } }
+  }
   T.beams = [];
   for (let i = 0; i < TRAIL_TUNE.sunbeams; i++) { const p = put(80, q => !inCreek(q.x, q.y, 60) && dist(q, CAMP) > 520); if (p) T.beams.push({ ...p, found: false, used: false }); }
   T.trees = [];
@@ -95,9 +118,18 @@ function groundSvg() {
   const bd = HABITATS[WD.land].backdrop;
   // one sheet of ground for the whole map, so there are no seams between tiles
   const tiles = `<svg width="${W}" height="${H}" viewBox="0 0 1000 1000" preserveAspectRatio="none">${sceneSvg(bd.kind || 'leaf', bd.litter, .6)}</svg>`;
-  let creek = `M${creekX(-40)} -40`; for (let y = 0; y <= H + 40; y += 40) creek += ` L${creekX(y).toFixed(1)} ${y}`;
-  const endX = WD.water ? creekX(CAMP.y - 200) - 70 : W - 160;
-  const path = `M${CAMP.x + 40} ${CAMP.y + 40} C 520 ${CAMP.y - 220}, 760 ${CAMP.y + 300}, 1020 ${CAMP.y + 40} S 1240 ${CAMP.y - 260}, ${endX} ${CAMP.y - 200}`;
+  let creek = '';
+  for (let i = -1; i <= 46; i++) { const c = along(i / 45); creek += `${i < 0 ? 'M' : ' L'}${c.x.toFixed(1)} ${c.y.toFixed(1)}`; }
+  let path;
+  if (across()) {                                   // the trail from the cabin along the near bank to the causeway
+    const end = (WD.causeway || .9) * W, pts = [];
+    for (let x = CAMP.x + 60; x <= end; x += 60) pts.push([x, creekY(x) + CREEK_HALF + 150 + Math.sin(x / 170) * 40]);
+    pts.push([end, creekY(end) + CREEK_HALF + 30]);
+    path = `M${CAMP.x + 30} ${CAMP.y - 20} ` + pts.map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+  } else {
+    const endX = WD.water ? creekX(CAMP.y - 200) - 70 : W - 160;
+    path = `M${CAMP.x + 40} ${CAMP.y + 40} C 520 ${CAMP.y - 220}, 760 ${CAMP.y + 300}, 1020 ${CAMP.y + 40} S 1240 ${CAMP.y - 260}, ${endX} ${CAMP.y - 200}`;
+  }
   const kinds = DECOR[WD.decor] || DECOR.woods;
   const decor = T.decor.map(d => G(d.x, d.y, d.s, kinds[d.kind % kinds.length]())).join('');
   const water = WD.water ? `<path d="${creek}" fill="none" stroke="#3b3528" stroke-width="${CREEK_HALF * 2 + 26}" opacity=".5"/>
@@ -105,7 +137,7 @@ function groundSvg() {
    <path d="${creek}" class="flowline" style="stroke-width:3"/><path d="${creek}" class="flowline" style="stroke-width:2;animation-delay:-.7s" transform="translate(34 0)"/><path d="${creek}" class="flowline" style="stroke-width:2;animation-delay:-.3s" transform="translate(-36 0)"/>` : '';
   return `<svg class="tground" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${WD.ground}"/>${tiles}
    <path d="${path}" fill="none" stroke="${WD.path}" stroke-width="56" stroke-linecap="round" opacity=".38"/><path d="${path}" fill="none" stroke="${WD.path}" stroke-width="30" stroke-linecap="round" opacity=".32"/>
-   ${water}${decor}</svg>`;
+   ${water}${WD.water && WD.causeway ? causewaySvg() : ''}${WD.water && WD.boulder ? boulderSvg() : ''}${decor}</svg>`;
 }
 /* trees, cactus and the like. Each takes a radius r and a variety 0-2, and is centred on its canopy. */
 const GREENS = [['#2f5a34', '#3f7442'], ['#356238', '#4a8048'], ['#2a5230', '#3a6a3c']];
@@ -125,6 +157,32 @@ const TREES = {
     return crown(t.r, '#3a6a34', '#4f8a42', '#7ab05a'); },
 };
 const treeSvg = t => `<svg width="${t.r * 2}" height="${t.r * 2}" viewBox="${-t.r} ${-t.r} ${t.r * 2} ${t.r * 2}">${(TREES[WD.trees] || TREES.deciduous)(t)}</svg>`;
+/* the Sleepy Hollow causeway: a low stone crossing, the end of the property and the dry way over */
+function causewaySvg() {
+  const x = WD.causeway * W, y = creekY(x), h = CREEK_HALF + 26;
+  return `<rect x="${x - 40}" y="${y - h - 160}" width="80" height="${2 * h + 320}" fill="#9a9384" opacity=".5"/>
+   <rect x="${x - 44}" y="${y - h}" width="88" height="${2 * h}" rx="6" fill="#8d887c" stroke="#4a463e" stroke-width="3"/>
+   <path d="M${x - 44} ${y - h + 10} H${x + 44} M${x - 44} ${y + h - 10} H${x + 44}" stroke="#6c685e" stroke-width="4"/>
+   ${[-.45, 0, .45].map(k => `<ellipse cx="${x}" cy="${y + k * h}" rx="8" ry="12" fill="#2f3f44" opacity=".8"/>`).join('')}`;
+}
+/* the big boulder, with the dark deep pool just off it */
+function boulderSvg() {
+  const b = boulderAt(), r = BOULDER_R;
+  return `<ellipse cx="${b.x + r * 1.1}" cy="${b.y - r * .55}" rx="${r * 1.6}" ry="${r * .62}" fill="#1f4f5a" opacity=".75"/>
+   <ellipse cx="${b.x + r * 1.1}" cy="${b.y - r * .55}" rx="${r * 1.1}" ry="${r * .4}" fill="#163e48" opacity=".7"/>
+   <ellipse cx="${b.x + 6}" cy="${b.y + r * .5}" rx="${r * 1.12}" ry="${r * .5}" fill="rgba(0,0,0,.3)"/>
+   <path d="M${b.x - r} ${b.y + r * .25} Q${b.x - r * 1.05} ${b.y - r * .6} ${b.x - r * .3} ${b.y - r * .78} Q${b.x + r * .5} ${b.y - r * .9} ${b.x + r * .98} ${b.y - r * .2} Q${b.x + r * 1.05} ${b.y + r * .5} ${b.x + r * .2} ${b.y + r * .62} Q${b.x - r * .7} ${b.y + r * .66} ${b.x - r} ${b.y + r * .25}Z" fill="#7d7a72" stroke="#3e3b35" stroke-width="3"/>
+   <path d="M${b.x - r * .6} ${b.y - r * .3} Q${b.x - r * .1} ${b.y - r * .7} ${b.x + r * .55} ${b.y - r * .35}" stroke="#a8a59b" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>
+   <path d="M${b.x - r * .2} ${b.y + r * .2} l${r * .3} ${-r * .12}" stroke="#5c5952" stroke-width="3" stroke-linecap="round"/>`;
+}
+/* the cabin, with its deck over the water and the firepit beside it */
+const cabinSvg = () => `<svg width="190" height="150" viewBox="0 0 190 150"><ellipse cx="95" cy="136" rx="88" ry="12" fill="rgba(0,0,0,.3)"/>
+  <rect x="22" y="58" width="146" height="74" rx="3" fill="#6b4a2e" stroke="#2f2014" stroke-width="3"/>
+  ${[70, 84, 98, 112].map(y => `<path d="M22 ${y} H168" stroke="#4f3520" stroke-width="2"/>`).join('')}
+  <path d="M10 62 L95 12 L180 62Z" fill="#3f4a3a" stroke="#1f241c" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="128" y="18" width="16" height="30" fill="#7a7466" stroke="#2f2c26" stroke-width="2"/>
+  <rect x="82" y="92" width="26" height="40" fill="#2f2014"/><rect x="38" y="80" width="28" height="22" fill="#f3d98a" stroke="#2f2014" stroke-width="2.5"/>
+  <rect x="124" y="80" width="28" height="22" fill="#f3d98a" stroke="#2f2014" stroke-width="2.5"/></svg>`;
 const tentSvg = () => `<svg width="150" height="120" viewBox="0 0 150 120"><ellipse cx="72" cy="104" rx="66" ry="12" fill="rgba(0,0,0,.3)"/><path d="M10 100 L72 14 L134 100Z" fill="${WD.tent}"/><path d="M72 14 L134 100 L96 100Z" fill="rgba(0,0,0,.18)"/><path d="M58 100 L72 52 L86 100Z" fill="#3a2a1c"/><path d="M72 14 L72 4" stroke="#5a4630" stroke-width="3"/><path d="M72 5 L88 10 L72 15Z" fill="#e0b23c"/></svg>`;
 const fireSvg = `<svg class="tfire" width="46" height="50" viewBox="0 0 46 50"><ellipse cx="23" cy="42" rx="20" ry="6" fill="rgba(0,0,0,.3)"/><path d="M6 40 L40 36 M8 34 L38 42" stroke="#4a3626" stroke-width="6" stroke-linecap="round"/><path class="flame" d="M23 8 Q34 22 29 32 Q23 38 17 32 Q12 22 23 8Z" fill="#f0902a"/><path class="flame" d="M23 18 Q29 26 26 32 Q23 35 20 32 Q17 26 23 18Z" fill="#ffd86a"/></svg>`;
 
@@ -135,10 +193,11 @@ function build() {
   const ent = (cls, x, y, html, z) => { const el = document.createElement('div'); el.className = 'tent ' + cls; el.style.cssText = `left:${x}px;top:${y}px;z-index:${Math.round(z == null ? y : z)}`; el.innerHTML = html; world.appendChild(el); return el; };
   world.innerHTML = groundSvg();
   T.beams.forEach(b => { b.el = ent('tbeam', b.x, b.y, '<i></i><b></b>', 2); });
-  ent('tcamp', CAMP.x, CAMP.y, tentSvg(), CAMP.y);
+  ent('tcamp', CAMP.x, CAMP.y, WD.camp === 'cabin' ? cabinSvg() : tentSvg(), CAMP.y);
   ent('tcampfire', CAMP.x + 96, CAMP.y + 54, fireSvg, CAMP.y + 60);
   T.spots.forEach(s => { const cfg = SITES[s.type], w = cfg.wide ? 150 : 104, h = Math.round(w * (cfg.wide ? .38 : .56));
-    s.el = s.rec.el = ent('tspot fresh' + (s.habitat === 'creek' ? ' wet' : ''), s.x, s.y, `<span class="tsh"></span>${coverArt(cfg, w, h)}<span class="thint"></span>`, s.y - 8);
+    s.el = s.rec.el = s.fishing ? ent('tspot fresh tfish', s.x, s.y, `${s.rock ? rockRodSvg() : holeSvg()}${s.label ? `<span class="tsign">${esc(s.label)}</span>` : ''}<span class="thint"></span>`, s.y - 8)
+      : ent('tspot fresh' + (s.habitat === 'creek' ? ' wet' : ''), s.x, s.y, `<span class="tsh"></span>${coverArt(cfg, w, h)}<span class="thint"></span>`, s.y - 8);
     s.el.dataset.type = s.type; });
   T.trees.forEach(t => { const up = WD.trees === 'desert' || (WD.trees === 'baobab' && t.tone === 0);     // drawn standing, not seen from above
     if (!up) ent('ttrunk', t.x, t.y, '<i></i>', t.y);
@@ -210,7 +269,7 @@ function tick(now) {
     s.el.classList.toggle('near', d < 130);
     s.rustleAt -= dt;
     if (s.rustleAt <= 0) { s.rustleAt = d < 260 ? 1.4 + Math.random() * 1.6 : 3 + Math.random() * 4;
-      if (d < TRAIL_TUNE.hear && D.t < 1.05) { SFX.rustle(Math.max(.15, 1 - d / TRAIL_TUNE.hear)); s.el.classList.remove('rustle'); void s.el.offsetWidth; s.el.classList.add('rustle'); if (s.habitat === 'forest') leaves(s.x, s.y - 10, 3); } }
+      if (d < TRAIL_TUNE.hear && D.t < 1.05) { s.fishing ? (d < 300 && SFX.plip()) : SFX.rustle(Math.max(.15, 1 - d / TRAIL_TUNE.hear)); s.el.classList.remove('rustle'); void s.el.offsetWidth; s.el.classList.add('rustle'); if (s.habitat === 'forest') leaves(s.x, s.y - 10, 3); } }
   }
   for (const t of T.trees) {                                   // he is standing behind this canopy: let him show through
     const u = me.y < t.y + 2 && Math.hypot(me.x - t.x, me.y - 42 - (t.y - t.r * .55)) < t.r * 1.1;
@@ -222,7 +281,7 @@ function tick(now) {
   }
   if (D.t >= 1 && !D.dark) { D.dark = true; SFX.yawn(); bubble('z z z', 2600); F.say('It is getting dark. Time to walk back to camp.'); }
   if (D.t > .6) { cricketT -= dt; if (cricketT <= 0) { cricketT = .5 + Math.random() * 1.6; SFX.cricket(); } }
-  if (WD.water) ambient('water', Math.max(0, 1 - Math.abs(me.x - creekX(me.y)) / 430) * .13);
+  if (WD.water) ambient('water', Math.max(0, 1 - Math.abs(side(me)) / 430) * .13);
   light(D.t);
 
   const vw = patchEl.clientWidth, vh = patchEl.clientHeight;
@@ -241,9 +300,22 @@ function tick(now) {
   }
 }
 
+/* the fishing hole on the trail: a little plank dock, a rod leaning on it, a bobber on the water */
+/* standing on the boulder: just the rod and the bobber out in the deep pool */
+const rockRodSvg = () => `<svg width="150" height="96" viewBox="0 0 150 96"><ellipse cx="112" cy="36" rx="16" ry="6" fill="none" stroke="rgba(235,245,245,.7)" stroke-width="1.6" class="tring" style="transform-origin:112px 36px"/>
+  <path d="M40 70 L100 8" stroke="#5b3d22" stroke-width="4" stroke-linecap="round"/><path d="M100 8 Q112 18 112 34" fill="none" stroke="rgba(250,250,240,.9)" stroke-width="1.3"/>
+  <circle cx="112" cy="35" r="6" fill="#f4f1ea" stroke="#2b2620" stroke-width="1.6"/><path d="M106 35 A6 6 0 0 1 118 35Z" fill="#e2412f" stroke="#2b2620" stroke-width="1.6"/></svg>`;
+const holeSvg = () => `<svg width="150" height="96" viewBox="0 0 150 96"><ellipse cx="96" cy="58" rx="52" ry="26" fill="#2f6b78" opacity=".55"/>
+  <ellipse cx="104" cy="58" rx="16" ry="6" fill="none" stroke="rgba(235,245,245,.7)" stroke-width="1.6" class="tring"/>
+  <rect x="10" y="40" width="72" height="30" rx="3" fill="#8a6239" stroke="#3b2a18" stroke-width="2.5"/>
+  <path d="M10 50 H82 M10 60 H82" stroke="#5e4126" stroke-width="2"/><rect x="14" y="66" width="6" height="16" fill="#5e4126"/><rect x="72" y="66" width="6" height="16" fill="#5e4126"/>
+  <path d="M30 44 L92 6" stroke="#5b3d22" stroke-width="4" stroke-linecap="round"/><path d="M92 6 Q104 30 104 54" fill="none" stroke="rgba(250,250,240,.9)" stroke-width="1.3"/>
+  <circle cx="104" cy="55" r="6" fill="#f4f1ea" stroke="#2b2620" stroke-width="1.6"/><path d="M98 55 A6 6 0 0 1 110 55Z" fill="#e2412f" stroke="#2b2620" stroke-width="1.6"/></svg>`;
+
 /* ---------- touching a log ---------- */
 function open(s) {
   if (s.rec.done || F.phase !== 'idle') return;
+  if (s.fishing && !isOpen(s.habitat)) { const lock = lockOf(s.habitat); SFX.nope(); F.say('A good fishing hole. You need a fishing rod. ' + (lock ? lock.text : '')); return; }
   hush(); SFX.thud(); leaves(s.x, s.y, 6);
   s.el.classList.remove('fresh', 'near', 'rustle');
   T.day.t = Math.min(1.2, T.day.t + TRAIL_TUNE.dayPerFlip);
@@ -292,12 +364,16 @@ export const trailFor = habitatId => { const r = REGIONS.find(x => x.id === HABI
 /** which world is being walked, read from the region's data */
 export function worldOf(region) {
   const t = typeof region.trail === 'object' ? region.trail : {};
-  const land = region.habitats.find(h => HABITATS[h].encounter !== 'drift') || region.habitats[0];
-  return { land, water: t.water && region.habitats.includes(t.water) ? t.water : null, trees: t.trees || 'deciduous', decor: t.decor || 'woods',
-    ground: t.ground || '#5b4a31', path: t.path || '#c9b283', tent: t.tent || '#c9783a', night: t.night || 'fireflies' };
+  const land = region.habitats.find(h => HABITATS[h].encounter === 'scatter') || region.habitats[0];
+  return { land, water: t.water && region.habitats.includes(t.water) ? t.water : null,
+    fish: t.fishing && region.habitats.includes(t.fishing) ? t.fishing : null, trees: t.trees || 'deciduous', decor: t.decor || 'woods',
+    ground: t.ground || '#5b4a31', path: t.path || '#c9b283', tent: t.tent || '#c9783a', night: t.night || 'fireflies',
+    flow: t.flow || 'down', camp: t.camp ? t.camp.kind : 'tent', campAt: t.camp ? t.camp.at : null, causeway: t.causeway || 0, boulder: t.boulder || 0, holes: t.holes || null };
 }
 export function enterTrail(region) {
   T.on = true; F.trail = true;
+  const wd = worldOf(region);
+  Object.assign(CAMP, wd.campAt ? { x: wd.campAt[0] * W, y: wd.campAt[1] * H } : { x: 210, y: 700 });
   if (T.region !== region.id) { T.region = region.id; world = null; T.day = { t: 0, left: false, dark: false, caught: new Set() }; T.me = { x: CAMP.x + 70, y: CAMP.y + 30, face: 1 }; }
   WD = worldOf(region);
   if (!world || T.built !== region.id) { layout(); build(); T.built = region.id; teach(); }

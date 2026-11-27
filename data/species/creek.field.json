@@ -1,0 +1,149 @@
+[
+ {
+  "id": "giant-water-bug",
+  "name": "Giant Water Bug",
+  "sci": "Belostoma flumineum",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 22,
+  "water": null,
+  "move": {
+   "dash": 55,
+   "startle": 1.4,
+   "jitter": 0.4,
+   "burst": true,
+   "curl": true,
+   "size": 5
+  },
+  "drift": {
+   "style": "burst",
+   "speed": 1.25,
+   "sway": 0.9,
+   "burst": 1
+  },
+  "quick": {
+   "Group": "True bug",
+   "Eats": "Insects, snails, tadpoles and small fish",
+   "Job": "Hunter",
+   "Young": "Eggs ride on the father's back until they hatch"
+  },
+  "chips": {
+   "eats": "Tadpoles, bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Dads carry the eggs glued on their backs.",
+   "Its nickname is toe-biter.",
+   "It breathes air through a snorkel on its tail.",
+   "It may play dead, then suddenly wake up.",
+   "At night it flies to lights.",
+   "It grabs tadpoles and small fish with front legs."
+  ],
+  "fact": "A flat brown water bug that hunts in quiet creek pools. In this kind, the father carries the eggs on his back until they hatch.",
+  "more": [
+   "It grabs prey with its front legs, then uses spit that softens the inside to drink it.",
+   "It cannot breathe water. It pokes a short tube at its tail up to the air, like a snorkel.",
+   "On mating flights at night it comes to lights, so some call it the electric light bug.",
+   "Its bite is one of the most painful of any insect, but it is not poisonous.",
+   "If grabbed, it may play dead, then suddenly come back to life."
+  ],
+  "clues": [
+   "It breathes through a little snorkel at its tail end.",
+   "When grabbed it may play dead, then suddenly wake up.",
+   "Its nickname comes from biting the toes of people wading.",
+   "A father bug with a back covered in eggs."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Its bite is very painful, so scoop it up with a net or cup, never with bare hands.",
+  "sources": [
+   "https://uwm.edu/field-station/giant-water-bug/",
+   "https://www.mdc.mo.gov/discover-nature/field-guide/giant-water-bugs",
+   "https://www.nps.gov/articles/giant-water-bug.htm",
+   "https://faculty.ucr.edu/~legneref/identify%5Cbelostom.htm",
+   "https://doaj.org/article/45b9d34848ff4b4e9e8106e10c41d0ea",
+   "https://www.scientificamerican.com/blog/artful-amoeba/the-attack-of-the-giant-water-bug/",
+   "https://edis.ifas.ufl.edu/publication/IN578/pdf",
+   "https://www.wikiwand.com/en/articles/Belostoma_flumineum",
+   "https://macroinvertebrates.org/taxa-info/hemiptera-adult/belostomatidae/belostoma",
+   "https://archive.org/download/biostor-77523/biostor-77523.pdf",
+   "https://www.uky.edu/Ag/CritterFiles/casefile/insects/bugs/giantwater/giantwater.htm"
+  ],
+  "checked": "search-extract",
+  "notes": "Genus chosen: Belostoma, species B. flumineum, the commonest Belostoma in the US (Louisiana checklist extract), with a range of Quebec and New England west to Manitoba and Colorado, south to Florida (covers PA; no PA county record was read). Chosen over Lethocerus americanus (also in PA, 2 to 4 in) because the egg-carrying father is the memorable fact and only Belostoma does that; Lethocerus males guard eggs on plants instead (UWM). mm is body length: 18 to 21 mm (Louisiana key), 18 to 25 mm (BugGuide figure seen in a search extract). Snails in the diet comes from a Wikipedia-derived summary only. Genus lives in slow pool areas of streams, lakes and ponds (macroinvertebrates.org). water null: Save Our Streams does not score water bugs; Iowa DNR gives the genus a tolerance value of 9.8 (very tolerant). 'Electric light bug' and play-dead are family-level facts. Mount pin like the water strider; safety care, not observe, as the lead asked. move.curl true stands for playing dead."
+ },
+ {
+  "id": "green-frog-tadpole",
+  "name": "Green Frog Tadpole",
+  "sci": "Lithobates clamitans",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 65,
+  "water": null,
+  "move": {
+   "dash": 50,
+   "startle": 1.0,
+   "jitter": 0.8,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Amphibian (tadpole)",
+   "Eats": "Algae and bits of plants",
+   "Job": "Grazer",
+   "Young": "It is the young: it grows legs and becomes a green frog"
+  },
+  "chips": {
+   "eats": "Algae",
+   "job": "Grazer"
+  },
+  "bits": [
+   "Many spend a whole winter as tadpoles.",
+   "Back legs pop out first, front legs later.",
+   "Its tail shrinks away as it becomes a frog.",
+   "It scrapes up algae with rows of tiny teeth.",
+   "It breathes with gills hidden inside its body.",
+   "Grown up, it calls like a plucked banjo string."
+  ],
+  "fact": "A big olive-green tadpole that will become a green frog. Many spend the winter as tadpoles and turn into frogs the next summer.",
+  "more": [
+   "It grazes on algae, scraping with rows of tiny teeth around its mouth.",
+   "Its back legs appear first. The front legs grow hidden inside and pop out near the end.",
+   "As it turns into a frog, its body takes back its tail.",
+   "Green frogs are listed as abundant in Pennsylvania.",
+   "The grown-up frog's call sounds like someone plucking a loose banjo string."
+  ],
+  "clues": [
+   "It can spend a whole winter under water before it changes.",
+   "Its back legs grow first, then its front legs.",
+   "It scrapes algae with tiny teeth and breathes with gills.",
+   "A big olive tadpole that grows up to be a green frog."
+  ],
+  "legs": 0,
+  "releaseNote": "It needs its pool to grow up into a frog.",
+  "sources": [
+   "https://www.torontozoo.com/adoptapond/speciesguides/larval-green-frog",
+   "https://www.in.gov/dnr/fish-and-wildlife/wildlife-resources/animals/green-frog/",
+   "https://www.purdue.edu/fnr/extension/question-are-the-green-frogs-trying-to-leave-the-pond-to-hibernate",
+   "https://www.pa.gov/agencies/fishandboat/conservation/reptiles-and-amphibians/pa-native-species",
+   "https://www.research.dcnr.pa.gov/Report/Index/1182",
+   "https://naturalheritage.dcnr.pa.gov/VernalPool_Amphibians.aspx",
+   "https://www.houstonzoo.org/blog/metamorphosis-what-is-it/",
+   "https://australian.museum/learn/teachers/learning/frog-life-cycle/",
+   "https://www.sciencenews.org/?p=27881",
+   "https://wikipedia.com/wiki/Tadpole",
+   "https://extension.illinois.edu/podcasts/voice-wild/episode-61-green-frog-voice-wild",
+   "https://discovery.acadiau.ca/herpatlas/Larvae%20&%20eggs/larvae.htm"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including the tail: Toronto Zoo gives 64 to 74 mm, max 100 mm (not stated whether first-season or overwintered). Most overwinter once (Indiana DNR, Purdue). PA: PFBC native list ranks the green frog Abundant; DCNR study sampled green frog tadpoles in wetlands across PA. The brief's 'most common big tadpole in PA creek pools' was NOT confirmed by any source and is not claimed. Leg order, tail absorption, teeth and gills are general tadpole facts (Houston Zoo, Australian Museum, Science News, Wikipedia), not green-frog-specific. Green frog tadpoles are hard to tell from other true-frog tadpoles by sight (Acadia herp atlas), so the clues rely on biology. Drift style dart (quick stop-start wriggle) copied from the creek salamanders' numbers."
+ }
+]

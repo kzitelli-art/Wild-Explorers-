@@ -1,0 +1,1205 @@
+[
+ {
+  "id": "bluegill",
+  "name": "Bluegill",
+  "sci": "Lepomis macrochirus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 180,
+  "lengthIn": [
+   4,
+   9
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Water insects, tiny shrimp-like animals, small fish",
+   "Job": "Bug eater",
+   "Young": "Hatch in a nest the father guards"
+  },
+  "chips": {
+   "eats": "Water bugs",
+   "job": "Bug eater"
+  },
+  "bits": [
+   "A bluegill has a dark spot on its gill flap.",
+   "Its top fin has a dark spot at the back.",
+   "It is named for its blue chin and cheek.",
+   "The dad fans a round nest with his tail.",
+   "The dad guards the eggs so nothing eats them.",
+   "It starts nesting in May when the water warms."
+  ],
+  "fact": "A small, round sunfish with a dark flap on its gill cover. The father fans out a nest and guards the eggs.",
+  "more": [
+   "Its ear flap is dark to the edge, and its soft back fin has a dark spot.",
+   "The male sweeps a round nest one to two feet wide by fanning the bottom with his tail.",
+   "Without the father guarding, other fish eat the eggs and babies.",
+   "Bluegills eat water insects and tiny shrimp-like animals, and bigger ones eat small fish too."
+  ],
+  "clues": [
+   "In spring the father sweeps a round dish in the mud with his tail.",
+   "The father stays by the eggs and chases other fish away.",
+   "It is a little round fish that loves to nibble a worm.",
+   "A round sunfish with a dark gill flap and a blue chin."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 0.7,
+   "bait": {
+    "worm": 2,
+    "minnow": 0.5,
+    "fly": 1.0,
+    "spinner": 0.4
+   }
+  },
+  "releaseNote": "It goes back in the creek so it can grow and be caught again.",
+  "sources": [
+   "https://ecosystems.psu.edu/outreach/youth/sftrc/lesson-plan-pdfs/pa-fish-infosheet",
+   "https://www.nps.gov/miss/learn/nature/bluegill.htm",
+   "https://portal.ct.gov/DEEP/Fishing/Freshwater/Freshwater-Fishes-of-Connecticut/Bluegill",
+   "https://dnr.illinois.gov/content/dam/soi/en/web/dnr/education/cdindex/bluegill.pdf",
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/play-2003-sunfishfamily_allpages.pdf",
+   "https://michigan.gov/dnr/0,4570,7-350-79135_79218_79614_82675---,00.html",
+   "https://www.fishandboat.com/Conservation/Plans/Management-Plans/Documents/BluegillManagement.pdf",
+   "https://webarchive.library.unt.edu/web/20161019135823/http://www.lrp.usace.army.mil/Missions/Recreation/Lakes/Loyalhanna-Lake"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is typical adult total length: Michigan DNR says the average adult is 6 to 8 in (150 to 200 mm). lengthIn is what a kid catches on a line. In the drainage: the Army Corps lists bluegills at Loyalhanna Lake; PFBC notes bluegills are less dense in streams than lakes, so it is weighted to calm water. Bait values are angler practice (worms first), not a measured figure."
+ },
+ {
+  "id": "pumpkinseed",
+  "name": "Pumpkinseed",
+  "sci": "Lepomis gibbosus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 165,
+  "lengthIn": [
+   4,
+   8
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Snails, water insects, small animals",
+   "Job": "Snail cracker",
+   "Young": "Hatch in a nest the father guards"
+  },
+  "chips": {
+   "eats": "Snails",
+   "job": "Snail cracker"
+  },
+  "bits": [
+   "Its gill flap has a bright orange-red spot.",
+   "It has wavy blue lines on its cheeks.",
+   "Its belly is orange, like a pumpkin.",
+   "Flat teeth in its throat crush snail shells.",
+   "A dad guarding his nest may nip your toes!"
+  ],
+  "fact": "A bright little sunfish with an orange belly and an orange-red spot on its dark ear flap. It cracks snails with teeth in its throat.",
+  "more": [
+   "Wavy blue-green lines run across its cheeks.",
+   "It has blunt, flat crushing teeth for eating snails.",
+   "The father builds and guards a nest, and may nip hands or feet that come too close.",
+   "Pumpkinseeds live all over Pennsylvania, in weedy shallows and rocky spots."
+  ],
+  "clues": [
+   "It has flat teeth in its throat for cracking shells.",
+   "A father guarding his nest may nip at a wader's feet.",
+   "It looks like a bluegill but much more colourful.",
+   "A sunfish with an orange belly and a red spot on its ear."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 0.75,
+   "bait": {
+    "worm": 2,
+    "minnow": 0.4,
+    "fly": 0.9,
+    "spinner": 0.4
+   }
+  },
+  "confuse": {
+   "who": "bluegill",
+   "how": "A pumpkinseed has an orange-red spot on its ear flap and an orange belly. A bluegill's ear flap is dark to the edge, and it has a dark spot at the back of its top fin."
+  },
+  "releaseNote": "It goes back in the creek so it can grow and be caught again.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/pumpkinseed",
+   "https://www.nps.gov/miss/learn/nature/pumpkinseed-lepomis-gibossus.htm",
+   "https://dnr.illinois.gov/education/wildaboutpages/wildaboutfishes/wafsunfish/wafpumpkinseed.html",
+   "https://www.maine.gov/ifw/fish-wildlife/fisheries/species-information/pumpkinseed-sunfish.html",
+   "https://dnr.state.mn.us/fish/sunfish/biology.html",
+   "https://extapps.dec.ny.gov/docs/administration_pdf/commonfish.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is typical adult total length (NY DEC: averages 6 to 8 in; Michigan gives 8 to 10, so the lower figure is used). The PFBC says pumpkinseed occur throughout Pennsylvania. The NPS page calls the cheek lines white; Maine, Illinois and others say blue or blue-green, which is what is drawn. 'Throat teeth' simplifies the NPS 'specialised molars' (pharyngeal teeth)."
+ },
+ {
+  "id": "yellow-perch",
+  "name": "Yellow Perch",
+  "sci": "Perca flavescens",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 250,
+  "lengthIn": [
+   6,
+   11
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Water insects, small fish, crayfish",
+   "Job": "Hunter",
+   "Young": "Eggs laid in long jelly ribbons, no parent care"
+  },
+  "chips": {
+   "eats": "Bugs, small fish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Six to eight dark stripes go up and down it.",
+   "Perch swim together in big schools.",
+   "A perch lays eggs in a long jelly ribbon.",
+   "Its lower fins turn orange in spring.",
+   "Walleyes like to hunt perch at night."
+  ],
+  "fact": "A yellow fish with six to eight dark bars down its sides. Perch travel in schools of fish the same size.",
+  "more": [
+   "The bars run from behind the gill cover to the tail.",
+   "Schools can hold 50 to 200 or more fish of the same size.",
+   "The mother lays a long, flat ribbon of jelly-covered eggs over weeds or brush, and leaves.",
+   "Perch cannot see well in dim light, so walleyes catch them easily at night."
+  ],
+  "clues": [
+   "Its eggs come out in a long, sticky ribbon.",
+   "It swims in a big school of fish all the same size.",
+   "Walleyes like to eat it after dark.",
+   "A yellow fish with dark stripes from back to belly."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 0.85,
+   "bait": {
+    "worm": 1.8,
+    "minnow": 1.4,
+    "fly": 0.5,
+    "spinner": 0.8
+   }
+  },
+  "releaseNote": "It goes back in the creek so it can grow and be caught again.",
+  "sources": [
+   "https://www.nps.gov/bica/learn/nature/yellow-perch.htm",
+   "https://www.fishandboat.com/Education/ActivitiesAndEducationPortal/Fish/Documents/ColoringPages.May2022revisions/colorFishing-YellowPerch.pdf",
+   "https://dnr.wisconsin.gov/sites/default/files/topic/Fishing/Species_yellowperch.pdf",
+   "https://extapps.dec.ny.gov/docs/administration_pdf/commonfish.pdf",
+   "https://dnr.state.mn.us/fish/walleye/biology.html",
+   "https://www.fishandboat.com/Conservation/Plans/Management-Plans/Documents/YellowPerchManagement.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is typical adult total length (NY DEC: grows 8 to 12 in). Present in western PA reservoirs and slower water; PFBC notes many PA reservoirs hold self-sustaining populations. I did not find a Loyalhanna-specific survey naming yellow perch; it is a common PA fish and fits the calm water and log jam sites, but this is the least directly confirmed species for the creek itself. Native status in PA is disputed between sources, so it is not claimed. PFBC colouring sheet: lower fins pale yellow, bright orange on breeding males."
+ },
+ {
+  "id": "creek-chub",
+  "name": "Creek Chub",
+  "sci": "Semotilus atromaculatus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 150,
+  "lengthIn": [
+   3,
+   9
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (minnow family)",
+   "Eats": "Water insects, land insects, crayfish",
+   "Job": "Bug eater",
+   "Young": "Eggs buried under a ridge of pebbles"
+  },
+  "chips": {
+   "eats": "Bugs",
+   "job": "Bug eater"
+  },
+  "bits": [
+   "Its top fin has a black spot at the front.",
+   "It is a big minnow.",
+   "A dad chub carries pebbles in his mouth.",
+   "He piles stones into a long ridge over the eggs.",
+   "Other minnows lay eggs in the chub's nest too.",
+   "In spring the dad grows bumps on his head."
+  ],
+  "fact": "A big minnow of small streams with a black spot at the front of its top fin. The father builds a ridge of pebbles over the eggs.",
+  "more": [
+   "The male digs a pit by carrying gravel away in his mouth.",
+   "After eggs are laid he covers them with stones and digs again, making a long gravel ridge.",
+   "Several other kinds of minnows lay their eggs in creek chub nests.",
+   "Breeding males grow hard bumps called tubercles on the head."
+  ],
+  "clues": [
+   "Other kinds of minnows borrow its nest.",
+   "The father moves pebbles one mouthful at a time.",
+   "It is a minnow that lives in small, gravelly creeks.",
+   "A big minnow with a black spot at the front of its top fin."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 0.75,
+   "bait": {
+    "worm": 2,
+    "minnow": 0.4,
+    "fly": 1.2,
+    "spinner": 0.5
+   }
+  },
+  "releaseNote": "It goes back in the creek so it can grow and be caught again.",
+  "sources": [
+   "https://dnr.illinois.gov/education/wildaboutpages/wildaboutfishes/wafminnows/wafcreekchub.html",
+   "https://portal.ct.gov/DEEP/Fishing/Freshwater/Freshwater-Fishes-of-Connecticut/Creek-Chub",
+   "https://www.wildlife.nh.gov/fishing-new-hampshire/fish-species-nh/creek-chub",
+   "https://mdc.mo.gov/discover-nature/field-guide/creek-chub",
+   "https://vtfishandwildlife.com/sites/fishandwildlife/files/documents/Fish/baitfish/creek-chub.pdf",
+   "https://iowadnr.gov/idnr/Fishing/Iowa-Fish-Species/Fish-Details/SpeciesCode/CRC"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is typical adult total length (Missouri: 5 to 7 in, max about 12). A common small-stream minnow across Pennsylvania; I found no Loyalhanna-specific list naming it, but it is a typical western PA creek fish. Bait: angler reports say they take worms; this is anecdotal."
+ },
+ {
+  "id": "rock-bass",
+  "name": "Rock Bass",
+  "sci": "Ambloplites rupestris",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 165,
+  "lengthIn": [
+   5,
+   10
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (sunfish family)",
+   "Eats": "Crayfish, water insects, small fish",
+   "Job": "Hunter",
+   "Young": "Hatch in a nest the father guards"
+  },
+  "chips": {
+   "eats": "Crayfish, bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It has big red eyes.",
+   "People call it redeye or goggle-eye.",
+   "It has rows of dark spots down its sides.",
+   "Its science name means among the rocks.",
+   "It loves to eat crayfish."
+  ],
+  "fact": "A chunky sunfish with big red eyes and rows of dark spots. It hides around rocks and logs.",
+  "more": [
+   "Its nicknames, redeye and goggle-eye, come from its large, deep red eyes.",
+   "It is the only sunfish here with six spines in its bottom fin and a red eye.",
+   "It eats crayfish, insect larvae and small fish.",
+   "A rock bass of five to seven inches is a typical catch."
+  ],
+  "clues": [
+   "Its science name means it lives among the rocks.",
+   "It hides by rocks and logs and grabs crayfish.",
+   "Fishermen call it goggle-eye.",
+   "A chunky sunfish with big red eyes."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 0.9,
+   "bait": {
+    "worm": 1.7,
+    "minnow": 1.3,
+    "fly": 0.8,
+    "spinner": 1.2
+   }
+  },
+  "releaseNote": "It goes back in the creek so it can grow and be caught again.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/rock-bass",
+   "https://fw.ky.gov/Fish/Pages/Rock-Bass.aspx",
+   "https://wvdnr.gov/plants-animals/sportfish/rock-bass/",
+   "https://mdc.mo.gov/fishing/species/goggle-eye-rock-bass-warmouth",
+   "https://animaldiversity.org/accounts/Ambloplites_rupestris",
+   "https://michigan.gov/dnr/0,4570,7-350-79135_79218_79614_82675---,00.html"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is typical adult total length (5 to 7 in typical per Kentucky; over 12 in is rare). Native to the Ohio River drainage, which includes the Kiski and Loyalhanna; PFBC notes stocking spread it to eastern drainages. I found no Loyalhanna-specific record, but rock bass are a standard western PA stream fish."
+ },
+ {
+  "id": "white-sucker",
+  "name": "White Sucker",
+  "sci": "Catostomus commersonii",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 300,
+  "lengthIn": [
+   8,
+   18
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Insects and small animals in the mud",
+   "Job": "Bottom feeder",
+   "Young": "Eggs scattered on gravel, no nest"
+  },
+  "chips": {
+   "eats": "Mud bugs",
+   "job": "Bottom feeder"
+  },
+  "bits": [
+   "Its mouth is underneath its head.",
+   "Its fat lips are covered in taste bumps.",
+   "It vacuums insects out of the mud.",
+   "In spring, crowds swim up creeks to lay eggs.",
+   "Trout gobble up sucker eggs."
+  ],
+  "fact": "A plain silvery-olive fish with a mouth underneath for sucking food off the bottom.",
+  "more": [
+   "Its thick, fleshy lips are covered with small bumps that are taste buds.",
+   "It forages along the bottom for insects hiding in mud and sand.",
+   "In spring big runs swim upstream to fast, gravelly water to spawn.",
+   "Suckers build no nest, and trout, bears and other animals feast on them and their eggs."
+  ],
+  "clues": [
+   "Bears and trout feast on it during its spring run.",
+   "It swims up creeks in big crowds in early spring.",
+   "It noses along the bottom and sucks up bugs.",
+   "A plain fish with fat lips under its head."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.1,
+   "bait": {
+    "worm": 2,
+    "minnow": 0.3,
+    "fly": 0.5,
+    "spinner": 0.3
+   }
+  },
+  "releaseNote": "It goes back in the creek so it can grow and be caught again.",
+  "sources": [
+   "https://www.biokids.umich.edu/critters/Catostomus_commersonii",
+   "https://www.fairfaxcounty.gov/publicworks/sites/publicworks/files/assets/fieldguide/files/basic-html/page104.html",
+   "https://dnr.illinois.gov/content/dam/soi/en/web/dnr/education/cdindex/whitesuckerapdf.pdf",
+   "https://www.nps.gov/miss/learn/nature/white-sucker-catostomus-commersonii.htm",
+   "https://animaldiversity.org/accounts/Catostomus_commersoni",
+   "https://www.wildlife.nh.gov/fishing-new-hampshire/fish-species-nh/white-sucker",
+   "https://mdc.mo.gov/discover-nature/field-guide/white-sucker"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is typical adult total length (Missouri: 9 to 15 in, max about 23). Common across PA streams; I found no Loyalhanna-specific list, but it is a standard western PA creek fish. The taste-bud lips line appeared in a search result block that mixed BioKIDS and a Fairfax County field guide; I could not tell which page it came from, so both are cited."
+ },
+ {
+  "id": "rainbow-trout",
+  "name": "Rainbow Trout",
+  "sci": "Oncorhynchus mykiss",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 280,
+  "lengthIn": [
+   9,
+   16
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (trout family)",
+   "Eats": "Water insects like mayflies, small fish",
+   "Job": "Bug eater",
+   "Young": "Most here are raised in a hatchery"
+  },
+  "chips": {
+   "eats": "Mayflies",
+   "job": "Bug eater"
+  },
+  "bits": [
+   "It has a pink stripe down its side.",
+   "Its back and tail have little black spots.",
+   "It first came from the Pacific coast.",
+   "Hatchery trucks bring rainbows to the Loyalhanna.",
+   "Rainbows often leap out of the water when hooked.",
+   "It eats mostly bugs like mayflies."
+  ],
+  "fact": "A silvery trout with a pink stripe and black spots. The rainbows in the Loyalhanna are stocked from hatcheries.",
+  "more": [
+   "Rainbow trout are native to the Pacific side of North America, from California to Alaska.",
+   "Pennsylvania first stocked them in 1888.",
+   "The Fish and Boat Commission stocks the Loyalhanna in spring and fall.",
+   "A stocked Pennsylvania trout averages about 11 inches long.",
+   "Mayflies, stoneflies and caddisflies make up most of what trout eat."
+  ],
+  "clues": [
+   "Its family came from rivers near the Pacific Ocean.",
+   "Trucks from a fish hatchery bring it to the creek.",
+   "When hooked it may jump right out of the water.",
+   "A trout with a pink stripe and black spots."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.1,
+   "bait": {
+    "worm": 1.5,
+    "minnow": 0.9,
+    "fly": 2,
+    "spinner": 1.4
+   }
+  },
+  "releaseNote": "Even a stocked trout goes back so another kid can catch it.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/trout",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/troutid.pdf",
+   "https://www.fishandboat.com/Education/ActivitiesAndEducationPortal/Fish/Documents/ColoringPages.May2022revisions/colorFishing-RAINBOWTROUT.pdf",
+   "https://www.statecollege.com/articles/local-news/natures-ways-rainbow-trout-pennsylvanias-most-commonly-stocked-trout-species/",
+   "https://www.yahoo.com/lifestyle/quick-look-identify-type-trout-090458623.html",
+   "https://www.pa.gov/agencies/fishandboat/newsroom/2025-adult-trout-stocking-schedules-available",
+   "https://post-gazette.com/life/outdoors/2024/03/08/fishing-pittsburgh-lake-erie-trout-stocking-1/stories/202403080053",
+   "https://triblive.com/sports/fishing-report-loyalhanna-creek-offering-steady-action-with-trout",
+   "https://flatheadbeacon.com/?p=20127",
+   "https://teara.govt.nz/en/photograph/18278/jumping-rainbow-trout",
+   "https://www.fieldandstream.com/fishing-conservation/what-do-trout-eat"
+  ],
+  "checked": "search-extract",
+  "notes": "STOCKED in Loyalhanna Creek (PFBC delayed-harvest section at Ligonier and upstream; news reports of rainbow and brown stockings). mm is the PFBC average stocked trout, 11 in (280 mm). The jumping claim is from a Montana newspaper column and New Zealand's government encyclopedia, not a US state agency. First PA stocking: State College column citing PFBC records says 1888; a PFBC guide says late 1890s; 1888 used."
+ },
+ {
+  "id": "brown-trout",
+  "name": "Brown Trout",
+  "sci": "Salmo trutta",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 300,
+  "lengthIn": [
+   8,
+   20
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (trout family)",
+   "Eats": "Water insects, and big ones eat fish and crayfish",
+   "Job": "Hunter",
+   "Young": "Hatch from eggs buried in gravel"
+  },
+  "chips": {
+   "eats": "Bugs, minnows",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is golden-brown with black and red spots.",
+   "Its spots have pale rings around them.",
+   "Its family came from Europe long ago.",
+   "Big brown trout like to hunt at night.",
+   "It is now the most common trout in Pennsylvania."
+  ],
+  "fact": "A golden-brown trout with black and red spots ringed in pale halos. Big ones hide by day and hunt at night.",
+  "more": [
+   "Brown trout are native to Europe and came to Pennsylvania in the 1880s, as eggs from Germany.",
+   "They now live wild in many Pennsylvania streams, as well as being stocked.",
+   "Large browns hide under cover by day and feed after dark.",
+   "Big browns trade insects for bigger meals like minnows and crayfish."
+  ],
+  "clues": [
+   "Its great-great-grandparents came across the ocean as eggs.",
+   "The biggest ones hide under banks and hunt after dark.",
+   "It is the most common trout in Pennsylvania.",
+   "A golden-brown trout with black and red spots."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.25,
+   "bait": {
+    "worm": 1.4,
+    "minnow": 1.6,
+    "fly": 1.8,
+    "spinner": 1.5
+   }
+  },
+  "releaseNote": "It goes back so it can grow big and wild in the creek.",
+  "sources": [
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/stocking/trout-stocking-fact-sheet.pdf",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/troutid.pdf",
+   "https://www.fishandboat.com/Education/ActivitiesAndEducationPortal/Fish/Documents/ColoringPages.May2022revisions/colorFishing-BROWNTROUT.pdf",
+   "https://nwpastories.com/2018/04/13/pennsylvania-trout-fishing-1866-2018/",
+   "https://www.dcnr.pa.gov/GoodNatured/Pages/Article.aspx?post=54",
+   "https://www.si.com/onsi/fishing/fly-fishing/how-to-fly-fish-for-brown-trout-in-the-moonlight",
+   "https://www.fieldandstream.com/fishing-conservation/what-do-trout-eat",
+   "https://post-gazette.com/life/outdoors/2024/03/08/fishing-pittsburgh-lake-erie-trout-stocking-1/stories/202403080053",
+   "https://triblive.com/sports/fishing-report-loyalhanna-creek-offering-steady-action-with-trout"
+  ],
+  "checked": "search-extract",
+  "notes": "STOCKED in Loyalhanna Creek (2024 stocking report: brown and rainbow trout); browns also reproduce wild in many PA streams. mm is an estimate of a typical stream adult (about 12 in), a little above the 11 in average stocked trout. 'Most common trout in PA' is from the DCNR article. Night feeding is from an angling source; one study found a different daily pattern, so the bit says 'big ones like to'."
+ },
+ {
+  "id": "brook-trout",
+  "name": "Brook Trout",
+  "sci": "Salvelinus fontinalis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 200,
+  "lengthIn": [
+   5,
+   10
+  ],
+  "rare": true,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (char, in the trout family)",
+   "Eats": "Water and land insects",
+   "Job": "Bug eater",
+   "Young": "Hatch from eggs laid in fall over cold springs"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Bug eater"
+  },
+  "bits": [
+   "It is Pennsylvania's state fish.",
+   "It is the only trout native to Pennsylvania.",
+   "Its red spots have blue rings around them.",
+   "Its lower fins have bright white front edges.",
+   "It needs cold, clean water to live.",
+   "Wild brookies live in Linn Run, up the mountain."
+  ],
+  "fact": "Pennsylvania's state fish and its only native trout. It needs cold, clean mountain water.",
+  "more": [
+   "It is really a char: a dark body with light markings, where true trout are light with dark spots.",
+   "Its back has pale wormy lines, and its red side spots have blue halos.",
+   "It does poorly in water warmer than about 68 degrees Fahrenheit.",
+   "It lays its eggs in the fall, over gravel where cold groundwater bubbles up.",
+   "Wild brook trout live in Linn Run, a mountain stream that flows into the Loyalhanna."
+  ],
+  "clues": [
+   "It lays its eggs in fall, where cold spring water seeps up.",
+   "It needs water so cold and clean that warm creeks lose it.",
+   "It was here before any other trout, and it is the state fish.",
+   "A dark trout with wormy lines and white-edged fins."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.0,
+   "bait": {
+    "worm": 1.6,
+    "minnow": 0.8,
+    "fly": 2,
+    "spinner": 1.2
+   }
+  },
+  "releaseNote": "It is Pennsylvania's own wild trout, so it always goes back.",
+  "sources": [
+   "https://legis.state.pa.us/WU01/LI/LI/US/HTM/1970/0/0061..HTM",
+   "https://www.dcnr.pa.gov/GoodNatured/Pages/Article.aspx?post=54",
+   "https://www.fishandboat.com/Education/ActivitiesAndEducationPortal/Fish/Documents/ColoringPages.May2022revisions/colorFishing-BROOKTrout.pdf",
+   "https://portal.ct.gov/DEEP/Fishing/Freshwater/Freshwater-Fishes-of-Connecticut/Brook-Trout",
+   "https://www.michigan.gov/dnr/education/michigan-species/fish-species/brook-trout",
+   "https://iowadnr.gov/Fishing/Iowa-Fish-Species/Fish-Details/SpeciesCode/BKT",
+   "https://www.mass.gov/info-details/brook-trout",
+   "https://www.maine.gov/ifw/fish-wildlife/fisheries/species-information/brook-trout.html",
+   "https://academics.cehd.umn.edu/hatch/research/fish/fishes/brook_trout.html",
+   "https://www.yahoo.com/now/shocking-study-linn-run-help-180500214.html",
+   "https://www.cbsnews.com/pittsburgh/news/native-trout-population-linn-run/"
+  ],
+  "checked": "search-extract",
+  "notes": "RARE pick. Native and wild in cold headwater tributaries: Trout Unlimited and PFBC partners found wild brook trout in Linn Run (flows into the Loyalhanna in Ligonier Township). I did not confirm whether the main Loyalhanna is also stocked with brook trout, so the card does not say it is. mm is typical stream adult total length (Minnesota: 6 to 10 in is the common catch; Massachusetts: 3 to 6 in fish are most numerous in small streams)."
+ },
+ {
+  "id": "golden-rainbow-trout",
+  "name": "Golden Rainbow Trout",
+  "sci": "Oncorhynchus mykiss",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 360,
+  "lengthIn": [
+   12,
+   20
+  ],
+  "rare": true,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (trout family)",
+   "Eats": "Water insects, small fish",
+   "Job": "Bug eater",
+   "Young": "Raised in a Pennsylvania hatchery"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Bug eater"
+  },
+  "bits": [
+   "It is a rainbow trout in a golden colour.",
+   "It is bright yellow-orange, easy to spot.",
+   "It still has a rainbow stripe down its side.",
+   "Every one comes from a hatchery.",
+   "Its family began with one fish in 1954.",
+   "Pennsylvania stocks about 18,000 each year."
+  ],
+  "fact": "Not a different kind of fish: a rainbow trout born golden instead of silver. Pennsylvania raises them in hatcheries as trophies.",
+  "more": [
+   "The colour line started from one rainbow trout spawned in West Virginia in 1954.",
+   "Its offspring were called palomino rainbows. Pennsylvania got golden rainbow eggs from West Virginia.",
+   "The stocked golden rainbows average about 14 inches and 1.5 pounds.",
+   "They are a different thing from golden trout, a separate species from California mountains."
+  ],
+  "clues": [
+   "Its whole family started from one fish in 1954.",
+   "It is not a new kind of fish, just a different colour.",
+   "Fishermen call it a palomino, like a golden horse.",
+   "A bright yellow-orange trout that glows in the water."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.2,
+   "bait": {
+    "worm": 1.5,
+    "minnow": 0.9,
+    "fly": 1.8,
+    "spinner": 1.5
+   }
+  },
+  "releaseNote": "It goes back so another kid can see the golden fish too.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/trout",
+   "https://www.pa.gov/agencies/fishandboat/newsroom/2026-trout-stocking-schedules-now-available-jan2026",
+   "https://pa.gov/agencies/fishandboat/fishing/stocking/trout-stocking",
+   "https://post-gazette.com/life/outdoors/2025/03/16/trout-season-2025-pennsylvania/stories/202503160038",
+   "https://pautzke.com/?p=16626",
+   "https://triblive.com/sports/fishing-report-loyalhanna-creek-offering-steady-action-with-trout"
+  ],
+  "checked": "search-extract",
+  "notes": "RARE pick. A colour variant of the rainbow trout (same species, Oncorhynchus mykiss), not golden trout (O. aguabonita). STOCKED only: PFBC stocks about 18,000 in 2026 (up from about 14,000 in 2025), averaging 14 in and 1.5 lb. I found no PFBC record naming the Loyalhanna as a golden-rainbow water specifically; a fishing report describes a 19-inch golden rainbow caught in the Loyalhanna delayed-harvest stretch (likely from trophy brood stock). mm 360 = the 14 in PFBC average."
+ },
+ {
+  "id": "smallmouth-bass",
+  "name": "Smallmouth Bass",
+  "sci": "Micropterus dolomieu",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 350,
+  "lengthIn": [
+   8,
+   18
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (sunfish family)",
+   "Eats": "Crayfish, fish, insects",
+   "Job": "Hunter",
+   "Young": "Hatch in a nest the father guards"
+  },
+  "chips": {
+   "eats": "Crayfish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is bronze, so people call it bronzeback.",
+   "Faint dark bars run up and down its sides.",
+   "Many smallmouths have red eyes.",
+   "Its jaw stops before the back of its eye.",
+   "It loves to eat crayfish.",
+   "It is native to the Ohio River's waters."
+  ],
+  "fact": "A bronze bass of rocky creeks and rivers, with faint vertical bars and often red eyes. It loves crayfish.",
+  "more": [
+   "Because of its brownish-gold colour it is nicknamed bronzeback.",
+   "It lives in rivers, creeks and some deeper lakes, and was first native to the Ohio River drainage.",
+   "When its mouth is closed, the upper jaw does not reach past the back of the eye.",
+   "Smallmouth bass are typically 12 to 16 inches long."
+  ],
+  "clues": [
+   "In summer, when the trout fishing slows, it keeps biting.",
+   "It hunts crayfish among the rocks of a fast creek.",
+   "Its nickname is bronzeback.",
+   "A bronze bass with faint bars and red eyes."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.4,
+   "bait": {
+    "worm": 1.4,
+    "minnow": 1.8,
+    "fly": 1.0,
+    "spinner": 1.8
+   }
+  },
+  "releaseNote": "It goes back in the creek so it can grow and be caught again.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/bass",
+   "https://www.fishandboat.com/Conservation/Plans/Management-Plans/Documents/BlackBassManagement.pdf",
+   "https://fw.ky.gov/Fish/Pages/Smallmouth-Bass.aspx",
+   "https://seagrant.oregonstate.edu/WFI/non-native-fishes/sunfish-and-bass/smallmouth-bass",
+   "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification",
+   "https://pfbc.pa.gov/watertrails/loyalhanna/loyalhanna_guide_map.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is typical adult total length (PFBC: typically 12 to 16 in). Native to the Ohio River drainage (Loyalhanna is in it). The PFBC Loyalhanna water trail guide says smallmouth and other warm-water fish keep anglers busy in summer. Red eye: Oregon State Sea Grant says many but not all have it."
+ },
+ {
+  "id": "largemouth-bass",
+  "name": "Largemouth Bass",
+  "sci": "Micropterus salmoides",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 380,
+  "lengthIn": [
+   10,
+   20
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (sunfish family)",
+   "Eats": "Fish, crayfish, frogs",
+   "Job": "Hunter",
+   "Young": "Hatch in a nest the father guards"
+  },
+  "chips": {
+   "eats": "Fish, frogs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its giant mouth reaches past its eye.",
+   "A dark stripe runs along its side.",
+   "It is green, from bright to olive.",
+   "It eats fish, crayfish and even frogs.",
+   "It likes calm water with weeds and logs."
+  ],
+  "fact": "A big green bass with a dark stripe along its side and a mouth so wide its jaw reaches past the eye.",
+  "more": [
+   "Its upper jaw reaches beyond the back edge of its eye. A smallmouth's does not.",
+   "Its head and back are bright green to olive green.",
+   "A broad dark stripe runs down its side, often broken into blotches in older fish.",
+   "Adults eat fish, crayfish and frogs.",
+   "It is commonly caught at 12 to 20 inches."
+  ],
+  "clues": [
+   "It waits in weeds and logs in still water.",
+   "It can gulp down a frog.",
+   "Its mouth is so big its jaw goes past its eye.",
+   "A green bass with a dark stripe along its side."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.4,
+   "bait": {
+    "worm": 1.4,
+    "minnow": 1.8,
+    "fly": 0.8,
+    "spinner": 1.9
+   }
+  },
+  "confuse": {
+   "who": "smallmouth-bass",
+   "how": "A largemouth is green with a dark stripe along its side, and its jaw reaches past its eye. A smallmouth is bronze with up-and-down bars, and its jaw stops before the back of its eye."
+  },
+  "releaseNote": "It goes back in the creek so it can grow and be caught again.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/bass",
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/play-2003-sunfishfamily_allpages.pdf",
+   "https://fw.ky.gov/Fish/Pages/Largemouth-Bass.aspx",
+   "https://wvdnr.gov/plants-animals/sportfish/largemouth-bass/",
+   "https://www.nj.gov/dep/fgw/pdf/delriver/artdel_sp_lmbass.pdf",
+   "https://digital.outdoornebraska.gov/i/606672/27",
+   "https://webarchive.library.unt.edu/web/20161019135823/http://www.lrp.usace.army.mil/Missions/Recreation/Lakes/Loyalhanna-Lake",
+   "https://www.fishandboat.com/Conservation/Plans/Management-Plans/Documents/BlackBassManagement.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is typical adult total length (Nebraska: commonly caught at 12 to 20 in; 380 mm is about 15 in). In the drainage: Army Corps lists largemouth at Loyalhanna Lake and bass tournaments are held there; it favours calm, weedy water, so it is pooled to calm water and log jams only. Frogs in diet: West Virginia DNR (no PA source found)."
+ },
+ {
+  "id": "channel-catfish",
+  "name": "Channel Catfish",
+  "sci": "Ictalurus punctatus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 510,
+  "lengthIn": [
+   12,
+   26
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (catfish family)",
+   "Eats": "Insects, crayfish, fish, dead things, plants",
+   "Job": "Bottom feeder",
+   "Young": "Hatch in a nest the father guards, often in a hollow log"
+  },
+  "chips": {
+   "eats": "Almost anything",
+   "job": "Bottom feeder"
+  },
+  "bits": [
+   "It has eight whiskers called barbels.",
+   "It tastes with its skin, not just its mouth.",
+   "It hunts at night along the bottom.",
+   "Its tail is deeply forked.",
+   "Young ones have little dark spots.",
+   "A dad catfish guards a nest in a hollow log."
+  ],
+  "fact": "A grey-blue catfish with whiskers and a forked tail. It finds food in the dark by taste and smell.",
+  "more": [
+   "A catfish has more taste buds on its body than in its mouth.",
+   "Its whiskers, called barbels, are thickest with taste buds.",
+   "It feeds at night in shallow pools and riffles, feeling for food on the bottom.",
+   "It eats insects, crayfish, fish, snails, plants and dead fish.",
+   "Scattered dark spots on its sides fade in the biggest fish."
+  ],
+  "clues": [
+   "It can taste with its whole skin.",
+   "The father guards the eggs inside a hollow log.",
+   "It feels for food on the bottom at night.",
+   "A fish with whiskers and a forked tail."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.5,
+   "bait": {
+    "worm": 2,
+    "minnow": 1.3,
+    "fly": 0.3,
+    "spinner": 0.5
+   }
+  },
+  "releaseNote": "It goes back in the creek so it can grow and be caught again.",
+  "sources": [
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/play-2008-catfishfamily_allpages.pdf",
+   "https://gf.nd.gov/wildlife-notes/catfish-taste-receptors",
+   "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/channel-catfish",
+   "https://mdc.mo.gov/discover-nature/field-guide/channel-catfish",
+   "https://www.iowadnr.gov/Fishing/Iowa-Fish-Species/Fish-Details/SpeciesCode/CCF",
+   "https://www.nps.gov/bica/learn/nature/channel-catfish.htm",
+   "https://archive.lib.msu.edu/DMC/extension_publications/4H1380/4H1380.pdf",
+   "https://www.fishandboat.com/Conservation/Plans/Management-Plans/BiologistReports/Documents/Bio2019/8x04-26-LoyalhannaLake.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is typical adult total length (Florida Museum: adults generally 15 to 24 in; USFWS common length 22 in; 510 mm is about 20 in). In the drainage: PFBC stocks channel catfish in Loyalhanna Lake (on Loyalhanna Creek) and calls its catfish population particularly impressive. Barbel count (eight) from Florida Museum. No safety field: the spines can prick, but that is not in my sources, so it is left out."
+ },
+ {
+  "id": "walleye",
+  "name": "Walleye",
+  "sci": "Sander vitreus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 450,
+  "lengthIn": [
+   13,
+   24
+  ],
+  "rare": true,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (perch family)",
+   "Eats": "Other fish, especially yellow perch",
+   "Job": "Night hunter",
+   "Young": "Mostly stocked as tiny fry from a hatchery"
+  },
+  "chips": {
+   "eats": "Fish",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "Its big glassy eyes shine back in a light.",
+   "Its eyes let it see in the dark.",
+   "It hunts at dawn, dusk and night.",
+   "The bottom tip of its tail is white.",
+   "It is the biggest fish in the perch family."
+  ],
+  "fact": "A golden-olive hunter with big glassy eyes that let it see in dim light. It hunts at dawn, dusk and night.",
+  "more": [
+   "A shiny layer in its eye, called the tapetum lucidum, helps it see at night and in muddy water.",
+   "It feeds most at dawn and dusk, when it can see its prey but its prey cannot see it.",
+   "The lower tip of its tail is white. Its cousin the sauger's is dark.",
+   "Walleyes are the largest members of the perch family.",
+   "Pennsylvania stocks millions of tiny walleyes every year."
+  ],
+  "clues": [
+   "It sees in the dark when other fish cannot.",
+   "It hunts yellow perch at night.",
+   "Its eyes shine back when light hits them.",
+   "A golden fish with big glassy eyes and a white tail tip."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.35,
+   "bait": {
+    "worm": 1.0,
+    "minnow": 2,
+    "fly": 0.3,
+    "spinner": 1.4
+   }
+  },
+  "releaseNote": "It goes back to keep hunting in the deep pool.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/walleye",
+   "https://www.fishandboat.com/Education/ActivitiesAndEducationPortal/Fish/Documents/ColoringPages.May2022revisions/colorFishing-Walleye.pdf",
+   "https://dnr.state.mn.us/fish/walleye/biology.html",
+   "https://www.mnhs.org/mnopedia/search/index/thing/walleye",
+   "https://www.dvidshub.net/publication/issues/69397"
+  ],
+  "checked": "search-extract",
+  "notes": "RARE pick. mm is an estimate of typical adult total length (about 18 in); PFBC's statewide minimum keeper size is 15 in. I found no typical-length figure from an agency. In the drainage: walleye are caught in Loyalhanna Lake and the Conemaugh (Army Corps / DVIDS and fishing reports); the Kiski and Allegheny hold them. Not a typical creek catch, which is why it is rare and only in the deep pool."
+ },
+ {
+  "id": "muskellunge",
+  "name": "Muskellunge",
+  "sci": "Esox masquinongy",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 860,
+  "lengthIn": [
+   28,
+   45
+  ],
+  "rare": true,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (pike family)",
+   "Eats": "Fish, and sometimes frogs, snakes, muskrats, ducks",
+   "Job": "Ambush hunter",
+   "Young": "Mostly stocked from a hatchery"
+  },
+  "chips": {
+   "eats": "Big fish",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "A muskie can grow longer than you are tall.",
+   "It hides by logs and weeds, then strikes.",
+   "Its long snout is full of sharp teeth.",
+   "It has dark bars or spots on a light body.",
+   "It can even eat a muskrat or a duck.",
+   "Pennsylvania's record muskie weighed over 54 pounds."
+  ],
+  "fact": "A long, toothy ambush hunter, one of Pennsylvania's biggest fish. It waits in cover and strikes in a flash.",
+  "more": [
+   "It waits near sunken logs and weeds for prey to come close.",
+   "Its big snout holds fang-like teeth and needle teeth.",
+   "It mainly eats fish, but will take snakes, frogs, muskrats, mice and waterbirds.",
+   "A muskie has dark markings on a light body. A pike is the opposite.",
+   "Most Pennsylvania muskies come from Fish and Boat hatcheries."
+  ],
+  "clues": [
+   "It is a native fish of the Ohio and Allegheny River waters.",
+   "It waits by a log as still as a stick, then strikes.",
+   "Its snout holds fang teeth and needle teeth.",
+   "A very long fish with a duck-bill snout and dark bars."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 1.7,
+   "bait": {
+    "worm": 0.3,
+    "minnow": 1.8,
+    "fly": 0.4,
+    "spinner": 2
+   }
+  },
+  "safety": "care",
+  "safetyNote": "Its mouth is full of sharp teeth, so a grown-up should take the hook out.",
+  "releaseNote": "Muskies are rare, so every one goes back to grow.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/muskellunge",
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/play-2011-pikefamily_allpages.pdf",
+   "https://fishandboat.com/Fishing/All-About-Fish/Catch-PA-Fish/Documents/MuskellungeManagement.pdf",
+   "https://rivers.gov/species/muskellunge-esox-masquinongy",
+   "https://www.maine.gov/ifw/fish-wildlife/fisheries/species-information/muskellunge.html",
+   "https://gf.nd.gov/wildlife/id/muskellunge",
+   "https://www.iowadnr.gov/news-release/2016-05-25/know-your-catch-how-id-northern-pike-and-muskies",
+   "https://www.fishandboat.com/Conservation/Plans/Management-Plans/BiologistReports/Documents/Bio2019/8x04-26-LoyalhannaLake.pdf",
+   "https://triblive.com/sports/fisheries-surveys-show-a-musky-mixed-bag",
+   "https://triblive.com/sports/fishing-report-loyalhanna-creek-offering-steady-action-with-trout"
+  ],
+  "checked": "search-extract",
+  "notes": "RARE pick. mm is typical adult total length (a source gives 30 to 36 in commonly; 860 mm is about 34 in). Native to the Allegheny/Ohio drainage. In the drainage: PFBC long stocked muskies in Loyalhanna Lake (catches were poor and stocking there was to be discontinued), and a fishing report says big muskies from the reservoir follow the creek upstream at night. A real but uncommon creek catch, which suits a trophy. 'Longer than you are tall' compares about 34 in or more with a six-year-old (about 45 in): true only for big ones, so the bit says 'can'."
+ },
+ {
+  "id": "common-snapping-turtle",
+  "name": "Common Snapping Turtle",
+  "sci": "Chelydra serpentina",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 300,
+  "lengthIn": [
+   8,
+   14
+  ],
+  "rare": false,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Reptile",
+   "Eats": "Plants, insects, fish, frogs, dead animals",
+   "Job": "Omnivore",
+   "Young": "Hatch from eggs buried on land"
+  },
+  "chips": {
+   "eats": "Almost anything",
+   "job": "Omnivore"
+  },
+  "bits": [
+   "Its top shell can be about a foot long.",
+   "It is Pennsylvania's biggest turtle.",
+   "It cannot hide inside its shell.",
+   "So it snaps to keep itself safe.",
+   "In water it usually just swims away.",
+   "It eats plants, fish, frogs and dead animals."
+  ],
+  "fact": "Pennsylvania's largest turtle. Its belly shell is too small to hide in, so it defends itself with a strong bite.",
+  "more": [
+   "Its bottom shell is small, so it cannot pull in its head and legs.",
+   "On land, where it feels unsafe, it lunges and snaps. In water it rarely snaps.",
+   "It eats water plants, insects, fish, frogs, snakes, small birds and fresh dead animals.",
+   "Its top shell may reach about 12 inches long."
+  ],
+  "clues": [
+   "Plants make up a big part of what it eats.",
+   "On land it lunges with its mouth wide open.",
+   "Its shell is too small to hide inside.",
+   "A big turtle with a long tail and a strong bite."
+  ],
+  "legs": 4,
+  "fish": {
+   "fight": 1.3,
+   "bait": {
+    "worm": 1.0,
+    "minnow": 1.2,
+    "fly": 0.3,
+    "spinner": 0.3
+   }
+  },
+  "safety": "observe",
+  "safetyNote": "It has a strong bite and a long reach, so a grown-up should unhook it and you should keep your hands away from its head.",
+  "releaseNote": "It goes straight back in the water, where it feels safe and calm.",
+  "sources": [
+   "https://www.pa.gov/agencies/fishandboat/conservation/reptiles-and-amphibians/turtles",
+   "https://naturalheritage.dcnr.pa.gov/VernalPool_Reptiles.aspx",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/rock-and-log/rockandlog-wildlifewonders.pdf",
+   "https://ontarionature.org/programs/citizen-science/reptile-amphibian-atlas/snapping-turtle/",
+   "https://parks.canada.ca/pn-np/on/bruce/nature/conservation/rtr/turtle/ident",
+   "https://ncwildlife.gov/species/common-snapping-turtle",
+   "https://animaldiversity.org/accounts/Chelydra_serpentina/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is top-shell (carapace) length, not total length with tail; PA Natural Heritage says it may reach 12 in. lengthIn is also shell length. legs 4. The funny surprise catch: turtles do take baited hooks (general angling knowledge, not sourced on the card). Bait values are low guesses. Drawn top-down, head up, like other reptiles."
+ }
+]

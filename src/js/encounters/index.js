@@ -2,4 +2,5 @@
    start, update, pointer, and optionally frame, resize, end. */
 import { scatter } from './scatter.js';
 import { drift } from './drift.js';
-export const ENCOUNTERS = { scatter, drift };
+import { fish } from './fish.js';
+export const ENCOUNTERS = { scatter, drift, fish };

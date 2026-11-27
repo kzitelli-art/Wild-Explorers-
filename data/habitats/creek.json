@@ -53,7 +53,9 @@
     "eastern-hellbender": 1,
     "riffle-beetle": 3,
     "crane-fly-larva": 2,
-    "fishfly-larva": 2
+    "fishfly-larva": 2,
+    "northern-spring-salamander": 2,
+    "mudpuppy": 1
    },
    "cover": "stone"
   },
@@ -69,7 +71,8 @@
     "caddisfly": 3,
     "dragonhunter": 1,
     "crane-fly-larva": 3,
-    "fishfly-larva": 2
+    "fishfly-larva": 2,
+    "allegheny-mountain-dusky-salamander": 2
    },
    "cover": "leaves"
   },
@@ -87,7 +90,15 @@
     "northern-two-lined-salamander": 2,
     "northern-dusky-salamander": 2,
     "predaceous-diving-beetle": 2,
-    "damselfly-nymph": 2
+    "damselfly-nymph": 2,
+    "seal-salamander": 2,
+    "northern-spring-salamander": 2,
+    "northern-red-salamander": 2,
+    "long-tailed-salamander": 2,
+    "mudpuppy": 1,
+    "red-spotted-newt": 2,
+    "giant-water-bug": 2,
+    "green-frog-tadpole": 2
    },
    "cover": "stone"
   },
@@ -105,7 +116,11 @@
     "northern-two-lined-salamander": 2,
     "northern-dusky-salamander": 3,
     "damselfly-nymph": 3,
-    "northern-water-snake": 2
+    "northern-water-snake": 2,
+    "seal-salamander": 2,
+    "allegheny-mountain-dusky-salamander": 3,
+    "northern-red-salamander": 2,
+    "long-tailed-salamander": 2
    },
    "cover": "root"
   },
@@ -122,7 +137,10 @@
     "ebony-jewelwing": 3,
     "fishing-spider": 3,
     "predaceous-diving-beetle": 2,
-    "northern-water-snake": 2
+    "northern-water-snake": 2,
+    "red-spotted-newt": 2,
+    "giant-water-bug": 2,
+    "green-frog-tadpole": 2
    },
    "cover": "ripple"
   }

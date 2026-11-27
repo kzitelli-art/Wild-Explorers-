@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const MOUNTS = ['pin', 'jar', 'photo'], QUICK = ['Group', 'Eats', 'Job', 'Young'];
 const MOVE = { dash: 'number', startle: 'number', jitter: 'number', burst: 'boolean', curl: 'boolean', size: 'number' };
-const ENCOUNTERS = ['scatter', 'drift'], DRIFTS = ['tumble', 'cling', 'burst', 'dart', 'skate', 'whirl', 'flutter'];
+const ENCOUNTERS = ['scatter', 'drift', 'fish'], BAITS = ['worm', 'minnow', 'fly', 'spinner'], DRIFTS = ['tumble', 'cling', 'burst', 'dart', 'skate', 'whirl', 'flutter'];
 const isStr = v => typeof v === 'string' && v.trim().length > 0;
 
 export function validate(d, { needSources = true } = {}) {
@@ -60,6 +60,10 @@ export function validate(d, { needSources = true } = {}) {
     if (!hab) err(who, `file data/species/${s.habitat}.json has no matching habitat`);
     else if (hab.region === 'chestnut-ridge' && !master.has(s.id)) err(who, 'is not in data/master-list.json');
     if (hab && hab.encounter === 'drift' && !(s.drift && DRIFTS.includes(s.drift.style))) err(who, `a creek animal needs drift.style, one of ${DRIFTS}`);
+    if (hab && hab.encounter === 'fish') { const f = s.fish || {};
+      if (!(f.fight >= .5 && f.fight <= 2)) err(who, 'a fish needs fish.fight between 0.5 and 2');
+      if (!f.bait || !Object.keys(f.bait).every(b => BAITS.includes(b) && f.bait[b] > 0)) err(who, `fish.bait must map bait (${BAITS}) to a number above 0`);
+      if (!(s.lengthIn && s.lengthIn.length === 2 && s.lengthIn[0] > 0 && s.lengthIn[1] >= s.lengthIn[0])) err(who, 'a fish needs lengthIn [smallest, biggest] in inches'); }
     if (s.water != null && !['sensitive', 'moderate', 'tolerant'].includes(s.water)) err(who, 'water must be sensitive, moderate, tolerant or null');
     const urls = Array.isArray(s.sources) ? s.sources : [];
     if (!urls.every(u => /^https?:\/\/\S+$/.test(u))) err(who, 'sources must be URLs');

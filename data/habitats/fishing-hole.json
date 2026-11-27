@@ -1,0 +1,124 @@
+{
+ "id": "fishing-hole",
+ "region": "chestnut-ridge",
+ "name": "Fishing Hole",
+ "encounter": "fish",
+ "backdrop": {
+  "bg": [
+   "#6f8f86",
+   "#466a66",
+   "#24403f"
+  ],
+  "litter": [
+   "#6b7a70",
+   "#8a8a7a",
+   "#4a5a58",
+   "#9a9480",
+   "#3f4a48"
+  ],
+  "kind": "water"
+ },
+ "blurb": "Pick a bait, cast, and wait for the bobber.",
+ "nothing": "Nothing bit. That happens to every fisherman. Try another bait, or come back to this hole another day.",
+ "tip": "When the bobber goes under, tap. Then hold to reel, and let go when the line pulls too hard.",
+ "sites": {
+  "hole-deck": {
+   "name": "deck",
+   "verb": "Fish it",
+   "n": [
+    1,
+    1
+   ],
+   "cover": "ripple",
+   "pool": {
+    "bluegill": 6,
+    "pumpkinseed": 5,
+    "yellow-perch": 4,
+    "creek-chub": 4,
+    "rock-bass": 3,
+    "largemouth-bass": 2,
+    "common-snapping-turtle": 1
+   }
+  },
+  "hole-riffle": {
+   "name": "riffles",
+   "verb": "Fish it",
+   "n": [
+    1,
+    1
+   ],
+   "cover": "ripple",
+   "pool": {
+    "creek-chub": 5,
+    "rainbow-trout": 4,
+    "white-sucker": 3,
+    "rock-bass": 3,
+    "brown-trout": 2,
+    "brook-trout": 1,
+    "golden-rainbow-trout": 1
+   }
+  },
+  "hole-deep": {
+   "name": "deep pool by the big boulder",
+   "verb": "Fish it",
+   "n": [
+    1,
+    1
+   ],
+   "cover": "ripple",
+   "pool": {
+    "bluegill": 3,
+    "white-sucker": 4,
+    "channel-catfish": 3,
+    "smallmouth-bass": 3,
+    "brown-trout": 2,
+    "walleye": 1,
+    "muskellunge": 1
+   }
+  },
+  "hole-logs": {
+   "name": "log jam",
+   "verb": "Fish it",
+   "n": [
+    1,
+    1
+   ],
+   "cover": "ripple",
+   "pool": {
+    "rock-bass": 5,
+    "smallmouth-bass": 4,
+    "largemouth-bass": 3,
+    "yellow-perch": 3,
+    "common-snapping-turtle": 2,
+    "muskellunge": 1
+   }
+  },
+  "hole-causeway": {
+   "name": "causeway",
+   "verb": "Fish it",
+   "n": [
+    1,
+    1
+   ],
+   "cover": "ripple",
+   "pool": {
+    "smallmouth-bass": 4,
+    "rock-bass": 3,
+    "brown-trout": 3,
+    "walleye": 2,
+    "muskellunge": 2,
+    "golden-rainbow-trout": 1,
+    "channel-catfish": 2
+   }
+  }
+ },
+ "unlock": {
+  "habitat": "creek",
+  "n": 5
+ },
+ "kit": {
+  "id": "rod",
+  "name": "Fishing rod",
+  "blurb": "A rod, a bobber and a can of bait, for the fishing hole by the creek."
+ }
+}

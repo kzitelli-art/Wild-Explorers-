@@ -142,3 +142,95 @@
 | Eats fish and amphibians | https://animaldiversity.org/accounts/Nerodia_sipedon |
 | Live young, July to September; litters 4 to 99 (MDC: average about 27) | https://biokids.umich.edu/critters/Nerodia_sipedon/ ; https://mdc.mo.gov/discover-nature/field-guide/northern-watersnake-midland-watersnake |
 | Usually 24 to 42 inches | https://virginiaherpetologicalsociety.com/reptiles/snakes/northern-watersnake |
+
+---
+
+## Salamander batch (Chestnut Ridge request): read this first
+
+- Same method as above: **search extracts only**. WebFetch could not reach pa.gov, paherps.com, eaglehill.us or bioone.org from this session, so county presence comes from Pennsylvania Amphibian and Reptile Survey (PARS) county pages and museum records **as shown in WebSearch extracts**.
+- PARS county pages (as extracted): Westmoreland (https://paherpsurvey.org/county.php?r_county=1084) lists Spotted, Jefferson, Allegheny Mountain Dusky, Northern Dusky, Seal, Northern Two-lined, Eastern Long-tailed, Northern Spring, Four-toed, Northern Slimy, Eastern Red-backed, Valley and Ridge, Wehrle's, Northern Ravine and Northern Red salamanders. Fayette (https://paherpsurvey.org/county.php?r_county=1195) lists Spotted, Jefferson, Green, Allegheny Mountain Dusky, Seal, Northern Dusky, Northern Spring, Four-toed, Northern Slimy, Wehrle's, Northern Ravine and Northern Red.
+- `mm` is total length including the tail for every salamander, matching the existing records.
+- Rare in this batch: **mudpuppy**. Creek rare list is now dobsonfly, dragonhunter, eastern-hellbender, mudpuppy.
+
+## 11. Seal Salamander (Desmognathus monticola)
+
+| Claim | Source |
+|---|---|
+| Adults 7.6 to 14.9 cm (3 to 5.75 in); more active at night; may shed its tail to escape | https://www.nps.gov/chat/learn/nature/seal-salamander.htm |
+| Named for perching on a wet rock or burrow mouth at night like a small seal; light brown to greyish with dark blotches | https://Www.wikipedia.org/wiki/Seal_Salamander ; https://www.virginiaherpetologicalsociety.com/amphibians/salamanders/seal-salamander/index.php |
+| Range from southwestern Pennsylvania south through the Appalachians | https://en.wikipedia.org/wiki/Seal_salamander ; https://www.virginiaherpetologicalsociety.com/amphibians/salamanders/seal-salamander/index.php |
+| monticola = mountaineer or highlander | https://en.wikipedia.org/wiki/Seal_salamander |
+| Pattern from light spots to dark net-like/splotchy; females attach eggs to stream rocks and attend them until they hatch | https://dwr.virginia.gov/wildlife/information/seal-salamander/ |
+| Eats small invertebrates; larger ones occasionally eat smaller salamanders; reticulated blotches | https://www.tn.gov/twra/wildlife/amphibians/salamanders/seal-salamander.html |
+| PA: abundant in small to medium mountain streams | https://paherps.com/?p=1438 |
+| In Westmoreland and Fayette Counties | PARS county pages above |
+
+## 12. Allegheny Mountain Dusky Salamander (Desmognathus ochrophaeus)
+
+| Claim | Source |
+|---|---|
+| 2.5 to 4.5 in; highly variable colour; back stripe yellow, orange, red or brown in some; tail round to the tip; along streams, seeps, wet rock faces; eats forest-floor invertebrates; eggs under moss, rocks or logs near flowing water | https://www.tn.gov/twra/wildlife/amphibians/salamanders/allegheny-mountain-dusky.html |
+| Female stays with the eggs until hatching; often found away from streams | https://dwr.virginia.gov/wildlife/information/allegheny-mountain-dusky-salamander/ |
+| Sit-and-wait (ambush) predator; brooding female eats infected eggs | https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/allegheny-mountain-dusky-salamander/chapter-8.html |
+| Round tail vs northern dusky's knife-like tail | https://marylandbiodiversity.com/species/4871 |
+| In a southwestern PA forest it was found 2 to 8 times as often as the next species | https://bioone.org/journals/annals-of-carnegie-museum/volume-90/issue-3/007.090.0304/Factors-Influencing-Occupancy-Detection-and-Phenology-in-a-Pennsylvania-Salamander/10.2992/007.090.0304.full |
+| About 3,476 PARS records in Westmoreland, 243 in Fayette | PARS county pages above |
+
+## 13. Northern Spring Salamander (Gyrinophilus porphyriticus porphyriticus)
+
+| Claim | Source |
+|---|---|
+| Total length 5 to 7.5 in; lungless family; salmon to reddish-brown; needs very clean, cool, well-oxygenated water; eats insects, worms, spiders, crustaceans and other salamanders | https://portal.ct.gov/deep/wildlife/fact-sheets/northern-spring-salamander ; https://Portal.CT.gov/-/media/deep/wildlife/pdf_files/outreach/fact_sheets/springsalpdf.pdf |
+| Highly predatory on other salamanders, including other spring salamanders | https://www.tn.gov/twra/wildlife/amphibians/salamanders/spring-salamander.html |
+| Larvae take 3 to 4 years to metamorphose | https://dwr.virginia.gov/wildlife/information/spring-salamander/ |
+| Larval period 3 to 5, up to 6 years | https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/spring-salamander/chapter-8.html |
+| Westmoreland record (2007, rock flipping in a small stream) | https://www.naherp.com/viewrecord.php?r_id=7553 |
+| PA lists the subspecies G. p. porphyriticus | https://fishandboat.com/Conservation/Reptiles-Amphibians/Pages/Salamanders.aspx |
+
+## 14. Northern Red Salamander (Pseudotriton ruber ruber)
+
+| Claim | Source |
+|---|---|
+| Clear, cool streams, springs, shallow rocky creeks; adults 4 to 6 in; abundant in PA | https://paherps.com/?p=1471 |
+| Bright red with irregular round black spots; older adults orange to purplish brown, spots merge; juveniles brightest; yellow eyes | https://dwr.virginia.gov/wildlife/information/northern-red-salamander/ ; https://en.wikipedia.com/wiki/Red_salamander |
+| Bright colour believed to mimic the red eft (hypothesis) | https://www.nps.gov/chat/learn/nature/red-salamander.htm |
+| Skin secretion highly toxic to predators | extract shown with https://dwr.virginia.gov/wildlife/information/northern-red-salamander/ and https://extapps.dec.ny.gov/fs/programs/dfw/SWAP2025/Amphibians/Northern%20red%20salamander.pdf (could not tell which page the sentence came from) |
+| Eggs laid in streams or other water in fall or winter | same extract as above |
+| Eats insects, earthworms, snails, slugs, spiders, smaller salamanders | https://srelherp.uga.edu/salamanders/red-salamander/ ; https://animaldiversity.org/accounts/Pseudotriton_ruber |
+| Larvae about 2 to 3 years | https://bio.davidson.edu/herpcons/herps_of_NC/salamanders/Pserub/Pse_rub.html |
+
+## 15. Long-tailed Salamander (Eurycea longicauda longicauda)
+
+| Claim | Source |
+|---|---|
+| Adults 4 to 6.25 in; herringbone pattern on the tail sides; back yellow to orange-red; abundant in PA; streams, springs, caves and mines | https://paherps.com/?p=1444 |
+| Tail nearly two-thirds of total length | https://nj.gov/dep/fgw/ensp/pdf/end-thrtened/lngtlsalamander.pdf |
+| Tail 60 to 65% of total length | https://srelherp.uga.edu/salamanders/long-tailed-salamander |
+| Abandoned mines and caves; preys on land and water invertebrates | https://dnr.maryland.gov:443/streams/Documents/LongtailedSalamanderFactSheet.pdf ; https://animaldiversity.org/accounts/Eurycea_longicauda/ |
+| Westmoreland specimens: Hoods Mill 1938, Powdermill Nature Reserve 1949 | https://www.idigbio.org/portal/records/39a1eb38-2d99-4f82-bccc-635ddcead896 ; https://www.idigbio.org/portal/records/54ee05e1-603c-46d5-80fa-5efc75ec6725 |
+
+## 16. Common Mudpuppy (Necturus maculosus), RARE
+
+| Claim | Source |
+|---|---|
+| Adults about 8 to 13 in, up to about 19; keeps its gills as an adult; bushy gills, dark stripe through the eye, 4 toes on hind feet; female nests under rocks, attaches eggs to the underside and guards them | https://mdc.mo.gov/discover-nature/field-guide/common-mudpuppy |
+| Feathery red external gills | https://www.canr.msu.edu/news/the_misunderstood_mudpuppy_bohling15 |
+| Active in winter; can live under ice; nocturnal; finds prey mostly by smell; eats worms, crayfish, insect larvae, fish, snails | https://en.wikipedia.org/wiki/Common_mudpuppy ; https://amphibiaweb.org/species/4226 |
+| PA: Ohio River and Lake Erie drainages, western third of the state | https://paherpsurvey.org/doc/PARS-Hellbender-and-Mudpuppy-Alert-Flyer.pdf |
+| PA: Allegheny, Shenango, Monongahela and Ohio basins and Lake Erie | https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/threatened-and-endangered-species/species-plan-salamander-mussel.pdf |
+| Salamander mussel larvae develop on mudpuppy gills | same PFBC plan ; https://www.alleghenyfront.org/surveying-salamanders-in-hopes-of-finding-an-endangered-mussel/ |
+| A Fayette County observation appears to be a county record | https://paherpsurvey.org/doc/PARS-Fall-17-Newsletter.pdf |
+| Only 2 statewide PARS mudpuppy records in the 2014 newsletter | https://paherpsurvey.org/doc/PARS-Nov-2014-Newsletter.pdf |
+| PA status "species of special concern" | Wikipedia list drawn from PFBC (https://en.wikipedia.org/wiki/List_of_amphibians_of_Pennsylvania); **not confirmed on the official page** |
+| Not used: the "it barks" story (no source found) | |
+
+## 17. Red-spotted Newt, adult (Notophthalmus viridescens viridescens)
+
+| Claim | Source |
+|---|---|
+| Triple life: larva, red eft on land, aquatic adult | https://www.chesapeakebay.net/news/blog/exploring-the-unique-triple-life-of-an-eastern-newt |
+| Adult smooth olive green, black-bordered red spots, yellow belly with small black spots; within a week of entering water the skin smooths and a tail fin develops; ponds, lakes, slow streams; statewide | https://paherps.com/?p=1475 ; https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/pasalamanders_allpages-summer2012.pdf |
+| Adults about 2 to 4.8 in; does not hibernate, active in winter | https://naturalheritage.dcnr.pa.gov/VernalPool_Salamanders.aspx |
+| Adults eat insects, worms, snails; flattened swimming tail | https://en.wikipedia.org/wiki/Eastern_newt |
+| Aquatic adults carry less tetrodotoxin than efts | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6139183/ |
+| Westmoreland specimen, Powdermill Nature Reserve | https://www.idigbio.org/portal/records/313eef49-70a7-4626-895e-be77cb93573e |

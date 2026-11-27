@@ -301,9 +301,10 @@ function haul(got) {
    <button id="ok">Back to the trail</button>`);
     $('ok').onclick = after; return;
   }
-  openSheet(`<h3>Under the ${siteCfg().name}</h3>
-  <div class="haul">${uniq.map(c => `<div>${artFit(c.s, 64 * Math.min(1.15, c.mul))}<div class="n">${c.mm} mm</div></div>`).join('')}</div>
-  <div class="missed">${missed ? `${missed} got away.` : 'Nothing escaped.'}</div>
+  const fishing = habitat().encounter === 'fish';
+  openSheet(`<h3>${fishing ? 'At the ' : 'Under the '}${siteCfg().name}</h3>
+  <div class="haul">${uniq.map(c => `<div>${artFit(c.s, fishing ? 150 : 64 * Math.min(1.15, c.mul))}<div class="n">${c.inches ? c.inches + ' inches' : c.mm + ' mm'}</div></div>`).join('')}</div>
+  <div class="missed">${fishing ? (missed ? `${missed} got away first.` : 'Caught and let go, like real anglers do.') : missed ? `${missed} got away.` : 'Nothing escaped.'}</div>
   <button id="ok" style="margin-top:14px">Look at them</button>`);
   $('ok').onclick = () => {
     const ask = uniq.filter(needsNaming);

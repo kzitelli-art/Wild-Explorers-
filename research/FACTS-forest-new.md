@@ -287,3 +287,49 @@
 | No web | https://a-z-animals.com/animals/woodlouse-spider (secondary) |
 | Bite: local itching, no serious effects | https://www.iucngisd.org/gisd/pdf.php?sc=1465 , Colorado State sheet above |
 | Orange-red leg colour (drawing) | **[general knowledge, not extracted]** |
+
+---
+
+# Salamander batch (Chestnut Ridge request)
+
+Search extracts only (pa.gov, paherps.com, bioone.org, eaglehill.us would not open). County presence from PARS county pages as extracted: Westmoreland https://paherpsurvey.org/county.php?r_county=1084 , Fayette https://paherpsurvey.org/county.php?r_county=1195 . `mm` is total length including tail. **Marbled salamander was dropped** (see below).
+
+## green-salamander (Aneides aeneus), rare
+| Claim | Source |
+|---|---|
+| PA legal status Threatened; state rank S1, global G3G4; no federal status; confirmed across much of Chestnut Ridge, Fayette County | https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/threatened-and-endangered-species/species-plan-green-salamander.pdf |
+| Listed threatened in PA in 1991 | https://www.naturalheritage.state.pa.us/docs/2020%20Q2%20PNHP%20newsletter.pdf |
+| In PA only in crevices of Pottsville sandstone cliffs/outcrops | https://www.naturalheritage.state.pa.us/factsheets/10831.pdf |
+| Documented only in Fayette County in PA | https://paherpsurvey.org/doc/PARS-Nov-2014-Newsletter.pdf |
+| Only North American salamander with green markings; lichen-like blotches | https://en.wikipedia.org/wiki/Green_salamander ; https://nationalzoo.si.edu/animals/green-salamander |
+| Square toe tips, flattened body for climbing and wedging into cracks; no aquatic larva; IUCN Near Threatened | https://encyclopediaofalabama.org/article/green-salamanders/ ; https://www.ncwildlife.gov/species/green-salamander |
+| Eggs attached to the roof of damp horizontal crevices; up to 5.5 in | https://dwr.virginia.gov/wildlife/information/green-salamander/ |
+| Female guards eggs until they hatch 80 to 90 days later; eats snails, slugs, small invertebrates; nocturnal | https://nationalzoo.si.edu/animals/green-salamander |
+| Historically under loose bark and in cracks of standing trees | PFBC species plan above |
+
+## jefferson-salamander (Ambystoma jeffersonianum), rare
+| Claim | Source |
+|---|---|
+| Named for Jefferson College, Canonsburg PA (and indirectly Thomas Jefferson); among the first amphibians to breed | https://www.virginiaherpetologicalsociety.com/amphibians/salamanders/jefferson-salamander/index.php |
+| Moves to pools very early in spring, even when snow and ice cover the ground | https://naturalheritage.dcnr.pa.gov/VernalPool_Salamanders.aspx |
+| One of the earliest-breeding amphibians in eastern North America; 12 to 18 cm; bluish-white flecks on grey | https://thecanadianencyclopedia.ca/en/article/jefferson-salamander ; https://www.torontozoo.com/adoptapond/speciesguides/jefferson-salamander |
+| Long slender body, wide head, very long toes | https://pa.gov/agencies/fishandboat/conservation/reptiles-and-amphibians/salamanders (photo caption, extract) |
+| Eggs in small clusters attached to vegetation; seldom seen except breeding nights | https://portal.ct.gov/deep/wildlife/fact-sheets/jefferson-salamander |
+| PA: PFBC code "S"; PNHP S3S4; Species of Greatest Conservation Need (2025 WAP); occurs in most of PA | https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/pa-native-species ; https://www.naturalheritage.dcnr.pa.gov/ccvi/Jefferson%20salamander.pdf |
+| 2 PARS records in Westmoreland, 2 in Fayette | PARS county pages above ; https://www.paherps.com/counties/fayette-county/ |
+
+## northern-ravine-salamander (Plethodon electromorphus)
+| Claim | Source |
+|---|---|
+| Split from P. richmondi by Highton (1999), distinguished by electrophoresis; range SW Pennsylvania, Ohio, N West Virginia, N Kentucky, SE Indiana | https://amphibiaweb.org/species/5517 ; https://core.ac.uk/download/211341274.pdf |
+| 7.5 to 11.5 cm; elongated, slender, short legs set far apart; dark brown with gold and silver-white spots; under logs, stumps, leaves and rocks in wooded valleys and ravines | https://en.wikipedia.org/wiki/Northern_ravine_salamander ; https://core.ac.uk/download/211341274.pdf |
+| On the PFBC native list as P. electromorphus | https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/pa-native-species |
+| Steep wooded ravines; species of special concern (PA herp site) | https://paherps.com/?p=1463 |
+| In Westmoreland and Fayette (3 records) | PARS county pages above |
+| quick.Young (eggs on land, no larva) | **[general Plethodon knowledge, not extracted]** |
+
+## Dropped: marbled salamander (Ambystoma opacum)
+- PARS county pages for Westmoreland and Fayette show no marbled salamander.
+- NPS Friendship Hill (Fayette) lists it only as "probably present", never encountered: https://irma.nps.gov/NPSpecies/Species/Profile/390565
+- Only a PennLive article (blog repost) says the western PA population runs "from Indiana and Westmoreland counties north to Crawford": https://fish-and-amphibians.blogspot.com/2022/09/salamanders-of-pennsylvania-22-species.html . Another PA list gives its range as primarily southeastern and central counties.
+- Not confirmed on Chestnut Ridge, so not added.

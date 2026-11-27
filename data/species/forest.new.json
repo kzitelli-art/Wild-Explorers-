@@ -100,7 +100,7 @@
   "more": [
    "It is the most common mole salamander in Pennsylvania, yet it is rarely seen.",
    "Each spring hundreds, even thousands, travel to vernal pools to lay eggs.",
-   "A green alga lives in the egg jelly and adds oxygen. It even gets inside the embryo’s cells.",
+   "A green alga lives in the egg jelly and adds oxygen. It even gets inside the embryo\u2019s cells.",
    "Poison glands on its back and tail release a sticky white liquid when it is threatened.",
    "Outside spring it lives in the soil, often in old mouse burrows, or under logs and rocks."
   ],
@@ -410,7 +410,7 @@
   "fact": "A brown insect with pincers on its tail. It hides under bark and stones by day and comes out at night.",
   "more": [
    "The name comes from an old story that it crawls into ears. That is not true.",
-   "A male has strongly curved pincers; a female’s are almost straight.",
+   "A male has strongly curved pincers; a female\u2019s are almost straight.",
    "The mother stays with her eggs, moves them around and keeps mould off them.",
    "It came from Europe and first appeared in North America in Seattle in 1907.",
    "Penn State says it is the most common earwig in Pennsylvania."
@@ -592,7 +592,7 @@
    "job": "Plant eater"
   },
   "bits": [
-   "It can grow as long as a grown-up’s hand.",
+   "It can grow as long as a grown-up\u2019s hand.",
    "Its scary horns are harmless.",
    "It crawls down its tree to dig into soil.",
    "It turns into the huge regal moth.",
@@ -722,13 +722,13 @@
    "Red back wings flash when it opens them.",
    "Its egg masses look like smears of grey mud."
   ],
-  "fact": "A newcomer from Asia that sucks sap from trees and grapevines. It is not the insect’s fault, but here it harms plants.",
+  "fact": "A newcomer from Asia that sucks sap from trees and grapevines. It is not the insect\u2019s fault, but here it harms plants.",
   "more": [
    "It is native to China and nearby countries and was first found in Berks County, Pennsylvania, in 2014.",
    "It feeds through a piercing, sucking beak. Large numbers can stress trees and sometimes kill them.",
    "Its sugary droppings, called honeydew, grow sooty mould that blocks light from leaves.",
    "In autumn it lays egg masses on bark and smooth surfaces such as rocks. They hatch in spring.",
-   "Fayette and Westmoreland counties, where Chestnut Ridge runs, are in Pennsylvania’s lanternfly quarantine."
+   "Fayette and Westmoreland counties, where Chestnut Ridge runs, are in Pennsylvania\u2019s lanternfly quarantine."
   ],
   "clues": [
    "It came from Asia and was first found here in 2014.",
@@ -904,7 +904,7 @@
   },
   "bits": [
    "Its sticky slime is hard to wash off.",
-   "The slime can glue a hunter’s jaws together.",
+   "The slime can glue a hunter\u2019s jaws together.",
    "Its shiny black skin has silvery white spots.",
    "Babies hatch from eggs as tiny salamanders.",
    "By day it hides under logs and stones."
@@ -912,7 +912,7 @@
   "fact": "A big shiny black salamander sprinkled with white spots. Grab it and your fingers get covered in glue-like slime.",
   "more": [
    "Its skin makes a sticky mucus that is very hard to wash off.",
-   "When attacked it lashes its tail and oozes glue that can stick a hunter’s jaws together.",
+   "When attacked it lashes its tail and oozes glue that can stick a hunter\u2019s jaws together.",
    "It eats ants, beetles, centipedes, earthworms, flies, slugs and snails.",
    "Eggs are laid in damp hidden places, such as rotting logs, and hatch as tiny salamanders.",
    "Adults are about 11 to 17 cm long, including the tail."
@@ -940,7 +940,7 @@
  },
  {
   "id": "wehrles-salamander",
-  "name": "Wehrle’s Salamander",
+  "name": "Wehrle\u2019s Salamander",
   "sci": "Plethodon wehrlei",
   "rank": "species",
   "mount": "photo",
@@ -1096,7 +1096,7 @@
   ],
   "fact": "A brown, bumpy toad that hops through the woods all summer eating insects. Big glands behind its eyes make a poison that tastes awful to hunters.",
   "more": [
-   "Human warts come from a virus, not from toads. The toad’s bumps are glands.",
+   "Human warts come from a virus, not from toads. The toad\u2019s bumps are glands.",
    "The big parotoid glands behind its eyes make bufotoxin. Garter snakes are not bothered by it.",
    "It eats insects, slugs, worms, spiders and snails, perhaps up to 1,000 insects in a day.",
    "In spring males sing a high trill lasting 6 to 30 seconds.",
@@ -1160,7 +1160,7 @@
    "Its spring call sounds like quacking ducks.",
    "It sleeps through winter under the forest leaves."
   ],
-  "fact": "A tan frog with a dark robber’s mask that lives on the forest floor. In winter it freezes under the leaves, its heart stops, and in spring it thaws and hops away.",
+  "fact": "A tan frog with a dark robber\u2019s mask that lives on the forest floor. In winter it freezes under the leaves, its heart stops, and in spring it thaws and hops away.",
   "more": [
    "In winter, up to about two-thirds of the water in its body can turn to ice.",
    "While frozen its heart stops and its blood stops flowing. In spring the heart starts again by itself.",
@@ -1223,10 +1223,10 @@
    "Grabbed, it gives off a stinky musk.",
    "It lives almost everywhere in Pennsylvania."
   ],
-  "fact": "Pennsylvania’s familiar striped snake, with three pale stripes on a dark back. It is harmless, but grabbed it may nip and give off a smelly musk.",
+  "fact": "Pennsylvania\u2019s familiar striped snake, with three pale stripes on a dark back. It is harmless, but grabbed it may nip and give off a smelly musk.",
   "more": [
    "It is common throughout Pennsylvania in almost any habitat.",
-   "It eats toads, frogs, slugs, salamanders, fish and worms, and the toad’s poison does not stop it.",
+   "It eats toads, frogs, slugs, salamanders, fish and worms, and the toad\u2019s poison does not stop it.",
    "Garter snakes give birth to live young; a litter can be three or four dozen.",
    "If handled it often releases a foul-smelling but harmless musk, and it may bite.",
    "Adults are usually 46 to 66 cm long."
@@ -1255,7 +1255,7 @@
  },
  {
   "id": "dekays-brownsnake",
-  "name": "DeKay’s Brownsnake",
+  "name": "DeKay\u2019s Brownsnake",
   "sci": "Storeria dekayi",
   "rank": "species",
   "mount": "photo",
@@ -1404,7 +1404,7 @@
   "bits": [
    "It buries dead mice to feed its babies.",
    "Mom and dad both look after their young.",
-   "Parents spit up food into the babies’ mouths.",
+   "Parents spit up food into the babies\u2019 mouths.",
    "It can smell a dead mouse from far away.",
    "Tiny mites ride on it and help guard food.",
    "Its antennae end in orange-tipped clubs."
@@ -1469,7 +1469,7 @@
    "Its slime has the same poison as pufferfish.",
    "Some kinds grow longer than a ruler."
   ],
-  "fact": "A flat, slimy worm with a half-moon head, brought to North America by people. It eats earthworms, the forest’s soil makers.",
+  "fact": "A flat, slimy worm with a half-moon head, brought to North America by people. It eats earthworms, the forest\u2019s soil makers.",
   "more": [
    "Hammerhead flatworms are the most often seen land flatworms in Pennsylvania. Nine kinds are found or likely here.",
    "It wraps earthworms in slime and eats them. It also eats snails, slugs and soft insects.",
@@ -1531,7 +1531,7 @@
    "It hunts snails, slugs and earthworms.",
    "Hollow jaws squirt juice that melts its prey.",
    "It lives in leaf litter for up to two years.",
-   "Pennsylvania’s state insect is a firefly."
+   "Pennsylvania\u2019s state insect is a firefly."
   ],
   "fact": "The young of a firefly, a flat, armoured hunter of the leaf litter. Two tiny lights near its tail glow in the dark.",
   "more": [
@@ -1558,7 +1558,7 @@
    "https://archive.org/download/biostor-119165/biostor-119165.pdf"
   ],
   "checked": "search-extract",
-  "notes": "mm about 13: field-collected Photuris pennsylvanica larvae were at least half an inch (biostor 119165); not a confirmed maximum. Not the same animal as glowworm-beetle (Phengodes), whose larvae are also called glowworms. data/master-list.json already has a \"firefly\" id, presumably the adult; this id is the larva. quick.Young (glowing egg) is from Penn State: \"some species’ eggs and larvae glow\". Light organs placement: P. pennsylvanica, ventral, next-to-last segment."
+  "notes": "mm about 13: field-collected Photuris pennsylvanica larvae were at least half an inch (biostor 119165); not a confirmed maximum. Not the same animal as glowworm-beetle (Phengodes), whose larvae are also called glowworms. data/master-list.json already has a \"firefly\" id, presumably the adult; this id is the larva. quick.Young (glowing egg) is from Penn State: \"some species\u2019 eggs and larvae glow\". Light organs placement: P. pennsylvanica, ventral, next-to-last segment."
  },
  {
   "id": "woodlouse-spider",
@@ -1579,7 +1579,7 @@
    "Group": "Arachnid",
    "Eats": "Pill bugs and sowbugs",
    "Job": "Night hunter",
-   "Young": "Eggs kept in the mother’s silk retreat"
+   "Young": "Eggs kept in the mother\u2019s silk retreat"
   },
   "chips": {
    "eats": "Pill bugs",
@@ -1587,7 +1587,7 @@
   },
   "bits": [
    "It hunts pill bugs and sowbugs.",
-   "Its huge fangs pierce a pill bug’s armour.",
+   "Its huge fangs pierce a pill bug\u2019s armour.",
    "It has six eyes, not eight.",
    "It builds no web; it hunts at night.",
    "By day it hides in a little silk room.",
@@ -1595,7 +1595,7 @@
   ],
   "fact": "A red-and-cream spider with enormous fangs, made for hunting armoured pill bugs and sowbugs under stones.",
   "more": [
-   "Its long fangs stick out in front of its head and can pierce a woodlouse’s hard shell.",
+   "Its long fangs stick out in front of its head and can pierce a woodlouse\u2019s hard shell.",
    "It has six eyes instead of the usual eight.",
    "It builds no web. It hunts at night and rests by day in a silk retreat.",
    "Females are 11 to 15 mm long; males 9 to 10 mm.",
@@ -1622,5 +1622,206 @@
   ],
   "checked": "search-extract",
   "notes": "mm is female body length (11 to 15 mm, Penn State). Introduced from Europe and widespread. No-web and night-hunting claims are from secondary sites plus Wikipedia; six eyes from Utah State Extension. Legs drawn orange-red: colour from general knowledge (sources confirm a reddish front and cream-grey abdomen, not leg colour)."
+ },
+ {
+  "id": "green-salamander",
+  "name": "Green Salamander",
+  "sci": "Aneides aeneus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 110,
+  "rare": true,
+  "move": {
+   "dash": 50,
+   "startle": 1.6,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Amphibian (lungless salamander)",
+   "Eats": "Small invertebrates such as snails, slugs and insects",
+   "Job": "Night hunter",
+   "Young": "Eggs hang from a crevice roof; babies hatch looking like tiny grown-ups"
+  },
+  "chips": {
+   "eats": "Snails and bugs",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It is the only green salamander in North America.",
+   "Its green blotches look like lichen on rock.",
+   "Its square toe tips help it climb rocks.",
+   "It squeezes into thin cracks in cliffs.",
+   "The mother guards her eggs for about three months.",
+   "In Pennsylvania, it lives only near Chestnut Ridge."
+  ],
+  "fact": "A flat, black salamander covered in lichen-green blotches. It climbs and hides in narrow cracks in sandstone cliffs, and in Pennsylvania it lives only in Fayette County.",
+  "more": [
+   "It is the only North American salamander with green markings, which hide it among lichens and moss.",
+   "Its flat body and square toe tips let it climb rock and wedge into thin cracks.",
+   "The mother hangs her eggs from a crack's roof and guards them 80 to 90 days.",
+   "The babies hatch as tiny salamanders, with no swimming stage.",
+   "In Pennsylvania it is a threatened species, found on sandstone outcrops of Chestnut Ridge in Fayette County."
+  ],
+  "clues": [
+   "Its eggs hung from the roof of a crack in a cliff.",
+   "Its square toe tips help it climb rock.",
+   "In Pennsylvania it lives only on rocky Chestnut Ridge.",
+   "A flat black salamander with lichen-green blotches."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a threatened animal protected by law, so we only look, never touch, and leave its rock as it was.",
+  "sources": [
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/threatened-and-endangered-species/species-plan-green-salamander.pdf",
+   "https://www.naturalheritage.state.pa.us/factsheets/10831.pdf",
+   "https://www.naturalheritage.state.pa.us/docs/2020%20Q2%20PNHP%20newsletter.pdf",
+   "https://pa.gov/agencies/fishandboat/conservation/reptiles-and-amphibians/salamanders",
+   "https://paherpsurvey.org/doc/PARS-Nov-2014-Newsletter.pdf",
+   "https://dwr.virginia.gov/wildlife/information/green-salamander/",
+   "https://www.ncwildlife.gov/species/green-salamander",
+   "https://encyclopediaofalabama.org/article/green-salamanders/",
+   "https://nationalzoo.si.edu/animals/green-salamander",
+   "https://en.wikipedia.org/wiki/Green_salamander",
+   "https://carnegiemnh.org/the-search-for-the-near-threatened-green-salamander-aneides-aeneus/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including tail; Virginia DWR gives up to about 5.5 in, Tennessee 3.25 to 5 in; 110 is a typical adult. Marked rare. PA legal status: Threatened (PA Fish and Boat Commission; listed in 1991 per a PNHP newsletter), state rank S1 (critically imperiled), global G3G4, no federal status (PFBC 2023 species plan); IUCN Near Threatened (per Encyclopedia of Alabama). In PA it has been documented only in Fayette County (PARS 2014 newsletter), across much of Chestnut Ridge, in crevices of Pottsville sandstone outcrops (PFBC plan, PNHP fact sheet). It is not recorded from Westmoreland in anything I found. 'Only North American salamander with green markings' is from Wikipedia and echoed by the National Zoo's lichen-camouflage text. Incubation 80 to 90 days (National Zoo; Indiana DNR says 10 to 11 weeks), so 'about three months'. No 'safety' field because it cannot hurt anyone; the look-never-touch rule is in releaseNote because it is a protected threatened species. Game site: 'flat stone' and 'loose bark' are the closest covers; really it lives in cliff and outcrop crevices (and historically under loose bark), so it is pooled at weight 1. No page opened in full (pa.gov blocked)."
+ },
+ {
+  "id": "jefferson-salamander",
+  "name": "Jefferson Salamander",
+  "sci": "Ambystoma jeffersonianum",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 150,
+  "rare": true,
+  "move": {
+   "dash": 45,
+   "startle": 2,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Amphibian (mole salamander)",
+   "Eats": "Small animals of the soil and leaf litter",
+   "Job": "Hunter",
+   "Young": "Eggs in small clumps in woodland pools; larvae swim until summer"
+  },
+  "chips": {
+   "eats": "Small animals",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is named after a college in Pennsylvania.",
+   "It may walk to pools across snow and ice.",
+   "It is among the first amphibians to breed each spring.",
+   "It has very long toes.",
+   "Its grey skin has pale blue-white flecks.",
+   "It spends most of its life underground."
+  ],
+  "fact": "A long, grey mole salamander with very long toes and pale blue-white flecks. It is one of the earliest animals to breed in spring, walking to woodland pools while snow and ice are still around.",
+  "more": [
+   "Its name honours Jefferson College in Canonsburg, Pennsylvania, and through it Thomas Jefferson.",
+   "It moves to pools so early in spring that it sometimes crosses snow and ice.",
+   "It lays small clumps of eggs fixed to twigs and plants under water.",
+   "It is seldom seen except on rainy spring breeding nights.",
+   "It has a long slender body, a wide head and very long toes."
+  ],
+  "confuse": {
+   "who": "spotted-salamander",
+   "how": "The Jefferson salamander is grey-brown with tiny pale blue flecks. The spotted salamander is blue-black with two rows of big yellow spots."
+  },
+  "clues": [
+   "Its name comes from a college in Pennsylvania.",
+   "It may have walked to its pool across snow.",
+   "It hides underground and comes out on rainy spring nights.",
+   "A long grey salamander with very long toes and pale blue flecks."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a rare find and needs its damp burrow near the spring pool.",
+  "sources": [
+   "https://www.virginiaherpetologicalsociety.com/amphibians/salamanders/jefferson-salamander/index.php",
+   "https://naturalheritage.dcnr.pa.gov/VernalPool_Salamanders.aspx",
+   "https://www.naturalheritage.dcnr.pa.gov/ccvi/Jefferson%20salamander.pdf",
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/jefferson-salamander",
+   "https://thecanadianencyclopedia.ca/en/article/jefferson-salamander",
+   "https://www.torontozoo.com/adoptapond/speciesguides/jefferson-salamander",
+   "https://pa.gov/agencies/fishandboat/conservation/reptiles-and-amphibians/salamanders",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/pa-native-species",
+   "https://paherpsurvey.org/county.php?r_county=1084",
+   "https://paherpsurvey.org/county.php?r_county=1195",
+   "https://www.paherps.com/counties/fayette-county/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including tail, like spotted-salamander; the Canadian Encyclopedia gives 12 to 18 cm, 150 is a middle value. Marked rare: PARS shows only 2 records in Westmoreland and 2 in Fayette (search extracts), and it is seldom seen outside spring nights. PA status: not threatened or endangered; PFBC native-species list code 'S' (meaning not shown in the extract), PNHP state rank S3S4, a Species of Greatest Conservation Need in the 2025 PA Wildlife Action Plan. One PNHP extract mentioned 'Endangered, known only from McKean, Northampton and Warren Counties'; I think that refers to a different animal (probably the blue-spotted salamander), because the same program's Jefferson salamander climate sheet says it occurs in most of PA. Jefferson College in Canonsburg is from the Virginia Herpetological Society only; Connecticut says just 'a college in Pennsylvania'. 'One of the first' (not 'the first') follows the Canadian Encyclopedia and VHS wording. Blue-white flecks: Toronto Zoo / Canadian Encyclopedia ('bluish-white flecks'). Very long toes: PFBC photo caption. Eggs in small clusters on vegetation: CT DEEP. It can be confused with the blue-spotted salamander and hybrid forms. Pooled under log and flat stone, where mole salamanders shelter outside breeding season. No page opened in full."
+ },
+ {
+  "id": "northern-ravine-salamander",
+  "name": "Northern Ravine Salamander",
+  "sci": "Plethodon electromorphus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 95,
+  "move": {
+   "dash": 50,
+   "startle": 1.4,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Amphibian (lungless salamander)",
+   "Eats": "Small invertebrates of the forest floor",
+   "Job": "Night hunter",
+   "Young": "Hatch from eggs on land as tiny salamanders"
+  },
+  "chips": {
+   "eats": "Tiny bugs",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It is long and skinny with tiny legs.",
+   "Its brown back has silver and gold flecks.",
+   "It hides under logs in wooded ravines.",
+   "It has no lungs at all.",
+   "Scientists told it apart by testing its proteins."
+  ],
+  "fact": "A long, skinny, dark brown salamander with short legs and tiny silver and gold flecks. It lives under logs and rocks in wooded valleys and ravines.",
+  "more": [
+   "Its legs are short and set far apart on its long body.",
+   "Its dark brown skin is flecked with gold and silver-white spots.",
+   "It hides under logs, stumps, leaves and rocks in wooded ravines, sometimes right beside a stream.",
+   "In 1999 scientists found that the ravine salamander was really two species, told apart by testing body proteins.",
+   "This northern one lives from southwestern Pennsylvania to Ohio, Indiana, Kentucky and West Virginia."
+  ],
+  "confuse": {
+   "who": "redback-salamander",
+   "how": "The ravine salamander is longer and skinnier, dark brown with silver flecks and no red stripe. Many redbacks have a red stripe down the back."
+  },
+  "clues": [
+   "Scientists only found out in 1999 that it was its own species.",
+   "It hides under logs in steep wooded valleys.",
+   "Its legs are short and set far apart.",
+   "A long, skinny dark salamander with silver flecks."
+  ],
+  "legs": 4,
+  "releaseNote": "It breathes through its damp skin and belongs back under its log.",
+  "sources": [
+   "https://amphibiaweb.org/species/5517",
+   "https://core.ac.uk/download/211341274.pdf",
+   "https://en.wikipedia.org/wiki/Northern_ravine_salamander",
+   "https://amphibiansoftheworld.amnh.org/Amphibia/Caudata/Plethodontidae/Plethodontinae/Plethodon/Plethodon-electromorphus",
+   "https://paherps.com/?p=1463",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/pa-native-species",
+   "https://paherpsurvey.org/county.php?r_county=1084",
+   "https://paherpsurvey.org/county.php?r_county=1195"
+  ],
+  "checked": "search-extract",
+  "notes": "Requested as 'ravine salamander (Plethodon richmondi)', but Highton (1999) split that species: the Pennsylvania animal is the northern ravine salamander, P. electromorphus, and P. richmondi (southern ravine salamander) does not reach PA (AmphibiaWeb; Catalogue of American Amphibians and Reptiles). The PFBC native-species list names P. electromorphus. mm is total length including tail; 7.5 to 11.5 cm (3 to 4.5 in), 95 is a middle value. Range: PARS lists it in Westmoreland and in Fayette (3 records). A PA herp site lists it as a species of special concern; the PFBC list code is 'S' (meaning not in the extract). Not marked rare to keep the forest's rare list short, though records are few. 'Told apart by testing its proteins' is my plain-word version of 'distinguished by electrophoresis' (AmphibiaWeb), which is where electromorphus comes from. Eggs on land with direct development is typical of Plethodon but I saw no extract for this species, so quick.Young is general (lead: check). Diet kept general. No page opened in full."
  }
 ]

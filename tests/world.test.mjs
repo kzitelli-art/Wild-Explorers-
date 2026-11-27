@@ -36,7 +36,7 @@ test('his existing collection has already earned the creek', async () => {
   const h = await open(browser, TABLET, { place: null, init: withSave(V3.data) });
   const { page } = h;
   assert.deepEqual(await page.locator('#map [data-go]').evaluateAll(els => els.map(e => e.dataset.go)), ['forest', 'creek', 'amazon', 'sonoran', 'madagascar']);
-  assert.match(await page.locator('#map .region').first().innerText(), /22 of 100 badges/);
+  assert.match(await page.locator('#map .region').first().innerText(), /22 of 125 badges/);
   await shot(h, 'map-zayn');
   await h.ctx.close();
 });
@@ -111,7 +111,7 @@ for (const vp of [PHONE, TABLET]) test(`Me page at ${vp.name}: rank, kit, skills
   assert.equal(await page.locator('#me .merit.got').count(), 10, 'ten merit badges from his collection');
   assert.equal(await page.locator('#me .skill').count(), 5);
   assert.equal(await page.locator('#me .badges').count(), 4);
-  for (let i = 0; i < 4; i++) assert.equal(await page.locator('#me .badges').nth(i).locator('.bdg').count(), 100, 'a hundred slots in every book');
+  for (let i = 0; i < 4; i++) assert.equal(await page.locator('#me .badges').nth(i).locator('.bdg').count(), i ? 100 : 125, 'a hundred slots in every book, 125 for home');
   assert.equal(await page.locator('#me .badges .bdg.gold').count(), 1);
   assert.equal(await page.locator('#me .badges .bdg.gold, #me .badges .bdg.silver, #me .badges .bdg.bronze').count(), 22);
   await shot(h, 'me');
@@ -133,7 +133,7 @@ test('guide: one badge book per region', async () => {
   const { page } = h;
   await tap(h, page.locator('.tab[data-v=guide]'));
   assert.equal(await page.locator('#guidechips .chip').count(), 4);
-  assert.equal(await page.locator('.gcard').count(), 76, 'Chestnut Ridge: 55 forest and 21 creek');
+  assert.equal(await page.locator('.gcard').count(), 110, 'Chestnut Ridge: 61 forest, 33 creek and 16 at the fishing hole');
   await tap(h, page.locator('.chip[data-r=madagascar]'));
   assert.equal(await page.locator('.gcard').count(), 36);
   await shot(h, 'guide-madagascar');

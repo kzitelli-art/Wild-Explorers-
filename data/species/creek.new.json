@@ -641,5 +641,530 @@
   ],
   "checked": "search-extract",
   "notes": "mm is total length of a typical adult (the snake has no separate 'body without tail' a child would measure); the Virginia Herpetological Society gives an average of 24 to 42 inches, Connecticut 25 to 52; 800 mm is about 31 inches. The art is clamped to 150. Not venomous, mistaken for cottonmouth (absent from Pennsylvania) and copperhead, head-shape difference, and 'lives throughout Pennsylvania in ponds, marshes and the edges of streams, basking on rocks, logs and limbs': Penn State Extension and the Fish and Boat Commission snakes page (search extracts). Bite, chewing and musk: Connecticut DEEP. Home range under 400 feet of stream: Connecticut DEEP. Live birth July to September: BioKIDS / Animal Diversity Web; litter size 4 to 99 (BioKIDS) or 6 to 99, average about 27 (MDC). Diet of fish and amphibians: Animal Diversity Web. Pattern: Connecticut describes tan to gray with brown or reddish crossbands alternating with dark side blotches, which the drawing follows. Mount photo because it is a vertebrate that bites. No page opened in full. water is null."
+ },
+ {
+  "id": "seal-salamander",
+  "name": "Seal Salamander",
+  "sci": "Desmognathus monticola",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 115,
+  "water": null,
+  "move": {
+   "dash": 100,
+   "startle": 0.5,
+   "jitter": 0.9,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Amphibian (lungless salamander)",
+   "Eats": "Small insects and other small animals, sometimes smaller salamanders",
+   "Job": "Night hunter",
+   "Young": "Eggs stuck to stream rocks; the mother guards them"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It perches on wet rocks like a little seal.",
+   "Its name means mountain dweller.",
+   "It has no lungs and breathes through its skin.",
+   "Its tail can drop off to fool a hunter.",
+   "The mother guards her eggs until they hatch.",
+   "Big ones sometimes eat smaller salamanders."
+  ],
+  "fact": "A chunky dusky salamander of cold mountain streams. At night it sits up on a wet rock with its head raised, like a small seal.",
+  "more": [
+   "It is light brown to grey with a dark, net-like or blotchy pattern on its back.",
+   "Its scientific name, monticola, means mountaineer or highlander.",
+   "The mother sticks her eggs to rocks in or beside the stream and stays with them until they hatch.",
+   "If a hunter grabs it, it can shed its tail and escape.",
+   "In Pennsylvania it lives only in the southwest, in small mountain streams."
+  ],
+  "confuse": {
+   "who": "northern-dusky-salamander",
+   "how": "The seal salamander is chunkier, with a dark net-like pattern on a light back. The northern dusky salamander is plainer brown."
+  },
+  "clues": [
+   "Its name means mountain dweller.",
+   "Its mother guarded her eggs on a rock in the stream.",
+   "At night it sits up on a wet rock with its head raised.",
+   "A chunky salamander that looks like a little seal on a rock."
+  ],
+  "legs": 4,
+  "releaseNote": "It breathes through its wet skin, so it goes straight back to its stream rock.",
+  "sources": [
+   "https://www.nps.gov/chat/learn/nature/seal-salamander.htm",
+   "https://www.virginiaherpetologicalsociety.com/amphibians/salamanders/seal-salamander/index.php",
+   "https://dwr.virginia.gov/wildlife/information/seal-salamander/",
+   "https://www.tn.gov/twra/wildlife/amphibians/salamanders/seal-salamander.html",
+   "https://en.wikipedia.org/wiki/Seal_salamander",
+   "https://paherps.com/?p=1438",
+   "https://paherpsurvey.org/county.php?r_county=1084",
+   "https://paherpsurvey.org/county.php?r_county=1195"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including tail, like the other salamander records; NPS gives adults 7.6 to 14.9 cm (3 to 5.75 in), 115 is a middle value. Range: Wikipedia and the Virginia Herpetological Society put its northern limit in southwestern Pennsylvania; the Pennsylvania Amphibian and Reptile Survey (PARS) county pages list it for both Westmoreland and Fayette Counties (search extracts). 'Mountaineer or highlander' is from Wikipedia's name note (unsurprising etymology). Back pattern varies a lot and may fade on big adults (Virginia DWR). No page opened in full. water is null: Save Our Streams scores only invertebrates."
+ },
+ {
+  "id": "allegheny-mountain-dusky-salamander",
+  "name": "Allegheny Mountain Dusky Salamander",
+  "sci": "Desmognathus ochrophaeus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 85,
+  "water": null,
+  "move": {
+   "dash": 100,
+   "startle": 0.5,
+   "jitter": 0.9,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Amphibian (lungless salamander)",
+   "Eats": "Small forest-floor animals, caught by waiting in ambush",
+   "Job": "Ambush hunter",
+   "Young": "Eggs under moss or rocks near water; the mother stays with them"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Ambush hunter"
+  },
+  "bits": [
+   "It is a very common salamander on these hills.",
+   "No two look quite alike.",
+   "Many have a stripe down the back.",
+   "Its tail is round, not flat like a knife.",
+   "The mother stays with her eggs until they hatch.",
+   "It sits still and waits for bugs to come close."
+  ],
+  "fact": "A small, very common salamander of seeps, wet rocks and mountain woods. Its colours change so much that no two look alike.",
+  "more": [
+   "Many have a yellow, orange, red or brown stripe down the back, but not all.",
+   "Its tail is round all the way to the tip, which helps tell it from the northern dusky.",
+   "It lives along seeps, small streams and wet rock faces, and often wanders into the woods.",
+   "The mother guards her eggs under moss or a rock and even eats any that go bad.",
+   "In one forest in southwestern Pennsylvania, it was found far more often than any other salamander."
+  ],
+  "confuse": {
+   "who": "northern-dusky-salamander",
+   "how": "The Allegheny Mountain dusky is smaller and its tail is round all the way to the tip. The northern dusky's tail is flattened with a sharp ridge on top."
+  },
+  "clues": [
+   "Its mother eats any of her eggs that go bad, to keep the rest safe.",
+   "It waits without moving for a bug to come close.",
+   "Its tail is round all the way to the tip.",
+   "A small salamander from the wet seep, with a stripe down its back."
+  ],
+  "legs": 4,
+  "releaseNote": "It breathes through its damp skin and belongs back in its wet seep.",
+  "sources": [
+   "https://www.tn.gov/twra/wildlife/amphibians/salamanders/allegheny-mountain-dusky.html",
+   "https://dwr.virginia.gov/wildlife/information/allegheny-mountain-dusky-salamander/",
+   "https://virginiaherpetologicalsociety.com/amphibians/salamanders/alleghany-mountain-dusky-salamander/index.php",
+   "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/allegheny-mountain-dusky-salamander/chapter-8.html",
+   "https://marylandbiodiversity.com/species/4871",
+   "https://bioone.org/journals/annals-of-carnegie-museum/volume-90/issue-3/007.090.0304/Factors-Influencing-Occupancy-Detection-and-Phenology-in-a-Pennsylvania-Salamander/10.2992/007.090.0304.full",
+   "https://paherpsurvey.org/county.php?r_county=1084",
+   "https://paherpsurvey.org/county.php?r_county=1195"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including tail; Tennessee gives 2.5 to 4.5 in (64 to 114 mm), Virginia up to about 4 in; 85 is a middle value. Very common: PARS lists it in Westmoreland County with about 3,476 records, the most of any salamander there, and 243 in Fayette (search extracts). The Annals of Carnegie Museum (2025) study in the Allegheny Mountains of southwestern PA found it 2 to 8 times as often as the next species. Egg-eating of infected eggs is from the COSEWIC report. Round tail vs knife-edged tail of D. fuscus is from Maryland Biodiversity Project. It hybridises with the northern dusky in western PA, so field ID is hard. 'No two look quite alike' paraphrases 'highly variable in coloration'. No page opened in full. water is null."
+ },
+ {
+  "id": "northern-spring-salamander",
+  "name": "Northern Spring Salamander",
+  "sci": "Gyrinophilus porphyriticus porphyriticus",
+  "rank": "subspecies",
+  "mount": "photo",
+  "mm": 160,
+  "water": null,
+  "move": {
+   "dash": 80,
+   "startle": 0.8,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Amphibian (lungless salamander)",
+   "Eats": "Insects, worms, spiders, crayfish and other salamanders",
+   "Job": "Hunter",
+   "Young": "Larvae live in the stream for 3 to 4 years or more"
+  },
+  "chips": {
+   "eats": "Salamanders",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It hunts and eats other salamanders.",
+   "It even eats other spring salamanders.",
+   "Its skin is salmon pink.",
+   "Its babies stay in the water three to four years.",
+   "It needs very clean, cold water.",
+   "It has no lungs at all."
+  ],
+  "fact": "A big salmon-pink salamander of cold springs and mountain brooks. It is a hunter that even eats other salamanders.",
+  "more": [
+   "It ranges from salmon to reddish-brown, with darker spots or streaks.",
+   "Grown-ups are 5 to 7.5 inches long.",
+   "Its larvae live in the water for three to four years, sometimes longer, before they change.",
+   "It needs very clean, cool water full of oxygen.",
+   "It belongs to the lungless salamander family and breathes through its skin."
+  ],
+  "confuse": {
+   "who": "northern-red-salamander",
+   "how": "The spring salamander is salmon pink and slimmer. The red salamander is bright red with round black spots and yellow eyes."
+  },
+  "clues": [
+   "Its babies live in the stream for three years or more.",
+   "It needs very clean, cold water.",
+   "It hunts other salamanders, even its own kind.",
+   "A big salmon-pink salamander from a cold spring."
+  ],
+  "legs": 4,
+  "releaseNote": "It needs its cold, clean spring water, so it goes straight back under its stone.",
+  "sources": [
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/northern-spring-salamander",
+   "https://Portal.CT.gov/-/media/deep/wildlife/pdf_files/outreach/fact_sheets/springsalpdf.pdf",
+   "https://www.tn.gov/twra/wildlife/amphibians/salamanders/spring-salamander.html",
+   "https://dwr.virginia.gov/wildlife/information/spring-salamander/",
+   "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/spring-salamander/chapter-8.html",
+   "https://www.nps.gov/chat/learn/nature/spring-salamander.htm",
+   "https://www.naherp.com/viewrecord.php?r_id=7553",
+   "https://paherpsurvey.org/county.php?r_county=1084",
+   "https://paherpsurvey.org/county.php?r_county=1195"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including tail; Connecticut DEEP gives 5 to 7.5 in (127 to 190 mm), 160 is a middle value. Rank is subspecies because Pennsylvania lists G. p. porphyriticus. 'Eats other salamanders, as well as other spring salamanders' is Tennessee TWRA's wording. Larval period 3 to 4 years (Virginia DWR), COSEWIC says 3 to 5, up to 6. Range: PARS lists it in Westmoreland (and a 2007 Westmoreland rock-flipping record on naherp.com) and in Fayette. The pale line from eye to nostril is a known field mark but I found no extract for it, so it is left off. No page opened in full. water is null."
+ },
+ {
+  "id": "northern-red-salamander",
+  "name": "Northern Red Salamander",
+  "sci": "Pseudotriton ruber ruber",
+  "rank": "subspecies",
+  "mount": "photo",
+  "mm": 130,
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Amphibian (lungless salamander)",
+   "Eats": "Insects, earthworms, snails, slugs, spiders and smaller salamanders",
+   "Job": "Hunter",
+   "Young": "Eggs in springs and streams; larvae stay in the water about 2 to 3 years"
+  },
+  "chips": {
+   "eats": "Worms and bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is bright red with black spots.",
+   "Its eyes are yellow.",
+   "Bright red warns hungry animals away.",
+   "Its skin slime tastes bad to hunters.",
+   "Old ones turn darker, purplish brown.",
+   "Its babies live in the water two or three years."
+  ],
+  "fact": "A stout, bright red salamander with round black spots and yellow eyes. It lives in and beside clear, cool springs and streams.",
+  "more": [
+   "Young ones are the brightest red. Older ones turn orange or purplish brown and their spots can merge.",
+   "Its bright colour may copy the poisonous red eft, so hunters leave both alone.",
+   "Its skin can make a slime that is very bad for animals that try to eat it.",
+   "The mother lays her eggs in a spring or stream in fall or winter.",
+   "It eats insects, earthworms, snails, slugs, spiders and smaller salamanders."
+  ],
+  "confuse": {
+   "who": "northern-spring-salamander",
+   "how": "The red salamander is bright red with round black spots and yellow eyes. The spring salamander is salmon pink and slimmer."
+  },
+  "clues": [
+   "As it gets old, its colour fades to purplish brown.",
+   "Its bright colour may copy the poisonous red eft.",
+   "It hides by a cool spring under rocks and leaves.",
+   "A bright red salamander with black spots and yellow eyes."
+  ],
+  "legs": 4,
+  "safety": "care",
+  "safetyNote": "Its skin slime is bad for animals that bite it, so do not hold it, and wash your hands if you touched it.",
+  "releaseNote": "It needs its cool spring and damp skin, so it goes straight back.",
+  "sources": [
+   "https://dwr.virginia.gov/wildlife/information/northern-red-salamander/",
+   "https://paherps.com/?p=1471",
+   "https://www.nps.gov/chat/learn/nature/red-salamander.htm",
+   "https://extapps.dec.ny.gov/fs/programs/dfw/SWAP2025/Amphibians/Northern%20red%20salamander.pdf",
+   "https://animaldiversity.org/accounts/Pseudotriton_ruber",
+   "https://bio.davidson.edu/herpcons/herps_of_NC/salamanders/Pserub/Pse_rub.html",
+   "https://srelherp.uga.edu/salamanders/red-salamander/",
+   "https://paherpsurvey.org/county.php?r_county=1084",
+   "https://paherpsurvey.org/county.php?r_county=1195"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including tail; PA sources give 4 to 6 in (10 to 15.5 cm), 130 is a middle value. Rank subspecies (P. r. ruber is the Pennsylvania form). Mimicry of the red eft is a hypothesis (NPS: 'it is suggested'), so text says 'may copy'. The skin secretion 'highly toxic to predators' is from an extract I believe is the Virginia DWR or NY SWAP account; safety 'care' matches red-eft and spotted-salamander. Larval period about 2 to 3 years (Davidson College; ADW gives 1.5 to 3.5). PARS lists it in Westmoreland and Fayette. No page opened in full. water is null."
+ },
+ {
+  "id": "long-tailed-salamander",
+  "name": "Long-tailed Salamander",
+  "sci": "Eurycea longicauda longicauda",
+  "rank": "subspecies",
+  "mount": "photo",
+  "mm": 130,
+  "water": null,
+  "move": {
+   "dash": 95,
+   "startle": 0.6,
+   "jitter": 0.8,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Amphibian (lungless salamander)",
+   "Eats": "Small land and water animals such as insects and spiders",
+   "Job": "Hunter",
+   "Young": "Larvae grow up in streams and springs"
+  },
+  "chips": {
+   "eats": "Tiny bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its tail is about two-thirds of its whole body.",
+   "Black bars on its tail look like herringbone.",
+   "It is yellow-orange with black spots.",
+   "Some live in caves and old mines.",
+   "It has no lungs at all."
+  ],
+  "fact": "A slim yellow-orange salamander with black spots and a very long tail. The tail is nearly two-thirds of its whole length.",
+  "more": [
+   "Black marks on the sides of its tail make a herringbone pattern, like a fish skeleton.",
+   "Its back can be yellow, yellow-orange or even orange-red.",
+   "It lives near streams, springs and seeps, and sometimes in caves and old mines.",
+   "It hunts small insects and other tiny animals on land and in water."
+  ],
+  "confuse": {
+   "who": "northern-two-lined-salamander",
+   "how": "The long-tailed salamander is orange with black spots and a very long tail with herringbone marks. The two-lined salamander is yellow with two dark stripes down its back."
+  },
+  "clues": [
+   "Some of its kind live deep in caves and old mines.",
+   "Its tail has black marks like a fish skeleton.",
+   "Its tail is about two-thirds of its whole length.",
+   "A yellow-orange salamander with black spots and a super long tail."
+  ],
+  "legs": 4,
+  "releaseNote": "It breathes through its damp skin and belongs back by its stream.",
+  "sources": [
+   "https://paherps.com/?p=1444",
+   "https://nj.gov/dep/fgw/ensp/pdf/end-thrtened/lngtlsalamander.pdf",
+   "https://dnr.maryland.gov:443/streams/Documents/LongtailedSalamanderFactSheet.pdf",
+   "https://srelherp.uga.edu/salamanders/long-tailed-salamander",
+   "https://animaldiversity.org/accounts/Eurycea_longicauda/",
+   "https://www.idigbio.org/portal/records/39a1eb38-2d99-4f82-bccc-635ddcead896",
+   "https://www.idigbio.org/portal/records/54ee05e1-603c-46d5-80fa-5efc75ec6725",
+   "https://paherpsurvey.org/county.php?r_county=1084"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including the long tail, consistent with the other salamander records; a PA herp site gives adults 4 to 6.25 in (10 to 15.9 cm), 130 is a middle value. Tail 'nearly two-thirds' of total length (New Jersey DEP); Georgia SREL says 60 to 65%. Herringbone tail pattern from the PA herp site extract; 'like a fish skeleton' is my plain-word gloss of herringbone. Caves and mines from Maryland DNR / ADW extracts. Range: PARS lists it in Westmoreland; Carnegie Museum specimens from Hoods Mill (1938) and Powdermill Nature Reserve (1949), Westmoreland County (iDigBio); one 2021 Fayette record in PARS. Diet extract says predators of land and water invertebrates; the 'insects and spiders' in quick is my plain-language example, not a separate source. No page opened in full. water is null."
+ },
+ {
+  "id": "mudpuppy",
+  "name": "Common Mudpuppy",
+  "sci": "Necturus maculosus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 280,
+  "rare": true,
+  "water": null,
+  "move": {
+   "dash": 45,
+   "startle": 1.8,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "drift": {
+   "style": "cling",
+   "speed": 0.45,
+   "sway": 0.1,
+   "hold": 1
+  },
+  "quick": {
+   "Group": "Amphibian (water salamander)",
+   "Eats": "Crayfish, worms, insect larvae, snails and small fish",
+   "Job": "Night hunter",
+   "Young": "Eggs stuck under a rock; the mother guards them"
+  },
+  "chips": {
+   "eats": "Crayfish",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It keeps feathery red gills its whole life.",
+   "It never leaves the water.",
+   "It stays awake all winter, even under ice.",
+   "It finds food mostly by smell.",
+   "The mother guards her eggs under a rock.",
+   "A rare little mussel grows up on its gills."
+  ],
+  "fact": "A big brown salamander that lives its whole life under water. Bushy red gills stick out behind its head like feathers.",
+  "more": [
+   "It keeps the gills a baby salamander has, all its life.",
+   "It hunts at night, finding crayfish, worms and small fish mostly by smell.",
+   "It stays active all winter and can live under the ice.",
+   "The mother sticks her eggs under a big rock and guards them until they hatch.",
+   "Baby salamander mussels ride on its gills, so the rare mussel needs the mudpuppy."
+  ],
+  "confuse": {
+   "who": "eastern-hellbender",
+   "how": "The mudpuppy has bushy red gills behind its head and a dark stripe through its eye. The hellbender has no outside gills and baggy, wrinkly skin."
+  },
+  "clues": [
+   "A rare little mussel rides on its gills when it is a baby.",
+   "It stays awake all winter, even under the ice.",
+   "It never leaves the water, not once in its life.",
+   "A big brown salamander with feathery red gills."
+  ],
+  "legs": 4,
+  "releaseNote": "It cannot live out of water, so it goes straight back under its rock.",
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/common-mudpuppy",
+   "https://www.canr.msu.edu/news/the_misunderstood_mudpuppy_bohling15",
+   "https://amphibiaweb.org/species/4226",
+   "https://dnr.illinois.gov/content/dam/soi/en/web/dnr/education/cdindex/mudpuppy.pdf",
+   "https://tn.gov/twra/wildlife/amphibians/salamanders/common-mudpuppy.html",
+   "https://en.wikipedia.org/wiki/Common_mudpuppy",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/threatened-and-endangered-species/species-plan-salamander-mussel.pdf",
+   "https://www.alleghenyfront.org/surveying-salamanders-in-hopes-of-finding-an-endangered-mussel/",
+   "https://paherpsurvey.org/news/mudpuppy-distribution-in-pennsylvania/",
+   "https://paherpsurvey.org/doc/PARS-Hellbender-and-Mudpuppy-Alert-Flyer.pdf",
+   "https://paherpsurvey.org/doc/PARS-Fall-17-Newsletter.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is total length including tail, like eastern-hellbender; Missouri MDC gives adults about 8 to 13 in (200 to 330 mm), up to about 19 in; 280 is a typical adult. Marked rare: in Pennsylvania it is found only in the western third (Ohio River and Lake Erie drainages, PARS flyer) and is seldom seen; PARS's 2014 newsletter had only 2 statewide mudpuppy records that year. Range near Chestnut Ridge: it lives in the Monongahela drainage (which includes the Youghiogheny), and a PARS 2017 newsletter calls a Fayette County observation 'apparently a county record'. I found no Westmoreland or Loyalhanna record. It lives in bigger, deeper creeks and rivers than most animals here, so it is pooled only at weight 1. PA status: a Wikipedia table drawn from the PA Fish and Boat Commission lists it as a species of special concern; I could not confirm that on the official page (pa.gov would not open). The salamander mussel's larvae develop on mudpuppy gills (PFBC salamander mussel plan; Allegheny Front). Egg guarding: Missouri MDC. Smell hunting and winter activity under ice: Wikipedia/MSU extracts. I did not use the popular 'it barks' story: no source supported it. No page opened in full. water is null: Save Our Streams scores only invertebrates."
+ },
+ {
+  "id": "red-spotted-newt",
+  "name": "Red-spotted Newt (adult)",
+  "sci": "Notophthalmus viridescens viridescens",
+  "rank": "subspecies",
+  "mount": "photo",
+  "mm": 90,
+  "water": null,
+  "move": {
+   "dash": 50,
+   "startle": 1.4,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "drift": {
+   "style": "dart",
+   "speed": 1.7,
+   "sway": 1.4,
+   "burst": 1,
+   "hold": 0.6
+  },
+  "quick": {
+   "Group": "Amphibian (newt)",
+   "Eats": "Insects, worms, snails and other small water animals",
+   "Job": "Hunter",
+   "Young": "Swimming larvae, then a red eft on land, then back to water as this grown-up"
+  },
+  "chips": {
+   "eats": "Tiny animals",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is the grown-up red eft.",
+   "After years on land, it moves back to water.",
+   "It turns olive green when it grows up.",
+   "Its tail grows flat, like a paddle.",
+   "It keeps its red spots with black rims.",
+   "It stays awake all winter, even in cold water."
+  ],
+  "fact": "The grown-up form of the red eft. After living on land, it goes back to the water, turns olive green and grows a flat swimming tail.",
+  "more": [
+   "It has three lives: a swimming larva, a red eft on land, then this green grown-up in the water.",
+   "Within a week of going back into water, its skin turns smooth and its tail grows a fin.",
+   "It keeps its black-rimmed red spots. Its belly is yellow with tiny black dots.",
+   "It lives in ponds, lakes and slow parts of streams all over Pennsylvania.",
+   "It does not hibernate and stays active through the winter."
+  ],
+  "confuse": {
+   "who": "red-eft",
+   "how": "It is the same animal. The red eft is the bright orange young one on land; the newt is the olive-green grown-up in the water, with a flat tail."
+  },
+  "clues": [
+   "When it was younger, it lived on land for a few years.",
+   "It stays awake all winter in the cold water.",
+   "Its tail turned flat like a paddle when it went back to water.",
+   "The olive-green grown-up of the red eft, with red spots."
+  ],
+  "legs": 4,
+  "safety": "care",
+  "safetyNote": "Its skin carries a mild poison, so do not hold it, and wash your hands if you touched it.",
+  "releaseNote": "It is a water animal now, so it goes straight back into the pool.",
+  "sources": [
+   "https://www.chesapeakebay.net/news/blog/exploring-the-unique-triple-life-of-an-eastern-newt",
+   "https://paherps.com/?p=1475",
+   "https://naturalheritage.dcnr.pa.gov/VernalPool_Salamanders.aspx",
+   "https://pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/pasalamanders_allpages-summer2012.pdf",
+   "https://www.fairfaxcounty.gov/publicworks/sites/publicworks/files/assets/fieldguide/files/basic-html/page113.html",
+   "https://en.wikipedia.org/wiki/Eastern_newt",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6139183/",
+   "https://www.idigbio.org/portal/records/313eef49-70a7-4626-895e-be77cb93573e"
+  ],
+  "checked": "search-extract",
+  "notes": "Same species as red-eft (data/species/forest.new.json): this record is the aquatic adult stage, given its own id so the card can show the grown-up. mm is total length including tail; PNHP gives adults about 2 to 4.8 in, 90 is a middle value (red-eft uses 65 for the smaller eft). Adult TTX is lower than in efts (PMC6139183), so 'mild poison'; safety 'care' matches red-eft. Smooth skin and tail fin within a week of entering water, yellow belly with black dots, statewide in ponds, lakes and slow streams: PA herp site and PNHP extracts. No hibernation: PA Natural Heritage extract. Westmoreland: Carnegie Museum specimen from Powdermill Nature Reserve (iDigBio). The PARS Westmoreland and Fayette salamander lists I saw did not include it, which may be a truncated list. Diet from Wikipedia/Eastern newt extracts (insects, worms, snails). Rank subspecies: N. v. viridescens is the red-spotted newt. No page opened in full. water is null."
  }
 ]

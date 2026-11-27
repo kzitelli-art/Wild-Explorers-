@@ -131,3 +131,10 @@ Watch him the first time without helping. What he does unprompted is the whole p
 3. Which real places besides Mercer County Park and Loyalhanna Creek? Is Chestnut Ridge the right name for the home region if most of his real finds are at Mercer County Park?
 5. Are the Sonoran Desert and Madagascar the right two extra regions, or would he rather have somewhere else?
 4. The full address of the Netlify site.
+
+## Fishing hole and museum cases (2026-11-27)
+- Walk the Chestnut Ridge trail. It should look like the stretch past the cabin: creek across the middle, cabin and firepit on the left, five fishing spots along the bank to the causeway. Does Zayn recognise it? Before 5 creek animals the spots ask for a fishing rod.
+- At the hole: pick a bait, tap the water to cast. Does he wait for the bobber to go under, or tap too soon? Is the "Now! Tap!" window long enough?
+- Reeling: hold anywhere, let go when the line turns red. Does he figure out the letting-go by feel? How often does it snap?
+- After a catch: the Museum opens on the Fish tab. Can he drag the plaques around? Do the region tabs make the bug cases easier to arrange?
+- Check his existing specimens are where he left them in the Chestnut Ridge case.

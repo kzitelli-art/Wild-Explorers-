@@ -37,10 +37,10 @@ for (const vp of VIEWPORTS) test(`trail at ${vp.name}: walk to a rustling log, c
   assert.ok(moved.me.x > start.me.x + 60, `walked right (${start.me.x} -> ${moved.me.x})`);
   assert.ok(moved.day > 0, 'walking uses a little daylight');
   // walk to the nearest forest log on this side of the creek and touch it
-  const creekX = y => page.evaluate(y => window.__cc.trail.creekX(y), y);
+  const nearBank = p => page.evaluate(p => window.__cc.trail.side(p) < 0, p);
   let spot = null;
   for (const s of start.spots.filter(s => s.habitat === 'forest').sort((a, b) => Math.hypot(a.x - moved.me.x, a.y - moved.me.y) - Math.hypot(b.x - moved.me.x, b.y - moved.me.y)))
-    if (s.x < await creekX(s.y)) { spot = s; break; }
+    if (await nearBank(s)) { spot = s; break; }
   spot ??= start.spots.filter(s => s.habitat === 'forest').sort((a, b) => Math.hypot(a.x - moved.me.x, a.y - moved.me.y) - Math.hypot(b.x - moved.me.x, b.y - moved.me.y))[0];   // some days every log is across the creek
   for (let i = 0; i < 40 && !(await page.locator('#closeup:not([hidden])').count()); i++) {
     const t = await T(page), el = page.locator('.tspot.fresh').nth(0);
@@ -67,19 +67,20 @@ for (const vp of VIEWPORTS) test(`trail at ${vp.name}: walk to a rustling log, c
 test('the creek stops him until he has waders, then he can wade and net', async () => {
   const h = await open(browser, DESKTOP, { place: null, trail: true });
   const { page } = h; await enter(h);
-  const cx = await page.evaluate(() => window.__cc.trail.creekX(700));
-  await page.evaluate(x => { const t = window.__cc.trail; t.me.x = x - 200; t.me.y = 700; }, cx);
-  await walkTo(h, cx + 20, 700, 10);
+  // the Loyalhanna runs across Chestnut Ridge: walk up from the near bank at x 700, away from the causeway
+  const cy = await page.evaluate(() => window.__cc.trail.creekY(700));
+  await page.evaluate(y => { const t = window.__cc.trail; t.me.x = 700; t.me.y = y + 200; }, cy);
+  await walkTo(h, 700, cy - 20, 10);
   const t1 = await T(page);
-  assert.ok(t1.me.x < cx - 60, `stopped at the bank (${Math.round(t1.me.x)} of ${Math.round(cx)})`);
+  assert.ok(t1.me.y > cy + 60, `stopped at the bank (${Math.round(t1.me.y)} below ${Math.round(cy)})`);
   await page.waitForFunction(() => /waders/.test(document.getElementById('notes').textContent));
   await h.ctx.close();
 
   const g = await open(browser, DESKTOP, { place: null, trail: true, init: withSave(V3.data) });
   await enter(g);
-  await g.page.evaluate(x => { const t = window.__cc.trail; t.me.x = x - 200; t.me.y = 700; }, cx);
-  await walkTo(g, cx, 700, 30);
-  assert.ok(Math.abs((await T(g.page)).me.x - cx) < 60, 'with waders he walks into the water');
+  await g.page.evaluate(y => { const t = window.__cc.trail; t.me.x = 700; t.me.y = y + 200; }, cy);
+  await walkTo(g, 700, cy, 30);
+  assert.ok(Math.abs((await T(g.page)).me.y - cy) < 60, 'with waders he walks into the water');
   assert.ok(await g.page.locator('.tme.wet').count());
   await shot(g, 'trail-creek');
   await g.ctx.close();

@@ -5,9 +5,10 @@
  "where": "Western Pennsylvania",
  "habitats": [
   "forest",
-  "creek"
+  "creek",
+  "fishing-hole"
  ],
- "badges": 100,
+ "badges": 125,
  "place": null,
  "blurb": "Chestnut Ridge is a long wooded ridge in western Pennsylvania. Loyalhanna Creek cuts through it.",
  "colors": [
@@ -20,7 +21,47 @@
   "decor": "woods",
   "ground": "#5b4a31",
   "path": "#c9b283",
-  "tent": "#c9783a"
+  "tent": "#c9783a",
+  "fishing": "fishing-hole",
+  "flow": "across",
+  "camp": {
+   "kind": "cabin",
+   "at": [
+    0.09,
+    0.66
+   ]
+  },
+  "causeway": 0.86,
+  "holes": [
+   {
+    "site": "hole-deck",
+    "at": 0.17,
+    "label": "Off the deck"
+   },
+   {
+    "site": "hole-riffle",
+    "at": 0.36,
+    "label": "Riffles"
+   },
+   {
+    "site": "hole-deep",
+    "at": 0.52,
+    "label": "Big boulder",
+    "on": "boulder"
+   },
+   {
+    "site": "hole-logs",
+    "at": 0.68,
+    "label": "Log jam"
+   },
+   {
+    "site": "hole-causeway",
+    "at": 0.86,
+    "dx": -120,
+    "label": "Causeway"
+   }
+  ],
+  "boulder": 0.52
  },
- "trailBlurb": "Forest floor and creek. Listen for rustling."
+ "trailBlurb": "The Loyalhanna past the cabin, from the deck to the causeway. Listen for rustling."
 }

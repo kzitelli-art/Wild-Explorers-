@@ -66,7 +66,13 @@
     "burying-beetle": 2,
     "hammerhead-flatworm": 1,
     "firefly-larva": 1,
-    "woodlouse-spider": 1
+    "woodlouse-spider": 1,
+    "jefferson-salamander": 1,
+    "northern-ravine-salamander": 2,
+    "fall-field-cricket": 2,
+    "spider-wasp": 1,
+    "flat-backed-millipede": 2,
+    "blow-fly-maggot": 2
    },
    "cover": "log",
    "wide": true
@@ -96,7 +102,10 @@
     "spotted-lanternfly": 2,
     "wheel-bug": 1,
     "ring-necked-snake": 1,
-    "luna-moth": 1
+    "luna-moth": 1,
+    "green-salamander": 1,
+    "hickory-tussock-caterpillar": 1,
+    "flat-backed-millipede": 2
    },
    "cover": "bark"
   },
@@ -128,7 +137,11 @@
     "eastern-garter-snake": 1,
     "dekays-brownsnake": 2,
     "hammerhead-flatworm": 2,
-    "woodlouse-spider": 2
+    "woodlouse-spider": 2,
+    "green-salamander": 1,
+    "jefferson-salamander": 1,
+    "northern-ravine-salamander": 2,
+    "fall-field-cricket": 3
    },
    "cover": "stone"
   },
@@ -190,7 +203,14 @@
     "eastern-garter-snake": 1,
     "blacklegged-tick": 2,
     "burying-beetle": 1,
-    "firefly-larva": 3
+    "firefly-larva": 3,
+    "northern-ravine-salamander": 2,
+    "green-june-beetle": 2,
+    "fall-field-cricket": 2,
+    "hickory-tussock-caterpillar": 3,
+    "spider-wasp": 2,
+    "flat-backed-millipede": 3,
+    "blow-fly-maggot": 2
    },
    "cover": "leaves"
   }

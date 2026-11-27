@@ -48,6 +48,11 @@ export const SFX = {
   nope: () => { tone(300, 240, 0.12, 0.16, 'triangle'); tone(240, 190, 0.16, 0.16, 'triangle', 0.13); },
   yawn: () => tone(520, 240, 0.7, 0.12, 'sine'),
   squeak: () => { for (let i = 0; i < 3; i++) tone(2300 + i * 140, 1700, 0.07, 0.11, 'sawtooth', i * 0.09); },
+  plip: () => { tone(620, 380, 0.1, 0.14); noise(0.12, 0.08, 2600, 0.8, 'bandpass', 0.03); },
+  bite: () => { noise(0.2, 0.2, 1600, 0.7); tone(200, 150, 0.16, 0.14, 'square', 0.02); tone(260, 200, 0.14, 0.12, 'square', 0.12); },
+  reel: () => tone(160 + Math.random() * 40, 140, 0.035, 0.05, 'sawtooth'),
+  creak: () => tone(95, 80, 0.18, 0.07, 'sawtooth'),
+  snap: () => { tone(900, 90, 0.22, 0.2, 'sawtooth'); noise(0.12, 0.15, 3000, 1.5); },
   buzz: () => { tone(150, 140, 0.32, 0.12, 'sawtooth'); tone(300, 280, 0.32, 0.05, 'square'); },
   cricket: () => { for (let i = 0; i < 3; i++) tone(4300, 4200, 0.035, 0.05, 'sine', i * 0.055); },
 };

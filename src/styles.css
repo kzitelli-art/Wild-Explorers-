@@ -804,3 +804,52 @@ body.choosing nav h1{display:none!important}
 @keyframes rear{from{transform:scale(1.12) rotate(-4deg)}to{transform:scale(1.18) rotate(4deg)}}
 .closeup.stung .cup svg{animation:knock .5s ease-out}
 @keyframes knock{20%{transform:translate(-14px,-6px) rotate(-18deg)}50%{transform:translate(10px,4px) rotate(12deg)}}
+
+/* MUSEUM: one case per region, and a fish wall */
+.casetabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.casetabs::-webkit-scrollbar{display:none}
+.ctab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:999px;
+ border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#efe6d4;font:600 15px/1 var(--read);cursor:pointer}
+.ctab b{font:700 12px/1 var(--read);background:rgba(255,255,255,.14);border-radius:999px;padding:4px 7px;color:#fff}
+.ctab.on{background:#efe6d4;color:#2b2620;border-color:#efe6d4}
+.ctab.on b{background:#2b2620;color:#efe6d4}
+.ctab.fishtab:not(.on){border-color:rgba(120,190,200,.5)}
+.case.fishwall .foam{background:repeating-linear-gradient(90deg,#7a5634 0 86px,#6e4c2d 86px 88px,#80593a 88px 172px,#6a482a 172px 174px);
+ box-shadow:inset 0 0 50px rgba(30,18,8,.55)}
+.case.fishwall .empty{color:#f3e6cf}
+.plaque{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 18px 10px;border-radius:46% 46% 14px 14px / 30% 30% 14px 14px;
+ background:radial-gradient(120% 90% at 40% 20%,#c08a52,#93633a 60%,#6d4626);box-shadow:0 2px 0 rgba(255,255,255,.25) inset,0 10px 18px -6px rgba(0,0,0,.6);
+ border:2px solid #4a2f18}
+.plaque .art{filter:drop-shadow(2px 4px 3px rgba(40,22,8,.5))}
+.brass{font:700 12px/1.2 var(--read);letter-spacing:.06em;color:#2b2210;background:linear-gradient(#f3d98a,#c9a24a);
+ border:1px solid #7a5d18;border-radius:3px;padding:4px 8px;white-space:nowrap}
+
+/* FISHING */
+.fishing{position:absolute;inset:0;z-index:30}
+.fishsvg{position:absolute;inset:0;pointer-events:none}
+.fripple{fill:none;stroke:rgba(235,245,245,.75);stroke-width:2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:fripple 1.2s ease-out forwards}
+.fripple.big{stroke-width:3;animation-duration:1.3s}
+@keyframes fripple{from{transform:scale(1)}to{transform:scale(7.5);opacity:0}}
+.baitbar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:18px;
+ background:rgba(20,30,30,.55);transition:opacity .25s}
+.baitbar.off{opacity:.35;pointer-events:none}
+.baitbar button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:68px;min-height:60px;padding:6px 8px;border-radius:12px;
+ border:2px solid transparent;background:rgba(255,255,255,.12);color:#fff;font:600 15px/1.1 var(--read);cursor:pointer}
+.baitbar button .bi{font-size:24px;line-height:1}
+.baitbar button.on{border-color:#ffd66b;background:rgba(255,214,107,.22)}
+.fishmeter{position:absolute;left:50%;top:60px;transform:translateX(-50%);width:min(320px,80%);padding:8px 12px;border-radius:14px;background:rgba(20,30,30,.6);display:grid;gap:6px}
+.fishmeter[hidden]{display:none}
+.fm-row{display:flex;align-items:center;gap:8px;color:#fff;font:600 15px/1 var(--read)}
+.fm-row span{width:38px}
+.fm-track{flex:1;height:12px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.fm-in{height:100%;background:#7fc6d6;width:0}
+.fm-line{height:100%;background:#5fb36b;width:0}
+.crit.landed{z-index:40;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
+.tspot.tfish .tring{animation:tring 2.4s ease-out infinite;transform-origin:104px 58px}
+@keyframes tring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+#closeup:has(.fishing) .notes{bottom:auto;top:60px;pointer-events:none}
+#closeup:has(.fishmeter:not([hidden])) .notes{top:140px}
+.notes{pointer-events:none}
+#closeup:has(.fishing) .catchpop{font:800 34px/1 var(--read);color:#fff;text-shadow:0 2px 0 #1d3a3a,0 0 14px rgba(0,0,0,.5);z-index:45}
+.tsign{position:absolute;left:50%;top:-14px;transform:translateX(-50%);white-space:nowrap;font:700 15px/1 var(--read);color:#2b2620;
+ background:#e9dcc0;border:2px solid #3b2a18;border-radius:6px;padding:4px 8px;pointer-events:none}

@@ -1,0 +1,386 @@
+[
+ {
+  "id": "green-june-beetle",
+  "name": "Green June Beetle",
+  "sci": "Cotinis nitida",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 22,
+  "move": {
+   "dash": 45,
+   "startle": 1.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Beetle",
+   "Eats": "Ripe fruit; its grubs eat rotting plant matter",
+   "Job": "Recycler and fruit eater",
+   "Young": "Fat white grubs that crawl on their backs"
+  },
+  "chips": {
+   "eats": "Ripe fruit",
+   "job": "Recycler"
+  },
+  "bits": [
+   "Its grubs crawl upside down on their backs.",
+   "It buzzes loudly, like a bumblebee.",
+   "Its other name is fig-eater: it loves ripe fruit.",
+   "Its grubs eat rotting plant stuff in soil.",
+   "It has a small flat horn on its head.",
+   "Its grubs spend the winter underground."
+  ],
+  "fact": "A big shiny green beetle with tan edges on its wing covers. It flies with a loud buzz, and its grubs crawl on their backs.",
+  "more": [
+   "Its grubs push themselves along on their backs, with their little legs waving in the air.",
+   "Its grubs eat rotting plant matter in rich soil, compost and well-rotted manure.",
+   "Grown-ups love ripe, soft fruit. Another name for it is fig-eater.",
+   "It has one new family a year. The grubs wait out the winter underground.",
+   "It is common in southwestern Pennsylvania, where its grubs dig in lawns."
+  ],
+  "clues": [
+   "Its grubs crawl upside down on their backs.",
+   "It is also called the fig-eater, for loving ripe fruit.",
+   "It flies with a loud buzz, like a bumblebee.",
+   "A shiny green beetle with tan edges."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://extension.psu.edu/green-june-beetle",
+   "https://bygl.osu.edu/node/1181",
+   "https://content.ces.ncsu.edu/green-june-beetle-1",
+   "https://hyg.ipm.illinois.edu/pastpest/200711j.html",
+   "https://mdc.mo.gov/discover-nature/field-guide/green-june-beetle",
+   "https://extension.okstate.edu/programs/digital-diagnostics/insects-and-arthropods/green-june-beetle-cotinis-nitida/index.html"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is adult body length, 3/4 to 1 in (Penn State); NC State says nearly 1 in. Western PA: Penn State names it a turf pest especially in southeastern and southwestern PA. Wing-cover margins described as yellow-orange to tan (Illinois extract). Habitat fit is the weakest of the forest set: grubs live in soil rich in rotting organic matter and adults come to ripe fruit and compost, more at forest edges, yards and pastures than deep woods. Pooled only in leaf litter, weight 2; the lead may prefer weight 1."
+ },
+ {
+  "id": "fall-field-cricket",
+  "name": "Fall Field Cricket",
+  "sci": "Gryllus pennsylvanicus",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 20,
+  "move": {
+   "dash": 115,
+   "startle": 0.5,
+   "jitter": 1.3,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect",
+   "Eats": "Leaves, fruit, seeds and other insects",
+   "Job": "Scavenger and plant eater",
+   "Young": "Eggs wait out the winter in the soil"
+  },
+  "chips": {
+   "eats": "Plants, bugs",
+   "job": "Scavenger"
+  },
+  "bits": [
+   "Its ears are on its front legs.",
+   "Only males sing, by rubbing their wings.",
+   "Scientists first described it from Pennsylvania.",
+   "It spends winter as an egg in the soil.",
+   "It sings by day and by night.",
+   "It eats plants, seeds and other bugs."
+  ],
+  "fact": "A shiny black cricket that sings in late summer and fall. By day it hides under stones and logs.",
+  "more": [
+   "Only the males sing. A rough file on one wing scrapes the other wing, a bit like a fiddle.",
+   "It hears with ears on its front legs, just below the knee.",
+   "Grown-ups appear in August and sing until the first frost.",
+   "Females push their eggs into the soil, and the eggs wait out the winter there.",
+   "It eats almost anything: leaves, fruit, seeds and other insects."
+  ],
+  "clues": [
+   "Its ears are on its front legs.",
+   "It spends the winter as an egg in the soil.",
+   "Only the males sing, from August until frost.",
+   "A shiny black cricket that chirps and jumps."
+  ],
+  "confuse": {
+   "who": "camel-cricket",
+   "how": "The field cricket is shiny black, has wings and chirps. The camel cricket is brown and humpbacked, with no wings, and never chirps."
+  },
+  "legs": 6,
+  "sources": [
+   "https://orthsoc.org/sina/489dlc.htm",
+   "https://entnemdept.ifas.ufl.edu/Walker/buzz/s464wg-gpennsylvanicus.pdf",
+   "https://tb.plazi.org/GgServer/html/182387A8094EFFA751F6FF4B05CBFDA5",
+   "https://val.vtecostudies.org/?p=4158",
+   "https://www.wikiwand.com/en/articles/Gryllus_pennsylvanicus",
+   "https://www.uky.edu/Ag/CritterFiles/casefile/insects/crickets/crickets.htm",
+   "https://mdc.mo.gov/node/219220",
+   "https://ento.csiro.au/education/insects/orthoptera_families/gryllidae.html",
+   "https://fieldofmar-e.schools.nsw.gov.au/fact-sheets/invertebrates/cricket-fact-sheet"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is body length, 15 to 25 mm (search extract; pest-control and Wikiwand pages). The name refers to the type series collected in Pennsylvania (Orthoptera Species File); adults August to frost in the northeastern US (Vermont Atlas of Life). Ears on the front tibiae is a field-cricket-family fact (CSIRO, school fact sheet). Hiding under rocks and logs by day is from the Kentucky extension page about crickets in general. Diet is from Missouri's field-cricket page (genus level). Wing-rubbing extract came partly from a pest-control page and Wikiwand."
+ },
+ {
+  "id": "hickory-tussock-caterpillar",
+  "name": "Hickory Tussock Caterpillar",
+  "sci": "Lophocampa caryae",
+  "rank": "species",
+  "mount": "jar",
+  "mm": 40,
+  "move": {
+   "dash": 35,
+   "startle": 1.8,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect (caterpillar)",
+   "Eats": "Hickory and walnut leaves, and some other trees",
+   "Job": "Plant eater",
+   "Young": "It turns into the hickory tiger moth"
+  },
+  "chips": {
+   "eats": "Hickory leaves",
+   "job": "Plant eater"
+  },
+  "bits": [
+   "Its hairs can give you an itchy rash.",
+   "Its hairs have tiny barbs and break off easily.",
+   "Young ones eat leaves together in a group.",
+   "It eats hickory and walnut leaves.",
+   "It spends winter in a hairy cocoon in leaves.",
+   "It grows up into the hickory tiger moth."
+  ],
+  "fact": "A fuzzy white caterpillar with a row of black tufts down its back. Look, but do not touch: its hairs can cause an itchy rash.",
+  "more": [
+   "Its hairs have tiny barbs. They break off easily, stick in skin and can give an itchy rash.",
+   "Young caterpillars feed together in a group. Older ones spread out, so you find them crawling on the ground.",
+   "It eats mostly hickory and walnut leaves, and sometimes ash, elm, oak and willow.",
+   "It spends the winter as a pupa in a gray, hairy cocoon under the leaf litter."
+  ],
+  "clues": [
+   "It spends the winter in a hairy cocoon in the leaf litter.",
+   "When young, it feeds in a crowd with its brothers and sisters.",
+   "It is named for the nut tree whose leaves it eats.",
+   "Fuzzy and white, with black tufts down its back."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Its hairs can cause an itchy rash, so look but do not touch, and tell an adult if your skin itches.",
+  "sources": [
+   "https://extension.psu.edu/hickory-tussock-moth-caterpillar",
+   "https://mda.maryland.gov/plants-pests/Pages/hickory_tussock_moth.aspx",
+   "https://www.maine.gov/dacf/mfs/forest_health/insects/hickory_tussock_moth.htm",
+   "https://extension.umaine.edu/home-and-garden-ipm/common-name-listing/hickory-tussock-moth/",
+   "https://extension.umaine.edu/home-and-garden-ipm/common-name-listing/tussock-moth-caterpillars",
+   "https://extension.unh.edu/node/3423",
+   "https://uky.edu/Ag/Entomology/treepestguide/hickory.html",
+   "https://www.cbsnews.com/news/venomous-canadian-caterpillar-spotted-in-pennsylvania"
+  ],
+  "checked": "search-extract",
+  "notes": "mm 40 is my ESTIMATE of caterpillar length: no search extract gave a length (BugGuide could not be opened). Legs counted as 6 true legs. PA: Penn State Extension page; KDKA/CBS Pittsburgh report of sightings in PA. Penn State says hairs are an irritant (rash, itching), not venom; the CBS 'venom' wording is not used. Field marks: white hairs, a row of black tufts along the middle of the back, long black hair pencils on abdominal segments 1 and 7 (Maryland, Kentucky). 'Hickory tiger' as the moth's name is from the UMaine page title. Safety care rather than observe, as the lead asked; the text still says look, do not touch, because UNH and UMaine say the rash can be severe."
+ },
+ {
+  "id": "spider-wasp",
+  "name": "Spider Wasp",
+  "sci": "Entypus unifasciatus",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 25,
+  "move": {
+   "dash": 100,
+   "startle": 0.6,
+   "jitter": 1.4,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Insect (wasp)",
+   "Eats": "Flower nectar; its young eat a spider",
+   "Job": "Spider hunter",
+   "Young": "A grub that eats the spider its mother caught"
+  },
+  "chips": {
+   "eats": "Nectar",
+   "job": "Spider hunter"
+  },
+  "bits": [
+   "She hunts wolf spiders for her young.",
+   "Her sting stops a spider from moving.",
+   "She drags the spider into a burrow.",
+   "She lays one egg on the spider.",
+   "Grown-ups drink nectar from flowers.",
+   "It flicks its wings as it walks."
+  ],
+  "fact": "A big blue-black wasp with yellow antennae. The mother stings a wolf spider so it cannot move, and hides it in a burrow for her young.",
+  "more": [
+   "She stings a wolf spider still, drags it to a burrow and lays one egg on it.",
+   "Grown-ups do not eat spiders. They drink nectar from flowers and juice from ripe fruit.",
+   "You often see it walking over the ground, nervously flicking its wings while it hunts.",
+   "Its sting has been described as a red-hot, electric needle, so never grab one.",
+   "It is a large, common wasp in the eastern United States."
+  ],
+  "clues": [
+   "Each baby gets one spider and one egg, sealed in a burrow.",
+   "Grown-ups sip nectar from flowers.",
+   "It walks the ground flicking its wings, hunting wolf spiders.",
+   "A big blue-black wasp with yellow antennae."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Its sting is very painful, so watch it, but never grab it.",
+  "releaseNote": "It is a stinging wasp, so a photograph is the safe way to keep it.",
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/entypus-spider-wasps",
+   "https://mdc.mo.gov/discover-nature/field-guide/spider-wasps",
+   "https://en.wikipedia.org/wiki/Entypus_unifasciatus",
+   "https://tb.plazi.org/GgServer/html/03D08792D77AFFFACECB8EE9FB6EFB46",
+   "https://tb.plazi.org/GgServer/html/6D0C7764FFACFF9F07AAFF3BFBD0FCFE",
+   "https://ffnaturesearch.org/entypus-unifasciatus/",
+   "https://bugguide.net/node/view/9498",
+   "https://eaglehill.us/SENAonline/articles/SENA-mon-4/03-Kurczewski.shtml",
+   "https://EN.wikipedia.com/wiki/Pompilidae"
+  ],
+  "checked": "search-extract",
+  "notes": "Species chosen: Entypus unifasciatus, 'a rather large, attractive, common species' of the US east of the 98th meridian (Plazi treatment), black with a bluish sheen, yellow to yellowish-orange antennae in life, dark smoky wings with a diffuse amber patch near the tip (Wikipedia, Plazi). Hunts wolf spiders (Missouri). PA: BugGuide record from Montgomery County, PA (east, not west); range covers western PA but no western PA record was read. mm 25 is my figure from single BugGuide records (females 30 and 32 mm, a male 20 mm); no published range found. Nectar, one egg per spider, burrow and wing-flicking are spider-wasp family facts (Missouri, Wikipedia). 'Red-hot electrified needle' sting quote from Fontenelle Forest. Name kept as plain 'Spider Wasp' so it is recognised; the species has no settled common name in the extracts."
+ },
+ {
+  "id": "flat-backed-millipede",
+  "name": "Flat-backed Millipede",
+  "sci": "Pseudopolydesmus serratus",
+  "rank": "species",
+  "mount": "jar",
+  "mm": 23,
+  "move": {
+   "dash": 40,
+   "startle": 1.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Myriapod",
+   "Eats": "Rotting leaves and other dead plant matter",
+   "Job": "Recycler",
+   "Young": "Hatch from eggs as tiny millipedes"
+  },
+  "chips": {
+   "eats": "Rotting leaves",
+   "job": "Recycler"
+  },
+  "bits": [
+   "It has no eyes at all.",
+   "Grown-ups always have 20 body rings.",
+   "Little side flaps make its back flat.",
+   "Its smelly ooze has a little cyanide in it.",
+   "It hides under damp leaves and rocks.",
+   "It is half as long as a cherry millipede."
+  ],
+  "fact": "A small millipede with a flat back and no eyes. Little flaps stick out from both sides of every ring.",
+  "more": [
+   "It belongs to the flat-backed millipedes. None of them have eyes.",
+   "Grown-ups always have exactly 20 body rings, counting the tail end.",
+   "Like its cousins, it can ooze a liquid with a little cyanide in it to keep hunters away.",
+   "It lives in the eastern United States, from Maine to South Carolina and west to Texas.",
+   "Most are about 2 to 3 cm long, much smaller than the cherry millipede."
+  ],
+  "clues": [
+   "It has no eyes, and grown-ups have exactly 20 rings.",
+   "Its ooze has a little cyanide, like its cherry-smelling cousin.",
+   "Little flaps stick out on both sides of every ring.",
+   "A small flat-backed millipede with no yellow edges."
+  ],
+  "confuse": {
+   "who": "cherry-millipede",
+   "how": "Both have flat backs. The cherry millipede is about twice as long, black with yellow edges, and smells of cherries."
+  },
+  "legs": "many",
+  "safety": "care",
+  "safetyNote": "Its defence ooze has a little cyanide in it, so wash your hands after holding it.",
+  "sources": [
+   "https://tb.plazi.org/GgServer/html/03E1C602FFD1FFEDFCC8FCC042E13812",
+   "https://treatment.plazi.org/id/0395ff7d6663-fff3-19b4-fd1afb2be826",
+   "https://zenodo.org/record/5174369",
+   "https://publication.plazi.org/GgServer/html/03E1C602FFC3FFF2FCD4FE09432738F7",
+   "https://en.wikipedia.org/wiki/Polydesmida",
+   "https://vtechworks.lib.vt.edu/server/api/core/bitstreams/493f76f9-de1b-4b82-96f1-a9060798c7c2/content",
+   "https://extension.psu.edu/millipedes",
+   "https://hort.extension.wisc.edu/articles/millipedes/",
+   "https://entomology.entomology.prod-web.ca.uky.edu/files/ef645.pdf",
+   "https://bugswithmike.com/guide/arthropoda/myriapoda/diplopoda/polydesmida/polydesmidae/pseudopolydesmus/serratus"
+  ],
+  "checked": "search-extract",
+  "notes": "Species chosen: Pseudopolydesmus serratus, range Maine to South Carolina and the Florida panhandle, west to Texas (Shelley and Snyder 2012); Plazi treatment lists Pennsylvania. Real identification needs male gonopods, so in the field this is 'a Pseudopolydesmus'. mm is body length: 13.2 to 32 mm, average 22.7 mm (N = 500, Plazi). 20 rings is a genus fact (Plazi genus treatment); no eyes and cyanide defence are order-level facts (Wikipedia Polydesmida, VT dissertation). Diet is general millipede (Wisconsin, Kentucky extension); 'under leaves, rocks' is Penn State for millipedes in general. COLOUR NOT CONFIRMED: no source described it (bugswithmike gives the name 'Common Pink Flat-back'), so the drawing is a plain pinkish brown and no text mentions colour beyond 'no yellow edges'. Distinct from 'millipede' (round-bodied, generic) and 'cherry-millipede' (also flat-backed, but black and yellow, 4 to 6 cm). quick.Young is not confirmed (copied in spirit from the cherry millipede record)."
+ },
+ {
+  "id": "blow-fly-maggot",
+  "name": "Blow Fly Maggot",
+  "sci": "Calliphoridae",
+  "rank": "family",
+  "mount": "jar",
+  "mm": 15,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.6,
+   "burst": false,
+   "curl": false,
+   "size": 2
+  },
+  "quick": {
+   "Group": "Insect, young",
+   "Eats": "Dead animals",
+   "Job": "Recycler",
+   "Young": "It is the young: it grows up into a blow fly"
+  },
+  "chips": {
+   "eats": "Dead animals",
+   "job": "Recycler"
+  },
+  "bits": [
+   "It has no legs and no real head.",
+   "It eats with two tiny mouth hooks.",
+   "It can grow ten times longer in four days.",
+   "Two spots on its rear are breathing holes.",
+   "Doctors use clean maggots to help wounds heal.",
+   "Some grow up into shiny green bottle flies."
+  ],
+  "fact": "A baby blow fly. It is part of the forest clean-up crew: it eats dead animals, and it grows amazingly fast.",
+  "more": [
+   "Blow flies can find a dead animal from miles away, and lay their eggs on it.",
+   "The eggs hatch in about a day. The maggots eat the dead animal and help clear it away.",
+   "It can grow from 2 mm to 20 mm long in just four days.",
+   "When it is full grown it crawls away to find a safe spot to turn into a fly.",
+   "Doctors use clean, germ-free maggots to tidy up wounds that will not heal."
+  ],
+  "clues": [
+   "Doctors sometimes use clean ones to help wounds heal.",
+   "It can grow ten times longer in just four days.",
+   "It has no legs, and it eats with two little mouth hooks.",
+   "A small white wriggler that grows up to be a fly."
+  ],
+  "legs": 0,
+  "safety": "care",
+  "safetyNote": "It lives on dead animals and can carry germs, so use a cup or stick and wash your hands afterwards.",
+  "sources": [
+   "https://pubs.ext.vt.edu/ENTO/ENTO-134.html",
+   "https://content.ces.ncsu.edu/blow-fly-biology-management",
+   "https://edis.ifas.ufl.edu/publication/IN150/pdf",
+   "https://edis.ifas.ufl.edu/publication/IN903/pdf",
+   "https://australian.museum/learn/science/decomposition-fly-life-cycles/",
+   "https://books.openbookpublishers.com/10.11647/obp.0300/ch7.xhtml",
+   "https://www.wikipedia.com/wiki/Biosurgery",
+   "https://extension.umd.edu/resource/flies-indoors"
+  ],
+  "checked": "search-extract",
+  "notes": "Rank family on purpose: blow fly maggots cannot be told apart by a child. mm is a mature larva: 9 to 22 mm (search extract), 15 to 20 mm for third instars (Australian Museum). 'Ten times longer in four days' = 2 mm to 20 mm in four days (search extract; species not named). Posterior spiracles: a pair on the twelfth segment (Open Book Publishers); larvae also have front spiracles, so the text says 'breathing holes', not 'breathes through its bottom'. Germs: NC State says the flies carry bacteria from carrion. PA: no PA-specific source read; extension pages from neighbouring Virginia and Maryland describe the same flies, and the family occurs across North America. Kept fun: no gore words; job is Recycler."
+ }
+]
