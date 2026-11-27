@@ -1,5 +1,14 @@
 # Creek Catcher: handoff for the depth upgrade
 
+> **Read this first: where things stand on 2026-11-27.** The sections below are the original plan from 2026-11-26. Most of it has since been built, so treat them as history and `DECISIONS.md` (one line per decision, newest last) as the record of what was actually chosen. `PLAYTEST.md` lists what Kameron should try on the iPad.
+>
+> - **Name:** the game is now **Wild Explorers** (repo and save keys keep `creek-catcher`; never rename the save keys).
+> - **Shape:** five tabs: Explore (pick a world, then walk its trail), Field Guide, Museum, Badges, Me. Four worlds (Chestnut Ridge with the real Loyalhanna layout and fishing hole, Amazon, Sonoran, Madagascar), each with several trail areas, 362 species.
+> - **Code map additions since the plan:** `who.js` (explorer picker and the 3-step maker), `explorers.js` (one save per child), `map.js` (world cards, field tasks card), `trail.js` (walkable areas, A* paths, singers, buddy), `conditions.js` (season and weather), `rarity.js` (tiers, daily luck, time of day), `stamina.js` (25 turns an hour, venom rest), `encounters/fish.js` (bait, bite, reel), `museum.js` (one case per region plus a fish wall; zoom, pan, pin-to-place), `snapshot.js` (a picture of the case), `badges.js`, `me.js`, `missions.js` (two daily field tasks), `sync.js` plus `deploy/netlify/functions/` (optional family-code online saves).
+> - **Data added:** `data/lifecycles.json` (young/adult pairs), `data/missions.json`, species fields `morphs` (rare colour forms, art `<id>--<morph>.svg`), `protected` (photo only), `uv` (glows under the UV flashlight), `call` (what it sounds like; the trail plays it), `tier`, `active`.
+> - **Deploy:** `node tools/pack-deploy.mjs <dir>` then deploy that folder to the personal Netlify site `thebugcatcher` (never the OneFive site). As of 2026-11-27 Netlify refuses builds ("account credit usage exceeded"); the last live build is 5c0398f.
+> - **Facts:** checked from search extracts (page fetches are blocked in the cloud sessions); notes in `research/FACTS-*.md`.
+
 Written 2026-11-26 for Claude Code. Read this once in full, then keep `CLAUDE.md` as the standing rules.
 
 ## 1. What this is and who it is for
