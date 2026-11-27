@@ -41,7 +41,9 @@
     "fall-field-cricket": 2,
     "eastern-garter-snake": 2,
     "smooth-greensnake": 1,
-    "allegheny-mound-ant": 1
+    "allegheny-mound-ant": 1,
+    "monarch": 1,
+    "black-swallowtail": 2
    }
   },
   "meadow-milkweed": {
@@ -61,7 +63,9 @@
     "common-eastern-bumble-bee": 2,
     "goldenrod-soldier-beetle": 3,
     "black-and-yellow-garden-spider": 2,
-    "black-swallowtail-caterpillar": 2
+    "black-swallowtail-caterpillar": 2,
+    "monarch": 2,
+    "milkweed-tussock-moth": 2
    }
   },
   "meadow-stone": {
@@ -96,7 +100,8 @@
     "seven-spotted-lady-beetle": 2,
     "green-june-beetle": 2,
     "chinese-mantis": 2,
-    "eastern-garter-snake": 2
+    "eastern-garter-snake": 2,
+    "black-swallowtail": 1
    }
   }
  }

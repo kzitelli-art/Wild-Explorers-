@@ -3,7 +3,7 @@
    Clothes and gear are earned by playing (data/wardrobe.json says how);
    whether something is earned is worked out from the save each time, so it
    can never be lost. Only the explorer's choices are stored, in profile.look. */
-import { WARDROBE, SPECIES, HABITATS } from './data.js';
+import { WARDROBE, SPECIES, HABITATS, LIFECYCLES, byId, artFit } from './data.js';
 import { S, save } from './state.js';
 import { totalCaught, isOpen, regionOf } from './progress.js';
 import { mastered } from './research.js';
@@ -204,9 +204,20 @@ function nextReward() {
 }
 
 /** called whenever the collection changes: a small, non-blocking "new!" with the item */
+/* a life cycle just completed: say so, once */
+function checkCycles() {
+  const key = 'cc-cycles.' + currentId(); let seen;
+  try { seen = JSON.parse(localStorage.getItem(key)); } catch (e) { seen = null; }
+  const done = LIFECYCLES.filter(c => c.stages.length > 1 && c.stages.every(id => S.found[id] && S.found[id].state !== 'spotted')).map(c => c.id);
+  if (seen) for (const c of LIFECYCLES.filter(x => done.includes(x.id) && !seen.includes(x.id))) {
+    const adult = byId(c.stages[c.stages.length - 1]);
+    showReward(adult ? artFit(adult, 62) : '', `Life cycle complete! ${esc(c.name)}`, 'See it in the Field Guide.');
+  }
+  try { localStorage.setItem(key, JSON.stringify(done)); } catch (e) {}
+}
 export function checkRewards() {
   if (!currentId()) return;
-  checkMerits(); checkDot();
+  checkMerits(); checkCycles(); checkDot();
   if (readSeen() == null) { markSeen(); announced = new Set(earnedKeys()); return; }   // first run: nothing to shout about
   if (!announced) announced = new Set(readSeen());
   const fresh = earnedKeys().filter(k => !announced.has(k));

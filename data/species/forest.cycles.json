@@ -1,0 +1,239 @@
+[
+ {
+  "rank": "species",
+  "checked": "search-extract",
+  "id": "isabella-tiger-moth",
+  "name": "Isabella Tiger Moth",
+  "sci": "Pyrrharctia isabella",
+  "mount": "pin",
+  "mm": 25,
+  "active": "night",
+  "activeSource": "https://pnwmoths-alt.biol.wwu.edu/browse/family-erebidae/subfamily-arctiinae/tribe-arctiini/pyrrharctia/pyrrharctia-isabella/",
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 1.2,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Insect (moth)",
+   "Eats": "Little or nothing; the woolly bear eats dandelion, plantain and clover",
+   "Job": "Moth",
+   "Young": "The woolly bear caterpillar"
+  },
+  "chips": {
+   "eats": "Not much",
+   "job": "Moth"
+  },
+  "bits": [
+   "It is the grown-up woolly bear.",
+   "Its caterpillar spun a cocoon from its own hairs.",
+   "It flies at night and comes to lights.",
+   "Its wings are about two inches across.",
+   "It changes from caterpillar to moth in spring."
+  ],
+  "fact": "The grown-up woolly bear. The caterpillar spins a cocoon from its own hairs in spring, and the moth flies out at night.",
+  "more": [
+   "The woolly bear spends winter as a full-grown caterpillar, then spins a cocoon from its own hairs.",
+   "The moth comes out in spring. Its wings spread about 4.5 to 6.5 cm.",
+   "Adults are active at night and come to lights.",
+   "In Missouri, adults fly from early April through September, with two broods a year."
+  ],
+  "clues": [
+   "It spent winter as a fuzzy caterpillar.",
+   "Its cocoon was woven from its own hairs.",
+   "It flies at night and comes to porch lights.",
+   "It is the moth a woolly bear turns into."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/isabella-tiger-moth-woolly-bear-woolly-worm",
+   "https://butterfliesandmoths.org/node/6590",
+   "https://pnwmoths-alt.biol.wwu.edu/browse/family-erebidae/subfamily-arctiinae/tribe-arctiini/pyrrharctia/pyrrharctia-isabella/",
+   "https://mdc.mo.gov/discover-nature/field-guide/tiger-and-lichen-moths"
+  ],
+  "notes": "mm is an ESTIMATE of body length (no extract gave it); art is sized by wingspan (4.5 to 6.5 cm, MDC and BAMONA). Night: PNW Moths database says nocturnal and attracted to lights; MDC says tiger moths come to lights. Moth colour is not stated in the card text (no extract saw it); art drawn from general knowledge of the real moth (yellow-orange to tan, dark spots). Broods are Missouri counts, not checked for PA."
+ },
+ {
+  "rank": "species",
+  "checked": "search-extract",
+  "id": "regal-moth",
+  "name": "Regal Moth",
+  "sci": "Citheronia regalis",
+  "mount": "photo",
+  "mm": 60,
+  "active": "night",
+  "activeSource": "https://mdc.mo.gov/discover-nature/field-guide/regal-moth-royal-walnut-moth-hickory-horned-devil",
+  "rare": true,
+  "move": {
+   "dash": 55,
+   "startle": 2,
+   "jitter": 1,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "quick": {
+   "Group": "Insect (moth)",
+   "Eats": "Nothing as an adult; the caterpillar eats hickory, walnut and sweet gum leaves",
+   "Job": "Moth",
+   "Young": "The hickory horned devil caterpillar, which pupates in the soil"
+  },
+  "chips": {
+   "eats": "Nothing!",
+   "job": "Moth"
+  },
+  "bits": [
+   "It is the grown-up hickory horned devil.",
+   "A grown-up regal moth does not eat.",
+   "It lives only one or two weeks.",
+   "Its wings can be six inches across.",
+   "It flew out of the soil after winter.",
+   "It flies at night."
+  ],
+  "fact": "The grown-up hickory horned devil. It has reduced mouthparts, does not eat, and probably lives only a week or two.",
+  "more": [
+   "The horned devil goes into the soil and becomes a pupa. It spends fall, winter and spring there.",
+   "The moth comes out the next summer. Sometimes a pupa waits an extra year.",
+   "Adults do not feed. They probably live only one or two weeks.",
+   "Wingspan is about 10 to 16 cm. People mostly see adults at lights at night.",
+   "Both the caterpillar and the moth are harmless."
+  ],
+  "clues": [
+   "It never eats as a winged adult.",
+   "It spent the winter underground as a pupa.",
+   "It lives only a week or two to find a mate.",
+   "It is the grown-up of the horned devil."
+  ],
+  "legs": 6,
+  "releaseNote": "It has only a week or two to find a mate.",
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/regal-moth-royal-walnut-moth-hickory-horned-devil",
+   "https://butterfliesandmoths.org/species/Citheronia-regalis",
+   "https://content.ces.ncsu.edu/hickory-horned-devil",
+   "https://tfsweb.tamu.edu/?p=9693",
+   "https://pubs.ext.vt.edu/ENTO/ENTO-20/ENTO-20.html"
+  ],
+  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (BAMONA 10 to 16 cm). Rare: same reason as hickory-horned-devil (NY DEC says northeastern populations declined; see that record). Night: MDC says people see adults at lights, flying about 9:30 pm to midnight. Moth colours are not in card text; art drawn from general knowledge (orange-brown with olive-grey forewings, yellow spots)."
+ },
+ {
+  "rank": "species",
+  "checked": "search-extract",
+  "id": "hickory-tussock-moth",
+  "name": "Hickory Tussock Moth",
+  "sci": "Lophocampa caryae",
+  "mount": "pin",
+  "mm": 22,
+  "active": "night",
+  "activeSource": "https://bugguide.net/node/view/5690",
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 1.2,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect (moth)",
+   "Eats": "Little or nothing; the caterpillar eats hickory, pecan and walnut leaves",
+   "Job": "Moth",
+   "Young": "The fuzzy white hickory tussock caterpillar"
+  },
+  "chips": {
+   "eats": "Not much",
+   "job": "Moth"
+  },
+  "bits": [
+   "It is the grown-up hickory tussock caterpillar.",
+   "Its caterpillar spent winter in the leaf litter.",
+   "Grown-ups fly in May and June.",
+   "It has just one family a year.",
+   "Its wings are about two inches across."
+  ],
+  "fact": "The grown-up hickory tussock caterpillar. It has yellowish front wings with white marks and mostly white back wings.",
+  "more": [
+   "The caterpillar spends winter in the leaf litter, then becomes a moth.",
+   "Adults fly in May and June. There is one generation a year.",
+   "Wingspan is about 37 to 55 mm. Front wings are yellowish with white marks; back wings mostly white.",
+   "The caterpillar eats hickory, pecan and walnut leaves."
+  ],
+  "clues": [
+   "It flies in late spring, not summer.",
+   "Its caterpillar slept the winter in the leaf litter.",
+   "It has only one family each year.",
+   "It is the moth a white fuzzy caterpillar turns into."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://bugguide.net/node/view/5690",
+   "https://www.butterfliesandmoths.org/species/Lophocampa-caryae",
+   "https://extension.psu.edu/hickory-tussock-moth-caterpillar",
+   "https://www.wikiwand.com/en/articles/Hickory_tussock_moth"
+  ],
+  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (37 to 55 mm, BugGuide). CONFLICT on activity: BugGuide says nocturnal and comes to light, a University of Wisconsin-Milwaukee field-station post says adults fly by day; I used night. Overwintering of the caterpillar in leaf litter is from the Wikiwand extract (not a state source)."
+ },
+ {
+  "rank": "genus",
+  "checked": "search-extract",
+  "id": "firefly",
+  "name": "Photuris Firefly",
+  "sci": "Photuris",
+  "mount": "pin",
+  "mm": 12,
+  "active": "night",
+  "activeSource": "https://texasinsects.tamu.edu/firefly/",
+  "move": {
+   "dash": 55,
+   "startle": 1,
+   "jitter": 1.1,
+   "burst": false,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Insect (beetle)",
+   "Eats": "Other soft-bodied insects, snails and slugs",
+   "Job": "Hunter",
+   "Young": "The glowing firefly larva that lives in the soil and leaf litter"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is the grown-up firefly larva.",
+   "Some females copy other fireflies’ flashes.",
+   "Then they eat the males who come.",
+   "That meal makes them taste bad to birds.",
+   "It spent one to two years underground first.",
+   "Pennsylvania’s state insect is a firefly."
+  ],
+  "fact": "The flying grown-up of the firefly larva. Some Photuris females flash like other kinds of fireflies, then eat the males that come.",
+  "more": [
+   "Female Photuris of some kinds copy the flash signals of other fireflies to lure males, then eat them.",
+   "Eating those males gives them chemicals that taste bad to birds and most spiders.",
+   "Both the larvae and the adults are hunters of soft-bodied insects and snails.",
+   "The larva spends one to two years in the ground before it grows wings.",
+   "Photuris adults are small: about 8 to 12 mm in one study of Photuris pennsylvanica."
+  ],
+  "clues": [
+   "Some of these fireflies fake another kind’s flash to trick a mate.",
+   "It was a glowing larva in the soil for a year or two.",
+   "It hunts other insects, even other fireflies.",
+   "A flashing beetle that grows up from a glowing larva."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://www.kqed.org/science/1919946/so-sometimes-fireflies-eat-other-fireflies",
+   "https://animaldiversity.org/accounts/Photuris_versicolor",
+   "https://texasinsects.tamu.edu/firefly/",
+   "https://archive.org/download/biostor-119165/biostor-119165.pdf",
+   "https://extension.psu.edu/natures-quiet-fireworks",
+   "https://extension.okstate.edu/fact-sheets/an-introduction-to-fireflies.html"
+  ],
+  "notes": "GENUS rank, to match firefly-larva (Photuris (larva)); the master-list already had id \"firefly\", so this uses it. Mimicry (flash copying, eating males, unpalatability) is documented for Photuris versicolor and other Photuris, NOT shown for every species: card says \"some\". mm 12 is the Bussey Institution range for P. pennsylvanica (8 to 12.5 mm). Night: the extracts say fireflies flash at night but no Photuris-specific \"nocturnal\" line was seen. Larva-to-adult change (1 to 2 years in ground) is from the firefly-larva sources (Penn State, DCNR) and the OSU/TAMU extracts."
+ }
+]

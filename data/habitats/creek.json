@@ -102,7 +102,8 @@
     "green-frog-tadpole": 2,
     "queensnake": 2,
     "eastern-musk-turtle": 2,
-    "eastern-spiny-softshell": 1
+    "eastern-spiny-softshell": 1,
+    "green-frog": 2
    },
    "cover": "stone"
   },
@@ -127,7 +128,9 @@
     "long-tailed-salamander": 2,
     "queensnake": 1,
     "painted-turtle": 1,
-    "eastern-musk-turtle": 1
+    "eastern-musk-turtle": 1,
+    "green-frog": 2,
+    "eastern-dobsonfly": 1
    },
    "cover": "root"
   },
@@ -149,7 +152,8 @@
     "giant-water-bug": 2,
     "green-frog-tadpole": 2,
     "painted-turtle": 2,
-    "eastern-spiny-softshell": 1
+    "eastern-spiny-softshell": 1,
+    "eastern-dobsonfly": 1
    },
    "cover": "ripple"
   }

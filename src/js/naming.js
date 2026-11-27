@@ -66,6 +66,8 @@ function reveal(c, used, done) {
   S.found[s.id] = { state: (prev && prev.state === 'studied') ? 'studied' : (earned ? 'studied' : 'caught'),
     place: stampPlace(),
     wild: prev && prev.wild || null, physical: prev && prev.physical || null };
+  const forms = [...new Set([...((prev && prev.morphs) || []), ...(s.morph ? [s.morph.id] : [])])];
+  if (forms.length) S.found[s.id].morphs = forms;
   save(); tally(); renderGuide(); SFX.chime();
   const studied = S.found[s.id].state === 'studied';
   const onlyRelease = s.mount === 'photo';   // salamanders and spiders are never pinned
@@ -88,6 +90,6 @@ function reveal(c, used, done) {
 export function addSpecimen(s, mm, mul, released) {
   if (S.placed.some(p => p.id === s.id)) return;
   S.placed.push({ id: s.id, mm, mul, released: !!released || s.mount === 'photo',
-    x: null, y: null, rot: Math.round((Math.random() - .5) * 24), pinned: false });
+    x: null, y: null, rot: Math.round((Math.random() - .5) * 24), pinned: false, ...(s.morph ? { morph: s.morph.id } : {}) });
   museum.sel = S.placed[S.placed.length - 1]; save();
 }

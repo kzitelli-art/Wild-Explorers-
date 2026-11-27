@@ -1,0 +1,179 @@
+[
+ {
+  "rank": "species",
+  "checked": "search-extract",
+  "id": "monarch",
+  "name": "Monarch",
+  "sci": "Danaus plexippus",
+  "mount": "photo",
+  "mm": 45,
+  "active": "day",
+  "activeSource": "https://extension.umaine.edu/signs-of-the-seasons/?p=1978",
+  "move": {
+   "dash": 70,
+   "startle": 1.2,
+   "jitter": 1.4,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Insect (butterfly)",
+   "Eats": "Flower nectar; the caterpillar eats milkweed",
+   "Job": "Flower visitor",
+   "Young": "The striped caterpillar becomes a chrysalis"
+  },
+  "chips": {
+   "eats": "Nectar",
+   "job": "Flower visitor"
+  },
+  "bits": [
+   "It is the grown-up monarch caterpillar.",
+   "It stays poisonous from caterpillar to butterfly.",
+   "Bright orange and black warn birds away.",
+   "Eastern monarchs fly to Mexico for winter.",
+   "Summer monarchs live only a few weeks.",
+   "Winter ones can live five to nine months."
+  ],
+  "fact": "The grown-up monarch caterpillar. It keeps the milkweed poison it ate as a caterpillar, and its bright wings warn birds.",
+  "more": [
+   "The caterpillar changes inside a chrysalis and comes out as a butterfly in about two weeks.",
+   "It keeps milkweed poison in its body through the chrysalis and into the butterfly.",
+   "Its orange and black wings are a warning to birds.",
+   "Monarchs born in late summer fly south. Eastern ones winter in mountains in central Mexico.",
+   "Summer monarchs live two to five weeks; winter monarchs live five to nine months."
+  ],
+  "clues": [
+   "It carries poison it ate as a caterpillar.",
+   "It was a chrysalis about two weeks ago.",
+   "Some of its family fly all the way to Mexico.",
+   "A big orange and black butterfly."
+  ],
+  "legs": 6,
+  "releaseNote": "It may need to fly all the way to Mexico.",
+  "sources": [
+   "https://extension.umaine.edu/signs-of-the-seasons/?p=1978",
+   "https://nwf.org/Educational-Resources/Wildlife-Guide/Invertebrates/Monarch-Butterfly",
+   "https://biologicaldiversity.org/species/invertebrates/monarch_butterfly/natural_history.html",
+   "https://www.livescience.com/monarch-butterfly.html",
+   "https://atlasobscura.com/articles/monarch-butterfly-poisonous-milkweed-science",
+   "https://ui.adsabs.harvard.edu/abs/2021PNAS..11824463A"
+  ],
+  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (about 7 to 10 cm, search extracts). Active \"day\": no extract said day-flying (the extracts only describe summer adults and migration), so this is general knowledge, not sourced. Photo mount because it is a migratory species of concern (IUCN lists the migratory monarch as Endangered, per the existing monarch-caterpillar record). Master-list already has id monarch."
+ },
+ {
+  "rank": "species",
+  "checked": "search-extract",
+  "id": "black-swallowtail",
+  "name": "Black Swallowtail",
+  "sci": "Papilio polyxenes",
+  "mount": "pin",
+  "mm": 40,
+  "active": "day",
+  "activeSource": "https://hort.extension.wisc.edu/articles/black-swallowtail-papilio-polyxenes/",
+  "move": {
+   "dash": 70,
+   "startle": 1.2,
+   "jitter": 1.3,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Insect (butterfly)",
+   "Eats": "Flower nectar; the caterpillar eats carrot-family plants",
+   "Job": "Flower visitor",
+   "Young": "The green striped caterpillar becomes a chrysalis"
+  },
+  "chips": {
+   "eats": "Nectar",
+   "job": "Flower visitor"
+  },
+  "bits": [
+   "It is the grown-up black swallowtail caterpillar.",
+   "Its chrysalis hung from a silk belt.",
+   "Chrysalises can be green, brown or black.",
+   "In the north, it spends winter as a chrysalis.",
+   "It flies from spring until autumn."
+  ],
+  "fact": "The grown-up black swallowtail caterpillar. Its wings are about three to four inches across.",
+  "more": [
+   "The caterpillar fastens itself with a silk belt and becomes a chrysalis.",
+   "In the first summer brood, the chrysalis takes about 9 to 15 days.",
+   "In northern places, the winter chrysalis waits until spring.",
+   "Its wings spread about 8 to 11 cm; females tend to be larger.",
+   "The caterpillar eats parsley-family plants such as Queen Anne’s lace, carrot, celery and dill."
+  ],
+  "clues": [
+   "It hung from a silk belt as a chrysalis.",
+   "In winter in the north, it waits as a chrysalis.",
+   "Its caterpillar eats carrot-family plants.",
+   "A big black butterfly with tails on its hind wings."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://hort.extension.wisc.edu/articles/black-swallowtail-papilio-polyxenes/",
+   "https://www.butterfliesandmoths.org/species/papilio-polyxenes",
+   "https://animaldiversity.org/accounts/Papilio_polyxenes/"
+  ],
+  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (8 to 11 cm). Active \"day\": the Wisconsin extension and BAMONA extracts describe adults flying in open sunny places, but nobody said \"day-flying\". \"Tails on hind wings\" in the last clue and the black colour are from general knowledge of the real butterfly, not an extract. Master-list already has id black-swallowtail."
+ },
+ {
+  "rank": "species",
+  "checked": "search-extract",
+  "id": "milkweed-tussock-moth",
+  "name": "Milkweed Tussock Moth",
+  "sci": "Euchaetes egle",
+  "mount": "pin",
+  "mm": 15,
+  "active": "night",
+  "activeSource": "https://mdc.mo.gov/discover-nature/field-guide/tiger-and-lichen-moths",
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 1.1,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect (moth)",
+   "Eats": "Little or nothing; the caterpillar eats milkweed and dogbane",
+   "Job": "Moth",
+   "Young": "The hairy milkweed tussock caterpillar"
+  },
+  "chips": {
+   "eats": "Not much",
+   "job": "Moth"
+  },
+  "bits": [
+   "It is the grown-up milkweed tussock caterpillar.",
+   "Its body and wings are mouse gray.",
+   "It has a yellow collar and black dots.",
+   "It has two broods a year.",
+   "Its caterpillar ate milkweed."
+  ],
+  "fact": "The grown-up milkweed tussock caterpillar. It is a small mouse-gray moth with a yellow collar and rows of black dots on a yellow belly.",
+  "more": [
+   "The wings are mouse gray, usually without marks. The belly is yellow with rows of black spots.",
+   "Its wings spread about 3.2 to 4.3 cm.",
+   "There are two flights a year.",
+   "The caterpillar eats milkweeds, and sometimes dogbane."
+  ],
+  "clues": [
+   "It is small and mouse gray.",
+   "Its caterpillar ate milkweed.",
+   "It has a yellow collar and a yellow belly with black dots.",
+   "It flies twice in a year."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Some tussock moths may have hairs that itch skin, so look without rubbing it.",
+  "sources": [
+   "https://butterfliesandmoths.org/species/Euchaetes-egle",
+   "https://en.wikipedia.com/wiki/Euchaetes_egle",
+   "https://mdc.mo.gov/discover-nature/field-guide/tussock-moths"
+  ],
+  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (3.2 to 4.3 cm, BAMONA). Night: only MDC \"tiger moths come to lights\" (family level); not seen for this species. The female-hair irritation was a hedged search summary (MDC tussock moths page), so the safety note says \"some tussock moths may\". Two flights a year is BAMONA (range-wide). Caterpillar is in milkweed so adult also pooled on milkweed."
+ }
+]

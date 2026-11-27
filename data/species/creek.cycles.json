@@ -1,0 +1,140 @@
+[
+ {
+  "rank": "species",
+  "checked": "search-extract",
+  "id": "green-frog",
+  "name": "Green Frog",
+  "sci": "Lithobates clamitans",
+  "mount": "photo",
+  "mm": 65,
+  "active": "both",
+  "activeSource": "https://tn.gov/twra/wildlife/amphibians/frogs-and-toads/green-frog.html",
+  "water": null,
+  "move": {
+   "dash": 75,
+   "startle": 0.9,
+   "jitter": 0.9,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "drift": {
+   "style": "burst",
+   "speed": 1.25,
+   "sway": 0.9,
+   "burst": 1
+  },
+  "quick": {
+   "Group": "Amphibian (frog)",
+   "Eats": "Insects, slugs, snails, spiders and even small frogs",
+   "Job": "Hunter",
+   "Young": "The tadpole, which often spends a whole winter in the water"
+  },
+  "chips": {
+   "eats": "Bugs, snails",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is the grown-up green frog tadpole.",
+   "Its call sounds like a plucked banjo string.",
+   "It sits still and waits for food.",
+   "It may eat small snakes and frogs.",
+   "Male green frogs have eardrums bigger than their eyes.",
+   "Ridges run down each side of its back."
+  ],
+  "fact": "The grown-up green frog. It sits and waits for food, and its call sounds like someone plucking a loose banjo string.",
+  "more": [
+   "It is a sit-and-wait hunter. It eats insects, slugs, snails, spiders and crayfish, and sometimes small snakes and frogs.",
+   "The male’s call sounds like a plucked banjo string. It is heard from March through September.",
+   "Males have an eardrum bigger than the eye. Ridges run down each side of the back.",
+   "Adults are usually 2 to 4 inches long.",
+   "Green frogs are listed as abundant in Pennsylvania."
+  ],
+  "clues": [
+   "It makes a sound like a plucked banjo string.",
+   "It sits still and waits for food to come by.",
+   "It had a tail and lived under water as a tadpole.",
+   "Two ridges run down its back, one on each side."
+  ],
+  "legs": 4,
+  "releaseNote": "It lives in the water, so it goes back to its pool.",
+  "sources": [
+   "https://www.maine.gov/IFW/fish-wildlife/wildlife/species-information/reptiles-amphibians/green-frog.html",
+   "https://tn.gov/twra/wildlife/amphibians/frogs-and-toads/green-frog.html",
+   "https://dnr.illinois.gov/education/wildaboutpages/wildaboutfrogs/waftgreenfrog.html",
+   "https://mdc.mo.gov/discover-nature/field-guide/green-frog",
+   "https://www.in.gov/dnr/fish-and-wildlife/wildlife-resources/animals/green-frog/",
+   "https://www.pa.gov/agencies/fishandboat/conservation/reptiles-and-amphibians/pa-native-species"
+  ],
+  "notes": "mm is typical snout-to-vent length (Maine: 2 to 4 in; Missouri: usually 2 to 3 in, 65 mm is about 2.5 in). No Pennsylvania-specific extract for size or call; the \"abundant in PA\" line comes from the PFBC list already cited by green-frog-tadpole. Active \"both\": TWRA says the call is heard March to September; no extract gave day or night. Drift style burst copied from other creek records (hop-and-hold)."
+ },
+ {
+  "rank": "species",
+  "checked": "search-extract",
+  "id": "eastern-dobsonfly",
+  "name": "Eastern Dobsonfly",
+  "sci": "Corydalus cornutus",
+  "mount": "pin",
+  "mm": 60,
+  "active": "night",
+  "activeSource": "https://animaldiversity.org/accounts/Corydalus_cornutus",
+  "water": null,
+  "move": {
+   "dash": 55,
+   "startle": 1.4,
+   "jitter": 0.8,
+   "burst": false,
+   "curl": false,
+   "size": 8
+  },
+  "drift": {
+   "style": "flutter",
+   "speed": 0.7,
+   "sway": 1.1,
+   "surface": 1
+  },
+  "quick": {
+   "Group": "Insect (dobsonfly)",
+   "Eats": "Adults do not eat solid food",
+   "Job": "Grown-up",
+   "Young": "The hellgrammite that lives under creek rocks for one to three years"
+  },
+  "chips": {
+   "eats": "Nothing solid",
+   "job": "Grown-up"
+  },
+  "bits": [
+   "It is the grown-up hellgrammite.",
+   "Its wings can be five inches across.",
+   "The male’s big jaws are too weak to bite.",
+   "A grown-up lives only days to two weeks.",
+   "It does not eat solid food.",
+   "It comes to lights at night."
+  ],
+  "fact": "The grown-up hellgrammite. It has huge wings, lives only days to two weeks, and the male’s big jaws are too weak to hurt anyone.",
+  "more": [
+   "The hellgrammite spends one to three years in the creek, then crawls out and becomes this winged insect.",
+   "Wingspan is up to about 13 cm. Male jaws can be up to 40 mm long but cannot hurt people.",
+   "Adults live only a few days to about two weeks, and do not eat solid food.",
+   "Adults are active at twilight and at night, and come to lights, mainly from May into early June."
+  ],
+  "clues": [
+   "It has huge jaws but they are too weak to bite.",
+   "It lived two or three years under water first.",
+   "It never eats solid food as a grown-up.",
+   "It flies to lights at night."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "The male’s big jaws are too weak to hurt people. Look gently and let it go.",
+  "releaseNote": "It has only days to find a mate.",
+  "sources": [
+   "https://www.mdc.mo.gov/discover-nature/field-guide/eastern-dobsonfly",
+   "https://journals.flvc.org/edis/article/download/121042/119677/181241",
+   "https://animaldiversity.org/accounts/Corydalus_cornutus",
+   "https://www.ebsco.com/research-starters/zoology/dobsonflies-and-fishflies",
+   "https://mdc.mo.gov/discover-nature/field-guide/hellgrammite"
+  ],
+  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (about 13 cm, MDC and Canadian Encyclopedia extracts). Male-jaw harmlessness is from an extract of the Florida EENY 414 / Animal Diversity (\"incapable of hurting people due to lack of leverage\"); nothing was seen about FEMALE jaws, so the safety note covers males only and the card says \"look gently\". Mount pin though photo may suit better. Drift flutter copied from ebony-jewelwing. May to early June is from EBSCO (not PA-specific)."
+ }
+]

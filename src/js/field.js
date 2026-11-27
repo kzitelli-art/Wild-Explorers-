@@ -5,12 +5,13 @@
    What happens in the close-up belongs to the habitat's encounter type
    (see encounters/). This file owns everything around it. */
 import { TUNING } from './config.js';
-import { SITES, HABITATS, REGIONS, art, artFit, byId as SPECIES_BY } from './data.js';
+import { SITES, HABITATS, REGIONS, art, artFit, byId as SPECIES_BY, inForm } from './data.js';
 import { S, save } from './state.js';
 import { rOf, weightOf } from './research.js';
 import { pickSpawn } from './spawn.js';
 import { vigour } from './rarity.js';
 import { todayFactor } from './conditions.js';
+import { countCatches } from './missions.js';
 import { kit } from './progress.js';
 import { blocked, useTurn } from './stamina.js';
 import { COARSE, perf, perfReset, dbg, prewarm } from './render.js';
@@ -172,7 +173,9 @@ export function flip(site) {
   stage.appendChild(u);
 
   F.beginner = Object.values(S.found).filter(f => f.state !== 'spotted').length < TUNING.beginner.until;   // gentle until his first few catches
-  const { picks, hasRare } = pickSpawn(siteCfg(), { weight: weightOf, cap: F.SCALE < .7 ? 4 : Infinity, site: F.site.type, time: timeOfDay(), cond: s => todayFactor(s, habitat().region) });
+  const { picks: raw, hasRare } = pickSpawn(siteCfg(), { weight: weightOf, cap: F.SCALE < .7 ? 4 : Infinity, site: F.site.type, time: timeOfDay(), cond: s => todayFactor(s, habitat().region) });
+  const picks = raw.map(s => { if (F.beginner) return s;                       // now and then a rare colour form
+    for (const m of s.morphs || []) if (Math.random() < m.chance) return inForm(s, m.id); return s; });
   stage.classList.toggle('dusk', timeOfDay() === 'dusk'); stage.classList.toggle('night', timeOfDay() === 'night');
   F.hasRare = hasRare;
   F.enc = ENCOUNTERS[habitat().encounter];
@@ -256,8 +259,12 @@ function finish() {
   F.crits.forEach(c => { if (c.state === 'live') spotted(c); });
   if (F.site) F.site.el.classList.add('spent');
   const got = F.crits.filter(c => c.state === 'caught');
+  const fresh = new Set(got.filter(c => !S.found[c.s.id] || S.found[c.s.id].state === 'spotted').map(c => c.s.id));
+  for (const m of countCatches(got.map(c => ({ s: c.s, isNew: fresh.has(c.s.id) })), { time: timeOfDay() }))
+    setTimeout(() => { SFX.chime(); toast(`Task done! ${m.text}. You earned a star.`); }, 900);
   adjustPace(got.length, F.crits.length);
   got.forEach(c => { const r = rOf(c.s.id); r.n++; F.visit.add(c.s.id);
+    if (c.s.morph && S.found[c.s.id]) { const f = S.found[c.s.id]; f.morphs = [...new Set([...(f.morphs || []), c.s.morph.id])]; }
     if (!r.sites.includes(F.site.type)) r.sites.push(F.site.type);
     if (c.mm > r.best) r.best = c.mm; });
   save(); renderGuide(); tally();
@@ -330,6 +337,7 @@ function haul(got) {
 function swapIfBigger(c) {
   const p = S.placed.find(x => x.id === c.s.id);
   if (!p) { addSpecimen(c.s, c.mm, c.mul, c.s.mount === 'photo'); return; }
+  if (c.s.morph) { p.morph = c.s.morph.id; save(); }                           // the rare form goes on show
   if (c.mm > (p.mm || 0)) { p.mm = c.mm; p.mul = c.mul; save(); }
 }
 

@@ -243,7 +243,16 @@
    "https://mdc.mo.gov/discover-nature/field-guide/chinese-mantis"
   ],
   "checked": "search-extract",
-  "notes": "INTRODUCED, not native: accidentally introduced near Philadelphia in 1896 (extracts quoting Wikipedia and another source; no Penn State page found). mm 90 is the mid of NC State length 3 in (males) to 4 3/8 in (females), measured body length. The Brandywine page says it can reach 5 in; one extract says \"largest mantis in North America\"; not used. Yellow spot between front legs (Chinese) vs orange (narrow-winged) is from the Brandywine/iNaturalist extract. Habitat (tall grass and weeds in sunny fields) is NOT in the extracts; I pooled it from general knowledge in meadow-grass and the fence post. \"Spiders and small frogs and lizards\" from NC State/Brandywine extract lists."
+  "notes": "INTRODUCED, not native: accidentally introduced near Philadelphia in 1896 (extracts quoting Wikipedia and another source; no Penn State page found). mm 90 is the mid of NC State length 3 in (males) to 4 3/8 in (females), measured body length. The Brandywine page says it can reach 5 in; one extract says \"largest mantis in North America\"; not used. Yellow spot between front legs (Chinese) vs orange (narrow-winged) is from the Brandywine/iNaturalist extract. Habitat (tall grass and weeds in sunny fields) is NOT in the extracts; I pooled it from general knowledge in meadow-grass and the fence post. \"Spiders and small frogs and lizards\" from NC State/Brandywine extract lists.",
+  "morphs": [
+   {
+    "id": "brown",
+    "name": "Brown",
+    "chance": 0.04,
+    "fact": "Chinese mantises come in green and brown. A brown one hides well among dry grass.",
+    "source": "https://www.hitchcockcenter.org/?p=12648"
+   }
+  ]
  },
  {
   "id": "differential-grasshopper",
@@ -304,7 +313,16 @@
    "https://www.uwyo.edu/entomology/grasshoppers/field-guide/medi.html"
   ],
   "checked": "search-extract",
-  "notes": "UNCERTAIN FOR PENNSYLVANIA: three searches found no Penn State or Pennsylvania page; extracts only say it ranges widely in North America (Midwest and Plains pages). Treat as likely but unconfirmed in western PA and check before shipping. mm 28 is the Nebraska figure: male 1.0 in, female 1.25 in. Eats weeds and crops is from the corn/soybean extension pages (generic grasshopper pages)."
+  "notes": "UNCERTAIN FOR PENNSYLVANIA: three searches found no Penn State or Pennsylvania page; extracts only say it ranges widely in North America (Midwest and Plains pages). Treat as likely but unconfirmed in western PA and check before shipping. mm 28 is the Nebraska figure: male 1.0 in, female 1.25 in. Eats weeds and crops is from the corn/soybean extension pages (generic grasshopper pages).",
+  "morphs": [
+   {
+    "id": "black",
+    "name": "Black",
+    "chance": 0.02,
+    "fact": "Most differential grasshoppers are green or brown, but a few are almost black.",
+    "source": "https://animaldiversity.org/accounts/Melanoplus_differentialis"
+   }
+  ]
  },
  {
   "id": "carolina-grasshopper",

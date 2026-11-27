@@ -128,7 +128,16 @@
    "https://dnr.wisconsin.gov/topic/WildlifeHabitat/Herps/6117"
   ],
   "checked": "search-extract",
-  "notes": "mm is total length including tail (sources: 4 to 7.75 in typical, up to about 9.75 in). Marked rare: most of the year underground, so finding one under a log is a trophy. Lifespan 20 years is from one Penn State Arboretum sheet. quick.Eats not confirmed by an extract in this session and kept general."
+  "notes": "mm is total length including tail (sources: 4 to 7.75 in typical, up to about 9.75 in). Marked rare: most of the year underground, so finding one under a log is a trophy. Lifespan 20 years is from one Penn State Arboretum sheet. quick.Eats not confirmed by an extract in this session and kept general.",
+  "morphs": [
+   {
+    "id": "leucistic",
+    "name": "Pale (leucistic)",
+    "chance": 0.01,
+    "fact": "Once in a long while a spotted salamander is pale and white-ish with dark eyes. It is called leucistic.",
+    "source": "https://spectrumnews1.com/ca/la/news/2026/04/24/rare-salamander-spotted-in-ohio"
+   }
+  ]
  },
  {
   "id": "ring-necked-snake",
@@ -1154,7 +1163,16 @@
    "https://en.wikipedia.org/wiki/Parotoid_gland"
   ],
   "checked": "search-extract",
-  "notes": "mm is snout-vent body length (adults about 5 to 9 cm). The 1,000 insects a day figure is a maximum from a single popular source, written as \"may eat up to\". No PA-specific extract, but the range covers the whole eastern US. Lifespan left out (sources disagree)."
+  "notes": "mm is snout-vent body length (adults about 5 to 9 cm). The 1,000 insects a day figure is a maximum from a single popular source, written as \"may eat up to\". No PA-specific extract, but the range covers the whole eastern US. Lifespan left out (sources disagree).",
+  "morphs": [
+   {
+    "id": "red",
+    "name": "Brick-red",
+    "chance": 0.03,
+    "fact": "Most American toads are brown, but some are brick red, often where the soil is red.",
+    "source": "https://virginiaherpetologicalsociety.com/amphibians/frogsandtoads/eastern-american-toad/index.php"
+   }
+  ]
  },
  {
   "id": "wood-frog",
@@ -1282,7 +1300,16 @@
    "https://www.fairfaxcounty.gov/publicworks/sites/publicworks/files/assets/fieldguide/files/basic-html/page121.html"
   ],
   "checked": "search-extract",
-  "notes": "mm is total length (usually 18 to 26 in, Missouri and Georgia SREL). Litter size \"three to four dozen\" from the PA Fish and Boat fact sheet. Immunity to toad poison from the American toad article (Wikipedia, via search extract). Stripes are often yellowish but colour varies; drawn yellow-cream on dark olive with a checker of dark spots."
+  "notes": "mm is total length (usually 18 to 26 in, Missouri and Georgia SREL). Litter size \"three to four dozen\" from the PA Fish and Boat fact sheet. Immunity to toad poison from the American toad article (Wikipedia, via search extract). Stripes are often yellowish but colour varies; drawn yellow-cream on dark olive with a checker of dark spots.",
+  "morphs": [
+   {
+    "id": "melanistic",
+    "name": "Black",
+    "chance": 0.02,
+    "fact": "Some garter snakes are born all black, with no stripes. It is a real colour form, and it is common on Pelee Island in Canada.",
+    "source": "https://ontarionature.org/species/eastern-gartersnake"
+   }
+  ]
  },
  {
   "id": "dekays-brownsnake",

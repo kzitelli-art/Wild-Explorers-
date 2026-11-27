@@ -511,7 +511,16 @@
    "https://www.paherps.com/counties/westmoreland-county/",
    "https://www.paherps.com/counties/fayette-county/"
   ],
-  "notes": "mm is total length; 1100 mm (about 43 in) is my estimate of an adult (max reported 74.5 in in an extract). Westmoreland: PFBC maps put it in eastern Westmoreland; sightings reported in St. Clair and Seward areas and on Ligonier State Game Lands (news extracts); listed for Westmoreland and Fayette on paherps. PA status: removed from the state Candidate list in 2016 (PFBC 2023 action plan) but still protected: a permit is required to take, catch, kill or possess one (58 Pa. Code 79.6). Shy unless cornered, V-shaped bands, black tail, broad flat triangular head, yellow and black phases told by head colour, yellow less common, ancestral communal dens: PFBC documents. Rattle segment per shed, shed every 1 to 2 years, 3 to 5 litters in a life: The Nature Conservancy blog. Eats field (mice) is general knowledge, not in an extract. Drawn as a yellow-phase snake. Rare: genuinely uncommon and protected."
+  "notes": "mm is total length; 1100 mm (about 43 in) is my estimate of an adult (max reported 74.5 in in an extract). Westmoreland: PFBC maps put it in eastern Westmoreland; sightings reported in St. Clair and Seward areas and on Ligonier State Game Lands (news extracts); listed for Westmoreland and Fayette on paherps. PA status: removed from the state Candidate list in 2016 (PFBC 2023 action plan) but still protected: a permit is required to take, catch, kill or possess one (58 Pa. Code 79.6). Shy unless cornered, V-shaped bands, black tail, broad flat triangular head, yellow and black phases told by head colour, yellow less common, ancestral communal dens: PFBC documents. Rattle segment per shed, shed every 1 to 2 years, 3 to 5 litters in a life: The Nature Conservancy blog. Eats field (mice) is general knowledge, not in an extract. Drawn as a yellow-phase snake. Rare: genuinely uncommon and protected.",
+  "morphs": [
+   {
+    "id": "black",
+    "name": "Black phase",
+    "chance": 0.03,
+    "fact": "Timber rattlesnakes come in two colours. The black phase has a black head and a dark body.",
+    "source": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/conservation/reptiles-amphibians/timberrattlesnakepapamphlet.pdf"
+   }
+  ]
  },
  {
   "id": "common-five-lined-skink",

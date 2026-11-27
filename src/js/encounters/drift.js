@@ -111,7 +111,7 @@ export const drift = {
           c.state = 'caught'; c.el.classList.add('gone'); SFX.pop();
           if (c.s.protected) { F.pop(c.x, net.y, 'Photo! Then let it go.', true); return; }      // protected: a quick photo in the net, then straight back
           const r = rOf(c.s.id), rec = r.n > 0 && c.mm > (r.best || 0);
-          F.pop(c.x, net.y, c.s.tier === 'legendary' ? 'Legendary!' : c.s.rare ? `${c.mm} mm, got it!` : rec ? `${c.mm} mm, a record` : `${c.mm} mm`, rec || c.s.rare);
+          F.pop(c.x, net.y, c.s.morph ? `Rare colour: ${c.s.morph.name}!` : c.s.tier === 'legendary' ? 'Legendary!' : c.s.rare ? `${c.mm} mm, got it!` : rec ? `${c.mm} mm, a record` : `${c.mm} mm`, rec || c.s.rare);
         } else if (c.y > H + 40) F.spotted(c);
       }
       const crawl = F.phase === 'run' && c.t > c.go && d.style !== 'tumble' && c.moving !== false;

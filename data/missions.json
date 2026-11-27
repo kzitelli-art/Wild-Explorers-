@@ -1,0 +1,17 @@
+[
+ {"id": "ridge-3", "text": "Catch 3 animals at Chestnut Ridge", "n": 3, "match": {"region": "chestnut-ridge"}},
+ {"id": "salamander", "text": "Find a salamander", "n": 1, "match": {"name": "salamander|newt|eft|hellbender|mudpuppy"}},
+ {"id": "night", "text": "Catch something after dark", "n": 1, "match": {"time": "night"}},
+ {"id": "beetles", "text": "Catch 2 beetles", "n": 2, "match": {"name": "beetle"}},
+ {"id": "creek", "text": "Net an animal in the creek", "n": 1, "match": {"habitat": "creek"}},
+ {"id": "fish", "text": "Catch a fish", "n": 1, "match": {"encounter": "fish"}},
+ {"id": "spider", "text": "Find a spider", "n": 1, "match": {"name": "spider|tarantula"}},
+ {"id": "amazon-2", "text": "Catch 2 animals in the Amazon", "n": 2, "match": {"region": "amazon"}},
+ {"id": "desert-reptile", "text": "Find a lizard or snake in the desert", "n": 1, "match": {"region": "sonoran", "kind": "reptile"}},
+ {"id": "rare", "text": "Catch a rare animal", "n": 1, "match": {"rare": true}},
+ {"id": "frog", "text": "Find a frog or toad", "n": 1, "match": {"name": "frog|toad|tadpole"}},
+ {"id": "caterpillar", "text": "Find a caterpillar", "n": 1, "match": {"name": "caterpillar|woolly bear|horned devil"}},
+ {"id": "madagascar-2", "text": "Catch 2 animals in Madagascar", "n": 2, "match": {"region": "madagascar"}},
+ {"id": "new-one", "text": "Find an animal you have never found before", "n": 1, "match": {"new": true}},
+ {"id": "five", "text": "Catch 5 animals anywhere", "n": 5, "match": {}}
+]

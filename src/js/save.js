@@ -83,6 +83,7 @@ export function normalise(d) {
     out.found[id] = { state: states.has(f.state) ? f.state : 'caught',
       place: typeof f.place === 'string' ? f.place : '',
       wild: rec(f.wild), physical: rec(f.physical) };
+    if (Array.isArray(f.morphs)) out.found[id].morphs = [...new Set(f.morphs.filter(m => typeof m === 'string' && /^[a-z0-9-]{1,30}$/.test(m)))].slice(0, 10);   // rare colour forms found
   });
 
   (Array.isArray(d.placed) ? d.placed : []).forEach(p => {
@@ -94,7 +95,8 @@ export function normalise(d) {
       x: p.x != null && Number.isFinite(+p.x) ? +p.x : null,
       y: p.y != null && Number.isFinite(+p.y) ? +p.y : null,
       rot: Number.isFinite(+p.rot) ? Math.max(-40, Math.min(40, +p.rot)) : 0,
-      pinned: !!p.pinned, released: !!p.released || !!(sp && sp.mount === 'photo') });
+      pinned: !!p.pinned, released: !!p.released || !!(sp && sp.mount === 'photo'),
+      ...(typeof p.morph === 'string' && /^[a-z0-9-]{1,30}$/.test(p.morph) ? { morph: p.morph } : {}) });
   });
 
   Object.entries(d.research || {}).forEach(([id, r]) => {

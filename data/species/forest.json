@@ -1490,7 +1490,23 @@
   ],
   "releaseNote": "It breathes through its skin and needs that log to stay wet.",
   "checked": "search-extract",
-  "legs": 4
+  "legs": 4,
+  "morphs": [
+   {
+    "id": "leadback",
+    "name": "Lead-back",
+    "chance": 0.03,
+    "fact": "Some redback salamanders have no red stripe at all. This grey form is called the lead-back.",
+    "source": "https://www.maine.gov/ifw/fish-wildlife/wildlife/species-information/reptiles-amphibians/eastern-red-backed-salamander.html"
+   },
+   {
+    "id": "erythristic",
+    "name": "All-red",
+    "chance": 0.01,
+    "fact": "Very, very rarely a redback salamander is red all over, with no dark colour at all.",
+    "source": "https://amphibiaweb.org/species/4126"
+   }
+  ]
  },
  {
   "id": "eastern-hercules-beetle",

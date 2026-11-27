@@ -72,7 +72,7 @@ function pounce(F, tx, ty) {
       hit.state = 'caught'; hit.el.classList.add('gone'); SFX.pop();
       if (hit.s.sound && SFX[hit.s.sound]) setTimeout(SFX[hit.s.sound], 260);
       const r = rOf(hit.s.id), rec = r.n > 0 && hit.mm > (r.best || 0);
-      F.pop(tx, ty, hit.s.tier === 'legendary' ? 'Legendary!' : hit.s.rare ? `${hit.mm} mm — got it!` : rec ? `${hit.mm} mm — a record` : `${hit.mm} mm`, rec || hit.s.rare);
+      F.pop(tx, ty, hit.s.morph ? `Rare colour: ${hit.s.morph.name}!` : hit.s.tier === 'legendary' ? 'Legendary!' : hit.s.rare ? `${hit.mm} mm — got it!` : rec ? `${hit.mm} mm — a record` : `${hit.mm} mm`, rec || hit.s.rare);
     } else {
       F.misses++;
       F.crits.forEach(c => { if (c.state !== 'live') return;

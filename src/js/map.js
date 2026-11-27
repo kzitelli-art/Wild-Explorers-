@@ -8,6 +8,7 @@ import { $, esc, spk, toast, show } from './ui.js';
 import { enterHabitat, TRAIL_ON } from './field.js';
 import { areasOf, areaLock } from './trail.js';
 import { todayLine } from './conditions.js';
+import { tasksHtml } from './missions.js';
 import { avatar } from './me.js';
 import { currentId } from './explorers.js';
 import { BANNERS } from './banners.js';
@@ -55,6 +56,7 @@ function renderWorlds() {
   $('map').innerHTML = `
   <div class="worldhead"><h2>Pick a world</h2>
    <button class="mapme" id="mapme" aria-label="Change explorer">${avatar(S.profile.look, S, 48)}<span><b>${esc(S.profile.name || 'Explorer')}</b><i>${rk.badges} badge${rk.badges === 1 ? '' : 's'} &middot; change</i></span></button></div>
+  ${tasksHtml()}
   <div class="regions worlds">${REGIONS.map(r => {
     const book = badgeBook(r.id), heroes = (r.heroes || []).map(byId).filter(Boolean);
     return `<div class="region world${r.id === last || r.id === start ? ' last' : ''}" data-go="${r.habitats[0]}" data-r="${r.id}" role="button" tabindex="0" aria-label="Explore ${esc(r.name)}">

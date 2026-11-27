@@ -1,6 +1,6 @@
 /* ============ MUSEUM ============
    A freeform case: drag, rotate, pin. Never a grid. Positions persist exactly. */
-import { byId, art, artFit, HABITATS, REGIONS } from './data.js';
+import { byId, art, artFit, HABITATS, REGIONS, inForm } from './data.js';
 import { S, save, player } from './state.js';
 import { mastered } from './research.js';
 import { COARSE } from './render.js';
@@ -56,7 +56,7 @@ export function renderCase() {
   sizeBoard(shown, W, H); applyView();
   const who = esc(player());
   shown.forEach(p => {
-    const s = byId(p.id), rec = S.found[p.id] || {}, sc = p.mul || 1, el = document.createElement('div');
+    const s = inForm(byId(p.id), p.morph), rec = S.found[p.id] || {}, sc = p.mul || 1, el = document.createElement('div');
     el.className = 'spec' + (p.pinned ? ' pinned' : ' lifted') + (museum.sel === p ? ' sel' : '') + (justPinned === p ? ' pinning' : '');
     el.style.cssText = `left:${p.x}px;top:${p.y}px;transform:translate(-50%,-50%) rotate(${p.rot}deg)`;
     el.dataset.id = p.id;

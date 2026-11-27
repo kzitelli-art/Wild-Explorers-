@@ -199,3 +199,53 @@ test('time of day: night animals are likelier after dark, day animals by day', a
   assert.equal(awake(both, 'night'), 1);
   assert.equal(awake(night, undefined), 1, 'off the trail nothing changes');
 });
+
+test('rare colour forms survive a save round trip, and junk is dropped', async () => {
+  const { migrate } = await import('../src/js/save.js');
+  const d = migrate({ found: { 'redback-salamander': { state: 'caught', place: 'x', morphs: ['leadback', 'leadback', '<bad>', 7] } },
+    placed: [{ id: 'redback-salamander', x: 10, y: 20, morph: 'leadback' }, { id: 'slug', x: 1, y: 2, morph: '<script>' }], research: {}, profile: {}, meta: { version: 5 } });
+  assert.deepEqual(d.found['redback-salamander'].morphs, ['leadback']);
+  assert.equal(d.placed[0].morph, 'leadback');
+  assert.ok(!('morph' in d.placed[1]));
+  const v3 = migrate(JSON.parse(JSON.stringify(V3.data)));                    // and the real old save still loads, with no forms
+  assert.ok(Object.values(v3.found).every(f => !f.morphs));
+});
+
+test('field tasks: two a day, the same all day, catches count, and a finished task is a star', async () => {
+  const mem = new Map();
+  globalThis.localStorage = { getItem: k => mem.has(k) ? mem.get(k) : null, setItem: (k, v) => mem.set(k, String(v)), removeItem: k => mem.delete(k) };
+  mem.set('creek-catcher-v2', JSON.stringify({ found: {}, placed: [], research: {}, profile: { name: 'Zayn' }, meta: { version: 5 } }));
+  const { initExplorers } = await import('../src/js/explorers.js');
+  const { todaysTasks, countCatches, matches, stars } = await import('../src/js/missions.js');
+  const { MISSIONS } = await import('../src/js/data.js');
+  initExplorers();
+  const a = todaysTasks(), b = todaysTasks();
+  assert.equal(a.length, 2); assert.notEqual(a[0].id, a[1].id);
+  assert.deepEqual(a.map(m => m.id), b.map(m => m.id), 'the same tasks all day');
+  // every task can be finished by something in the game
+  for (const m of MISSIONS) assert.ok(SPECIES.some(s => matches(m, s, { time: 'night', isNew: true })), `${m.id} is possible`);
+  const sal = byId('redback-salamander'), mission = MISSIONS.find(m => m.id === 'salamander');
+  assert.ok(matches(mission, sal, {})); assert.ok(!matches(mission, byId('slug') || SPECIES.find(s => !/salamander|newt|eft/i.test(s.name)), {}));
+  // finish both of today's tasks with matching catches
+  for (const m of a) {
+    const hit = SPECIES.filter(s => matches(m, s, { time: 'night', isNew: true })).slice(0, m.n);
+    while (hit.length < m.n) hit.push(hit[0]);
+    countCatches(hit.map(s => ({ s, isNew: true })), { time: 'night' });
+  }
+  assert.ok(todaysTasks().every(m => m.done)); assert.equal(stars(), 2);
+  countCatches([{ s: sal, isNew: true }], { time: 'night' });
+  assert.equal(stars(), 2, 'a done task counts once');
+  delete globalThis.localStorage;
+});
+
+test('life cycles: every stage is a real animal with art, and colour forms have art and sources', () => {
+  const d = collect();
+  for (const c of d.lifecycles || []) {
+    assert.ok(c.stages.length >= 2 && c.source && c.fact, c.id);
+    for (const st of c.stages) { assert.ok(byId(st), `${c.id}: ${st} is a species`); assert.ok(d.art[byId(st).art || st], `${st} has art`); }
+  }
+  for (const s of SPECIES) for (const m of s.morphs || []) {
+    assert.ok(m.chance > 0 && m.chance <= .05 && m.source && m.fact, `${s.id}--${m.id}`);
+    assert.ok(d.art[`${s.id}--${m.id}`], `${s.id}--${m.id} has art`);
+  }
+});

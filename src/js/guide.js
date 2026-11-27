@@ -1,5 +1,6 @@
 /* ============ GUIDE, RESEARCH, FIELD RECORD ============ */
-import { SPECIES, REGIONS, HABITATS, byId, art, artFit } from './data.js';
+import { SPECIES, REGIONS, HABITATS, byId, art, artFit, LIFECYCLES } from './data.js';
+import { SFX } from './sound.js';
 import { F } from './field.js';
 import { badgeBook } from './progress.js';
 import { S, save, player, possessive } from './state.js';
@@ -19,12 +20,27 @@ function renderTray() {
   document.querySelectorAll('.slot').forEach(el => el.onclick = () => {
     const s = byId(el.dataset.id); if (S.found[s.id]) detail(s); });
 }
+/* ---------- life cycles: the young and the grown-up of the same animal ---------- */
+export const cycles = (st = S) => LIFECYCLES.map(c => { const stages = c.stages.map(byId).filter(Boolean);
+  const got = stages.map(s => !!st.found[s.id] && st.found[s.id].state !== 'spotted');
+  return { ...c, stages, got, done: stages.length > 1 && got.every(Boolean) }; }).filter(c => c.stages.length > 1);
+function renderCycles(cyc) {
+  $('guidegrid').innerHTML = `<div class="cycles">${cyc.map(c => `<div class="cycle${c.done ? ' done' : ''}" data-c="${c.id}">
+    <div class="cyhead"><b>${esc(c.name)}</b>${c.done ? '<span class="cydone">&#9733; Complete</span>' : `<span>${c.got.filter(Boolean).length} of ${c.stages.length}</span>`}</div>
+    <div class="cyrow">${c.stages.map((s, i) => `${i ? '<span class="cyarrow" aria-hidden="true">&rarr;</span>' : ''}<div class="cystage${c.got[i] ? ' got' : ''}">${artFit(s, 78)}<i>${esc((c.words || [])[i] || '')}</i><b>${c.got[i] ? esc(s.name) : '?????'}</b></div>`).join('')}</div>
+    ${c.done ? `<div class="cyfact">${spk(c.fact)}${esc(c.fact)}</div>` : `<div class="cyhint">Find ${c.got.map((g, i) => g ? null : 'the ' + ((c.words || [])[i] || 'other stage')).filter(Boolean).join(' and ')}.</div>`}</div>`).join('')}</div>`;
+  $('guidegrid').querySelectorAll('.cycle.done').forEach(el => el.onclick = e => { if (e.target.closest('.spk')) return; el.classList.remove('morphing'); void el.offsetWidth; el.classList.add('morphing'); SFX.chime(); });
+  renderTray();
+}
 export function renderGuide(region) {
   if (region) guideRegion = region;
   const rid = guideRegion || HABITATS[F.habitat].region;
+  const cyc = cycles();
   $('guidechips').innerHTML = REGIONS.map(r => { const b = badgeBook(r.id);
-    return `<button class="chip${r.id === rid ? ' on' : ''}" data-r="${r.id}">${r.name} <i>${b.earned}/${b.slots}</i></button>`; }).join('');
+    return `<button class="chip${r.id === rid ? ' on' : ''}" data-r="${r.id}">${r.name} <i>${b.earned}/${b.slots}</i></button>`; }).join('')
+    + (cyc.length ? `<button class="chip cyc${rid === 'cycles' ? ' on' : ''}" data-r="cycles">Life cycles <i>${cyc.filter(c => c.done).length}/${cyc.length}</i></button>` : '');
   $('guidechips').querySelectorAll('.chip').forEach(c => c.onclick = () => renderGuide(c.dataset.r));
+  if (rid === 'cycles') return renderCycles(cyc);
   $('guidegrid').innerHTML = SPECIES.filter(s => HABITATS[s.habitat].region === rid).map(s => {
     const f = S.found[s.id], st = f ? f.state : 'hidden', r = rOf(s.id);
     const n = RESEARCH.filter(x => x.ok(r, s)).length;

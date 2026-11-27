@@ -17,6 +17,10 @@ export const SITEKEYS = Object.keys(SITES);
 export const REGIONS = DATA.regions;
 export const WARDROBE = DATA.wardrobe;
 export const MERITS = DATA.merits;
+export const LIFECYCLES = DATA.lifecycles || [];
+export const MISSIONS = DATA.missions || [];
+/** the same animal drawn in one of its rare colour forms (falls back to the usual drawing) */
+export const inForm = (s, morphId) => { const m = morphId && (s.morphs || []).find(x => x.id === morphId); return m && DATA.art[`${s.id}--${m.id}`] ? { ...s, art: `${s.id}--${m.id}`, morph: m } : s; };
 export const RESEARCH_GOALS = DATA.research;
 
 /** inline SVG for one drawing at a given scale */

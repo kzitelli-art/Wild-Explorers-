@@ -1,0 +1,59 @@
+[
+ {
+  "rank": "species",
+  "checked": "search-extract",
+  "id": "white-lined-sphinx-moth",
+  "name": "White-lined Sphinx Moth",
+  "sci": "Hyles lineata",
+  "mount": "pin",
+  "mm": 40,
+  "active": "both",
+  "activeSource": "https://butterfliesandmoths.org/species/Hyles-lineata",
+  "move": {
+   "dash": 80,
+   "startle": 1.1,
+   "jitter": 1.4,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Insect (moth)",
+   "Eats": "Flower nectar; the caterpillar eats many plants",
+   "Job": "Flower visitor",
+   "Young": "The big caterpillar that boomed in some years"
+  },
+  "chips": {
+   "eats": "Nectar",
+   "job": "Flower visitor"
+  },
+  "bits": [
+   "It is the grown-up sphinx caterpillar.",
+   "It hovers at flowers like a hummingbird.",
+   "Many people mistake it for a hummingbird.",
+   "It flies at dusk, night and dawn.",
+   "Sometimes it flies in the day too.",
+   "Its wings are about three inches across."
+  ],
+  "fact": "The grown-up sphinx caterpillar. It hovers at flowers and is often mistaken for a hummingbird.",
+  "more": [
+   "It hovers in front of flowers, so many people think it is a hummingbird.",
+   "It usually flies at dusk, at night and at dawn, but can fly in the day.",
+   "Its wings spread about 6 to 9 cm.",
+   "Its caterpillar eats many plants, and in boom years huge numbers appear."
+  ],
+  "clues": [
+   "It hovers at flowers like a hummingbird.",
+   "It flies when the light is low: dusk and dawn.",
+   "Its caterpillar was gathered as food in the desert.",
+   "A big moth that visits flowers."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/white-lined-sphinx",
+   "https://butterfliesandmoths.org/species/Hyles-lineata",
+   "https://hort.extension.wisc.edu/articles/white-lined-sphinx-moth-hyles-lineata/"
+  ],
+  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (BAMONA 6.3 to 9 cm). \"Boom years\" and the desert-food clue come from the existing white-lined-sphinx-caterpillar record (Tohono O’odham and Cahuilla gathering, Wisconsin extension and BAMONA). Pooled in the sandy wash like its caterpillar."
+ }
+]

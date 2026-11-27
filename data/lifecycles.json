@@ -1,0 +1,156 @@
+[
+ {
+  "id": "red-spotted-newt",
+  "name": "Red-spotted newt",
+  "stages": [
+   "red-eft",
+   "red-spotted-newt"
+  ],
+  "words": [
+   "eft",
+   "newt"
+  ],
+  "fact": "A red eft lives on land for years, then goes back to the water as a green newt.",
+  "source": "https://www.chesapeakebay.net/news/blog/exploring-the-unique-triple-life-of-an-eastern-newt"
+ },
+ {
+  "id": "isabella-tiger-moth",
+  "name": "Isabella tiger moth",
+  "stages": [
+   "woolly-bear",
+   "isabella-tiger-moth"
+  ],
+  "words": [
+   "caterpillar",
+   "moth"
+  ],
+  "fact": "A woolly bear spins a cocoon from its own hairs, then comes out as a moth.",
+  "source": "https://mdc.mo.gov/discover-nature/field-guide/isabella-tiger-moth-woolly-bear-woolly-worm"
+ },
+ {
+  "id": "regal-moth",
+  "name": "Regal moth",
+  "stages": [
+   "hickory-horned-devil",
+   "regal-moth"
+  ],
+  "words": [
+   "caterpillar",
+   "moth"
+  ],
+  "fact": "A horned devil digs into the soil for the winter, then a huge moth comes out.",
+  "source": "https://content.ces.ncsu.edu/hickory-horned-devil"
+ },
+ {
+  "id": "hickory-tussock-moth",
+  "name": "Hickory tussock moth",
+  "stages": [
+   "hickory-tussock-caterpillar",
+   "hickory-tussock-moth"
+  ],
+  "words": [
+   "caterpillar",
+   "moth"
+  ],
+  "fact": "A fuzzy white caterpillar spends the winter in the leaf litter, then becomes a moth.",
+  "source": "https://www.wikiwand.com/en/articles/Hickory_tussock_moth"
+ },
+ {
+  "id": "photuris-firefly",
+  "name": "Photuris firefly",
+  "stages": [
+   "firefly-larva",
+   "firefly"
+  ],
+  "words": [
+   "larva",
+   "firefly"
+  ],
+  "fact": "A glowing larva lives in the soil for one or two years before it grows wings.",
+  "source": "https://extension.psu.edu/natures-quiet-fireworks"
+ },
+ {
+  "id": "monarch",
+  "name": "Monarch",
+  "stages": [
+   "monarch-caterpillar",
+   "monarch"
+  ],
+  "words": [
+   "caterpillar",
+   "butterfly"
+  ],
+  "fact": "A monarch caterpillar changes inside a chrysalis and comes out a butterfly in about two weeks.",
+  "source": "https://extension.umaine.edu/signs-of-the-seasons/?p=1978"
+ },
+ {
+  "id": "black-swallowtail",
+  "name": "Black swallowtail",
+  "stages": [
+   "black-swallowtail-caterpillar",
+   "black-swallowtail"
+  ],
+  "words": [
+   "caterpillar",
+   "butterfly"
+  ],
+  "fact": "A green caterpillar hangs from a silk belt as a chrysalis, then becomes a butterfly.",
+  "source": "https://hort.extension.wisc.edu/articles/black-swallowtail-papilio-polyxenes/"
+ },
+ {
+  "id": "milkweed-tussock-moth",
+  "name": "Milkweed tussock moth",
+  "stages": [
+   "milkweed-tussock-caterpillar",
+   "milkweed-tussock-moth"
+  ],
+  "words": [
+   "caterpillar",
+   "moth"
+  ],
+  "fact": "A hairy milkweed eater grows up into a small gray moth.",
+  "source": "https://butterfliesandmoths.org/species/Euchaetes-egle"
+ },
+ {
+  "id": "green-frog",
+  "name": "Green frog",
+  "stages": [
+   "green-frog-tadpole",
+   "green-frog"
+  ],
+  "words": [
+   "tadpole",
+   "frog"
+  ],
+  "fact": "A tadpole grows back legs, then front legs, and its tail shrinks away as it becomes a frog.",
+  "source": "https://www.houstonzoo.org/blog/metamorphosis-what-is-it/"
+ },
+ {
+  "id": "eastern-dobsonfly",
+  "name": "Eastern dobsonfly",
+  "stages": [
+   "dobsonfly",
+   "eastern-dobsonfly"
+  ],
+  "words": [
+   "hellgrammite",
+   "dobsonfly"
+  ],
+  "fact": "A hellgrammite lives under creek rocks for years, then crawls out and grows wings.",
+  "source": "https://mdc.mo.gov/discover-nature/field-guide/hellgrammite"
+ },
+ {
+  "id": "white-lined-sphinx-moth",
+  "name": "White-lined sphinx moth",
+  "stages": [
+   "white-lined-sphinx-caterpillar",
+   "white-lined-sphinx-moth"
+  ],
+  "words": [
+   "caterpillar",
+   "moth"
+  ],
+  "fact": "A big caterpillar turns into a moth that hovers at flowers like a hummingbird.",
+  "source": "https://butterfliesandmoths.org/species/Hyles-lineata"
+ }
+]

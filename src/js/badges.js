@@ -8,6 +8,7 @@ import { $, speak } from './ui.js';
 import { tally } from './guide.js';
 import { meritsHtml } from './merits.js';
 import { markMeritsSeen } from './character.js';
+import { stars as taskStars } from './missions.js';
 
 const stars = (n, of = 5) => `<span class="stars" aria-label="${n} of ${of} stars">${'★'.repeat(n)}<i>${'★'.repeat(of - n)}</i></span>`;
 
@@ -20,7 +21,7 @@ export function renderBadges() {
    <div class="rkinfo"><h2>${rk.title}</h2>
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="menext">${rk.badges} animal badge${rk.badges === 1 ? '' : 's'} &middot; ${rk.next ? `${rk.next.need} more to become a ${rk.next.title}` : 'the highest rank there is'}</div>
-    <div class="mestat">${(t => [`${t.m} mastered`, t.rel && `${t.rel} let go`, t.w && `${t.w} found outside`, t.p && `${t.p} in the real case`].filter(Boolean).join(' &middot; '))(tally())}</div></div>
+    <div class="mestat">&#11088; ${taskStars()} field task${taskStars() === 1 ? '' : 's'} done &middot; ${(t => [`${t.m} mastered`, t.rel && `${t.rel} let go`, t.w && `${t.w} found outside`, t.p && `${t.p} in the real case`].filter(Boolean).join(' &middot; '))(tally())}</div></div>
   </div>
   ${meritsHtml()}
   <h3 class="mehead">Skills</h3>

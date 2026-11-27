@@ -82,7 +82,8 @@
     "northern-copperhead": 1,
     "common-five-lined-skink": 2,
     "eastern-fence-lizard": 2,
-    "wood-turtle": 1
+    "wood-turtle": 1,
+    "firefly": 1
    },
    "cover": "log",
    "wide": true
@@ -117,7 +118,10 @@
     "hickory-tussock-caterpillar": 1,
     "flat-backed-millipede": 2,
     "common-five-lined-skink": 1,
-    "eastern-fence-lizard": 1
+    "eastern-fence-lizard": 1,
+    "isabella-tiger-moth": 1,
+    "regal-moth": 1,
+    "hickory-tussock-moth": 1
    },
    "cover": "bark"
   },
@@ -234,7 +238,11 @@
     "smooth-greensnake": 2,
     "northern-racer": 2,
     "mountain-earthsnake": 1,
-    "wood-turtle": 1
+    "wood-turtle": 1,
+    "isabella-tiger-moth": 1,
+    "regal-moth": 1,
+    "hickory-tussock-moth": 1,
+    "firefly": 2
    },
    "cover": "leaves"
   }

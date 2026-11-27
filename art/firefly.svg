@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="64" viewBox="0 0 30 64">
+<defs><linearGradient id="firefly-el" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#5a4630"/><stop offset="0.50" stop-color="#3a2a1a"/><stop offset="1.00" stop-color="#241810"/></linearGradient><radialGradient id="firefly-pn" cx="0.38" cy="0.3" r="0.85"><stop offset="0.00" stop-color="#ff9a80"/><stop offset="0.50" stop-color="#e0584a"/><stop offset="1.00" stop-color="#8a2a24"/></radialGradient><radialGradient id="firefly-hd" cx="0.38" cy="0.3" r="0.85"><stop offset="0.00" stop-color="#4a3a2a"/><stop offset="0.50" stop-color="#2a1c10"/><stop offset="1.00" stop-color="#140c06"/></radialGradient></defs>
+<path d="M10 22 L3 20 L1.4 25 M10 29 L2.6 31 L1 37 M11 36 L4 43 L3 49" fill="none" stroke="#2a1c10" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M20 22 L27 20 L28.6 25 M20 29 L27.4 31 L29 37 M19 36 L26 43 L27 49" fill="none" stroke="#2a1c10" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M13 8 Q9 3 5 2" fill="none" stroke="#2a1c10" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M17 8 Q21 3 25 2" fill="none" stroke="#2a1c10" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M15 25 C7 25 6.5 41 8 52 C9 60 12 63 15 63 C18 63 21 60 22 52 C23.5 41 23 25 15 25 Z" fill="url(#firefly-el)" stroke="#140c06" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 27 L15 61" fill="none" stroke="#140c06" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/><path d="M8.4 30 C7.6 40 8.2 50 9.4 57 M21.6 30 C22.4 40 21.8 50 20.6 57" fill="none" stroke="#d8c48a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+<path d="M15 9 C7 9 5 14 5.4 19 C6 23 10 25 15 25 C20 25 24 23 24.6 19 C25 14 23 9 15 9 Z" fill="url(#firefly-pn)" stroke="#5a1a14" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="15" cy="15.5" rx="2.2" ry="3.4" fill="#1c0e08" opacity="0.85"/>
+<ellipse cx="15" cy="6.6" rx="4.4" ry="3.4" fill="url(#firefly-hd)"/><ellipse cx="12.6" cy="6.4" rx="1" ry="1" fill="#fff" opacity="0.5"/>
+<ellipse cx="11" cy="16" rx="3" ry="1.8" fill="#fff" opacity="0.28"/>
+</svg>

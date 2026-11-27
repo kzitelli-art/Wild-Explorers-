@@ -336,7 +336,16 @@
   ],
   "checked": "search-extract",
   "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is an estimate of male body length without tail; sources give total length up to about 50 cm for males and 20 to 35 cm for females. Tongue: 1.5 to 2 times body length (zoo), up to twice (Biology Dictionary). Native to northern and eastern Madagascar; introduced to Reunion, Mauritius and Florida.",
-  "legs": 4
+  "legs": 4,
+  "morphs": [
+   {
+    "id": "red",
+    "name": "Red",
+    "chance": 0.03,
+    "fact": "Panther chameleons look different in different parts of Madagascar. Some, like the ones near Ambilobe, are red with blue bars.",
+    "source": "https://www.madcham.de/en/furcifer-pardalis-ambilobe/"
+   }
+  ]
  },
  {
   "id": "giant-day-gecko",

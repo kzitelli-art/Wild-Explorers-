@@ -168,3 +168,8 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - On a new device (or Me, Change explorer, New explorer): three steps. Can Zayn make his own look without help? Is the welcome exciting?
 - Me, For grown-ups: Turn on. Write down the family code. On a second iPad (or the Home Screen copy), make any explorer, then Me, For grown-ups, I have a code: everyone should arrive.
 - Online saves need the new deploy with its function (tools/pack-deploy.mjs). Netlify credits must allow builds.
+
+## Colour forms, life cycles and field tasks (2026-11-27)
+- The world screen shows "Today's field tasks". Does Zayn notice them and want the star? Are any too hard?
+- Field Guide, Life cycles: does he get that the caterpillar and the moth are the same animal?
+- A rare colour form says "Rare colour: ..." when caught. They are rare (1–4 in 100), so may take days.
