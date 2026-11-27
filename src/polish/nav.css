@@ -1,0 +1,15 @@
+/* The top bar on a phone (Kameron, 2026-11-27: "all jammed up", Zayn got stuck).
+   Five equal tabs with their pictures, and the sound button, on one row; the turns
+   pill gets a row of its own, so a long "Resting 6 min" can never squeeze the tabs. */
+@media (max-width:760px){
+  nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr)) 44px;gap:4px;align-items:stretch;justify-content:stretch}
+  nav h1{display:none}
+  nav .tab{grid-row:1;flex:none;min-width:0;min-height:58px;padding:6px 2px 5px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:14px;overflow:hidden}
+  nav .tab svg{display:block;width:22px;height:22px;flex:none}
+  nav .tab span{font-size:15px;line-height:1.05;white-space:normal;text-align:center;letter-spacing:-.01em}
+  nav .mute{grid-row:1;grid-column:6;align-self:center;width:44px;height:44px;margin:0}
+  nav .energy{grid-row:2;grid-column:1 / -1;justify-self:center;margin:2px 0 0;max-width:100%;white-space:nowrap}
+  nav .energy[hidden]{display:none}
+  nav .tally{grid-row:2;grid-column:1 / -1}
+}
+@media (max-width:350px){ nav .tab span{font-size:13px;letter-spacing:-.02em} }   /* a very small phone: the pictures carry it */

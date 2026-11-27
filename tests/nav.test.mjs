@@ -53,3 +53,19 @@ test('no screen is wider than a phone', async () => {
   }
   await h.ctx.close();
 });
+
+// The top bar on a phone: five tabs that never overlap, even when the turns pill is long ("Resting 6 min").
+test('phone tabs never overlap, even while resting', async () => {
+  const rest = () => { const d = new Date(); localStorage.setItem('cc-venom.p1', JSON.stringify({ n: 0, day: `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, lock: Date.now() + 6 * 60000 })); };
+  const h = await open(browser, PHONE, { place: null, limits: true, init: { content: `(${rest})()` } });
+  const { page } = h;
+  await page.waitForFunction(() => /Resting/.test(document.getElementById('energy').textContent));
+  const boxes = await page.locator('nav .tab').evaluateAll(n => n.map(t => { const r = t.getBoundingClientRect(), s = t.querySelector('span').getBoundingClientRect(); return { l: r.left, r: r.right, h: r.height, w: r.width, sl: s.left, sr: s.right }; }));
+  assert.equal(boxes.length, 5);
+  boxes.forEach((b, i) => { assert.ok(b.w >= 44 && b.h >= 44, `tab ${i} is big enough to tap`); assert.ok(b.sl >= b.l - 1 && b.sr <= b.r + 1, `tab ${i}'s word stays inside it`);
+    if (i) assert.ok(b.l >= boxes[i - 1].r - 1, `tab ${i} does not overlap the one before`); });
+  const pill = await page.locator('#energy').boundingBox(), lastTab = await page.locator('nav .tab').last().boundingBox();
+  assert.ok(pill.y >= lastTab.y + lastTab.height - 1, 'the turns pill sits on its own row');
+  await shot(h, 'nav-resting');
+  await h.ctx.close();
+});

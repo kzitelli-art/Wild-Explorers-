@@ -10,6 +10,7 @@ import { avatar } from './character.js';
 import { $, esc, spk, show, toast } from './ui.js';
 import { WARDROBE, REGIONS, byId, artFit } from './data.js';
 import { SFX } from './sound.js';
+import { paint as paintTurns } from './stamina.js';
 
 let onPick = () => {};
 export function initWho(after) { onPick = after; }
@@ -98,7 +99,7 @@ export function showWho() {
 }
 
 function pick(id) {
-  choose(id);
+  choose(id); paintTurns();                     // the turns pill belongs to this explorer
   const r = loadStored();
   if (r.fresh && !r.locked) replaceState(blank());
   SFX.found();
