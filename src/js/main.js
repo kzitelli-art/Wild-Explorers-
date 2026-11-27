@@ -3,7 +3,7 @@ import { S, loadStored } from './state.js';
 import { initExplorers } from './explorers.js';
 import { initWho, showWho } from './who.js';
 import { museum } from './museum.js';
-import { initTabs, initSpeech, whenShown, toast, show } from './ui.js';
+import { initTabs, initSpeech, whenShown, whenTappedAgain, toast, show } from './ui.js';
 import { initDebug, RASTER, RENDERER } from './render.js';
 import { F, initField, toMap, enterHabitat } from './field.js';
 import { renderMe } from './me.js';
@@ -19,6 +19,7 @@ initTabs(); initSpeech(); initDebug();
 whenShown('museum', renderCase);
 whenShown('guide', () => renderGuide());
 whenShown('me', renderMe);
+whenTappedAgain('field', () => { if (document.getElementById('map').hidden) toMap(); });
 whenShown('field', () => { if (!document.getElementById('map').hidden) toMap(); });
 initField(); initTrail(); initMuseum(); initBackup(); initShell(); initSound(document.getElementById('mute'));
 

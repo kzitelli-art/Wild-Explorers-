@@ -30,6 +30,7 @@ test('a new device asks for a name; nothing says Zayn', async () => {
   assert.match(await page.locator('.mapme').innerText(), /Mia/);
   await go(h, 'forest');
   await playRound(h, () => 'pin');
+  await tap(h, page.locator('.tab[data-v=museum]'));
   await page.waitForSelector('#foam .spec');
   await tap(h, page.locator('#foam .spec').first()); await tap(h, page.locator('#pin'));
   assert.match(await page.locator('#foam .spec.pinned .label').first().innerText(), /Found by Mia/);

@@ -107,7 +107,7 @@ function backupSheet() {
    <button class="ghost" id="s-imp">Restore from a file</button>
    <button class="ghost" id="s-rst">Start over</button>
    ${explorers().length > 1 ? `<button class="ghost" id="s-rm">Remove ${esc(player())} from this device</button>` : ''}
-   <button class="ghost" id="s-close">Close</button></div>`);
+   <button class="ghost" id="s-close">Close</button></div>`, { close: true });
   const commit = () => {
     const clean = t => (t || '').replace(/[<>]/g, '').trim();
     const name = clean($('p-name').value); if (name) pr.name = name;

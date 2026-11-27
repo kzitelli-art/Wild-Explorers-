@@ -751,3 +751,22 @@ button.bigart:hover{background:none}
 .readmore[open] summary::before{content:'\25BE  '}
 .tc-stats{display:none}
 .card .btnrow button.ghost{color:#5f4a1e;border-color:rgba(120,100,70,.5);background:rgba(255,255,255,.5)}
+
+/* ============ NAVIGATION ============ */
+.tab{display:inline-flex;align-items:center;gap:7px}
+.tab svg{flex:none}
+.tomap{position:absolute;left:10px;top:10px;z-index:55;display:flex;align-items:center;gap:4px;padding:10px 16px 10px 10px;border:0;border-radius:999px;
+ background:rgba(20,15,10,.72);color:#fff;font:700 16px/1 var(--read)}
+.tomap:hover{background:rgba(20,15,10,.9);color:#fff}
+#map:not([hidden]) ~ #play .tomap{display:none}
+.placename{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:54;pointer-events:none;
+ font:600 15px/1 var(--read);color:#fff;background:rgba(20,15,10,.45);padding:8px 13px;border-radius:999px;white-space:nowrap;max-width:50%;overflow:hidden;text-overflow:ellipsis}
+.sheetx{position:sticky;top:0;float:right;margin:-12px -10px 0 8px;width:44px;height:44px;padding:0;border-radius:50%;z-index:5;
+ border:0;background:rgba(43,38,32,.85);color:#fff;font:400 28px/1 var(--read);display:grid;place-items:center}
+.sheetx:hover{background:#2b2620;color:#fff}
+@media (max-width:760px){
+ .tab{flex-direction:column;gap:2px;padding:6px 7px;font-size:15px;border-radius:12px}
+ .tab span{font-size:15px}
+ nav h1{display:none}
+ .placename{display:none}
+}

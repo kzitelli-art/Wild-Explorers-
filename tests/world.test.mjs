@@ -52,6 +52,8 @@ for (const [place, where] of [['amazon', 'Amazon rainforest, Brazil'], ['sonoran
     const caught = Object.entries(s.found).filter(([, f]) => f.state !== 'spotted');
     assert.ok(caught.length >= 1 && caught.every(([, f]) => f.place === where), JSON.stringify(caught));
     assert.ok(caught.every(([id]) => s.research[id].sites.every(k => k.startsWith(place === 'madagascar' ? 'mada-' : place + '-'))));
+    assert.equal(await page.locator('#v-field.on').count(), 1, 'he stays where he was after naming');
+    await tap(h, page.locator('.tab[data-v=museum]'));
     await page.waitForSelector('#v-museum.on #foam .spec');
     await shot(h, `${place}-museum`);
     assert.deepEqual(h.errors, []);

@@ -224,7 +224,7 @@ export function wardrobe(openSheet, closeSheet, after) {
      <div class="dprev">${avatar(look, S, 190, { pet: true })}</div>
      <div class="dhint">${fresh.size ? 'New things are marked with a star.' : 'Tap a locked one to hear how to earn it.'}</div>
      <div class="drows">${dressRows(look, S)}</div>
-     <div class="btnrow"><button class="ghost" id="d-cancel">Cancel</button><button id="d-ok">Done</button></div>`);
+     <div class="btnrow"><button class="ghost" id="d-cancel">Cancel</button><button id="d-ok">Done</button></div>`, { close: true });
     const card = document.getElementById('card');
     card.querySelectorAll('.dopt').forEach(b => { if (fresh.has(`${b.dataset.slot}:${b.dataset.i}`)) b.classList.add('fresh'); });
     bindDress(card, look, S, paint);

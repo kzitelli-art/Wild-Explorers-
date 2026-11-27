@@ -85,6 +85,7 @@ export function enterHabitat(id) {
   F.habitat = tr ? worldOf(tr).land : id; F.visit = new Set();
   $('map').hidden = true; $('play').hidden = false;
   $('movealong').hidden = !!tr; $('litter').style.display = tr ? 'none' : '';
+  { const r = REGIONS.find(x => x.id === HABITATS[id].region); $('placename').textContent = tr ? r.name : `${r.name} · ${HABITATS[id].name}`; }
   if (tr) {                                   // a region he walks through
     clearStage(); [...patchEl.querySelectorAll('.site')].forEach(n => n.remove());
     patchEl.style.background = '#3d3222'; toPatch(); stageFor = null; stageScenery();
@@ -306,7 +307,7 @@ function haul(got) {
   $('ok').onclick = () => {
     const ask = uniq.filter(needsNaming);
     uniq.filter(c => !needsNaming(c)).forEach(swapIfBigger);
-    if (ask.length) queue(ask, () => { show('museum'); after(); });
+    if (ask.length) queue(ask, () => { after(); toast('Saved in your museum.'); });
     else { toast('Added to the case.'); after(); }
   };
 }

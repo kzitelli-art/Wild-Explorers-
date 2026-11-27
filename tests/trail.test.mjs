@@ -43,7 +43,8 @@ for (const vp of VIEWPORTS) test(`trail at ${vp.name}: walk to a rustling log, c
     if (s.x < await creekX(s.y)) { spot = s; break; }
   for (let i = 0; i < 40 && !(await page.locator('#closeup:not([hidden])').count()); i++) {
     const t = await T(page), el = page.locator('.tspot.fresh').nth(0);
-    const onScreen = Math.abs(spot.x - t.cam.x - vp.width / 2) < vp.width / 2 - 60 && spot.y - t.cam.y > 40 && spot.y - t.cam.y < (await page.locator('#field').boundingBox()).height - 40;
+    const fb = await page.locator('#field').boundingBox(); if (!fb) { await page.waitForTimeout(200); continue; }   // the close-up has just opened
+    const onScreen = Math.abs(spot.x - t.cam.x - vp.width / 2) < vp.width / 2 - 60 && spot.y - t.cam.y > 40 && spot.y - t.cam.y < fb.height - 40;
     if (onScreen) { const b = await page.locator('#field').boundingBox(); await page.mouse.click(b.x + spot.x - t.cam.x, b.y + spot.y - t.cam.y); await page.waitForTimeout(900); }
     else await press(h, spot.x, spot.y, 600);
   }

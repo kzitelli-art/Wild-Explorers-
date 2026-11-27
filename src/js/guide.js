@@ -146,7 +146,7 @@ export async function detail(s) {
   <div class="rlist">${RESEARCH.map(x => { const ok = x.ok(r, s);
     return `<div class="rline ${ok ? 'done' : ''}"><span class="rbox">${ok ? '&#10003;' : ''}</span><span>${x.t(s)}</span></div>`; }).join('')}</div>
   <div class="measure">Caught ${r.n} &middot; best ${r.best || 0} mm &middot; ${(r.sites || []).length} kind${(r.sites || []).length === 1 ? '' : 's'} of cover</div>
-  <button id="ok" style="margin-top:16px">Close</button>`);
+  <button id="ok" style="margin-top:16px">Close</button>`, { close: true });
   $('ok').onclick = closeSheet;
   const za = $('zoomart') || card.querySelector('.tc-art'); if (za) za.onclick = () => lookCloser(s);
   const holder = $('fieldrec');

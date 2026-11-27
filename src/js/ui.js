@@ -2,8 +2,13 @@
 export const $ = id => document.getElementById(id);
 export const sheet = $('sheet'), card = $('card');
 
-export function openSheet(html) {
+/* A card that is only for looking (the guide, backup, dress-up) can be closed with the X or by
+   tapping outside it. Cards in the middle of a catch cannot, so nothing is left half-done. */
+let closable = false;
+export function openSheet(html, { close = false } = {}) {
   if (html != null) card.innerHTML = html;
+  closable = close;
+  if (close) { const x = document.createElement('button'); x.className = 'sheetx'; x.setAttribute('aria-label', 'Close'); x.innerHTML = '&times;'; x.onclick = closeSheet; card.prepend(x); }
   sheet.classList.add('on');
   document.body.classList.add('sheet-open');
   stopSpeaking();
@@ -27,12 +32,18 @@ export const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '
 /* ---------- tabs ---------- */
 const onShow = {};
 export const whenShown = (view, fn) => { onShow[view] = fn; };
+let current = 'field';
+const again = {};
+export const whenTappedAgain = (view, fn) => { again[view] = fn; };
 export function show(v) {
+  if (v === current && again[v]) again[v]();
+  current = v;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.v === v));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   if (onShow[v]) onShow[v]();
 }
 export function initTabs() {
+  sheet.addEventListener('click', e => { if (closable && e.target === sheet) closeSheet(); });
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => show(b.dataset.v));
 }
 
