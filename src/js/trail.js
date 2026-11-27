@@ -16,10 +16,10 @@ import { sceneSvg } from './scene.js';
 import { avatar, petSvg, wornPet, buddyOf } from './character.js';
 import { kit, isOpen, lockOf, badgeBook } from './progress.js';
 import { conditions, SEASON_WORD } from './conditions.js';
-import { SFX, ambient, hush } from './sound.js';
+import { SFX, ambient, hush, playCall } from './sound.js';
 import { $, openSheet, closeSheet, spk, esc } from './ui.js';
 
-export const TRAIL_TUNE = { walk: 185, wade: 112, reach: 60, hear: 540, reveal: 190,
+export const TRAIL_TUNE = { walk: 185, wade: 112, reach: 60, hear: 540, song: 620, singers: .4, reveal: 190,
   dayPerFlip: 0.085, dayPerPx: 1 / 15000, sunbeamGives: 0.16, landSpots: 9, landSpotsDry: 11, waterSpots: 4, sunbeams: 3, trees: 24 };
 
 const W = 1800, H = 1300, CAMP = { x: 210, y: 700 };     // CAMP moves per world (Chestnut Ridge: the cabin)
@@ -106,8 +106,14 @@ function layout() {
   T.decor = [];
   for (let i = 0; i < 46; i++) { const p = { x: R(40, W - 40), y: R(40, H - 40) }; if (!inCreek(p.x, p.y, 20) && !inPond(p.x, p.y, 30)) T.decor.push({ ...p, kind: Math.floor(R(0, 4)), s: R(.7, 1.3) }); }
   const doneHere = (T.done || (T.done = {}))[WD.area] || (T.done[WD.area] = new Set());
-  T.spots.forEach((s, i) => { s.i = i; s.rec = { type: s.type, el: null, done: doneHere.has(i) }; s.rustleAt = R(.6, 3.5); });
+  T.spots.forEach((s, i) => { s.i = i; s.rec = { type: s.type, el: null, done: doneHere.has(i) }; s.rustleAt = R(.6, 3.5);
+    // some covers hide an animal that sings (data: "call"); he hears it before he sees it
+    const pool = s.fishing ? [] : Object.entries(SITES[s.type].pool || {}).map(([id, w]) => [byId(id), w]).filter(([c]) => c && c.call);
+    if (pool.length && rng() < TRAIL_TUNE.singers) { let k = pool.reduce((a, [, w]) => a + w, 0) * rng(); s.rec.caller = (pool.find(([, w]) => (k -= w) <= 0) || pool[0])[0]; s.callAt = R(.5, 3); }
+  });
 }
+/** is this animal singing now? (night singers start at dusk) */
+export const singsNow = c => !!(c && c.call) && (c.active === 'night' ? timeOfDay() !== 'day' : c.active === 'day' ? timeOfDay() === 'day' : true);
 
 /* ---------- drawing it ---------- */
 const G = (x, y, sc, body) => `<g transform="translate(${x | 0} ${y | 0}) scale(${sc.toFixed(2)})">${body}</g>`;
@@ -234,7 +240,7 @@ function build() {
     ent('tcampfire', CAMP.x + 96, CAMP.y + 54, fireSvg, CAMP.y + 60); }
   T.spots.forEach(s => { const cfg = SITES[s.type], w = cfg.wide ? 150 : 104, h = Math.round(w * (cfg.wide ? .38 : .56));
     s.el = s.rec.el = s.fishing ? ent('tspot fresh tfish', s.x, s.y, `${s.rock ? rockRodSvg() : holeSvg()}${s.label ? `<span class="tsign">${esc(s.label)}</span>` : ''}<span class="thint"></span>`, s.y - 8)
-      : ent('tspot' + (s.rec.done ? ' spent' : ' fresh') + (s.habitat === 'creek' ? ' wet' : ''), s.x, s.y, `<span class="tsh"></span>${coverArt(cfg, w, h)}<span class="thint"></span>`, s.y - 8);
+      : ent('tspot' + (s.rec.done ? ' spent' : ' fresh') + (s.habitat === 'creek' ? ' wet' : ''), s.x, s.y, `<span class="tsh"></span>${coverArt(cfg, w, h)}<span class="thint"></span>${s.rec.caller ? '<span class="tnotes" aria-hidden="true"><i>&#9834;</i><i>&#9835;</i><i>&#9834;</i></span>' : ''}`, s.y - 8);
     s.el.dataset.type = s.type; });
   const region = REGIONS.find(r => r.id === T.region);
   T.signs.forEach(g => { const to = areaOf(region, g.to), lock = areaLock(region, to); g.lock = lock;
@@ -330,6 +336,13 @@ function tick(now) {
     s.rustleAt -= dt;
     if (s.rustleAt <= 0) { s.rustleAt = d < 260 ? 1.4 + Math.random() * 1.6 : 3 + Math.random() * 4;
       if (d < TRAIL_TUNE.hear && D.t < 1.05) { s.fishing ? (d < 300 && SFX.plip()) : SFX.rustle(Math.max(.15, 1 - d / TRAIL_TUNE.hear)); s.el.classList.remove('rustle'); void s.el.offsetWidth; s.el.classList.add('rustle'); if (s.habitat === 'forest') leaves(s.x, s.y - 10, 3); } }
+    const c = s.rec.caller;
+    if (c) { s.callAt -= dt;
+      if (s.callAt <= 0) { s.callAt = 2.4 + Math.random() * 2.6;
+        if (singsNow(c) && d < TRAIL_TUNE.song) {
+          playCall(c.call.kind, 1 - d / TRAIL_TUNE.song); s.el.classList.remove('sing'); void s.el.offsetWidth; s.el.classList.add('sing');
+          if (!T.toldSong && d > 140) { T.toldSong = true; F.say('Listen! Something is singing. Follow the notes to find it.'); }
+        } } }
   }
   for (const t of T.trees) {                                   // he is standing behind this canopy: let him show through
     const u = me.y < t.y + 2 && Math.hypot(me.x - t.x, me.y - 42 - (t.y - t.r * .55)) < t.r * 1.1;

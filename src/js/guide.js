@@ -1,6 +1,6 @@
 /* ============ GUIDE, RESEARCH, FIELD RECORD ============ */
 import { SPECIES, REGIONS, HABITATS, byId, art, artFit, LIFECYCLES } from './data.js';
-import { SFX } from './sound.js';
+import { SFX, playCall } from './sound.js';
 import { F } from './field.js';
 import { badgeBook } from './progress.js';
 import { S, save, player, possessive } from './state.js';
@@ -149,6 +149,7 @@ export async function detail(s) {
        <h3>${s.name}</h3><div class="fact">You have seen it, but it reached cover before you got a proper look.</div>`
     : `${cardHtml(s, { fact: 0, studied })}
      ${canBuddy(s) ? `<button class="buddybtn" id="buddy">${buddyLabel(s)}</button>` : ''}
+     ${s.call ? `<div class="mixup callrow">${spk('Its call. ' + s.call.words)}<b>&#127925; Its call</b>${esc(s.call.words)}<button class="hearbtn" id="hear">Sounds a bit like this</button></div>` : ''}
      <div class="morehead">Facts</div>${factList(s)}
      ${s.safetyNote ? `<div class="mixup">${spk(s.safetyNote)}<b>${s.safety === 'observe' ? 'Look, do not touch' : 'Handle with care'}</b>${s.safetyNote}</div>` : ''}
      ${who ? `<div class="mixup">${spk('Often mixed up with the ' + who + '. ' + s.confuse.how)}<b>Not the same as the ${who}</b>${s.confuse.how}</div>` : ''}
@@ -166,6 +167,7 @@ export async function detail(s) {
   <div class="measure">Caught ${r.n} &middot; best ${r.best || 0} mm &middot; ${(r.sites || []).length} kind${(r.sites || []).length === 1 ? '' : 's'} of cover</div>
   <button id="ok" style="margin-top:16px">Close</button>`, { close: true });
   $('ok').onclick = closeSheet;
+  if ($('hear')) $('hear').onclick = () => playCall(s.call.kind, 1);
   if ($('buddy')) $('buddy').onclick = () => {
     const on = S.profile.buddy === s.id;
     if (on) delete S.profile.buddy; else S.profile.buddy = s.id;

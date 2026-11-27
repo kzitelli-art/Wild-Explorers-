@@ -445,7 +445,12 @@
    "https://bugguide.net/node/view/1863222"
   ],
   "checked": "search-extract",
-  "notes": "Recorded at GENUS level because several Conocephalus species live in PA fields (BugGuide has a short-winged meadow katydid from Lancaster County, PA) and they are hard to tell apart. A true katydid (Pterophylla) was dropped: it lives in tree canopy, not meadows. mm 20: slender meadow katydid 18 to 26 mm (Wikipedia), short-winged about 13 to 19 mm (Illinois DNR). Egg tube longer than body is for C. strictus only, so the bit says \"some\". Ears on front legs: from a katydid-family search extract (true katydid page), not a Conocephalus page. Diet from Wikipedia (C. fasciatus, C. strictus). Art shows green sides with a brown back stripe, a brown and green mix per Wikipedia; real colour varies by species."
+  "notes": "Recorded at GENUS level because several Conocephalus species live in PA fields (BugGuide has a short-winged meadow katydid from Lancaster County, PA) and they are hard to tell apart. A true katydid (Pterophylla) was dropped: it lives in tree canopy, not meadows. mm 20: slender meadow katydid 18 to 26 mm (Wikipedia), short-winged about 13 to 19 mm (Illinois DNR). Egg tube longer than body is for C. strictus only, so the bit says \"some\". Ears on front legs: from a katydid-family search extract (true katydid page), not a Conocephalus page. Diet from Wikipedia (C. fasciatus, C. strictus). Art shows green sides with a brown back stripe, a brown and green mix per Wikipedia; real colour varies by species.",
+  "call": {
+   "kind": "rasp",
+   "words": "A soft, droning buzz with quick little ticks in it.",
+   "source": "https://mdc.mo.gov/discover-nature/field-guide/straight-lanced-meadow-katydid"
+  }
  },
  {
   "id": "seven-spotted-lady-beetle",

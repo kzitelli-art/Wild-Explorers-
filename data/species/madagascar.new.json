@@ -1323,7 +1323,12 @@
    "https://encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/madagascaran-toadlets-scaphiophrynidae"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm is snout-vent length, a mid value (females 26 to 40 mm, males 20 to 34 mm). IUCN Endangered (was Critically Endangered 2004 to 2008). Diet: only genus-level 'mainly insects, few data'. Digging with hind legs and hiding in sand/rock crevices from search summaries (exoticskeeper, Mongabay radio-tracking). 'Climbs at night' from one source ('may climb rock walls several metres high at night'). Not marked rare to keep this world's rare count down, but it is given weight 2 at one site only."
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm is snout-vent length, a mid value (females 26 to 40 mm, males 20 to 34 mm). IUCN Endangered (was Critically Endangered 2004 to 2008). Diet: only genus-level 'mainly insects, few data'. Digging with hind legs and hiding in sand/rock crevices from search summaries (exoticskeeper, Mongabay radio-tracking). 'Climbs at night' from one source ('may climb rock walls several metres high at night'). Not marked rare to keep this world's rare count down, but it is given weight 2 at one site only.",
+  "call": {
+   "kind": "trill",
+   "words": "A long run of short, jumbled notes, about 20 seconds.",
+   "source": "https://amphibiaweb.org/species/2074"
+  }
  },
  {
   "id": "lined-day-gecko",

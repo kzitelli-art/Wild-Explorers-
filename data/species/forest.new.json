@@ -1160,7 +1160,8 @@
    "https://wildlifeprairiepark.org/animal/american-toad",
    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8731828/",
    "https://wonderopolis.org/wonder/do-toads-really-give-you-warts",
-   "https://en.wikipedia.org/wiki/Parotoid_gland"
+   "https://en.wikipedia.org/wiki/Parotoid_gland",
+   "https://bio.davidson.edu/herpcons/herps_of_NC/anurans/Bufame/Buf_ame.html"
   ],
   "checked": "search-extract",
   "notes": "mm is snout-vent body length (adults about 5 to 9 cm). The 1,000 insects a day figure is a maximum from a single popular source, written as \"may eat up to\". No PA-specific extract, but the range covers the whole eastern US. Lifespan left out (sources disagree).",
@@ -1172,7 +1173,12 @@
     "fact": "Most American toads are brown, but some are brick red, often where the soil is red.",
     "source": "https://virginiaherpetologicalsociety.com/amphibians/frogsandtoads/eastern-american-toad/index.php"
    }
-  ]
+  ],
+  "call": {
+   "kind": "trill",
+   "words": "A long, high, musical trill that lasts many seconds.",
+   "source": "https://bio.davidson.edu/herpcons/herps_of_NC/anurans/Bufame/Buf_ame.html"
+  }
  },
  {
   "id": "wood-frog",
@@ -1233,10 +1239,16 @@
    "https://pubmed.ncbi.nlm.nih.gov/24737762/",
    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4331536",
    "https://srelherp.uga.edu/frogs-and-toads/wood-frog",
-   "https://vernalpool.org/wood-frog"
+   "https://vernalpool.org/wood-frog",
+   "https://www.in.gov/dnr/fish-and-wildlife/wildlife-resources/animals/wood-frog"
   ],
   "checked": "search-extract",
-  "notes": "mm is snout-vent length (PA Natural Heritage: 1 3/8 to 2 in; other guides up to 3 in). \"Frozen\" is written carefully: sources say up to about 65 to 70 percent of body water freezes, so we avoid \"frozen solid\". Quacking call from a PA vernal pool source; PA Fish and Boat compares it to laughter. Diet not extracted; kept general. Also listed as Rana sylvatica."
+  "notes": "mm is snout-vent length (PA Natural Heritage: 1 3/8 to 2 in; other guides up to 3 in). \"Frozen\" is written carefully: sources say up to about 65 to 70 percent of body water freezes, so we avoid \"frozen solid\". Quacking call from a PA vernal pool source; PA Fish and Boat compares it to laughter. Diet not extracted; kept general. Also listed as Rana sylvatica.",
+  "call": {
+   "kind": "croak",
+   "words": "A quacking, clucking sound, a bit like a duck.",
+   "source": "https://www.in.gov/dnr/fish-and-wildlife/wildlife-resources/animals/wood-frog"
+  }
  },
  {
   "id": "eastern-garter-snake",

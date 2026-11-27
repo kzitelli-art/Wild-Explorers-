@@ -69,7 +69,12 @@
    "https://animaldiversity.org/accounts/Lithobates_clamitans",
    "https://dnr.state.mn.us/reptiles_amphibians/frogs_toads/truefrogs/green.html"
   ],
-  "notes": "mm is typical snout-to-vent length (Maine: 2 to 4 in; Missouri: usually 2 to 3 in, 65 mm is about 2.5 in). No Pennsylvania-specific extract for size or call; the \"abundant in PA\" line comes from the PFBC list already cited by green-frog-tadpole. Active \"both\": TWRA says the call is heard March to September; no extract gave day or night. Drift style burst copied from other creek records (hop-and-hold). 2026-11-27 recheck: both kept. NPS says mainly nocturnal; Animal Diversity Web, BioKIDS and Minnesota DNR say active and calling day and night."
+  "notes": "mm is typical snout-to-vent length (Maine: 2 to 4 in; Missouri: usually 2 to 3 in, 65 mm is about 2.5 in). No Pennsylvania-specific extract for size or call; the \"abundant in PA\" line comes from the PFBC list already cited by green-frog-tadpole. Active \"both\": TWRA says the call is heard March to September; no extract gave day or night. Drift style burst copied from other creek records (hop-and-hold). 2026-11-27 recheck: both kept. NPS says mainly nocturnal; Animal Diversity Web, BioKIDS and Minnesota DNR say active and calling day and night.",
+  "call": {
+   "kind": "twang",
+   "words": "A short, plucked banjo string that goes \"gunk\".",
+   "source": "https://tn.gov/twra/wildlife/amphibians/frogs-and-toads/green-frog.html"
+  }
  },
  {
   "rank": "species",

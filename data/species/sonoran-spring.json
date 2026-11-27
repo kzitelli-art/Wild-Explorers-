@@ -55,10 +55,16 @@
    "https://www.desertmuseum.org/books/nhsd_canyon_treefrog.php",
    "https://www.desertusa.com/mag06/jun/treefrog.html",
    "https://en.wikipedia.org/wiki/Canyon_tree_frog",
-   "https://www.southwesternherp.com/hyla-arenicolor/"
+   "https://www.southwesternherp.com/hyla-arenicolor/",
+   "https://friendsofmaderacanyon.org/wp-content/uploads/2024/03/Canyon-Treefrog-PDF.pdf"
   ],
   "checked": "search-extract",
-  "notes": "mm = body length, 5.0 to 5.5 cm (search summary of Desert Museum/other pages). \"Mostly nocturnal\" is Wikipedia wording; NPS Grand Canyon and reptilesofaz.org say it spends the day (hot weather) in rock crevices, so active=night. Tinaja egg-laying line comes from a search summary about a Utah national monument (Natural Bridges), not Arizona; the bit says only \"after summer rains\" (Desert Museum: July and August). Page fetching was not possible; summaries only."
+  "notes": "mm = body length, 5.0 to 5.5 cm (search summary of Desert Museum/other pages). \"Mostly nocturnal\" is Wikipedia wording; NPS Grand Canyon and reptilesofaz.org say it spends the day (hot weather) in rock crevices, so active=night. Tinaja egg-laying line comes from a search summary about a Utah national monument (Natural Bridges), not Arizona; the bit says only \"after summer rains\" (Desert Museum: July and August). Page fetching was not possible; summaries only.",
+  "call": {
+   "kind": "croak",
+   "words": "A bleating call, like a little lost lamb.",
+   "source": "https://friendsofmaderacanyon.org/wp-content/uploads/2024/03/Canyon-Treefrog-PDF.pdf"
+  }
  },
  {
   "id": "lowland-leopard-frog",
@@ -120,7 +126,12 @@
    "https://www.southwesternherp.com/lithobates-yavapaiensis/"
   ],
   "checked": "search-extract",
-  "notes": "STATUS (be careful): sources seen say Arizona Game and Fish Tier 1 Species of Greatest Conservation Need; an archived 2020 Lower Colorado River program page says species of concern in Arizona; Southwestern Herpetologists Society says protected in AZ and NM; NatureServe apparently secure in AZ; IUCN Least Concern. NOT stated in any extract: federal ESA status (I believe it is not federally listed, unverified), so the card does not say endangered. rare=true because it is a conservation-concern frog, a trophy find, not because it is federally endangered. mm 65 is a typical body length; AmphibiaWeb gives females 46-72 mm and males 53-87 mm. Day/night not stated in sources (only that males call at night), so both. Diet not in extracts."
+  "notes": "STATUS (be careful): sources seen say Arizona Game and Fish Tier 1 Species of Greatest Conservation Need; an archived 2020 Lower Colorado River program page says species of concern in Arizona; Southwestern Herpetologists Society says protected in AZ and NM; NatureServe apparently secure in AZ; IUCN Least Concern. NOT stated in any extract: federal ESA status (I believe it is not federally listed, unverified), so the card does not say endangered. rare=true because it is a conservation-concern frog, a trophy find, not because it is federally endangered. mm 65 is a typical body length; AmphibiaWeb gives females 46-72 mm and males 53-87 mm. Day/night not stated in sources (only that males call at night), so both. Diet not in extracts.",
+  "call": {
+   "kind": "croak",
+   "words": "A string of short, low chuckles.",
+   "source": "https://amphibiaweb.org/species/5187"
+  }
  },
  {
   "id": "flame-skimmer",

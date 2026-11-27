@@ -909,10 +909,16 @@
    "https://animaldiversity.org/accounts/Rhinella_marina",
    "https://www.iucngisd.org/gisd/pdf.php?sc=113",
    "https://discoverwildlife.com/animal-facts/amphibians/cane-toad-guide",
-   "https://en.wikipedia.org/wiki/Cane_toad"
+   "https://en.wikipedia.org/wiki/Cane_toad",
+   "https://museum.wa.gov.au/explore/frogwatch/frogs/cane-toad"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked in this session (animaldiversity.org and amphibiaweb.org would not resolve), so facts come from WebSearch result summaries. mm is snout-vent length, an ESTIMATE of a typical adult (no size figure was in the search summaries). Native range and rainforest occurrence (not at high densities) from ADW; ADW says its original habitat was Amazonian savanna, so it is less common inside closed forest. Sources disagree on gland position (behind the eyes vs over the shoulders); they describe the same parotoid glands. Short fast hops from the GISD/IUCN profile summary."
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (animaldiversity.org and amphibiaweb.org would not resolve), so facts come from WebSearch result summaries. mm is snout-vent length, an ESTIMATE of a typical adult (no size figure was in the search summaries). Native range and rainforest occurrence (not at high densities) from ADW; ADW says its original habitat was Amazonian savanna, so it is less common inside closed forest. Sources disagree on gland position (behind the eyes vs over the shoulders); they describe the same parotoid glands. Short fast hops from the GISD/IUCN profile summary.",
+  "call": {
+   "kind": "trill",
+   "words": "A long, steady trill, like a motor far away.",
+   "source": "https://museum.wa.gov.au/explore/frogwatch/frogs/cane-toad"
+  }
  },
  {
   "id": "smoky-jungle-frog",
@@ -1405,7 +1411,12 @@
    "https://en.wikipedia.org/wiki/Giant_cicada"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked in this session (animaldiversity.org and amphibiaweb.org would not resolve), so facts come from WebSearch result summaries. mm is length to the tips of the folded wings (over 60 mm, Texas Entomology). \"Loudest insect in the Western Hemisphere\": BugGuide; the card says \"one of the loudest in the Americas\". Nymphs at least four years underground on roots: Texas Entomology (Texas data). Amazon link: Embrapa 2026 chapter on Q. gigas as a paricá pest in the Amazon, with exuviae on trunks (figure captions only). One search summary claimed a 2023 renaming to Megatibicen grossus; this looks like a mix-up and was not used. Body colour in the drawing (olive green-brown, clear wings with green veins) is from memory of photos."
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (animaldiversity.org and amphibiaweb.org would not resolve), so facts come from WebSearch result summaries. mm is length to the tips of the folded wings (over 60 mm, Texas Entomology). \"Loudest insect in the Western Hemisphere\": BugGuide; the card says \"one of the loudest in the Americas\". Nymphs at least four years underground on roots: Texas Entomology (Texas data). Amazon link: Embrapa 2026 chapter on Q. gigas as a paricá pest in the Amazon, with exuviae on trunks (figure captions only). One search summary claimed a 2023 renaming to Megatibicen grossus; this looks like a mix-up and was not used. Body colour in the drawing (olive green-brown, clear wings with green veins) is from memory of photos.",
+  "call": {
+   "kind": "buzz",
+   "words": "A very loud, shrill song, like a siren.",
+   "source": "https://en.wikipedia.org/wiki/Giant_cicada"
+  }
  },
  {
   "id": "eighty-eight-butterfly",

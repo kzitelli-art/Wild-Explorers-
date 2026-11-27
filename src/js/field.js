@@ -9,7 +9,7 @@ import { SITES, HABITATS, REGIONS, art, artFit, byId as SPECIES_BY, inForm } fro
 import { S, save } from './state.js';
 import { rOf, weightOf } from './research.js';
 import { pickSpawn } from './spawn.js';
-import { vigour } from './rarity.js';
+import { vigour, tierOf } from './rarity.js';
 import { todayFactor } from './conditions.js';
 import { countCatches } from './missions.js';
 import { kit } from './progress.js';
@@ -18,7 +18,7 @@ import { COARSE, perf, perfReset, dbg, prewarm } from './render.js';
 import { $, openSheet, closeSheet, toast, show, spk } from './ui.js';
 import { renderMap } from './map.js';
 import { SFX } from './sound.js';
-import { trailFor, enterTrail, leaveTrail, resumeTrail, worldOf, timeOfDay } from './trail.js';
+import { trailFor, enterTrail, leaveTrail, resumeTrail, worldOf, timeOfDay, singsNow } from './trail.js';
 import { QS } from './render.js';
 
 export const TRAIL_ON = QS.get('trail') !== '0';
@@ -176,6 +176,8 @@ export function flip(site) {
   const { picks: raw, hasRare } = pickSpawn(siteCfg(), { weight: weightOf, cap: F.SCALE < .7 ? 4 : Infinity, site: F.site.type, time: timeOfDay(), cond: s => todayFactor(s, habitat().region) });
   const picks = raw.map(s => { if (F.beginner) return s;                       // now and then a rare colour form
     for (const m of s.morphs || []) if (Math.random() < m.chance) return inForm(s, m.id); return s; });
+  const singer = F.site.caller;                                    // he followed a song here: the singer is under it
+  if (singer && singsNow(singer) && !picks.some(s => s.id === singer.id)) { const tiers = picks.map(s => tierOf(s)), i = tiers.lastIndexOf('common') >= 0 ? tiers.lastIndexOf('common') : tiers.lastIndexOf('uncommon'); if (i >= 0) picks[i] = singer; else picks.push(singer); }
   stage.classList.toggle('dusk', timeOfDay() === 'dusk'); stage.classList.toggle('night', timeOfDay() === 'night');
   F.hasRare = hasRare;
   F.enc = ENCOUNTERS[habitat().encounter];

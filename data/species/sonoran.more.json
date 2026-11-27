@@ -953,7 +953,12 @@
    "https://herpatlas.sdnhm.org/species/overview/red-spotted-toad/5/"
   ],
   "checked": "search-extract",
-  "notes": "mm is snout-to-vent length, middle of the 3.7 to 7.5 cm range. Its glands are the parotoids; the card avoids calling them poisonous because the extracts did not say so."
+  "notes": "mm is snout-to-vent length, middle of the 3.7 to 7.5 cm range. Its glands are the parotoids; the card avoids calling them poisonous because the extracts did not say so.",
+  "call": {
+   "kind": "trill",
+   "words": "A high, musical trill that can sound like an insect.",
+   "source": "https://amphibiaweb.org/species/260"
+  }
  },
  {
   "id": "great-plains-toad",
@@ -1008,10 +1013,16 @@
    "https://reptilesofaz.org/?p=278",
    "https://herpneb.unl.edu/great-plains-toad/",
    "https://www.dnr.state.mn.us/reptiles_amphibians/frogs_toads/toads/greatplains.html",
-   "https://en.wikipedia.org/wiki/Great_Plains_toad"
+   "https://en.wikipedia.org/wiki/Great_Plains_toad",
+   "https://mynpn.usanpn.org/npnapps/species/Anaxyrus/cognatus"
   ],
   "checked": "search-extract",
-  "notes": "mm is snout-to-vent length inside the Arizona range of 2.2 to 5 inches. Weakest habitat fit of my set: sources say grasslands; the Arizona guide places it in the lower Colorado River valley and croplands west of Phoenix. Placed at the sandy wash after rain; burrowing was not confirmed. Diet not in the extracts."
+  "notes": "mm is snout-to-vent length inside the Arizona range of 2.2 to 5 inches. Weakest habitat fit of my set: sources say grasslands; the Arizona guide places it in the lower Colorado River valley and croplands west of Phoenix. Placed at the sandy wash after rain; burrowing was not confirmed. Diet not in the extracts.",
+  "call": {
+   "kind": "trill",
+   "words": "A loud, ringing trill, like a tiny jackhammer.",
+   "source": "https://mynpn.usanpn.org/npnapps/species/Anaxyrus/cognatus"
+  }
  },
  {
   "id": "sonoran-green-toad",
@@ -1071,7 +1082,12 @@
    "https://www.tucsonherpsociety.info/?p=885"
   ],
   "checked": "search-extract",
-  "notes": "Rare pick: sources do not call it endangered (Wikipedia: population believed stable), but it is above ground only a few weeks a year and lives in a small range. mm is snout-to-vent length (to 57 mm, Desert Museum; males 38 to 48 and females 46 to 58 mm, Arizona guide)."
+  "notes": "Rare pick: sources do not call it endangered (Wikipedia: population believed stable), but it is above ground only a few weeks a year and lives in a small range. mm is snout-to-vent length (to 57 mm, Desert Museum; males 38 to 48 and females 46 to 58 mm, Arizona guide).",
+  "call": {
+   "kind": "buzz",
+   "words": "A short buzz, like the buzzer on an alarm clock.",
+   "source": "https://desertmuseum.org/books/nhsd_green_toad.php"
+  }
  },
  {
   "id": "horse-lubber-grasshopper",

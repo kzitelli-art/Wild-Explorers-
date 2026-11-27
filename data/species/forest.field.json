@@ -121,10 +121,16 @@
    "https://www.uky.edu/Ag/CritterFiles/casefile/insects/crickets/crickets.htm",
    "https://mdc.mo.gov/node/219220",
    "https://ento.csiro.au/education/insects/orthoptera_families/gryllidae.html",
-   "https://fieldofmar-e.schools.nsw.gov.au/fact-sheets/invertebrates/cricket-fact-sheet"
+   "https://fieldofmar-e.schools.nsw.gov.au/fact-sheets/invertebrates/cricket-fact-sheet",
+   "https://orthsoc.org/sina/489a.htm"
   ],
   "checked": "search-extract",
-  "notes": "mm is body length, 15 to 25 mm (search extract; pest-control and Wikiwand pages). The name refers to the type series collected in Pennsylvania (Orthoptera Species File); adults August to frost in the northeastern US (Vermont Atlas of Life). Ears on the front tibiae is a field-cricket-family fact (CSIRO, school fact sheet). Hiding under rocks and logs by day is from the Kentucky extension page about crickets in general. Diet is from Missouri's field-cricket page (genus level). Wing-rubbing extract came partly from a pest-control page and Wikiwand."
+  "notes": "mm is body length, 15 to 25 mm (search extract; pest-control and Wikiwand pages). The name refers to the type series collected in Pennsylvania (Orthoptera Species File); adults August to frost in the northeastern US (Vermont Atlas of Life). Ears on the front tibiae is a field-cricket-family fact (CSIRO, school fact sheet). Hiding under rocks and logs by day is from the Kentucky extension page about crickets in general. Diet is from Missouri's field-cricket page (genus level). Wing-rubbing extract came partly from a pest-control page and Wikiwand.",
+  "call": {
+   "kind": "chirp",
+   "words": "Loud, clear chirps, two or three every second.",
+   "source": "https://orthsoc.org/sina/489a.htm"
+  }
  },
  {
   "id": "hickory-tussock-caterpillar",

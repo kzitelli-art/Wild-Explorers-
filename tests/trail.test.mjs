@@ -187,3 +187,27 @@ test('a trail buddy: an animal he caught walks behind him, and follows when he w
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
 });
+
+test('a hidden animal sings: notes rise from its cover, and under it is the singer', async () => {
+  const h = await open(browser, TABLET, { place: null, trail: true });
+  const { page } = h;
+  await page.evaluate(() => { window.__cc.TRAIL_TUNE.singers = 1; });
+  await enter(h);
+  const pick = await page.evaluate(() => { const t = window.__cc.trail, i = t.spots.findIndex(s => s.rec.caller && !s.fishing && t.side(s) < 0) >= 0 ? t.spots.findIndex(s => s.rec.caller && !s.fishing && t.side(s) < 0) : t.spots.findIndex(s => s.rec.caller && !s.fishing);
+    if (i < 0) return null; const s = t.spots[i], c = s.rec.caller;
+    t.day.t = c.active === 'day' ? .2 : .7; t.me.x = s.x; t.me.y = s.y + 110; t.target = null;
+    return { i, x: s.x, y: s.y, id: c.id, kind: c.call.kind }; });
+  assert.ok(pick, 'some cover in the woods hides a singer');
+  assert.equal(await page.locator('.tspot .tnotes').count() > 0, true);
+  await page.waitForFunction(i => window.__cc.trail.spots[i].el.classList.contains('sing'), pick.i, { timeout: 12000 });
+  await shot(h, 'trail-singing');
+  for (let k = 0; k < 20 && !(await page.locator('#closeup:not([hidden])').count()); k++) {
+    const t = await T(page), b = await page.locator('#field').boundingBox();
+    if (b) await page.mouse.click(b.x + pick.x - t.cam.x, b.y + pick.y - t.cam.y);
+    await page.waitForTimeout(900);
+  }
+  await page.waitForSelector('#closeup:not([hidden]) .crit');
+  assert.ok(await page.evaluate(id => window.__cc.F.crits.some(c => c.s.id === id), pick.id), `the ${pick.id} is under it`);
+  assert.deepEqual(h.errors, []);
+  await h.ctx.close();
+});

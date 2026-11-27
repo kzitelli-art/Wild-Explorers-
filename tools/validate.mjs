@@ -36,6 +36,7 @@ export function validate(d, { needSources = true } = {}) {
     if (!Object.keys(h.sites || {}).length) err(who, 'has no sites');
   }
 
+  const CALL_KINDS = ['chirp', 'trill', 'peep', 'croak', 'twang', 'buzz', 'rasp', 'whistle', 'click'];
   for (const s of d.species) {
     const who = `species ${s.id || '(no id)'}`;
     if (!isStr(s.id) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.id)) err(who, 'id must be lowercase-hyphenated');
@@ -44,6 +45,11 @@ export function validate(d, { needSources = true } = {}) {
     for (const k of ['name', 'sci', 'rank', 'fact']) if (!isStr(s[k])) err(who, `missing ${k}`);
     if (!MOUNTS.includes(s.mount)) err(who, `mount must be one of ${MOUNTS}`);
     if (!(s.mm > 0)) err(who, 'mm must be a positive length');
+    if (s.call !== undefined) {                                        // what it sounds like (trail.js plays it; the card says it)
+      const c = s.call;
+      if (!c || !CALL_KINDS.includes(c.kind)) err(who, `call.kind must be one of ${CALL_KINDS}`);
+      else { if (!isStr(c.words) || c.words.length > 90) err(who, 'call.words: one short sentence'); if (!isStr(c.source) || !/^https?:\/\//.test(c.source)) err(who, 'call.source must be a URL'); }
+    }
     for (const [k, t] of Object.entries(MOVE)) if (typeof (s.move || {})[k] !== t) err(who, `move.${k} must be a ${t}`);
     for (const k of QUICK) if (!isStr((s.quick || {})[k])) err(who, `quick.${k} missing`);
     if (!Array.isArray(s.more) || s.more.length < 2 || !s.more.every(isStr)) err(who, 'needs at least two "more" facts');

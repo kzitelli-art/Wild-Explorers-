@@ -187,7 +187,12 @@
    "https://www.aquariumofpacific.org/onlinelearningcenter/species/sonoran_desert_toad"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length, about 7 inches (18 cm); NPS gives 10 to 19 cm. \"Largest native toad in the US\" (Fox 10 quoting the Tucson Herpetological Society) was softened to \"one of the biggest\". Tadpoles were not searched."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length, about 7 inches (18 cm); NPS gives 10 to 19 cm. \"Largest native toad in the US\" (Fox 10 quoting the Tucson Herpetological Society) was softened to \"one of the biggest\". Tadpoles were not searched.",
+  "call": {
+   "kind": "whistle",
+   "words": "A weak, low whistle, a bit like a far-off ferryboat.",
+   "source": "https://desertmuseum.org/books/nhsd_desert_toad.php"
+  }
  },
  {
   "id": "western-banded-gecko",
@@ -671,7 +676,12 @@
    "https://archive.org/download/biostor-169953/biostor-169953.pdf"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. No reliable size was found (one informal photo record says over 50 mm long, probably with wings); mm 30 is an estimate of body length and should be checked. The sweating research (Toolson and Hadley) is on this species; \"no other insect had been shown to sweat\" in the Desert Museum article was softened to \"one of the only\". Colour varies (black to brown); the pale collar comes from the original 1921 description."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. No reliable size was found (one informal photo record says over 50 mm long, probably with wings); mm 30 is an estimate of body length and should be checked. The sweating research (Toolson and Hadley) is on this species; \"no other insect had been shown to sweat\" in the Desert Museum article was softened to \"one of the only\". Colour varies (black to brown); the pale collar comes from the original 1921 description.",
+  "call": {
+   "kind": "buzz",
+   "words": "A loud, buzzing sound.",
+   "source": "https://mynpn.usanpn.org/npnapps/species/Diceroprocta/apache"
+  }
  },
  {
   "id": "thistledown-velvet-ant",

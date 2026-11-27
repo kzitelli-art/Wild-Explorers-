@@ -73,6 +73,20 @@ export function ambient(name, level) {
 }
 export function hush() { for (const L of Object.values(loops)) if (ctx) L.g.gain.setTargetAtTime(0, ctx.currentTime, 0.15); }
 
+/** an animal's call, from its "call.kind" in the data, as loud as v (0..1, by how near it is) */
+export const CALLS = {
+  chirp: v => { for (let i = 0; i < 3; i++) tone(4400, 4300, 0.04, 0.09 * v, 'sine', i * 0.07); },
+  trill: v => { for (let i = 0; i < 28; i++) tone(1700, 1680, 0.022, 0.07 * v, 'sine', i * 0.045); },
+  peep: v => tone(2500, 3100, 0.16, 0.12 * v, 'sine'),
+  croak: v => { for (let i = 0; i < 3; i++) { tone(330, 260, 0.08, 0.12 * v, 'sawtooth', i * 0.13); noise(0.07, 0.06 * v, 700, 2, 'bandpass', i * 0.13); } },
+  twang: v => { tone(240, 180, 0.22, 0.16 * v, 'triangle'); tone(480, 360, 0.12, 0.05 * v, 'sine'); },
+  buzz: v => { for (let i = 0; i < 12; i++) noise(0.11, 0.06 * v, 5200, 3, 'bandpass', i * 0.1); tone(5000, 5000, 1.2, 0.015 * v, 'sawtooth'); },
+  rasp: v => { for (let i = 0; i < 3; i++) noise(0.09, 0.1 * v, 7000, 2.5, 'bandpass', i * 0.16); },
+  whistle: v => { tone(2900, 2700, 0.09, 0.09 * v, 'sine'); tone(3200, 3000, 0.09, 0.07 * v, 'sine', 0.14); },
+  click: v => { for (let i = 0; i < 4; i++) tone(1800, 900, 0.018, 0.12 * v, 'square', i * 0.09); },
+};
+export const playCall = (kind, v = 1) => { const f = CALLS[kind]; if (f && v > 0.02) f(Math.min(1, v)); };
+
 export const isMuted = () => muted;
 export function setMuted(m) {
   muted = !!m; try { localStorage.setItem('cc-muted', muted ? '1' : '0'); } catch (e) {}
