@@ -163,3 +163,8 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - With the UV flashlight (Me, field kit), turn over rocks in the desert after dark: scorpions glow.
 - The world cards show the season and whether it is raining. On a rainy day the trail has rain.
 - Tap the creek without waders: he should walk to his own bank, not around by the causeway.
+
+## New character start and online saves (2026-11-27)
+- On a new device (or Me, Change explorer, New explorer): three steps. Can Zayn make his own look without help? Is the welcome exciting?
+- Me, For grown-ups: Turn on. Write down the family code. On a second iPad (or the Home Screen copy), make any explorer, then Me, For grown-ups, I have a code: everyone should arrive.
+- Online saves need the new deploy with its function (tools/pack-deploy.mjs). Netlify credits must allow builds.

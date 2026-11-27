@@ -17,6 +17,7 @@ export function save() {
   try {
     S.meta = { version: SAVE_VERSION, saved: new Date().toISOString() };
     localStorage.setItem(KEY, JSON.stringify(S));
+    dispatchEvent(new Event('cc-saved'));          // online saves, when a grown-up has turned them on
   } catch (e) {}
 }
 /** Read the stored collection. An older save is copied aside before it is upgraded. */

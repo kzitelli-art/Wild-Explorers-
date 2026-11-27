@@ -17,6 +17,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (new URL(req.url).pathname.startsWith('/api/')) return;      // online saves are always fetched fresh, never from the cache
   e.respondWith(caches.open(CACHE).then(async cache => {
     const hit = await cache.match(req, { ignoreSearch: req.mode === 'navigate' });
     const fresh = fetch(req).then(res => { if (res && res.ok) cache.put(req.mode === 'navigate' ? './' : req, res.clone()); return res; });

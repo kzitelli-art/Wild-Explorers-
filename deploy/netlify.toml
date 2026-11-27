@@ -1,0 +1,7 @@
+# Wild Explorers on Netlify: the game is static (site/), plus one function for optional online saves.
+[build]
+  publish = "site"
+  command = ""
+
+[functions]
+  directory = "netlify/functions"

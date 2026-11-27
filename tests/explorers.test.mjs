@@ -14,18 +14,30 @@ let browser;
 test.before(async () => { browser = await chromium.launch(); });
 test.after(async () => { await browser.close(); });
 
-test('a new device is one tap to play; nothing says Zayn; the name comes later', async () => {
+test('a new device makes an explorer in three steps; nothing says Zayn; the name can come later', async () => {
   const ctx = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true });
   const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(String(e)));
   await ctx.route(/^https?:\/\//, r => r.abort());
   await page.goto(URL0 + '?trail=0');
   await page.waitForSelector('#v-who.on #playbtn');
   assert.ok(!/Zayn/.test(await page.locator('body').innerText()), 'no name is assumed');
-  assert.equal(await page.locator('#v-who input').count(), 0, 'nothing to fill in before playing');
+  assert.equal(await page.locator('.whocard').count(), 1, 'one card: make your explorer');
   await page.screenshot({ path: path.join(ROOT, 'tests/screenshots/tablet-home-new.png') });
   const h = { page, ctx, vp: { ...TABLET }, errors };
   await tap(h, page.locator('#playbtn'));
-  await page.waitForSelector('#v-field.on #map .region', { timeout: 10000 });          // one tap, and he is choosing where to go
+  // step 1: choose a look with big buttons
+  await page.waitForSelector('.maker .mkdots');
+  await tap(h, page.locator('.mkhead[data-slot=hairStyle][data-i="2"]'));
+  await tap(h, page.locator('#w-next'));
+  // step 2: the name can wait
+  await page.waitForSelector('#w-name');
+  await tap(h, page.locator('#w-later'));
+  // step 3: a welcome, then the worlds, with Chestnut Ridge marked as the place to start
+  await page.waitForSelector('.mkgo');
+  assert.match(await page.locator('.maker').innerText(), /Welcome, explorer!/);
+  await tap(h, page.locator('.mkgo'));
+  await page.waitForSelector('#v-field.on #map .region', { timeout: 10000 });
+  assert.equal((await readSave(page)).profile.look.hairStyle, 2, 'the look he chose is kept');
   await setName(h, 'Mia');
   await toMap(h);
   assert.match(await page.locator('.mapme').innerText(), /Mia/);

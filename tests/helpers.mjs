@@ -45,14 +45,23 @@ export async function open(browser, vp, { url = URL0, query = '', init, offline 
   return h;
 }
 
-/** the title screen: tap Play (naming a brand-new explorer), then step back to the map */
+/** the three steps of making an explorer: look, name (or later), welcome */
+export async function makeExplorer(h, name) {
+  const { page } = h;
+  await page.waitForSelector('#w-next'); await tap(h, page.locator('#w-next'));
+  await page.waitForSelector('#w-name');
+  if (name) { await page.fill('#w-name', name); await tap(h, page.locator('#w-go')); }
+  else await tap(h, page.locator('#w-later'));
+  await page.waitForSelector('.mkgo'); await tap(h, page.locator('.mkgo'));
+}
+/** the title screen: pick the explorer (on a new device, make one), then the world picker */
 export async function play(h, name = 'Sam') {
   const { page } = h;
   await page.waitForSelector('#v-who.on #playbtn');
   const fresh = (await page.locator('#playbtn').getAttribute('data-who')) === '';
   await tap(h, page.locator('#playbtn'));
+  if (fresh) await makeExplorer(h, name);
   await page.waitForSelector('#v-field.on');
-  if (fresh && name) await setName(h, name);
   await toMap(h);
 }
 export async function setName(h, name) {
@@ -72,9 +81,7 @@ export async function toMap(h) {
 export async function newExplorer(h, name) {
   const { page } = h;
   if (await page.locator('#whonew').count()) await tap(h, page.locator('#whonew'));
-  await page.waitForSelector('#w-name');
-  await page.fill('#w-name', name);
-  await tap(h, page.locator('#w-go'));
+  await makeExplorer(h, name);
   await page.waitForSelector('#v-field.on');
   await toMap(h);
 }

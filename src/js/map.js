@@ -51,16 +51,16 @@ const lastRegion = () => { try { const h = localStorage.getItem('cc-last.' + cur
 /* The world picker: four places to walk, each a painted scene with its animals.
    Tapping anywhere on a world walks straight onto its trail. */
 function renderWorlds() {
-  const rk = rank(), hint = document.getElementById('hshint'), last = lastRegion();
+  const rk = rank(), hint = document.getElementById('hshint'), last = lastRegion(), start = !last && rk.badges === 0 ? REGIONS[0].id : null;   // a new explorer: start at home
   $('map').innerHTML = `
   <div class="worldhead"><h2>Pick a world</h2>
    <button class="mapme" id="mapme" aria-label="Change explorer">${avatar(S.profile.look, S, 48)}<span><b>${esc(S.profile.name || 'Explorer')}</b><i>${rk.badges} badge${rk.badges === 1 ? '' : 's'} &middot; change</i></span></button></div>
   <div class="regions worlds">${REGIONS.map(r => {
     const book = badgeBook(r.id), heroes = (r.heroes || []).map(byId).filter(Boolean);
-    return `<div class="region world${r.id === last ? ' last' : ''}" data-go="${r.habitats[0]}" data-r="${r.id}" role="button" tabindex="0" aria-label="Explore ${esc(r.name)}">
+    return `<div class="region world${r.id === last || r.id === start ? ' last' : ''}" data-go="${r.habitats[0]}" data-r="${r.id}" role="button" tabindex="0" aria-label="Explore ${esc(r.name)}">
      <div class="wscene">${withSky((BANNERS[r.id] || (() => ''))().replace('viewBox="0 0 400 130"', 'viewBox="0 -70 400 200"'), r.id)}
       ${heroes.map((s, i) => `<span class="whero h${i}">${artFit(s, i ? 74 : 112)}</span>`).join('')}
-      ${r.id === last ? '<span class="wlast">You were here</span>' : ''}
+      ${r.id === last ? '<span class="wlast">You were here</span>' : r.id === start ? '<span class="wlast">Start here</span>' : ''}
       ${r.geo ? globe(r.geo) : ''}
       <button class="about" data-about="${r.id}" aria-label="About ${esc(r.name)}">?</button></div>
      <div class="wfoot"><div class="wname"><b>${esc(r.name)}</b><span>${esc(r.where)}</span><em>${book.earned} of ${book.slots} badges</em><span class="wtoday">${todayLine(r.id)}</span>${(ar => ar.length > 1 ? `<span class="wareas">${ar.length} places${(k => k ? ` &middot; ${k} to unlock` : '')(ar.filter(x => areaLock(r, x)).length)}</span>` : '')(areasOf(r))}</div>

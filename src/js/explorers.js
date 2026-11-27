@@ -44,6 +44,21 @@ export function addExplorer(data) {
   return id;
 }
 
+/* ---------- online saves: each explorer has an id that is the same on every device ---------- */
+const newUid = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), b => 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]).join('');
+/** this explorer's id for online saves, made the first time it is asked for */
+export function uidOf(id) { const e = ix.list.find(x => x.id === id); if (!e) return null; if (!e.uid) { e.uid = newUid(); write(); } return e.uid; }
+export const idForUid = uid => (ix.list.find(e => e.uid === uid) || {}).id || null;
+export const rawSave = id => store.get(keyFor(id));
+/** replace an explorer's save with a newer one from online; the old one is kept aside first */
+export function replaceSave(id, data) {
+  const old = store.get(keyFor(id));
+  if (old) store.set(`${keyFor(id)}.before-sync`, old);
+  return store.set(keyFor(id), JSON.stringify(data));
+}
+/** an explorer made on another device arrives here */
+export function addRemoteExplorer(uid, data) { const id = addExplorer(data); const e = ix.list.find(x => x.id === id); e.uid = uid; write(); return id; }
+
 /** removing an explorer keeps their save, renamed aside, so a grown-up can still get it back */
 export function retireExplorer(id) {
   const raw = store.get(keyFor(id));

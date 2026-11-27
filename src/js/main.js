@@ -1,11 +1,12 @@
 import { BUILD, TUNING } from './config.js';
 import { renderBadges } from './badges.js';
+import { initSync, saved as syncSaved } from './sync.js';
 import { resetTouch } from './museum.js';
 import { initStamina, paint as paintStamina } from './stamina.js';
 import { S, loadStored } from './state.js';
 import { initExplorers } from './explorers.js';
 const QS0 = new URLSearchParams(location.search);
-import { initWho, showWho } from './who.js';
+import { initWho, showWho, isChoosing, currentId } from './who.js';
 import { museum } from './museum.js';
 import { initTabs, initSpeech, whenShown, whenTappedAgain, toast, show } from './ui.js';
 import { initDebug, RASTER, RENDERER } from './render.js';
@@ -45,6 +46,9 @@ addEventListener('cc-who', () => {
 const ix = initExplorers();
 if (ix.current) { const r = loadStored(); boot = r; }
 showWho();
+// online saves: off unless a grown-up turned them on. Newer saves from another device arrive here.
+addEventListener('cc-saved', syncSaved);
+initSync(n => { if (isChoosing()) { if (currentId()) { const r = loadStored(); boot = r; } showWho(); toast(n === 1 ? 'One explorer was updated from online.' : `${n} explorers were updated from online.`); } });
 
 // for tests and for poking at from the console; the game itself never reads this
 window.__cc = { BUILD, TUNING, S, F, RASTER, RENDERER, boot, buildExport, progress, enterHabitat, trail, TRAIL_TUNE };

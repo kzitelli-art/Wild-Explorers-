@@ -8,6 +8,7 @@ import { explorers, choose, addExplorer, peek, currentId } from './explorers.js'
 import { kit, totalCaught } from './progress.js';
 import { avatar } from './character.js';
 import { $, esc, spk, show, toast } from './ui.js';
+import { WARDROBE } from './data.js';
 import { SFX } from './sound.js';
 
 let onPick = () => {};
@@ -50,22 +51,12 @@ export function showWho() {
     ${ordered.length ? ordered.map(([id, st], i) => `<button class="whocard${i ? '' : ' main'}" ${i ? '' : 'id="playbtn" '}data-who="${id}">
       <span class="whofig">${avatar(st.profile.look, st, 150, { pet: true })}</span>
       <b>${esc(st.profile.name || 'Explorer')}</b><i>${badges(st)}</i></button>`).join('')
-    : `<button class="whocard main" id="playbtn" data-who=""><span class="whofig">${avatar(starter, blank(), 150)}</span><b>Start</b><i>Tap to begin</i></button>`}
-    <button class="whocard whoadd" id="whonew"><span class="whoplus" aria-hidden="true">+</span><b>New explorer</b><i>Make a character</i></button>
+    : `<button class="whocard main" id="playbtn" data-who=""><span class="whofig">${avatar(starter, blank(), 150)}</span><b>Make your explorer</b><i>Tap to begin</i></button>`}
+    ${ordered.length ? `<button class="whocard whoadd" id="whonew"><span class="whoplus" aria-hidden="true">+</span><b>New explorer</b><i>Make a character</i></button>` : ''}
    </div></div>`;
-  $('who').querySelectorAll('[data-who]').forEach(b => b.onclick = () => b.dataset.who ? pick(b.dataset.who) : quickStart());
-  $('whonew').onclick = () => newExplorer(!ordered.length);
+  $('who').querySelectorAll('[data-who]').forEach(b => b.onclick = () => b.dataset.who ? pick(b.dataset.who) : newExplorer(true));
+  if ($('whonew')) $('whonew').onclick = () => newExplorer(false);
   show('who');
-}
-
-/** a brand-new device: one tap makes an explorer and starts playing */
-function quickStart() {
-  const r = n => Math.floor(Math.random() * n);
-  const st = blank(); st.profile.name = ''; st.profile.look = { ...st.profile.look, skin: r(6), hair: r(6), vest: r(6), hat: r(6), hairStyle: r(7), hatStyle: r(4) };
-  const id = addExplorer(st);
-  choose(id); replaceState(st); save();
-  SFX.chime(); document.body.classList.remove('choosing');
-  onPick({ fresh: true, place: null });
 }
 
 function pick(id) {
@@ -77,33 +68,73 @@ function pick(id) {
   onPick({ ...r, place: null });              // next: pick a world
 }
 
+/* ============ MAKING AN EXPLORER ============
+   Three clear steps, with dots to show where he is: make your look (big
+   buttons, everything visible, or "Surprise me"), your name (or later),
+   and a welcome. Only the free things to wear are offered; the rest are
+   earned by exploring. */
+const FREE = { skin: 6, hairStyle: 7, hair: 6, hatStyle: 4, hat: 6, vest: 6, glasses: 2 };
+const swatch = (slot, i, on, col) => `<button class="mksw${on ? ' on' : ''}" data-slot="${slot}" data-i="${i}" style="background:${col}" aria-label="${slot} ${i + 1}"></button>`;
 function newExplorer(first) {
   document.body.classList.add('choosing');
   const r = n => Math.floor(Math.random() * n);
-  const look = { ...blank().profile.look, skin: r(6), hair: r(6), vest: r(6), hat: r(6), hairStyle: r(7), hatStyle: r(4) };
-  let name = '';
+  const surprise = () => ({ skin: r(6), hairStyle: r(7), hair: r(6), hatStyle: r(4), hat: r(6), vest: r(6), glasses: r(4) ? 0 : 1 });
+  const look = { ...blank().profile.look, ...surprise() };
+  let name = '', step = 1;
+  const C = WARDROBE.colors;
+  const head = L => avatar(L, blank(), 64, { head: true });
+  const dots = () => `<div class="mkdots" aria-label="Step ${step} of 3">${[1, 2, 3].map(i => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>`;
   const paint = () => {
-    $('who').innerHTML = `<div class="whonewcard">
-     <h2 class="whohead">${spk(first ? "Hello, explorer. What is your name?" : 'A new explorer. What is your name?')}${first ? 'Hello, explorer!' : 'A new explorer'}</h2>
-     <button class="whofig big" id="w-shuffle" aria-label="Change how you look">${avatar(look, blank(), 200)}<span class="shufflehint">Tap to change</span></button>
-     <label class="whoname">Your name<input type="text" id="w-name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(name)}" placeholder="Type your name"></label>
-     <div class="btnrow"><button class="ghost" id="w-back">Back</button><button id="w-go"${name.trim() ? '' : ' disabled'}>Start exploring</button></div></div>`;
-    $('w-shuffle').onclick = () => { name = $('w-name').value; const r = n => Math.floor(Math.random() * n);
-      Object.assign(look, { skin: r(6), hair: r(6), vest: r(6), hat: r(6), hairStyle: r(7), hatStyle: r(4) }); SFX.pop(); paint(); };
-    const inp = $('w-name');
-    inp.oninput = () => { name = inp.value; $('w-go').disabled = !name.trim(); };
-    inp.onkeydown = e => { if (e.key === 'Enter' && name.trim()) go(); };
-    if ($('w-back')) $('w-back').onclick = showWho;
-    $('w-go').onclick = go;
-  };
-  const go = () => {
-    const n = name.replace(/[<>]/g, '').trim().slice(0, 20); if (!n) return;
-    const st = blank(); st.profile.name = n; st.profile.look = { ...look };
-    const id = addExplorer(st);
-    choose(id); replaceState(st); save();
-    SFX.chime(); document.body.classList.remove('choosing');
-    toast(`Welcome, ${n}.`);
-    onPick({ fresh: true, place: null });
+    if (step === 1) {
+      const row = (label, html) => `<div class="mkrow"><span class="mklab">${label}</span><div class="mkopts">${html}</div></div>`;
+      $('who').innerHTML = `<div class="maker">${dots()}
+       <h2 class="whohead">${spk('Make your explorer. Tap to choose.')}Make your explorer</h2>
+       <div class="mkstage">${avatar(look, blank(), 230)}</div>
+       <div class="mkrows">
+        ${row('Skin', C.skin.slice(0, FREE.skin).map((c, i) => swatch('skin', i, look.skin === i, c)).join(''))}
+        ${row('Hair', Array.from({ length: FREE.hairStyle }, (_, i) => `<button class="mkhead${look.hairStyle === i ? ' on' : ''}" data-slot="hairStyle" data-i="${i}" aria-label="Hair ${i + 1}">${head({ ...look, hairStyle: i, hatStyle: 2 })}</button>`).join(''))}
+        ${row('Hair colour', C.hair.slice(0, FREE.hair).map((c, i) => swatch('hair', i, look.hair === i, c)).join(''))}
+        ${row('Hat', Array.from({ length: FREE.hatStyle }, (_, i) => `<button class="mkhead${look.hatStyle === i ? ' on' : ''}" data-slot="hatStyle" data-i="${i}" aria-label="${WARDROBE.hatStyle[i].name}">${head({ ...look, hatStyle: i })}</button>`).join(''))}
+        ${look.hatStyle === 2 ? '' : row('Hat colour', C.hat.slice(0, FREE.hat).map((c, i) => swatch('hat', i, look.hat === i, c)).join(''))}
+        ${row('Jacket', C.vest.slice(0, FREE.vest).map((c, i) => swatch('vest', i, look.vest === i, c)).join(''))}
+        ${row('Glasses', [0, 1].map(i => `<button class="mkhead${(look.glasses || 0) === i ? ' on' : ''}" data-slot="glasses" data-i="${i}" aria-label="${WARDROBE.glasses[i].name}">${head({ ...look, glasses: i })}</button>`).join(''))}
+       </div>
+       <div class="btnrow mkbtns"><button class="ghost" id="w-back">Back</button><button class="ghost" id="w-shuffle">&#127922; Surprise me</button><button id="w-next">Next &rsaquo;</button></div></div>`;
+      $('who').querySelectorAll('[data-slot]').forEach(bt => bt.onclick = () => { look[bt.dataset.slot] = +bt.dataset.i; SFX.pop(); paint(); });
+      $('w-shuffle').onclick = () => { Object.assign(look, surprise()); SFX.found(); paint(); };
+      $('w-back').onclick = showWho;
+      $('w-next').onclick = () => { step = 2; SFX.pop(); paint(); };
+    } else if (step === 2) {
+      $('who').innerHTML = `<div class="maker">${dots()}
+       <h2 class="whohead">${spk('What is your name?')}What is your name?</h2>
+       <div class="mkstage small">${avatar(look, blank(), 150)}</div>
+       <label class="whoname">Your name<input type="text" id="w-name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(name)}" placeholder="Type your name"></label>
+       <div class="btnrow mkbtns"><button class="ghost" id="w-back">Back</button><button class="ghost" id="w-later">Add it later</button><button id="w-go"${name.trim() ? '' : ' disabled'}>Next &rsaquo;</button></div></div>`;
+      const inp = $('w-name');
+      inp.oninput = () => { name = inp.value; $('w-go').disabled = !name.trim(); };
+      inp.onkeydown = e => { if (e.key === 'Enter' && name.trim()) { step = 3; paint(); } };
+      $('w-back').onclick = () => { name = inp.value; step = 1; paint(); };
+      $('w-later').onclick = () => { name = ''; step = 3; paint(); };
+      $('w-go').onclick = () => { step = 3; SFX.pop(); paint(); };
+    } else {
+      const n = name.replace(/[<>]/g, '').trim().slice(0, 20);
+      const hello = n ? `Welcome, ${n}!` : 'Welcome, explorer!';
+      $('who').innerHTML = `<div class="maker welcome">${dots()}
+       <div class="confetti" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:${(i % 9) * .12}s;background:${['#f0c040', '#5f8f3a', '#d8322a', '#3f6a8a', '#f070b0'][i % 5]}"></i>`).join('')}</div>
+       <div class="mkstage hop">${avatar(look, blank(), 210)}</div>
+       <h2 class="whohead">${spk(hello + ' You are a New Explorer. Turn over logs and rocks to find animals. Every animal you find is a badge.')}${esc(hello)}</h2>
+       <p class="mkwelcome">You are a <b>New Explorer</b>. Turn over logs and rocks to find animals. Every animal you find is a badge.</p>
+       <button id="w-go" class="mkgo">Pick a world &rsaquo;</button></div>`;
+      SFX.chime();
+      $('w-go').onclick = () => {
+        const st = blank(); st.profile.name = n; st.profile.look = { ...look };
+        const id = addExplorer(st);
+        choose(id); replaceState(st); save();
+        document.body.classList.remove('choosing');
+        if (n) toast(`Welcome, ${n}.`);
+        onPick({ fresh: true, place: null });
+      };
+    }
   };
   paint(); show('who');
 }

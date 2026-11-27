@@ -5,7 +5,8 @@
 import { REGIONS, artSvg, artSize } from './data.js';
 import { S, save } from './state.js';
 import { rank, skills, kit, badgeBook, badgeTier } from './progress.js';
-import { $, esc, show } from './ui.js';
+import { $, esc, show, toast } from './ui.js';
+import { syncState, turnOn, turnOff, syncAll } from './sync.js';
 import { detail, tally } from './guide.js';
 import { byId } from './data.js';
 
@@ -16,6 +17,28 @@ import { speak } from './ui.js';
 import { openSheet, closeSheet } from './ui.js';
 
 const stars = (n, of = 5) => `<span class="stars" aria-label="${n} of ${of} stars">${'★'.repeat(n)}<i>${'★'.repeat(of - n)}</i></span>`;
+
+const ago = iso => { if (!iso) return 'not yet'; const m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
+function grownupHtml() {
+  const c = syncState();
+  if (!c.on) return `<p><b>Save online.</b> Keep every explorer's progress on your website, so it survives a reset and can be opened on another iPad with a family code. Photos of real finds stay on this iPad.</p>
+    <div class="btnrow"><button id="g-on">Turn on</button><button class="ghost" id="g-code">I have a code</button></div>`;
+  return `<p><b>Saving online.</b> Last saved: ${ago(c.last)}${c.err ? ' &middot; could not reach the website, will try again' : ''}.</p>
+    <p>Family code, to open this collection on another iPad:</p><div class="famcode">${esc(c.code)}</div>
+    <div class="btnrow"><button id="g-sync">Save now</button><button class="ghost" id="g-off">Turn off</button></div>`;
+}
+function bindGrownup() {
+  const redraw = () => { $('grownup').innerHTML = grownupHtml(); bindGrownup(); };
+  const on = async code => { const r = await turnOn(code); redraw(); toast(r.ok ? (r.changed ? 'Saved online, and explorers arrived from your other device.' : 'Saving online.') : r.why); if (r.changed) window.dispatchEvent(new Event('cc-who')); };
+  if ($('g-on')) $('g-on').onclick = () => on();
+  if ($('g-code')) $('g-code').onclick = () => {
+    openSheet(`<h3>Family code</h3><form class="recform" onsubmit="return false"><label class="whoname">The code from your other iPad<input type="text" id="g-in" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="otter-maple-river-ridge-482"></label></form>
+     <div class="btnrow"><button class="ghost" id="g-cancel">Cancel</button><button id="g-ok">Use this code</button></div>`, { close: true });
+    $('g-cancel').onclick = closeSheet; $('g-ok').onclick = () => { const v = $('g-in').value; closeSheet(); on(v); };
+  };
+  if ($('g-sync')) $('g-sync').onclick = async () => { const r = await syncAll(false); redraw(); toast(r.ok ? 'Saved online.' : 'Could not reach the website. It will try again.'); };
+  if ($('g-off')) $('g-off').onclick = () => { turnOff(); redraw(); toast('Online saving is off. Everything is still on this iPad.'); };
+}
 
 export function renderMe() {
   const rk = rank(), ks = kit(), look = S.profile.look;
@@ -30,7 +53,10 @@ export function renderMe() {
    </div>
   </div>
   <h3 class="mehead">Field kit</h3>
-  <div class="kitlist">${ks.map(k => `<div class="kit${k.have ? ' have' : ''}"><b>${esc(k.name)}</b><span>${k.have ? `Opens ${esc(k.opens)}` : `Find ${k.need} more to earn it. Opens ${esc(k.opens)}.`}</span></div>`).join('')}</div>`;
+  <div class="kitlist">${ks.map(k => `<div class="kit${k.have ? ' have' : ''}"><b>${esc(k.name)}</b><span>${k.have ? `Opens ${esc(k.opens)}` : `Find ${k.need} more to earn it. Opens ${esc(k.opens)}.`}</span></div>`).join('')}</div>
+  <h3 class="mehead">For grown-ups</h3>
+  <div class="grownup" id="grownup">${grownupHtml()}</div>`;
+  bindGrownup();
   $('meswitch').onclick = () => window.dispatchEvent(new Event('cc-who'));
   $('namebtn').onclick = () => {
     openSheet(`<h3>What is your name?</h3><form class="recform" onsubmit="return false"><label class="whoname">Your name<input type="text" id="n-name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(S.profile.name || '')}"></label></form>
