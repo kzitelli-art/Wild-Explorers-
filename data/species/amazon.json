@@ -6,6 +6,7 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 10,
+  "active": "both",
   "move": {
    "dash": 60,
    "startle": 1.2,
@@ -69,6 +70,8 @@
   "rank": "species",
   "mount": "pin",
   "mm": 8,
+  "active": "night",
+  "activeSource": "https://www.britannica.com/video/22203/Army-ants-bivouac",
   "move": {
    "dash": 90,
    "startle": 0.7,
@@ -132,6 +135,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 22,
+  "active": "both",
   "move": {
    "dash": 60,
    "startle": 1.2,
@@ -196,6 +200,8 @@
   "rank": "species",
   "mount": "pin",
   "mm": 150,
+  "active": "night",
+  "activeSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7073837",
   "rare": true,
   "move": {
    "dash": 30,
@@ -260,6 +266,8 @@
   "rank": "species",
   "mount": "pin",
   "mm": 150,
+  "active": "night",
+  "activeSource": "https://wikipedia.com/wiki/Hercules_beetle",
   "rare": true,
   "move": {
    "dash": 30,
@@ -322,6 +330,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 60,
+  "active": "both",
   "move": {
    "dash": 30,
    "startle": 2.2,
@@ -383,6 +392,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 180,
+  "active": "both",
   "move": {
    "dash": 112,
    "startle": 0.45,
@@ -443,6 +453,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 100,
+  "active": "night",
+  "activeSource": "https://britannica.com/animal/goliath-birdeater-spider",
   "move": {
    "dash": 60,
    "startle": 1.2,
@@ -506,6 +518,8 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 70,
+  "active": "day",
+  "activeSource": "https://kids.britannica.com/students/article/morpho/53800",
   "move": {
    "dash": 90,
    "startle": 0.7,
@@ -566,6 +580,8 @@
   "rank": "genus",
   "mount": "photo",
   "mm": 30,
+  "active": "night",
+  "activeSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7475008",
   "move": {
    "dash": 90,
    "startle": 0.7,

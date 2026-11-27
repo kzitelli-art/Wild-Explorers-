@@ -4,7 +4,8 @@
  "name": "Madagascar",
  "where": "Island off Africa",
  "habitats": [
-  "madagascar"
+  "madagascar",
+  "mada-rainforest"
  ],
  "badges": 100,
  "place": "Madagascar",
@@ -29,7 +30,15 @@
   "path": "#d09060",
   "tent": "#e0a030",
   "flow": "across",
-  "avenue": true
+  "avenue": true,
+  "links": [
+   {
+    "to": "rainforest",
+    "edge": "east",
+    "at": 0.5,
+    "label": "Rainforest"
+   }
+  ]
  },
  "trailBlurb": "Baobabs, moss and fallen logs. Listen for rustling.",
  "heroes": [
@@ -39,5 +48,51 @@
  "geo": [
   47,
   -19
- ]
+ ],
+ "areas": [
+  {
+   "id": "rainforest",
+   "name": "Rainforest",
+   "land": "mada-rainforest",
+   "unlock": {
+    "n": 10
+   },
+   "trail": {
+    "trees": "canopy",
+    "treeCount": 24,
+    "decor": "mada",
+    "ground": "#2a3a20",
+    "path": "#9a7a4a",
+    "links": [
+     {
+      "to": "home",
+      "edge": "west",
+      "at": 0.5,
+      "label": "Back to the baobabs"
+     }
+    ]
+   }
+  }
+ ],
+ "homeName": "Baobab Road",
+ "climate": "tropical-south",
+ "rain": {
+  "wet": 0.6,
+  "dry": 0.15
+ },
+ "seasons": {
+  "wet": {
+   "amphibian": 1.5,
+   "reptile": 1.2
+  },
+  "dry": {
+   "amphibian": 0.6,
+   "reptile": 0.8
+  }
+ },
+ "rainBoost": {
+  "amphibian": 2,
+  "wet": 2,
+  "flier": 0.5
+ }
 }

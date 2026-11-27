@@ -6,9 +6,11 @@
  "habitats": [
   "forest",
   "creek",
-  "fishing-hole"
+  "fishing-hole",
+  "ridge-top",
+  "meadow"
  ],
- "badges": 125,
+ "badges": 150,
  "place": null,
  "blurb": "Chestnut Ridge is a long wooded ridge in western Pennsylvania. Loyalhanna Creek cuts through it.",
  "colors": [
@@ -61,7 +63,21 @@
     "label": "Causeway"
    }
   ],
-  "boulder": 0.52
+  "boulder": 0.52,
+  "links": [
+   {
+    "to": "ridge",
+    "edge": "north",
+    "at": 0.86,
+    "label": "Ridge-top Rocks"
+   },
+   {
+    "to": "meadow",
+    "edge": "south",
+    "at": 0.66,
+    "label": "Meadow"
+   }
+  ]
  },
  "trailBlurb": "The Loyalhanna past the cabin, from the deck to the causeway. Listen for rustling.",
  "heroes": [
@@ -71,5 +87,94 @@
  "geo": [
   -79.3,
   40.2
- ]
+ ],
+ "homeName": "Cabin & Creek",
+ "areas": [
+  {
+   "id": "ridge",
+   "name": "Ridge-top Rocks",
+   "land": "ridge-top",
+   "unlock": {
+    "n": 15
+   },
+   "trail": {
+    "trees": "deciduous",
+    "treeCount": 14,
+    "decor": "ridge",
+    "ground": "#5f5b52",
+    "path": "#b8b0a0",
+    "night": "fireflies",
+    "links": [
+     {
+      "to": "home",
+      "edge": "south",
+      "at": 0.86,
+      "label": "Back to the creek"
+     }
+    ]
+   }
+  },
+  {
+   "id": "meadow",
+   "name": "Meadow",
+   "land": "meadow",
+   "unlock": {
+    "n": 8
+   },
+   "trail": {
+    "trees": "deciduous",
+    "treeCount": 6,
+    "decor": "meadow",
+    "ground": "#5f7f32",
+    "path": "#c9b283",
+    "night": "fireflies",
+    "links": [
+     {
+      "to": "home",
+      "edge": "north",
+      "at": 0.3,
+      "label": "Back to the cabin"
+     }
+    ]
+   }
+  }
+ ],
+ "climate": "temperate",
+ "rain": {
+  "spring": 0.35,
+  "summer": 0.3,
+  "autumn": 0.3,
+  "winter": 0.25
+ },
+ "seasons": {
+  "spring": {
+   "amphibian": 1.6,
+   "wet": 1.3,
+   "reptile": 0.8,
+   "flier": 0.8
+  },
+  "summer": {
+   "flier": 1.4,
+   "reptile": 1.3,
+   "other": 1.1
+  },
+  "autumn": {
+   "caterpillar": 1.6,
+   "amphibian": 1.1,
+   "flier": 0.7
+  },
+  "winter": {
+   "flier": 0.3,
+   "reptile": 0.3,
+   "amphibian": 0.6,
+   "caterpillar": 0.5,
+   "other": 0.8
+  }
+ },
+ "rainBoost": {
+  "amphibian": 2.2,
+  "wet": 2.5,
+  "flier": 0.4,
+  "reptile": 0.6
+ }
 }

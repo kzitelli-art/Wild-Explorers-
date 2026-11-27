@@ -21,8 +21,10 @@ export const TUNING = {
   grabMouse: 30,
   freezeMs: 480,          // everything holds still before it scatters (was 640)
   freezeRareMs: 800,      // longer when a rare is under there (was 1000)
-  rareChance: 0.14,       // per flip, on an ordinary day; today's luck at the spot moves it (rarity.js)
+  rareChance: 0.28,       // per flip, on an ordinary day (tuned so about 1 animal in 18 is rare, as Kameron approved); today's luck at the spot moves it (rarity.js)
   rareMax: 0.4,
+  // who is out at each time of day: multiplies an animal's chance by when it is active ("active" in its record)
+  activity: { day: { day: 1.4, night: .2, both: 1 }, dusk: { day: .8, night: 1.3, both: 1 }, night: { day: .15, night: 2.4, both: 1 } },
   turnsPerHour: 25,       // things turned over plus casts, in any rolling hour (Kameron)
   antivenomDaily: 2,      // vials he starts each new day with
   antivenomMax: 3,

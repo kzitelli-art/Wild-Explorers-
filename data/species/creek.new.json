@@ -6,6 +6,8 @@
   "rank": "subspecies",
   "mount": "photo",
   "mm": 450,
+  "active": "night",
+  "activeSource": "https://ag.purdue.edu/department/extension/hellbender/hellbender-2/what-is-a-hellbender.html",
   "rare": true,
   "water": null,
   "move": {
@@ -84,6 +86,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 85,
+  "active": "night",
+  "activeSource": "https://dnr.maryland.gov/wildlife/Pages/plants_wildlife/herps/Fieldguide_OrderCaudata.aspx",
   "water": null,
   "move": {
    "dash": 95,
@@ -155,6 +159,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 100,
+  "active": "night",
+  "activeSource": "https://dnr.maryland.gov/wildlife/Pages/plants_wildlife/herps/Fieldguide_OrderCaudata.aspx",
   "water": null,
   "move": {
    "dash": 105,
@@ -226,6 +232,7 @@
   "rank": "family",
   "mount": "pin",
   "mm": 4,
+  "active": "both",
   "water": "sensitive",
   "move": {
    "dash": 28,
@@ -292,6 +299,7 @@
   "rank": "family",
   "mount": "jar",
   "mm": 25,
+  "active": "both",
   "stage": "young",
   "water": "tolerant",
   "move": {
@@ -358,6 +366,7 @@
   "rank": "family",
   "mount": "pin",
   "mm": 15,
+  "active": "both",
   "water": null,
   "move": {
    "dash": 100,
@@ -430,6 +439,7 @@
   "rank": "family",
   "mount": "jar",
   "mm": 18,
+  "active": "both",
   "stage": "young",
   "water": "moderate",
   "move": {
@@ -504,6 +514,7 @@
   "rank": "subfamily",
   "mount": "jar",
   "mm": 30,
+  "active": "both",
   "stage": "young",
   "water": "moderate",
   "move": {
@@ -577,6 +588,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 800,
+  "active": "day",
+  "activeSource": "https://extension.psu.edu/pond-and-lake-wildlife-northern-water-snakes",
   "water": null,
   "move": {
    "dash": 110,
@@ -650,6 +663,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 115,
+  "active": "night",
+  "activeSource": "https://www.nps.gov/chat/learn/nature/seal-salamander.htm",
   "water": null,
   "move": {
    "dash": 100,
@@ -724,6 +739,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 85,
+  "active": "night",
+  "activeSource": "https://dnr.maryland.gov/wildlife/Pages/plants_wildlife/herps/Fieldguide_OrderCaudata.aspx",
   "water": null,
   "move": {
    "dash": 100,
@@ -798,6 +815,8 @@
   "rank": "subspecies",
   "mount": "photo",
   "mm": 160,
+  "active": "night",
+  "activeSource": "https://animaldiversity.org/accounts/Gyrinophilus_porphyriticus/",
   "water": null,
   "move": {
    "dash": 80,
@@ -873,6 +892,8 @@
   "rank": "subspecies",
   "mount": "photo",
   "mm": 130,
+  "active": "night",
+  "activeSource": "https://dnr.maryland.gov/wildlife/Pages/plants_wildlife/herps/Fieldguide_OrderCaudata.aspx",
   "water": null,
   "move": {
    "dash": 60,
@@ -950,6 +971,8 @@
   "rank": "subspecies",
   "mount": "photo",
   "mm": 130,
+  "active": "night",
+  "activeSource": "https://dnr.maryland.gov/wildlife/Pages/plants_wildlife/herps/Fieldguide_OrderCaudata.aspx",
   "water": null,
   "move": {
    "dash": 95,
@@ -1022,6 +1045,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 280,
+  "active": "night",
+  "activeSource": "https://amphibiaweb.org/species/4226",
   "rare": true,
   "water": null,
   "move": {
@@ -1099,6 +1124,7 @@
   "rank": "subspecies",
   "mount": "photo",
   "mm": 90,
+  "active": "both",
   "water": null,
   "move": {
    "dash": 50,

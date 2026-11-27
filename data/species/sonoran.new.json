@@ -6,6 +6,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 460,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 30,
@@ -71,6 +72,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 100,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 40,
@@ -132,6 +134,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 180,
+  "active": "night",
+  "activeSource": "https://desertmuseum.org/books/nhsd_desert_toad.php",
   "move": {
    "dash": 45,
    "startle": 1.8,
@@ -192,6 +196,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 75,
+  "active": "night",
+  "activeSource": "https://desertmuseum.org/books/nhsd_banded_gecko.php",
   "move": {
    "dash": 70,
    "startle": 0.9,
@@ -251,6 +257,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 120,
+  "active": "both",
   "move": {
    "dash": 110,
    "startle": 0.5,
@@ -307,6 +314,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 35,
+  "active": "both",
   "move": {
    "dash": 45,
    "startle": 1.4,
@@ -368,6 +376,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 25,
+  "active": "both",
   "move": {
    "dash": 55,
    "startle": 1.2,
@@ -426,6 +435,8 @@
   "rank": "species",
   "mount": "pin",
   "mm": 30,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Moneilema",
   "move": {
    "dash": 35,
    "startle": 1.8,
@@ -485,6 +496,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 20,
+  "active": "both",
   "move": {
    "dash": 30,
    "startle": 2.4,
@@ -545,6 +557,7 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 6,
+  "active": "both",
   "move": {
    "dash": 85,
    "startle": 0.5,
@@ -607,6 +620,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 30,
+  "active": "both",
   "move": {
    "dash": 70,
    "startle": 0.8,
@@ -666,6 +680,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 15,
+  "active": "day",
+  "activeSource": "https://hyg.ipm.illinois.edu/pastpest/200712g.html",
   "rare": true,
   "move": {
    "dash": 80,
@@ -730,6 +746,7 @@
   "rank": "family",
   "mount": "jar",
   "mm": 10,
+  "active": "both",
   "move": {
    "dash": 25,
    "startle": 2.0,
@@ -789,6 +806,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 28,
+  "active": "both",
   "move": {
    "dash": 40,
    "startle": 1.5,
@@ -849,6 +867,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 1200,
+  "active": "night",
+  "activeSource": "https://desertmuseum.org/kids/oz/long-fact-sheets/Diamondback%20Rattlesnake.php",
   "move": {
    "dash": 40,
    "startle": 2.2,
@@ -913,6 +933,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 430,
+  "active": "night",
+  "activeSource": "https://www.tucsonherpsociety.info/?p=2586",
   "rare": true,
   "move": {
    "dash": 55,
@@ -974,6 +996,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 300,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 25,
@@ -1034,6 +1057,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 65,
+  "active": "both",
   "move": {
    "dash": 45,
    "startle": 1.4,
@@ -1097,6 +1121,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 130,
+  "active": "both",
   "move": {
    "dash": 100,
    "startle": 0.6,
@@ -1154,6 +1179,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 95,
+  "active": "day",
+  "activeSource": "https://reptilesofaz.org/lizards-subpages/h-a-tigris/",
   "move": {
    "dash": 112,
    "startle": 0.45,
@@ -1212,6 +1239,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 85,
+  "active": "day",
+  "activeSource": "https://en.wikipedia.org/wiki/Zebra-tailed_lizard",
   "move": {
    "dash": 115,
    "startle": 0.4,
@@ -1270,6 +1299,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 9,
+  "active": "both",
   "move": {
    "dash": 65,
    "startle": 0.9,
@@ -1328,6 +1358,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 9,
+  "active": "both",
   "move": {
    "dash": 35,
    "startle": 1.6,
@@ -1390,6 +1421,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 58,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Paravaejovis_spinigerus",
   "move": {
    "dash": 70,
    "startle": 0.9,
@@ -1414,7 +1447,8 @@
    "People often mix it up with bark scorpions.",
    "It even eats other scorpions.",
    "The mother cares for her babies.",
-   "It digs burrows."
+   "It digs burrows.",
+   "It glows blue-green under a UV flashlight."
   ],
   "fact": "A sturdy, sandy-coloured scorpion with dark stripes along its tail. It lives under rocks and its sting is painful but not dangerous.",
   "more": [
@@ -1442,10 +1476,14 @@
    "https://bugswithmike.com/guide/arthropoda/chelicerata/arachnida/scorpiones/vaejovidae/paravaejovis/spinigerus",
    "https://www.ntnu.no/ub/scorpion-files/v_spinigerus.php",
    "https://acis.cals.arizona.edu/community-ipm/home-and-school-ipm-newsletters/ipm-newsletters/2018/07/16/june-2018---managing-scorpions",
-   "https://doi.org/10.1636/m02-56"
+   "https://doi.org/10.1636/m02-56",
+   "https://desertmuseum.org/books/nhsd_scorpions.php",
+   "https://www.nps.gov/articles/bark-scorpion.htm"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is total length including tail (commonly 55 to 60 mm). Mother carrying young on her back is from weaker wiki-style pages; the bit says only that she cares for them (Journal of Arachnology 2004)."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is total length including tail (commonly 55 to 60 mm). Mother carrying young on her back is from weaker wiki-style pages; the bit says only that she cares for them (Journal of Arachnology 2004).",
+  "uv": true,
+  "uvSource": "https://desertmuseum.org/books/nhsd_scorpions.php"
  },
  {
   "id": "desert-termite",
@@ -1454,6 +1492,7 @@
   "rank": "species",
   "mount": "jar",
   "mm": 5,
+  "active": "both",
   "move": {
    "dash": 35,
    "startle": 1.5,
@@ -1516,6 +1555,8 @@
   "rank": "genus",
   "mount": "jar",
   "mm": 13,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Arenivaga",
   "move": {
    "dash": 60,
    "startle": 0.8,

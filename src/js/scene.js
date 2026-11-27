@@ -36,6 +36,16 @@ export function sceneSvg(kind, pal, zoom = 1) {
     all(n(26), (x, y) => pebble(x, y, R(7, 20) * z, pick(pal), .8));
     all(n(9), (x, y) => twig(x, y, R(50, 110) * z, R(0, 360), shade(pal[2], .7)));
     all(n(5), (x, y) => dapple(x, y, R(90, 160) * z, .1));
+  } else if (kind === 'grass') {             // meadow: blades of grass and a few flowers
+    const blade = (x, y, l, c) => `<path d="M${x | 0} ${y | 0} q${R(-6, 6)} ${-l / 2} ${R(-10, 10)} ${-l}" stroke="${c}" stroke-width="${R(2, 4) * z}" fill="none" stroke-linecap="round" opacity=".8"/>`;
+    all(n(260), (x, y) => blade(x, y, R(18, 42) * z, pick(pal)));
+    all(n(26), (x, y) => `<circle cx="${x | 0}" cy="${y | 0}" r="${R(3, 6) * z}" fill="${pick(['#f2d24a', '#f4f0f8', '#d98aa8', '#9ab0e8'])}" opacity=".85"/>`);
+    all(n(6), (x, y) => dapple(x, y, R(90, 160) * z, .14));
+  } else if (kind === 'rock') {              // ridge-top: sandstone slabs, lichen, a few leaves
+    all(n(14), (x, y) => pebble(x, y, R(40, 90) * z, pick(pal), .45));             // big flat slabs, quiet so search spots stand out
+    all(n(30), (x, y) => `<ellipse cx="${x | 0}" cy="${y | 0}" rx="${R(6, 16) * z}" ry="${R(4, 10) * z}" fill="${pick(['#b8c47a', '#d8c86a', '#9ab06a'])}" opacity=".4"/>`);
+    all(n(26), (x, y) => leaf(x, y, R(14, 30) * z, pick(['#8a6a3a', '#a07a3a', '#6a5a2a']), R(0, 360), .6));
+    all(n(6), (x, y) => dapple(x, y, R(70, 140) * z, .12));
   } else if (kind === 'jungle') {
     all(n(46), (x, y) => bigLeaf(x, y, R(34, 78) * z, pick(pal), R(0, 360), R(.5, .85)));
     all(n(16), (x, y) => leaf(x, y, R(18, 30) * z, shade(pick(pal), 1.25), R(0, 360), .7));

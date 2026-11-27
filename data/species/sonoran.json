@@ -6,6 +6,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 140,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Hadrurus_arizonensis",
   "rare": true,
   "move": {
    "dash": 60,
@@ -31,7 +33,8 @@
    "Freshly shed scorpions do not glow at first.",
    "It is North America's largest scorpion.",
    "Its sting feels something like a bee sting.",
-   "It hides in burrows, caves and cracks."
+   "It hides in burrows, caves and cracks.",
+   "It glows blue-green under a UV flashlight."
   ],
   "fact": "Shine an ultraviolet torch on it at night and it glows blue-green. Nobody is sure why scorpions do this.",
   "more": [
@@ -57,11 +60,15 @@
    "https://animals.howstuffworks.com/arachnids/why-scorpions-glow-under-black-light.htm",
    "https://archive.org/download/biostor-217378/biostor-217378.pdf",
    "https://en.wikipedia.org/wiki/Hadrurus_arizonensis",
-   "https://lazoo.org/explore-your-zoo/our-animals/invertebrates/desert-hairy-scorpion/"
+   "https://lazoo.org/explore-your-zoo/our-animals/invertebrates/desert-hairy-scorpion/",
+   "https://desertmuseum.org/books/nhsd_scorpions.php",
+   "https://www.nps.gov/articles/bark-scorpion.htm"
   ],
   "checked": "search-extract",
   "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is TOTAL length including the tail, as scorpion lengths are given that way (14 cm; one source says 10 to 18 cm). Fluorescence is sourced for scorpions in general, not this species by name. 'Like a bee sting' comes from Wikipedia and a zoo page, not a medical source. Babies riding on the mother's back was not confirmed for this record.",
-  "legs": 8
+  "legs": 8,
+  "uv": true,
+  "uvSource": "https://desertmuseum.org/books/nhsd_scorpions.php"
  },
  {
   "id": "arizona-bark-scorpion",
@@ -70,6 +77,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 65,
+  "active": "night",
+  "activeSource": "https://ipm.ucanr.edu/home-and-landscape/scorpions/",
   "move": {
    "dash": 90,
    "startle": 0.7,
@@ -94,7 +103,8 @@
    "It shares its hiding place with others.",
    "Its sting is North America's most serious scorpion sting.",
    "A sting to a child needs poison control.",
-   "It lives under tree bark."
+   "It lives under tree bark.",
+   "It glows blue-green under a UV flashlight."
   ],
   "fact": "It is the only scorpion in Arizona that really likes to climb. It often rests upside down, or flat against a wall.",
   "more": [
@@ -122,11 +132,15 @@
    "https://msdmanuals.com/professional/injuries-poisoning/bites-and-stings/scorpion-stings",
    "https://telemedicine.arizona.edu/sites/default/files/webinar_files/Biology%20of%20Centruroides%20Klotz.pdf",
    "https://ipm.ucanr.edu/home-and-landscape/scorpions/",
-   "https://www.seattlechildrens.org/conditions/a-z/scorpion-sting/"
+   "https://www.seattlechildrens.org/conditions/a-z/scorpion-sting/",
+   "https://desertmuseum.org/books/nhsd_scorpions.php",
+   "https://www.nps.gov/articles/bark-scorpion.htm"
   ],
   "checked": "search-extract",
   "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is TOTAL length including tail. Source wording is 'most clinically significant venomous species of scorpion indigenous to North America'; the game says 'most serious sting'. Deaths have been recorded in children under six (MSD Manual), and an antivenom exists. A group size (20 to 30) was not confirmed and is left out.",
-  "legs": 8
+  "legs": 8,
+  "uv": true,
+  "uvSource": "https://desertmuseum.org/books/nhsd_scorpions.php"
  },
  {
   "id": "desert-blonde-tarantula",
@@ -135,6 +149,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 60,
+  "active": "night",
+  "activeSource": "https://desertmuseum.org/books/nhsd_tarantula.php",
   "move": {
    "dash": 30,
    "startle": 2.2,
@@ -199,6 +215,8 @@
   "rank": "genus",
   "mount": "photo",
   "mm": 40,
+  "active": "day",
+  "activeSource": "https://www.wikipedia.org/wiki/Tarantula_wasps",
   "move": {
    "dash": 90,
    "startle": 0.7,
@@ -261,6 +279,7 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 30,
+  "active": "both",
   "move": {
    "dash": 60,
    "startle": 1.2,
@@ -324,6 +343,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 165,
+  "active": "night",
+  "activeSource": "https://www.terminix.com/blog/education/giant-desert-centipedes/",
   "move": {
    "dash": 112,
    "startle": 0.45,
@@ -387,6 +408,7 @@
   "rank": "species",
   "mount": "jar",
   "mm": 130,
+  "active": "both",
   "move": {
    "dash": 30,
    "startle": 2.2,
@@ -450,6 +472,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 50,
+  "active": "night",
+  "activeSource": "https://edis.ifas.ufl.edu/publication/IN890/pdf",
   "rare": true,
   "move": {
    "dash": 60,
@@ -514,6 +538,8 @@
   "rank": "order",
   "mount": "photo",
   "mm": 25,
+  "active": "night",
+  "activeSource": "https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/Solpugids_0.pdf",
   "move": {
    "dash": 112,
    "startle": 0.45,
@@ -577,6 +603,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 76,
+  "active": "both",
   "move": {
    "dash": 30,
    "startle": 2.2,

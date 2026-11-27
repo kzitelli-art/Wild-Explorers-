@@ -1,0 +1,108 @@
+{
+ "id": "sonoran-canyon",
+ "region": "sonoran",
+ "name": "Rocky Canyon",
+ "encounter": "scatter",
+ "backdrop": {
+  "bg": [
+   "#b0704a",
+   "#8a5034",
+   "#5a3422"
+  ],
+  "litter": [
+   "#a8704a",
+   "#c8885a",
+   "#8a5a3a",
+   "#d8a070",
+   "#7a4a2a"
+  ],
+  "kind": "rock"
+ },
+ "blurb": "Red rock walls and boulders. Shade in the cracks.",
+ "hello": "Canyon animals hide from the sun in rock cracks and under boulders.",
+ "nothing": "That is fine. You do not have to catch everything up here.",
+ "sites": {
+  "canyon-crevice": {
+   "name": "rock crack",
+   "verb": "Look in",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "crevice",
+   "pool": {
+    "common-chuckwalla": 3,
+    "tiger-rattlesnake": 1,
+    "western-banded-gecko": 3,
+    "desert-spiny-lizard": 3,
+    "arizona-bark-scorpion": 2,
+    "giant-crab-spider": 2,
+    "western-black-widow": 2,
+    "giant-desert-hairy-scorpion": 1
+   }
+  },
+  "canyon-ledge": {
+   "name": "sunny ledge",
+   "verb": "Peek over",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "ledge",
+   "pool": {
+    "common-chuckwalla": 2,
+    "ornate-tree-lizard": 3,
+    "desert-spiny-lizard": 2,
+    "western-diamondback-rattlesnake": 2,
+    "sonoran-desert-tortoise": 1,
+    "tiger-rattlesnake": 1
+   }
+  },
+  "canyon-boulder": {
+   "name": "boulder",
+   "verb": "Look under",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "stone",
+   "pool": {
+    "stripe-tailed-scorpion": 3,
+    "giant-desert-centipede": 3,
+    "jerusalem-cricket": 2,
+    "giant-crab-spider": 2,
+    "western-banded-gecko": 3,
+    "desert-spiny-lizard": 2,
+    "sonoran-desert-tortoise": 1,
+    "desert-blonde-tarantula": 2
+   }
+  },
+  "canyon-hole": {
+   "name": "hole at the cliff foot",
+   "verb": "Look in",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "burrow",
+   "pool": {
+    "gila-monster": 1,
+    "desert-blonde-tarantula": 3,
+    "harvester-ant": 2,
+    "sonoran-desert-tortoise": 1,
+    "giant-desert-centipede": 2,
+    "vinegaroon": 1,
+    "giant-desert-hairy-scorpion": 1
+   }
+  }
+ },
+ "unlock": {
+  "habitat": "sonoran",
+  "n": 10
+ },
+ "kit": {
+  "id": "uvlight",
+  "name": "UV flashlight",
+  "blurb": "Shine it on the rocks after dark: scorpions glow blue-green."
+ }
+}

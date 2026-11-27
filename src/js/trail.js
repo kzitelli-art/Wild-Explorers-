@@ -14,7 +14,8 @@ import { F, flip, stageScenery, streamLine } from './field.js';
 import { coverArt } from './covers.js';
 import { sceneSvg } from './scene.js';
 import { avatar, petSvg, wornPet } from './character.js';
-import { kit, isOpen, lockOf } from './progress.js';
+import { kit, isOpen, lockOf, badgeBook } from './progress.js';
+import { conditions, SEASON_WORD } from './conditions.js';
 import { SFX, ambient, hush } from './sound.js';
 import { $, openSheet, closeSheet, spk, esc } from './ui.js';
 
@@ -41,13 +42,16 @@ const onBoulder = p => { const b = boulderAt(); return !!b && Math.hypot(p.x - b
 const along = t => across() ? { x: t * W, y: creekY(t * W) } : { x: creekX(t * H), y: t * H };
 export const T = { on: false, region: null, me: { x: CAMP.x + 70, y: CAMP.y + 30, face: 1 }, target: null, pending: null, down: false,
   spots: [], beams: [], trees: [], day: { t: 0, left: false, dark: false, caught: new Set() }, cam: { x: 0, y: 0 }, creekX, creekY, side: p => side(p), W, H, CAMP };
-let world = null, meEl = null, petEl = null, patchEl = null, last = 0, stepT = 0, bumpT = 0, cricketT = 0, rng = Math.random;
+let world = null, meEl = null, petEl = null, patchEl = null, last = 0, stepT = 0, bumpT = -1e9, cricketT = 0, rng = Math.random;
 
 const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const dayNo = () => { try { return +localStorage.getItem('cc-day') || 0; } catch (e) { return 0; } };
 const R = (a, b) => a + rng() * (b - a);
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+/* a pond in the middle of an area (the desert spring): he walks round it */
+const POND = { x: W * .52, y: H * .5, rx: 250, ry: 150 };
+const inPond = (x, y, pad = 0) => !!WD.pond && ((x - POND.x) / (POND.rx + pad)) ** 2 + ((y - POND.y) / (POND.ry + pad)) ** 2 < 1;
 const inCreek = (x, y, pad = 0) => !!WD.water && Math.abs(side({ x, y })) < CREEK_HALF + pad && !(pad <= 0 && (onCauseway({ x, y }) || onBoulder({ x, y })));
 const hasWaders = () => !WD.water || isOpen(WD.water);
 /** is this point hidden by that tree's canopy? */
@@ -56,10 +60,11 @@ const under = (t, p) => Math.hypot(p.x - t.x, p.y - (t.y - t.r * .55)) < t.r * .
 /* ---------- laying out a day ---------- */
 function layout() {
   const d = new Date();
-  rng = mulberry(hash(`${T.region}-${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${dayNo()}`));
+  rng = mulberry(hash(`${T.region}${WD.area === 'home' ? '' : '/' + WD.area}-${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${dayNo()}`));
   const taken = [{ ...CAMP, r: 230 }];
+  T.signs = WD.links.map(l => { const p = signAt(l); taken.push({ ...p, r: 110 }); return { ...l, ...p }; });
   const free = (p, r) => taken.every(q => dist(p, q) > r + q.r);
-  const put = (r, ok, tries = 80) => { for (let i = 0; i < tries; i++) { const p = { x: R(90, W - 90), y: R(100, H - 90) }; if (ok(p) && free(p, r)) { taken.push({ ...p, r }); return p; } } return null; };
+  const put = (r, ok, tries = 80) => { for (let i = 0; i < tries; i++) { const p = { x: R(90, W - 90), y: R(100, H - 90) }; if (ok(p) && !inPond(p.x, p.y, r) && free(p, r)) { taken.push({ ...p, r }); return p; } } return null; };
   const shuffle = a => a.map(v => [rng(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 
   const ave = [];                                                  // baobabs lining the red road, placed first so they get their places
@@ -97,10 +102,11 @@ function layout() {
   for (let i = 0; i < TRAIL_TUNE.sunbeams; i++) { const p = put(80, q => !inCreek(q.x, q.y, 60) && dist(q, CAMP) > 520); if (p) T.beams.push({ ...p, found: false, used: false }); }
   T.trees = [];
   T.trees.push(...ave);
-  for (let i = 0; i < TRAIL_TUNE.trees; i++) { const p = put(62, q => !inCreek(q.x, q.y, 70) && !((WD.wash || WD.avenue) && Math.abs(side(q)) < CREEK_HALF + 30), 30); if (p) T.trees.push({ ...p, r: R(58, 92) * (WD.trees === 'canopy' ? 1.18 : WD.trees === 'desert' ? .8 : 1), tone: Math.floor(R(0, 3)) }); }
+  for (let i = 0; i < (WD.treeCount != null ? WD.treeCount : TRAIL_TUNE.trees); i++) { const p = put(62, q => !inCreek(q.x, q.y, 70) && !((WD.wash || WD.avenue) && Math.abs(side(q)) < CREEK_HALF + 30), 30); if (p) T.trees.push({ ...p, r: R(58, 92) * (WD.trees === 'canopy' ? 1.18 : WD.trees === 'desert' ? .8 : 1), tone: Math.floor(R(0, 3)) }); }
   T.decor = [];
-  for (let i = 0; i < 46; i++) { const p = { x: R(40, W - 40), y: R(40, H - 40) }; if (!inCreek(p.x, p.y, 20)) T.decor.push({ ...p, kind: Math.floor(R(0, 4)), s: R(.7, 1.3) }); }
-  T.spots.forEach(s => { s.rec = { type: s.type, el: null, done: false }; s.rustleAt = R(.6, 3.5); });
+  for (let i = 0; i < 46; i++) { const p = { x: R(40, W - 40), y: R(40, H - 40) }; if (!inCreek(p.x, p.y, 20) && !inPond(p.x, p.y, 30)) T.decor.push({ ...p, kind: Math.floor(R(0, 4)), s: R(.7, 1.3) }); }
+  const doneHere = (T.done || (T.done = {}))[WD.area] || (T.done[WD.area] = new Set());
+  T.spots.forEach((s, i) => { s.i = i; s.rec = { type: s.type, el: null, done: doneHere.has(i) }; s.rustleAt = R(.6, 3.5); });
 }
 
 /* ---------- drawing it ---------- */
@@ -120,6 +126,9 @@ const DECOR = {
     () => `<ellipse cx="0" cy="4" rx="8" ry="3" fill="rgba(0,0,0,.25)"/><ellipse cx="0" cy="-2" rx="7" ry="8" fill="#5a8a4a"/>${[-4, 0, 4].map(x => `<path d="M${x} -9 L${x} 5" stroke="#3d6a34" stroke-width="1"/>`).join('')}<circle cx="0" cy="-10" r="2.4" fill="#f070a0"/>`,
     () => `<path d="M0 2 Q-8 -10 -11 -14 M0 2 Q-2 -12 -1 -17 M0 2 Q4 -12 8 -15 M0 2 Q8 -6 13 -8" stroke="#c8b070" stroke-width="2" fill="none" stroke-linecap="round"/>`,
     () => flower('#f8d838', '#c87a20')],
+  ridge: [() => pebble('#8a877c'), () => pebble('#6f6b62'), () => `<ellipse cx="0" cy="0" rx="10" ry="6" fill="#b8c47a" opacity=".7"/>`, () => fern('#5f8a3c')],
+  meadow: [() => flower('#f2d24a', '#c8962a'), () => flower('#f4f0f8', '#e0c040'), () => flower('#d98aa8', '#8a3a5a'),
+    () => `<path d="M0 6 Q-3 -6 -2 -14 M0 6 Q2 -8 4 -16 M0 6 Q-6 -2 -9 -9" stroke="#6f9a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`],
   mada: [() => pebble('#8a5a44'), () => fern('#4f9a4a'),
     () => `<path d="M0 6 Q-2 -6 0 -12" stroke="#3d6a2c" stroke-width="2" fill="none"/><path d="M0 -12 Q-10 -18 -6 -6 Q0 -10 0 -12 Q10 -18 6 -6 Q0 -10 0 -12Z" fill="#f2f0ff"/><circle cx="0" cy="-9" r="2" fill="#b070d0"/>`,
     () => flower('#ff9a5a', '#a8302a')],
@@ -140,6 +149,10 @@ function groundSvg() {
     for (let x = CAMP.x + 60; x <= end; x += 60) pts.push([x, creekY(x) + CREEK_HALF + 150 + Math.sin(x / 170) * 40]);
     pts.push([end, creekY(end) + CREEK_HALF + 30]);
     path = `M${CAMP.x + 30} ${CAMP.y - 20} ` + pts.map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+  } else if (!WD.camp) {                            // an area with no camp: a trail from each signpost into the middle and on
+    const g = (T.signs || [])[0] || { x: W / 2, y: H - 60 };
+    path = `M${g.x.toFixed(0)} ${g.y.toFixed(0)} C ${W * .55} ${H * .7}, ${W * .3} ${H * .55}, ${W * .45} ${H * .42} S ${W * .75} ${H * .2}, ${W * .82} ${H * .35}`;
+    for (const o of (T.signs || []).slice(1)) path += ` M${W * .45} ${H * .42} L${o.x.toFixed(0)} ${o.y.toFixed(0)}`;
   } else {
     const endX = WD.water ? creekX(CAMP.y - 200) - 70 : W - 160;
     path = `M${CAMP.x + 40} ${CAMP.y + 40} C 520 ${CAMP.y - 220}, 760 ${CAMP.y + 300}, 1020 ${CAMP.y + 40} S 1240 ${CAMP.y - 260}, ${endX} ${CAMP.y - 200}`;
@@ -152,7 +165,7 @@ function groundSvg() {
    <path d="${creek}" class="flowline" style="stroke-width:3"/><path d="${creek}" class="flowline" style="stroke-width:2;animation-delay:-.7s" transform="translate(34 0)"/><path d="${creek}" class="flowline" style="stroke-width:2;animation-delay:-.3s" transform="translate(-36 0)"/>` : '';
   return `<svg class="tground" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${WD.ground}"/>${tiles}
    <path d="${path}" fill="none" stroke="${WD.path}" stroke-width="56" stroke-linecap="round" opacity=".38"/><path d="${path}" fill="none" stroke="${WD.path}" stroke-width="30" stroke-linecap="round" opacity=".32"/>
-   ${wash}${water}${WD.water && WD.causeway ? causewaySvg() : ''}${WD.water && WD.boulder ? boulderSvg() : ''}${decor}</svg>`;
+   ${wash}${water}${WD.pond ? pondSvg() : ''}${WD.water && WD.causeway ? causewaySvg() : ''}${WD.water && WD.boulder ? boulderSvg() : ''}${decor}</svg>`;
 }
 /* trees, cactus and the like. Each takes a radius r and a variety 0-2, and is centred on its canopy. */
 const GREENS = [['#2f5a34', '#3f7442'], ['#356238', '#4a8048'], ['#2a5230', '#3a6a3c']];
@@ -172,6 +185,15 @@ const TREES = {
     return crown(t.r, '#3a6a34', '#4f8a42', '#7ab05a'); },
 };
 const treeSvg = t => `<svg width="${t.r * 2}" height="${t.r * 2}" viewBox="${-t.r} ${-t.r} ${t.r * 2} ${t.r * 2}">${(TREES[WD.trees] || TREES.deciduous)(t)}</svg>`;
+/* the spring: a pool of clear water with reeds round the edge */
+function pondSvg() {
+  const { x, y, rx, ry } = POND;
+  const reeds = Array.from({ length: 34 }, (_, i) => { const a = i / 34 * Math.PI * 2, rr = 1.02 + (i % 3) * .04, px = x + Math.cos(a) * rx * rr, py = y + Math.sin(a) * ry * rr;
+    return `<path d="M${px.toFixed(0)} ${py.toFixed(0)} q${(i % 2 ? 4 : -4)} -16 ${(i % 2 ? -2 : 3)} -30" stroke="${['#5f7f3a', '#7a9a48', '#4f6f2a'][i % 3]}" stroke-width="4" fill="none" stroke-linecap="round"/>`; }).join('');
+  return `<ellipse cx="${x}" cy="${y + 8}" rx="${rx + 22}" ry="${ry + 18}" fill="#6a5a34" opacity=".6"/>
+   <ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#3f7f8c"/><ellipse cx="${x - rx * .15}" cy="${y - ry * .2}" rx="${rx * .7}" ry="${ry * .55}" fill="#5aa3ad" opacity=".7"/>
+   <ellipse cx="${x - rx * .35}" cy="${y - ry * .35}" rx="${rx * .18}" ry="${ry * .08}" fill="#e8f6f4" opacity=".5"/>${reeds}`;
+}
 /* the Sleepy Hollow causeway: a low stone crossing, the end of the property and the dry way over */
 function causewaySvg() {
   const x = WD.causeway * W, y = creekY(x), h = CREEK_HALF + 26;
@@ -208,12 +230,15 @@ function build() {
   const ent = (cls, x, y, html, z) => { const el = document.createElement('div'); el.className = 'tent ' + cls; el.style.cssText = `left:${x}px;top:${y}px;z-index:${Math.round(z == null ? y : z)}`; el.innerHTML = html; world.appendChild(el); return el; };
   world.innerHTML = groundSvg();
   T.beams.forEach(b => { b.el = ent('tbeam', b.x, b.y, '<i></i><b></b>', 2); });
-  ent('tcamp', CAMP.x, CAMP.y, WD.camp === 'cabin' ? cabinSvg() : tentSvg(), CAMP.y);
-  ent('tcampfire', CAMP.x + 96, CAMP.y + 54, fireSvg, CAMP.y + 60);
+  if (WD.camp) { ent('tcamp', CAMP.x, CAMP.y, WD.camp === 'cabin' ? cabinSvg() : tentSvg(), CAMP.y);
+    ent('tcampfire', CAMP.x + 96, CAMP.y + 54, fireSvg, CAMP.y + 60); }
   T.spots.forEach(s => { const cfg = SITES[s.type], w = cfg.wide ? 150 : 104, h = Math.round(w * (cfg.wide ? .38 : .56));
     s.el = s.rec.el = s.fishing ? ent('tspot fresh tfish', s.x, s.y, `${s.rock ? rockRodSvg() : holeSvg()}${s.label ? `<span class="tsign">${esc(s.label)}</span>` : ''}<span class="thint"></span>`, s.y - 8)
-      : ent('tspot fresh' + (s.habitat === 'creek' ? ' wet' : ''), s.x, s.y, `<span class="tsh"></span>${coverArt(cfg, w, h)}<span class="thint"></span>`, s.y - 8);
+      : ent('tspot' + (s.rec.done ? ' spent' : ' fresh') + (s.habitat === 'creek' ? ' wet' : ''), s.x, s.y, `<span class="tsh"></span>${coverArt(cfg, w, h)}<span class="thint"></span>`, s.y - 8);
     s.el.dataset.type = s.type; });
+  const region = REGIONS.find(r => r.id === T.region);
+  T.signs.forEach(g => { const to = areaOf(region, g.to), lock = areaLock(region, to); g.lock = lock;
+    g.el = ent('tpost' + (lock ? ' locked' : ''), g.x, g.y, signSvg(g.label || to.name, !!lock), g.y); });
   T.trees.forEach(t => { const up = WD.trees === 'desert' || (WD.trees === 'baobab' && t.tone === 0);     // drawn standing, not seen from above
     if (!up) ent('ttrunk', t.x, t.y, '<i></i>', t.y);
     t.el = ent('ttree' + (up ? ' up' : ''), t.x, t.y - t.r * .55, treeSvg(t), t.y + 2);
@@ -229,6 +254,7 @@ function build() {
   flies.innerHTML = [...Array(16)].map((_, i) => `<i style="left:${(i * 61 + 13) % 100}%;top:${(i * 37 + 29) % 100}%;animation-delay:${-(i * .53).toFixed(2)}s;animation-duration:${3 + (i % 5)}s"></i>`).join('');
   patchEl.appendChild(flies);
   patchEl.classList.add('trail'); patchEl.dataset.region = T.region; patchEl.dataset.night = WD.night;
+  const cond = conditions(T.region); patchEl.classList.toggle('rain', cond.rain);
 }
 
 /* ---------- the day is the light ---------- */
@@ -267,6 +293,7 @@ function tick(now) {
       let nx = me.x + dx * k, ny = me.y + dy * k;
       for (const t of T.trees) { const q = Math.hypot(nx - t.x, ny - t.y); if (q < 24) { nx = t.x + (nx - t.x) / (q || 1) * 24; ny = t.y + (ny - t.y) / (q || 1) * 24; } }
       nx = Math.max(30, Math.min(W - 30, nx)); ny = Math.max(60, Math.min(H - 20, ny));
+      if (inPond(nx, ny, 10)) { nx = me.x; ny = me.y; T.target = null; T.path = null; }
       if (inCreek(nx, ny) && !hasWaders()) {                     // the water's edge stops him until he has earned waders
         nx = me.x; if (inCreek(nx, ny)) ny = me.y;
         if (now - bumpT > 2600) { bumpT = now; T.target = null; SFX.nope(); meEl.classList.add('shake'); setTimeout(() => meEl.classList.remove('shake'), 500);
@@ -278,6 +305,13 @@ function tick(now) {
         stepT -= dt; if (stepT <= 0) { stepT = .3; wet ? SFX.splash() : SFX.step(); if (!wet) footprint(me); } }
       me.x = nx; me.y = ny;
     }
+  }
+  // a signpost: walk on to the next area, or hear what opens it
+  for (const g of T.signs || []) if (dist(me, g) < 54) {
+    const region = REGIONS.find(r => r.id === T.region);
+    if (g.lock) { if (now - bumpT > 2600) { bumpT = now; SFX.nope(); F.say(g.lock.text); }
+      T.target = null; T.path = null; me.y += (g.edge === 'north' ? 1 : g.edge === 'south' ? -1 : 0) * 20; me.x += (g.edge === 'west' ? 1 : g.edge === 'east' ? -1 : 0) * 20; }
+    else { const from = WD.area; T.target = null; T.path = null; SFX.found(); hush(); enterTrail(region, g.to, from); return; }
   }
   // arrive at what he was heading for
   if (T.pending && dist(me, T.pending) < TRAIL_TUNE.reach + 26) { const s = T.pending; T.pending = null; T.target = null; open(s); return; }
@@ -340,6 +374,7 @@ const holeSvg = () => `<svg width="150" height="96" viewBox="0 0 150 96"><ellips
 /* ---------- touching a log ---------- */
 function open(s) {
   if (s.rec.done || F.phase !== 'idle') return;
+  const doneHere = T.done && T.done[WD.area];
   const why = s.fishing ? (restingMin() ? blocked() : '') : blocked();
   if (why) { SFX.nope(); F.say(why); return; }
   if (s.fishing && !isOpen(s.habitat)) { const lock = lockOf(s.habitat); SFX.nope(); F.say('A good fishing hole. You need a fishing rod. ' + (lock ? lock.text : '')); return; }
@@ -348,6 +383,7 @@ function open(s) {
   T.day.t = Math.min(1.2, T.day.t + TRAIL_TUNE.dayPerFlip);
   try { localStorage.setItem('cc-trail-taught', '1'); } catch (e) {}
   patchEl.querySelectorAll('.thand').forEach(n => n.remove());
+  if (doneHere) doneHere.add(s.i);
   F.habitat = s.habitat; stageScenery();
   setTimeout(() => flip(s.rec), 260);            // long enough to see the log rock
 }
@@ -385,7 +421,7 @@ function buildGrid() {
   grid = new Uint8Array(GW * GH); grid.wade = wade;
   for (let cy = 0; cy < GH; cy++) for (let cx = 0; cx < GW; cx++) {
     const x = (cx + .5) * CELL, y = (cy + .5) * CELL;
-    grid[cy * GW + cx] = (x < 30 || x > W - 30 || y < 60 || y > H - 20 || T.trees.some(t => Math.hypot(x - t.x, y - t.y) < 30) || (!wade && inCreek(x, y))) ? 1 : 0;
+    grid[cy * GW + cx] = (x < 30 || x > W - 30 || y < 60 || y > H - 20 || T.trees.some(t => Math.hypot(x - t.x, y - t.y) < 30) || inPond(x, y, 16) || (!wade && inCreek(x, y))) ? 1 : 0;
   }
 }
 const cellOf = p => [Math.max(0, Math.min(GW - 1, Math.floor(p.x / CELL))), Math.max(0, Math.min(GH - 1, Math.floor(p.y / CELL)))];
@@ -444,26 +480,51 @@ function teach() {
 
 export const trailFor = habitatId => { const r = REGIONS.find(x => x.id === HABITATS[habitatId].region); return r && r.trail ? r : null; };
 /** which world is being walked, read from the region's data */
-export function worldOf(region) {
-  const t = typeof region.trail === 'object' ? region.trail : {};
-  const land = region.habitats.find(h => HABITATS[h].encounter === 'scatter') || region.habitats[0];
-  return { land, water: t.water && region.habitats.includes(t.water) ? t.water : null,
-    fish: t.fishing && region.habitats.includes(t.fishing) ? t.fishing : null, trees: t.trees || 'deciduous', decor: t.decor || 'woods',
-    ground: t.ground || '#5b4a31', path: t.path || '#c9b283', tent: t.tent || '#c9783a', night: t.night || 'fireflies',
-    flow: t.flow || 'down', camp: t.camp ? t.camp.kind : 'tent', campAt: t.camp ? t.camp.at : null, causeway: t.causeway || 0, boulder: t.boulder || 0, holes: t.holes || null, wash: !!t.wash, avenue: !!t.avenue, waterColors: t.waterColors || null };
+/* A world can have more than one area to walk, joined by signposts at the
+   edges (region.areas). The region's own trail is the home area, with the camp. */
+export const areasOf = region => [{ id: 'home', name: region.homeName || region.name, land: null, trail: region.trail }, ...(region.areas || [])];
+export const areaOf = (region, id) => areasOf(region).find(a => a.id === id) || areasOf(region)[0];
+/** is this area open to him yet? */
+export function areaLock(region, area) {
+  const n = area.unlock && area.unlock.n; if (!n || (S.profile && S.profile.openAll)) return null;
+  const have = badgeBook(region.id).earned; return have >= n ? null : { n: n - have, text: `Find ${n - have} more ${region.name} animal${n - have === 1 ? '' : 's'} to explore ${area.name}.` };
 }
-export function enterTrail(region) {
+/** which world is being walked, read from the region's data (and the area, when it has several) */
+export function worldOf(region, areaId = 'home') {
+  const area = areaOf(region, areaId), t = typeof area.trail === 'object' ? area.trail : {};
+  const land = area.land || region.habitats.find(h => HABITATS[h].encounter === 'scatter') || region.habitats[0];
+  return { area: area.id, areaName: area.name, links: t.links || [], land, water: t.water && region.habitats.includes(t.water) ? t.water : null,
+    fish: t.fishing && region.habitats.includes(t.fishing) ? t.fishing : null, trees: t.trees || 'deciduous', decor: t.decor || 'woods', treeCount: t.treeCount,
+    ground: t.ground || '#5b4a31', path: t.path || '#c9b283', tent: t.tent || '#c9783a', night: t.night || 'fireflies',
+    flow: t.flow || 'down', camp: area.id === 'home' ? (t.camp ? t.camp.kind : 'tent') : null, campAt: t.camp ? t.camp.at : null, causeway: t.causeway || 0, boulder: t.boulder || 0, holes: t.holes || null, wash: !!t.wash, avenue: !!t.avenue, pond: !!t.pond, waterColors: t.waterColors || null };
+}
+/** where a signpost stands, on its edge of the map */
+const signAt = l => l.edge === 'north' ? { x: l.at * W, y: 80 } : l.edge === 'south' ? { x: l.at * W, y: H - 60 } : l.edge === 'west' ? { x: 60, y: l.at * H } : { x: W - 60, y: l.at * H };
+const signSvg = (label, locked) => `<svg width="120" height="92" viewBox="0 0 120 92"><ellipse cx="60" cy="86" rx="22" ry="5" fill="rgba(0,0,0,.3)"/><rect x="56" y="30" width="8" height="58" fill="#5e4126"/>
+  <path d="M8 8 H100 L114 24 L100 40 H8Z" fill="${locked ? '#8a8376' : '#c99a5a'}" stroke="#3b2a18" stroke-width="3" stroke-linejoin="round"/>
+  ${locked ? '<g transform="translate(18 15)"><rect x="0" y="6" width="14" height="11" rx="2" fill="#3b2a18"/><path d="M3 7 V4 Q7 -2 11 4 V7" fill="none" stroke="#3b2a18" stroke-width="2.5"/></g>' : ''}</svg><span class="tsignlab">${esc(label)}</span>`;
+
+export function enterTrail(region, areaId = 'home', from = null) {
   T.on = true; F.trail = true;
-  const wd = worldOf(region);
-  Object.assign(CAMP, wd.campAt ? { x: wd.campAt[0] * W, y: wd.campAt[1] * H } : { x: 210, y: 700 });
-  if (T.region !== region.id) { T.region = region.id; world = null; T.day = { t: 0, left: false, dark: false, caught: new Set() }; T.me = { x: CAMP.x + 70, y: CAMP.y + 30, face: 1 }; }
-  WD = worldOf(region);
-  if (!world || T.built !== region.id) { layout(); build(); T.built = region.id; teach(); }
+  if (T.region !== region.id) { T.region = region.id; world = null; T.day = { t: 0, left: false, dark: false, caught: new Set() }; T.done = {}; T.area = null; }
+  const wd = worldOf(region, areaId);
+  Object.assign(CAMP, wd.camp ? (wd.campAt ? { x: wd.campAt[0] * W, y: wd.campAt[1] * H } : { x: 210, y: 700 }) : { x: -2000, y: -2000 });
+  WD = wd;
+  const back = from && WD.links.find(l => l.to === from);
+  if (back) { const p = signAt(back); T.me = { x: Math.max(70, Math.min(W - 70, p.x + (back.edge === 'west' ? 90 : back.edge === 'east' ? -90 : 0))), y: Math.max(130, Math.min(H - 90, p.y + (back.edge === 'north' ? 90 : back.edge === 'south' ? -90 : 0))), face: 1 }; }
+  else if (T.area !== areaId) T.me = { x: CAMP.x + 70, y: CAMP.y + 30, face: 1 };
+  T.area = areaId;
+  const key = region.id + '/' + areaId;
+  if (!world || T.built !== key) { layout(); build(); T.built = key; teach(); }
   else { layout(); build(); }
   grid = null; T.path = null; T.camSet = false;                     // a change of clothes or companion since last time
+  const pn = $('placename'); if (pn) pn.textContent = areaId === 'home' ? region.name : `${region.name} · ${WD.areaName}`;
   light(T.day.t); last = performance.now();
-  F.say(T.day.t < .05 ? 'Put your finger where you want to walk.' : '');
+  const cond = conditions(region.id), today = `${SEASON_WORD[cond.season]}${cond.rain ? ', and it is raining. Worms, snails and salamanders like the wet' : ''}.`;
+  F.say(T.day.t < .05 && areaId === 'home' && !from ? `${today} Put your finger where you want to walk.` : from ? WD.areaName : '');
 }
+/** the trail's time of day, from how far the sun has gone: day, dusk or night (off the trail it is day) */
+export const timeOfDay = () => !T.on ? 'day' : T.day.t < .6 ? 'day' : T.day.t < .88 ? 'dusk' : 'night';
 export function resumeTrail() { last = performance.now(); T.target = T.pending = null; }
 export function leaveTrail() {
   T.on = false; F.trail = false; hush();

@@ -7,6 +7,7 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 600,
+  "active": "both",
   "water": null,
   "move": {
    "dash": 70,
@@ -79,6 +80,8 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 150,
+  "active": "day",
+  "activeSource": "https://dwr.virginia.gov/wildlife/information/midland-painted-turtle/",
   "water": null,
   "move": {
    "dash": 45,
@@ -145,6 +148,7 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 90,
+  "active": "both",
   "water": null,
   "move": {
    "dash": 30,
@@ -213,6 +217,8 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 250,
+  "active": "day",
+  "activeSource": "https://www.ncwildlife.gov/species/eastern-spiny-softshell",
   "water": null,
   "move": {
    "dash": 80,

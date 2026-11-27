@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="52" viewBox="0 0 40 52">
+<defs><radialGradient id="meadow-spittlebug-n" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#e2f08a"/><stop offset="0.5" stop-color="#a8cc40"/><stop offset="1" stop-color="#628a1c"/></radialGradient><radialGradient id="meadow-spittlebug-f" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#f2f6f8"/><stop offset="1" stop-color="#c4d2da"/></radialGradient><radialGradient id="meadow-spittlebug-h" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#eef69a"/><stop offset="1" stop-color="#86aa2c"/></radialGradient></defs>
+<path d="M15 14 L9 16 L7 21" fill="none" stroke="#6a8a24" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M25 14 L31 16 L33 21" fill="none" stroke="#6a8a24" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M15 18 L8 22 L7 28" fill="none" stroke="#6a8a24" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M25 18 L32 22 L33 28" fill="none" stroke="#6a8a24" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M20 8 C10 12 9 34 13 42 Q17 46 20 46 Z" fill="url(#meadow-spittlebug-n)" stroke="#4a6a14" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M 20 8C 30 12 31 34 27 42Q 23 46 20 46Z" fill="url(#meadow-spittlebug-n)" stroke="#4a6a14" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M11 20 Q20 22 29 20" fill="none" stroke="#6a8a24" stroke-width=".6" opacity=".8"/>
+<path d="M11 24 Q20 26 29 24" fill="none" stroke="#6a8a24" stroke-width=".6" opacity=".8"/>
+<path d="M11 28 Q20 30 29 28" fill="none" stroke="#6a8a24" stroke-width=".6" opacity=".8"/>
+<path d="M11 32 Q20 34 29 32" fill="none" stroke="#6a8a24" stroke-width=".6" opacity=".8"/>
+<path d="M12.5 36 Q20 38 27.5 36" fill="none" stroke="#6a8a24" stroke-width=".6" opacity=".8"/>
+<path d="M12.5 40 Q20 42 27.5 40" fill="none" stroke="#6a8a24" stroke-width=".6" opacity=".8"/>
+<path d="M20 6 C13 6 12 14 14 16 L20 16 Z" fill="url(#meadow-spittlebug-h)" stroke="#4a6a14" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M 20 6C 27 6 28 14 26 16L 20 16Z" fill="url(#meadow-spittlebug-h)" stroke="#4a6a14" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="15.6" cy="9.5" rx="1.6" ry="2" fill="#1a1a0a" stroke="none" stroke-width="0.8" />
+<ellipse cx="24.4" cy="9.5" rx="1.6" ry="2" fill="#1a1a0a" stroke="none" stroke-width="0.8" />
+<ellipse cx="15.2" cy="8.8" rx="0.5" ry="0.5" fill="#fff" stroke="none" stroke-width="0" opacity=".8"/>
+<ellipse cx="24.8" cy="8.8" rx="0.5" ry="0.5" fill="#fff" stroke="none" stroke-width="0" opacity=".8"/>
+<ellipse cx="8" cy="26" rx="5" ry="5" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="32" cy="26" rx="5" ry="5" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="6.25" cy="24.25" rx="1.5" ry="1.5" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="33.75" cy="24.25" rx="1.5" ry="1.5" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="6" cy="36" rx="4.4" ry="4.4" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="34" cy="36" rx="4.4" ry="4.4" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="4.46" cy="34.46" rx="1.32" ry="1.32" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="35.54" cy="34.46" rx="1.32" ry="1.32" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="11" cy="43" rx="5.4" ry="5.4" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="29" cy="43" rx="5.4" ry="5.4" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="9.11" cy="41.11" rx="1.62" ry="1.62" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="30.89" cy="41.11" rx="1.62" ry="1.62" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="17" cy="48" rx="3.8" ry="3.8" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="23" cy="48" rx="3.8" ry="3.8" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="15.67" cy="46.67" rx="1.14" ry="1.14" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="24.33" cy="46.67" rx="1.14" ry="1.14" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="5" cy="18" rx="3.4" ry="3.4" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="35" cy="18" rx="3.4" ry="3.4" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="3.81" cy="16.81" rx="1.02" ry="1.02" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="36.19" cy="16.81" rx="1.02" ry="1.02" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="12" cy="31" rx="3.4" ry="3.4" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="28" cy="31" rx="3.4" ry="3.4" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="10.81" cy="29.81" rx="1.02" ry="1.02" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="29.19" cy="29.81" rx="1.02" ry="1.02" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="16" cy="40" rx="3.6" ry="3.6" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="24" cy="40" rx="3.6" ry="3.6" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="14.74" cy="38.74" rx="1.08" ry="1.08" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="25.26" cy="38.74" rx="1.08" ry="1.08" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="9" cy="12" rx="3" ry="3" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="31" cy="12" rx="3" ry="3" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="7.95" cy="10.95" rx="0.9" ry="0.9" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="32.05" cy="10.95" rx="0.9" ry="0.9" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="15" cy="3" rx="2.6" ry="2.6" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="25" cy="3" rx="2.6" ry="2.6" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="14.09" cy="2.09" rx="0.78" ry="0.78" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="25.91" cy="2.09" rx="0.78" ry="0.78" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="18" cy="24" rx="3" ry="3" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="22" cy="24" rx="3" ry="3" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="16.95" cy="22.95" rx="0.9" ry="0.9" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="23.05" cy="22.95" rx="0.9" ry="0.9" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="14" cy="20" rx="2.6" ry="2.6" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="26" cy="20" rx="2.6" ry="2.6" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" fill-opacity=".92"/>
+<ellipse cx="13.09" cy="19.09" rx="0.78" ry="0.78" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="26.91" cy="19.09" rx="0.78" ry="0.78" fill="#ffffff" stroke="none" stroke-width="0" opacity=".9"/>
+<ellipse cx="20" cy="51" rx="4" ry="2.2" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" />
+<ellipse cx="20" cy="47" rx="3.4" ry="3.4" fill="url(#meadow-spittlebug-f)" stroke="#9ab0bc" stroke-width="0.5" />
+</svg>

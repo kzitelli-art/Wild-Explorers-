@@ -6,6 +6,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 60,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Uroplatus_phantasticus",
   "rare": true,
   "move": {
    "dash": 35,
@@ -74,6 +76,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 100,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Uroplatus_sikorae",
   "move": {
    "dash": 45,
    "startle": 2.2,
@@ -137,6 +141,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 95,
+  "active": "both",
   "move": {
    "dash": 30,
    "startle": 2.4,
@@ -203,6 +208,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 24,
+  "active": "day",
+  "activeSource": "https://animaldiversity.org/accounts/Mantella_aurantiaca",
   "rare": true,
   "move": {
    "dash": 60,
@@ -270,6 +277,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 200,
+  "active": "day",
+  "activeSource": "https://wildmadagascar.org/wildlife/chameleons.html",
   "move": {
    "dash": 26,
    "startle": 2.6,
@@ -335,6 +344,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 120,
+  "active": "day",
+  "activeSource": "https://en.wikipedia.org/wiki/Phelsuma_grandis",
   "move": {
    "dash": 105,
    "startle": 0.5,
@@ -399,6 +410,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 36,
+  "active": "both",
   "move": {
    "dash": 70,
    "startle": 0.8,
@@ -459,6 +471,7 @@
   "rank": "subspecies",
   "mount": "photo",
   "mm": 35,
+  "active": "both",
   "move": {
    "dash": 40,
    "startle": 2.0,
@@ -524,6 +537,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 60,
+  "active": "both",
   "move": {
    "dash": 45,
    "startle": 1.8,
@@ -586,6 +600,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 75,
+  "active": "both",
   "move": {
    "dash": 62,
    "startle": 1.2,
@@ -647,6 +662,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 75,
+  "active": "both",
   "move": {
    "dash": 28,
    "startle": 2.4,
@@ -709,6 +725,8 @@
   "rank": "subfamily",
   "mount": "pin",
   "mm": 15,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Ectrichodiinae",
   "move": {
    "dash": 55,
    "startle": 1.0,
@@ -774,6 +792,7 @@
   "rank": "genus",
   "mount": "jar",
   "mm": 80,
+  "active": "both",
   "move": {
    "dash": 18,
    "startle": 2.8,
@@ -834,6 +853,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 900,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 40,
@@ -902,6 +922,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 16,
+  "active": "day",
+  "activeSource": "https://wildmadagascar.org/wildlife/chameleons.html",
   "rare": true,
   "move": {
    "dash": 26,
@@ -967,6 +989,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 300,
+  "active": "day",
+  "activeSource": "https://wildmadagascar.org/wildlife/chameleons.html",
   "rare": true,
   "move": {
    "dash": 25,
@@ -1027,6 +1051,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 1400,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Sanzinia_madagascariensis",
   "rare": false,
   "move": {
    "dash": 35,
@@ -1090,6 +1116,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 1500,
+  "active": "day",
+  "activeSource": "https://en.wikipedia.org/wiki/Leioheterodon_madagascariensis",
   "rare": false,
   "move": {
    "dash": 70,
@@ -1158,6 +1186,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 26,
+  "active": "day",
+  "activeSource": "https://amphibiaweb.org/species/4560",
   "rare": false,
   "move": {
    "dash": 60,
@@ -1225,6 +1255,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 32,
+  "active": "night",
+  "activeSource": "https://exoticskeeper.com/blog/weird-wonderful-vol-7-malagasy-rainbow-frog-scaphiophryne-gottlebei/",
   "rare": false,
   "move": {
    "dash": 45,
@@ -1290,6 +1322,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 60,
+  "active": "day",
+  "activeSource": "https://en.wikipedia.org/wiki/Phelsuma_lineata",
   "rare": false,
   "move": {
    "dash": 95,
@@ -1354,6 +1388,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 60,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Ocelot_gecko",
   "rare": false,
   "move": {
    "dash": 55,
@@ -1415,6 +1451,7 @@
   "rank": "genus",
   "mount": "photo",
   "mm": 85,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 50,
@@ -1439,7 +1476,8 @@
    "Babies ride on their mother's back.",
    "Young ones catch crickets bigger than themselves.",
    "This kind lives only in Madagascar and Mayotte.",
-   "Its sting is not thought to be dangerous."
+   "Its sting is not thought to be dangerous.",
+   "It glows blue-green under a UV flashlight."
   ],
   "fact": "A Madagascar scorpion that hunts at night. Some kinds are pale yellow, and one big kind is almost black.",
   "more": [
@@ -1466,10 +1504,14 @@
    "https://www.cenak.uni-hamburg.de/forschung/sektionen/entomologie/zeitschrift/pdfs-publikationen/2009/15-180-75.pdf",
    "https://ucanr.edu/node/155468",
    "https://www.thisiscolossal.com/2021/07/scorpion-uv-light/",
-   "https://petapixel.com/2021/07/21/watch-a-scorpion-and-its-young-glow-different-colors-under-uv-light"
+   "https://petapixel.com/2021/07/21/watch-a-scorpion-and-its-young-glow-different-colors-under-uv-light",
+   "https://desertmuseum.org/books/nhsd_scorpions.php",
+   "https://www.nps.gov/articles/bark-scorpion.htm"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. Genus record. mm 85 is total length including tail, the size of G. grandidieri (85 to 90 mm); genus 35 to 120 mm. Drawing shows the almost black G. grandidieri (other species are yellow). 'Not medically important' is from the Scorpion Files biography of G. madagascariensis; venom data are scarce, so safety is observe. Cricket fact (up to 150% of own size) is from the same biography. UV glow and babies on the back are general scorpion facts (UC Davis Bohart Museum via ucanr.edu: most but not all scorpions glow), not Grosphus-specific records. 'Hunts at night' is general scorpion behaviour. Leaf litter site: G. grandidieri was collected by large-scale leaf-litter sampling and pitfalls in dry forest. Mount kept 'photo' as for all scorpions."
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. Genus record. mm 85 is total length including tail, the size of G. grandidieri (85 to 90 mm); genus 35 to 120 mm. Drawing shows the almost black G. grandidieri (other species are yellow). 'Not medically important' is from the Scorpion Files biography of G. madagascariensis; venom data are scarce, so safety is observe. Cricket fact (up to 150% of own size) is from the same biography. UV glow and babies on the back are general scorpion facts (UC Davis Bohart Museum via ucanr.edu: most but not all scorpions glow), not Grosphus-specific records. 'Hunts at night' is general scorpion behaviour. Leaf litter site: G. grandidieri was collected by large-scale leaf-litter sampling and pitfalls in dry forest. Mount kept 'photo' as for all scorpions.",
+  "uv": true,
+  "uvSource": "https://desertmuseum.org/books/nhsd_scorpions.php"
  },
  {
   "id": "tree-tiger-beetle",
@@ -1478,6 +1520,7 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 11,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 110,
@@ -1545,6 +1588,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 3,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 45,
@@ -1608,6 +1652,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 45,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 35,

@@ -6,10 +6,12 @@
    the fish is marked as seen and he can cast again.
    What bites comes from the spot's pool and each fish's taste in bait
    (species data: fish.bait, fish.fight, lengthIn). */
-import { SITES, byId } from '../data.js';
+import { SITES, byId, HABITATS } from '../data.js';
 import { critArt } from '../render.js';
 import { makeCrit } from '../field.js';
 import { weightToday, vigour } from '../rarity.js';
+import { timeOfDay } from '../trail.js';
+import { todayFactor } from '../conditions.js';
 import { blocked, useTurn } from '../stamina.js';
 import { SFX } from '../sound.js';
 import { $ } from '../ui.js';
@@ -40,9 +42,9 @@ let bait = 'worm';
 let root = null, svg = null, bar = null, meter = null, st = null, leaveText = '';
 
 /** what takes the bait at this spot: pool weight times how much it likes this bait */
-export function pickFish(pool, baitId, rnd = Math.random, site = '', day) {
+export function pickFish(pool, baitId, rnd = Math.random, site = '', day, time) {
   const list = Object.entries(pool).map(([id, w]) => [byId(id), w]).filter(([s]) => s && s.fish)
-    .map(([s, w]) => [s, weightToday(site, s.id, w, day) * ((s.fish.bait || {})[baitId] || 1)]);   // the spot, the day, the tier, the bait
+    .map(([s, w]) => [s, weightToday(site, s.id, w, day, time) * todayFactor(s, (HABITATS[s.habitat] || {}).region) * ((s.fish.bait || {})[baitId] || 1)]);   // the spot, the day, the tier, the bait
   let t = list.reduce((a, [, w]) => a + w, 0) * rnd();
   for (const [s, w] of list) if ((t -= w) <= 0) return s;
   return list.length ? list[list.length - 1][0] : null;
@@ -100,7 +102,7 @@ function cast(F, x, y) {
   const why = blocked(); if (why) { SFX.nope(); F.say(why); return; }
   useTurn();
   const tip = rodTip();
-  st.fish = pickFish(SITES[F.site.type].pool, bait, Math.random, F.site.type);
+  st.fish = pickFish(SITES[F.site.type].pool, bait, Math.random, F.site.type, undefined, timeOfDay());
   if (!st.fish) return;
   bar.classList.add('off');
   Object.assign(st, { phase: 'cast', t: 0, from: tip, to: { x, y }, bob: { x: tip.x, y: tip.y, dip: 0, under: false } });

@@ -6,6 +6,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 65,
+  "active": "both",
   "move": {
    "dash": 40,
    "startle": 1.8,
@@ -69,6 +70,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 170,
+  "active": "night",
+  "activeSource": "https://www.nationalgeographic.com/animals/article/spotted-salamander-migration-big-night",
   "rare": true,
   "move": {
    "dash": 45,
@@ -134,6 +137,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 300,
+  "active": "night",
+  "activeSource": "https://herpetology.inhs.illinois.edu/resources/species-lists/ilspecies/ring-necked-snake/",
   "move": {
    "dash": 90,
    "startle": 0.8,
@@ -194,6 +199,8 @@
   "rank": "species",
   "mount": "pin",
   "mm": 12,
+  "active": "day",
+  "activeSource": "https://mdc.mo.gov/discover-nature/field-guide/six-spotted-tiger-beetle",
   "move": {
    "dash": 200,
    "startle": 0.4,
@@ -257,6 +264,8 @@
   "rank": "subspecies",
   "mount": "photo",
   "mm": 130,
+  "active": "day",
+  "activeSource": "https://dwr.virginia.gov/wildlife/information/eastern-box-turtle/",
   "rare": true,
   "move": {
    "dash": 25,
@@ -322,6 +331,7 @@
   "rank": "family",
   "mount": "jar",
   "mm": 4,
+  "active": "both",
   "move": {
    "dash": 40,
    "startle": 1.4,
@@ -381,6 +391,8 @@
   "rank": "species",
   "mount": "pin",
   "mm": 15,
+  "active": "night",
+  "activeSource": "https://hort.extension.wisc.edu/articles/earwigs/",
   "move": {
    "dash": 130,
    "startle": 0.5,
@@ -443,6 +455,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 13,
+  "active": "both",
   "move": {
    "dash": 160,
    "startle": 0.5,
@@ -507,6 +520,7 @@
   "rank": "species",
   "mount": "jar",
   "mm": 50,
+  "active": "both",
   "move": {
    "dash": 45,
    "startle": 1.6,
@@ -572,6 +586,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 130,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 30,
@@ -635,6 +650,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 40,
+  "active": "night",
+  "activeSource": "https://mdc.mo.gov/discover-nature/field-guide/luna-moth",
   "rare": true,
   "move": {
    "dash": 60,
@@ -696,6 +713,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 25,
+  "active": "both",
   "move": {
    "dash": 120,
    "startle": 0.5,
@@ -759,6 +777,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 32,
+  "active": "both",
   "move": {
    "dash": 50,
    "startle": 1.6,
@@ -823,6 +842,7 @@
   "rank": "species",
   "mount": "jar",
   "mm": 50,
+  "active": "both",
   "move": {
    "dash": 50,
    "startle": 1.4,
@@ -884,6 +904,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 150,
+  "active": "night",
+  "activeSource": "https://dnr.maryland.gov/wildlife/Pages/plants_wildlife/herps/Fieldguide_OrderCaudata.aspx",
   "move": {
    "dash": 45,
    "startle": 1.8,
@@ -945,6 +967,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 140,
+  "active": "night",
+  "activeSource": "https://dwr.virginia.gov/wildlife/information/wehrles-salamander/",
   "rare": true,
   "move": {
    "dash": 45,
@@ -1005,6 +1029,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 75,
+  "active": "night",
+  "activeSource": "https://dnr.maryland.gov/wildlife/Pages/plants_wildlife/herps/Fieldguide_OrderCaudata.aspx",
   "rare": true,
   "move": {
    "dash": 40,
@@ -1068,6 +1094,8 @@
   "rank": "subspecies",
   "mount": "photo",
   "mm": 70,
+  "active": "night",
+  "activeSource": "https://animaldiversity.org/accounts/Anaxyrus_americanus/",
   "move": {
    "dash": 40,
    "startle": 1.6,
@@ -1134,6 +1162,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 50,
+  "active": "both",
   "move": {
    "dash": 75,
    "startle": 0.6,
@@ -1197,6 +1226,7 @@
   "rank": "subspecies",
   "mount": "photo",
   "mm": 560,
+  "active": "both",
   "move": {
    "dash": 95,
    "startle": 0.7,
@@ -1260,6 +1290,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 280,
+  "active": "both",
   "move": {
    "dash": 55,
    "startle": 1.4,
@@ -1320,6 +1351,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 3,
+  "active": "both",
   "move": {
    "dash": 25,
    "startle": 2.4,
@@ -1383,6 +1415,8 @@
   "rank": "species",
   "mount": "pin",
   "mm": 22,
+  "active": "night",
+  "activeSource": "https://wikipedia.com/wiki/Nicrophorus_orbicollis",
   "move": {
    "dash": 70,
    "startle": 1,
@@ -1443,6 +1477,7 @@
   "rank": "genus",
   "mount": "photo",
   "mm": 100,
+  "active": "both",
   "move": {
    "dash": 25,
    "startle": 2.4,
@@ -1507,6 +1542,7 @@
   "rank": "genus",
   "mount": "jar",
   "mm": 13,
+  "active": "both",
   "move": {
    "dash": 35,
    "startle": 1.8,
@@ -1567,6 +1603,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 13,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Woodlouse_spider",
   "move": {
    "dash": 70,
    "startle": 0.9,
@@ -1630,6 +1668,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 110,
+  "active": "night",
+  "activeSource": "https://nationalzoo.si.edu/animals/green-salamander",
   "rare": true,
   "move": {
    "dash": 50,
@@ -1697,6 +1737,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 150,
+  "active": "night",
+  "activeSource": "https://portal.ct.gov/deep/wildlife/fact-sheets/jefferson-salamander",
   "rare": true,
   "move": {
    "dash": 45,
@@ -1767,6 +1809,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 95,
+  "active": "night",
+  "activeSource": "https://dnr.maryland.gov/wildlife/Pages/plants_wildlife/herps/Fieldguide_OrderCaudata.aspx",
   "move": {
    "dash": 50,
    "startle": 1.4,

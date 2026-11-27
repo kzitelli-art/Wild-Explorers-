@@ -1,0 +1,103 @@
+{
+ "id": "meadow",
+ "region": "chestnut-ridge",
+ "name": "Meadow",
+ "encounter": "scatter",
+ "backdrop": {
+  "bg": [
+   "#8fb05a",
+   "#6f9040",
+   "#4f6f2a"
+  ],
+  "litter": [
+   "#6f9a3a",
+   "#86b048",
+   "#5c8a30",
+   "#9ab85a",
+   "#4a7a28"
+  ],
+  "kind": "grass"
+ },
+ "blurb": "An open field of grass and milkweed. Things jump here.",
+ "hello": "Meadow animals like sun. Look in the tall grass and on the milkweed.",
+ "nothing": "That is fine. Meadow animals hop away fast.",
+ "sites": {
+  "meadow-grass": {
+   "name": "tall grass",
+   "verb": "Part it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "grass",
+   "pool": {
+    "carolina-grasshopper": 3,
+    "differential-grasshopper": 3,
+    "meadow-katydid": 3,
+    "chinese-mantis": 2,
+    "black-and-yellow-garden-spider": 2,
+    "common-eastern-bumble-bee": 2,
+    "goldenrod-soldier-beetle": 2,
+    "fall-field-cricket": 2,
+    "eastern-garter-snake": 2,
+    "smooth-greensnake": 1,
+    "allegheny-mound-ant": 1
+   }
+  },
+  "meadow-milkweed": {
+   "name": "milkweed",
+   "verb": "Look under the leaves",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "milkweed",
+   "pool": {
+    "monarch-caterpillar": 1,
+    "red-milkweed-beetle": 3,
+    "milkweed-tussock-caterpillar": 3,
+    "meadow-spittlebug": 2,
+    "seven-spotted-lady-beetle": 2,
+    "common-eastern-bumble-bee": 2,
+    "goldenrod-soldier-beetle": 3,
+    "black-and-yellow-garden-spider": 2,
+    "black-swallowtail-caterpillar": 2
+   }
+  },
+  "meadow-stone": {
+   "name": "flat stone",
+   "verb": "Lift it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "stone",
+   "pool": {
+    "wolf-spider": 3,
+    "fall-field-cricket": 3,
+    "eastern-garter-snake": 2,
+    "smooth-greensnake": 1,
+    "woolly-bear": 2,
+    "carolina-grasshopper": 2
+   }
+  },
+  "meadow-post": {
+   "name": "old fence post",
+   "verb": "Roll it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "log",
+   "pool": {
+    "wolf-spider": 3,
+    "fall-field-cricket": 2,
+    "woolly-bear": 2,
+    "seven-spotted-lady-beetle": 2,
+    "green-june-beetle": 2,
+    "chinese-mantis": 2,
+    "eastern-garter-snake": 2
+   }
+  }
+ }
+}

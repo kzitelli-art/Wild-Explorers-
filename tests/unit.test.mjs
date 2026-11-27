@@ -159,7 +159,7 @@ test('validator: the shipped data passes, and broken data is caught', () => {
   assert.match(breakIt(c => { delete c.art['bess-beetle']; }), /no drawing/);
   assert.match(breakIt(c => { c.species[0].clues.pop(); }), /four clues/);
   assert.match(breakIt(c => { c.habitats.forest.sites.log.pool['no-such-bug'] = 1; }), /not a species/);
-  assert.match(breakIt(c => { for (const s of Object.values(c.habitats.forest.sites)) delete s.pool['bess-beetle']; }), /no spawn pool/);
+  assert.match(breakIt(c => { for (const h of Object.values(c.habitats)) for (const s of Object.values(h.sites)) delete s.pool['bess-beetle']; }), /no spawn pool/);
   assert.match(breakIt(c => { c.species[0].confuse = { who: 'nobody', how: 'x' }; }), /does not resolve/);
   assert.match(breakIt(c => { c.species[0].mount = 'glue'; }), /mount/);
   assert.match(breakIt(c => { delete c.species[0].quick.Eats; }), /quick\.Eats/);
@@ -167,4 +167,35 @@ test('validator: the shipped data passes, and broken data is caught', () => {
   assert.match(breakIt(c => { c.master.pop(); }), /master-list/);
   assert.match(validate(clone(d), { needSources: true }).errors.concat(validate(Object.assign(clone(d), { species: clone(d).species.map(s => ({ ...s, sources: [] })) }), { needSources: true }).errors).join('\n'), /no sources/);
   assert.equal(SPECIES.length, d.species.length);
+});
+
+test('seasons and weather: from the date and each world\'s climate, the same all day', async () => {
+  const { seasonOf, conditions, kindOf, todayFactor } = await import('../src/js/conditions.js');
+  const D = (m, d = 15) => new Date(2026, m - 1, d, 12);
+  assert.deepEqual([3, 6, 9, 12].map(m => seasonOf('temperate', D(m))), ['spring', 'summer', 'autumn', 'winter']);
+  assert.equal(seasonOf('desert', D(8)), 'monsoon');
+  assert.equal(seasonOf('tropical-south', D(1)), 'wet');
+  assert.equal(seasonOf('tropical-south', D(7)), 'dry');
+  // the same all day, and over a year some days rain and some do not
+  assert.deepEqual(conditions('chestnut-ridge', new Date(2026, 4, 2, 8)), conditions('chestnut-ridge', new Date(2026, 4, 2, 20)));
+  const year = Array.from({ length: 365 }, (_, i) => conditions('chestnut-ridge', new Date(2026, 0, 1 + i)).rain);
+  const wet = year.filter(Boolean).length;
+  assert.ok(wet > 60 && wet < 150, `about a third of days rain on the ridge (${wet})`);
+  const desert = Array.from({ length: 365 }, (_, i) => conditions('sonoran', new Date(2026, 0, 1 + i)).rain).filter(Boolean).length;
+  assert.ok(desert < wet, 'the desert is drier');
+  // kinds from the records, and what they do
+  assert.equal(kindOf(byId('redback-salamander')), 'amphibian');
+  assert.equal(kindOf(byId('eastern-garter-snake')), 'reptile');
+  assert.equal(kindOf(byId('slug')), 'wet');
+  assert.ok(todayFactor(byId('eastern-garter-snake'), 'chestnut-ridge', D(1)) < 1, 'snakes mostly hide in winter');
+  assert.ok(todayFactor(byId('redback-salamander'), 'chestnut-ridge', D(4)) > 1, 'spring is salamander time');
+});
+
+test('time of day: night animals are likelier after dark, day animals by day', async () => {
+  const { awake } = await import('../src/js/rarity.js');
+  const night = { active: 'night' }, day = { active: 'day' }, both = { active: 'both' };
+  assert.ok(awake(night, 'night') > 1 && awake(night, 'day') < 1);
+  assert.ok(awake(day, 'day') > 1 && awake(day, 'night') < 1);
+  assert.equal(awake(both, 'night'), 1);
+  assert.equal(awake(night, undefined), 1, 'off the trail nothing changes');
 });

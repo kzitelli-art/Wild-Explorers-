@@ -156,3 +156,10 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Check his Chestnut Ridge case looks the way he left it.
 - Badges and Me: does he find his merit badges on Badges, and dress-up on Me?
 - Museum: the first tap on a loose specimen picks it up ("Tap to pin" shows, so he can turn it or let it go); the next tap pins it. A wobbly tap should never move anything. Two fingers on a full case should zoom, never drag pieces.
+
+## Areas, day and night, seasons and weather (2026-11-27)
+- Chestnut Ridge: cross the causeway and walk north to the Ridge-top Rocks sign; walk south from the cabin for the Meadow. Does he find the signposts on his own?
+- Walk until it gets dark: do different animals turn up (salamanders, moths, scorpions in the desert)?
+- With the UV flashlight (Me, field kit), turn over rocks in the desert after dark: scorpions glow.
+- The world cards show the season and whether it is raining. On a rainy day the trail has rain.
+- Tap the creek without waders: he should walk to his own bank, not around by the causeway.

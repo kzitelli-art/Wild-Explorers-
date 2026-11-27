@@ -1,0 +1,532 @@
+[
+ {
+  "id": "canyon-treefrog",
+  "name": "Canyon Treefrog",
+  "sci": "Hyla arenicolor",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 50,
+  "move": {
+   "dash": 60,
+   "startle": 1.0,
+   "jitter": 0.9,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Amphibian (frog)",
+   "Eats": "Ants, beetles, spiders and centipedes",
+   "Job": "Night hunter",
+   "Young": "Tadpoles that eat algae and bits of dead stuff"
+  },
+  "chips": {
+   "eats": "Ants, beetles",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "Its color matches the rock or soil it sits on.",
+   "In hot weather it hides in rock cracks all day.",
+   "It comes out at night to hunt.",
+   "It eats ants, beetles, spiders and centipedes.",
+   "Its tadpoles eat algae and bits of dead stuff.",
+   "It lays eggs after summer rains."
+  ],
+  "fact": "A small frog the color of canyon rock. It hides in cracks by day and comes to rock pools and streams at night.",
+  "more": [
+   "It lives along rocky canyon streams, among big boulders.",
+   "Adults are about 5 centimetres long, and their color usually matches the rock or soil.",
+   "Eggs can be laid in small rock pools called tinajas.",
+   "The tadpoles eat algae and bits of dead plants."
+  ],
+  "clues": [
+   "It lays eggs in July and August, when summer rains fill the pools.",
+   "Its tadpoles eat algae and bits of dead stuff.",
+   "It spends the hot day tucked into a crack in the rock.",
+   "A small frog the color of the rock, out hunting at night."
+  ],
+  "legs": 4,
+  "releaseNote": "It needs its damp rock cracks and pools, so it is photographed and put right back.",
+  "active": "night",
+  "activeSource": "https://www.nps.gov/grca/learn/nature/canyon_tree_frog.htm",
+  "sources": [
+   "https://www.nps.gov/grca/learn/nature/canyon_tree_frog.htm",
+   "https://reptilesofaz.org/turtle-amphibs-subpages/h-h-arenicolor",
+   "https://www.desertmuseum.org/books/nhsd_canyon_treefrog.php",
+   "https://www.desertusa.com/mag06/jun/treefrog.html",
+   "https://en.wikipedia.org/wiki/Canyon_tree_frog",
+   "https://www.southwesternherp.com/hyla-arenicolor/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm = body length, 5.0 to 5.5 cm (search summary of Desert Museum/other pages). \"Mostly nocturnal\" is Wikipedia wording; NPS Grand Canyon and reptilesofaz.org say it spends the day (hot weather) in rock crevices, so active=night. Tinaja egg-laying line comes from a search summary about a Utah national monument (Natural Bridges), not Arizona; the bit says only \"after summer rains\" (Desert Museum: July and August). Page fetching was not possible; summaries only."
+ },
+ {
+  "id": "lowland-leopard-frog",
+  "name": "Lowland Leopard Frog",
+  "sci": "Lithobates yavapaiensis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 65,
+  "rare": true,
+  "move": {
+   "dash": 75,
+   "startle": 0.8,
+   "jitter": 1.0,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Amphibian (frog)",
+   "Eats": "Not confirmed in sources",
+   "Job": "Pond dweller",
+   "Young": "Tadpoles that take 3 to 9 months to change"
+  },
+  "chips": {
+   "eats": "Small animals",
+   "job": "Pond dweller"
+  },
+  "bits": [
+   "Most of its home range is in Arizona.",
+   "Its eggs hatch in about two weeks.",
+   "Its tadpoles can take nine months to change.",
+   "Some tadpoles stay tadpoles all winter.",
+   "Fish and bullfrogs from elsewhere hurt its numbers.",
+   "Males call with soft chuckles."
+  ],
+  "fact": "A spotted frog of Arizona springs, streams and cattle tanks. Arizona treats it as a species that needs careful watching.",
+  "more": [
+   "Arizona has more than 70 percent of its breeding range.",
+   "Arizona Game and Fish ranks it a Species of Greatest Conservation Need, Tier 1.",
+   "It is not listed as threatened worldwide: the IUCN says Least Concern.",
+   "Eggs are stuck to plants, bedrock or gravel in shallow water.",
+   "Fish, crayfish and bullfrogs that do not belong here are a main danger."
+  ],
+  "clues": [
+   "Males make a series of soft chuckles.",
+   "Some tadpoles spend the whole winter as tadpoles.",
+   "Arizona holds most of the places it breeds.",
+   "A spotted frog of springs and cattle tanks that is getting harder to find."
+  ],
+  "legs": 4,
+  "releaseNote": "It is a protected, declining Arizona frog, so it is photographed and set free where it was found.",
+  "active": "both",
+  "sources": [
+   "https://reptilesofaz.org/turtle-amphibs-subpages/h-l-yavapaiensis/",
+   "https://awcs.azgfd.com/species/amphibians/rana-yavapaiensis",
+   "https://webarchive.library.unt.edu/web/20201218005354/https:/www.lcrmscp.gov/species/lowland_leopard_frog.html",
+   "https://amphibiaweb.org/species/5187",
+   "https://animaldiversity.org/accounts/Lithobates_yavapaiensis",
+   "https://www.southwesternherp.com/lithobates-yavapaiensis/"
+  ],
+  "checked": "search-extract",
+  "notes": "STATUS (be careful): sources seen say Arizona Game and Fish Tier 1 Species of Greatest Conservation Need; an archived 2020 Lower Colorado River program page says species of concern in Arizona; Southwestern Herpetologists Society says protected in AZ and NM; NatureServe apparently secure in AZ; IUCN Least Concern. NOT stated in any extract: federal ESA status (I believe it is not federally listed, unverified), so the card does not say endangered. rare=true because it is a conservation-concern frog, a trophy find, not because it is federally endangered. mm 65 is a typical body length; AmphibiaWeb gives females 46-72 mm and males 53-87 mm. Day/night not stated in sources (only that males call at night), so both. Diet not in extracts."
+ },
+ {
+  "id": "flame-skimmer",
+  "name": "Flame Skimmer",
+  "sci": "Libellula saturata",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 50,
+  "move": {
+   "dash": 95,
+   "startle": 0.7,
+   "jitter": 1.1,
+   "burst": true,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect (dragonfly)",
+   "Eats": "Flying insects (adult); mosquito larvae, tadpoles (young)",
+   "Job": "Air hunter",
+   "Young": "Nymphs that live and hunt underwater"
+  },
+  "chips": {
+   "eats": "Flying bugs",
+   "job": "Air hunter"
+  },
+  "bits": [
+   "A grown-up male is red-orange, even its eyes.",
+   "Even its legs and wing veins are red.",
+   "It lives near warm ponds, streams and hot springs.",
+   "Its young, the nymphs, hunt underwater.",
+   "Nymphs eat mosquito larvae, tadpoles and tiny fish.",
+   "It is also called the firecracker skimmer."
+  ],
+  "fact": "A fiery red dragonfly of the West. Its young live underwater and hunt there; the grown-up hunts flying insects.",
+  "more": [
+   "Males are red or dark orange all over, including the eyes, legs and wing veins.",
+   "It likes warm ponds, streams and hot springs in the southwestern United States.",
+   "Nymphs eat mosquito larvae, fly larvae, mayfly larvae, freshwater shrimp, small fish and tadpoles.",
+   "Arizona sightings include Bonita Creek, Dankworth Pond and Twin Lakes near Willcox."
+  ],
+  "clues": [
+   "Its young live underwater and eat tadpoles.",
+   "It likes warm water, even hot springs.",
+   "The grown-up catches other flying insects.",
+   "A dragonfly that is red from its eyes to its legs."
+  ],
+  "legs": 6,
+  "active": "both",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Flame_skimmer",
+   "https://www.greglasley.com/content/NorthAmericanDragonfliesandDamselflies/FlameSkimmer.php",
+   "https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/DragonfliesAndDamselflies.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm = body length ~50 mm from general knowledge; no size was in the extracts. Day/night not stated in sources (it is a dragonfly, surely day-flying, but not sourced), so both. Arizona records from photographer pages in search summaries. Pale females are not drawn."
+ },
+ {
+  "id": "common-water-strider",
+  "name": "Common Water Strider",
+  "sci": "Aquarius remigis",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 19,
+  "move": {
+   "dash": 105,
+   "startle": 0.6,
+   "jitter": 1.4,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Insect (true bug)",
+   "Eats": "Land insects that fall on the water",
+   "Job": "Surface hunter",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Fallen bugs",
+   "job": "Surface hunter"
+  },
+  "bits": [
+   "It skates on water without sinking.",
+   "Water-repelling hairs on its legs hold it up.",
+   "It eats land insects stuck on the water.",
+   "Grown-ups usually have no wings.",
+   "Young striders are often eaten by other striders.",
+   "It lives in ponds, ditches and streams."
+  ],
+  "fact": "A bug that walks on water. Its long legs have hairs that push water away, so it skates and does not sink.",
+  "more": [
+   "It is about three quarters of an inch long, with long middle and hind legs.",
+   "It hunts land insects that fall and get trapped on the water surface.",
+   "Newly molted adults and young ones are often the first eaten by other striders.",
+   "It is found in lakes, ponds, ditches, creeks and streams across the United States."
+  ],
+  "clues": [
+   "Its prey is bugs that fall in and get stuck on top of the water.",
+   "Its legs have hairs that push water away.",
+   "It is often eaten by its own kind when it is young.",
+   "A long-legged bug that skates on the water."
+  ],
+  "legs": 6,
+  "active": "both",
+  "sources": [
+   "https://bugguide.net/node/view/114657",
+   "https://www.mdc.mo.gov/discover-nature/field-guide/water-striders",
+   "https://kids.frontiersin.org/articles/10.3389/frym.2022.716573",
+   "https://en.wikipedia.org/wiki/Gerris_remigis"
+  ],
+  "checked": "search-extract",
+  "notes": "mm = body length about 3/4 inch (19 mm), from a search summary. ARIZONA IS THIN: the only Arizona record in the extracts is one BugGuide photo in Santa Cruz County at about 6,700 ft; the rest says \"throughout North America\". Not confirmed for low Sonoran Desert springs by name; kept because the water-strider family is a staple of Arizona pools but flag for the lead. Day/night not in sources, so both."
+ },
+ {
+  "id": "herberts-giant-water-bug",
+  "name": "Herbert's Giant Water Bug",
+  "sci": "Abedus herberti",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 30,
+  "move": {
+   "dash": 40,
+   "startle": 1.8,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect (true bug)",
+   "Eats": "Other small water animals",
+   "Job": "Pond hunter",
+   "Young": "Eggs carried on dad's back"
+  },
+  "chips": {
+   "eats": "Water animals",
+   "job": "Pond hunter"
+  },
+  "bits": [
+   "Dad carries the eggs glued on his back.",
+   "Mom glues up to about 150 eggs there.",
+   "Without dad's care, most eggs do not survive.",
+   "It can crawl over dry ground to find water.",
+   "It is a hunter and can bite hard.",
+   "It lives in Arizona streams."
+  ],
+  "fact": "A big water bug where the dad looks after the eggs. Mom glues them to his back and he carries them until they hatch.",
+  "more": [
+   "The female glues about 150 eggs onto the male's back, and he tends them until they hatch.",
+   "A study in central Arizona found eggs needed dad's brooding to survive.",
+   "Scientists in Arizona saw an adult crawling along a dry stream bed.",
+   "The Desert Museum has featured a male giant water bug looking after eggs.",
+   "Giant water bugs are sometimes called toe biters because they bite if handled carelessly."
+  ],
+  "clues": [
+   "The dad does the egg-sitting, carrying eggs on his back.",
+   "It can crawl over dry ground from one pool to the next.",
+   "It grabs other water animals with its front legs.",
+   "A big brown water bug that bites if you grab it."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Giant water bugs can give a painful bite if grabbed, so use the cup and do not pinch it with bare fingers.",
+  "active": "both",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Abedus",
+   "https://groups.csail.mit.edu/mac/projects/psyche/81/81-272.html",
+   "https://bugguide.net/node/view/257384",
+   "https://bioone.org/journals/The-Southwestern-Naturalist/volume-59/issue-2/N09-FRG-07.1/Overland-dispersal-and-drought-escape-behavior-in-a-flightless-aquatic/10.1894/N09-FRG-07.1.full",
+   "https://www.desertmuseum.org/members/sonorensis/sonorensis2010.pdf",
+   "https://uwm.edu/field-station/giant-water-bug/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm = body length ~30 mm from general knowledge, NOT in extracts. Range: sources say Arizona and nearby, \"highland streams\" (BugGuide records from Ramsey Canyon, Gardner Canyon, Superstition Mountains, Galiuro Mountains); so it is a mid-elevation stream/pool bug, and its presence at a low desert spring is plausible but not shown by the extracts. Egg count \"roughly 150\" varies by source. Bite warning is family-level (UWM/Mississippi State extension: Lethocerus and others), not tested on this species. \"Adults fly at night to lights\" is family-level, not Abedus-specific (Abedus is often flightless in some areas; one Arizona study titled \"flightless aquatic\" insect), so active=both."
+ },
+ {
+  "id": "sunburst-diving-beetle",
+  "name": "Sunburst Diving Beetle",
+  "sci": "Thermonectus marmoratus",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 12,
+  "move": {
+   "dash": 85,
+   "startle": 0.6,
+   "jitter": 1.2,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Insect (beetle)",
+   "Eats": "Mosquito larvae and other small water animals",
+   "Job": "Pond hunter",
+   "Young": "Soft larvae that also hunt underwater"
+  },
+  "chips": {
+   "eats": "Mosquito larvae",
+   "job": "Pond hunter"
+  },
+  "bits": [
+   "It carries an air bubble under its wings to dive.",
+   "Its black and yellow says: I taste bad.",
+   "It squirts a bad-tasting chemical from its head.",
+   "Its young eat mosquito larvae.",
+   "It can grow from egg to adult in 28 days.",
+   "It flies to new water when its pool dries up."
+  ],
+  "fact": "A black-and-yellow beetle of desert pools. It dives with an air bubble tucked under its wings.",
+  "more": [
+   "It lives in Sonoran Desert ponds in California, Arizona, New Mexico and Texas.",
+   "It likes clear, shallow, slow pools, including spring-fed pools in desert streams.",
+   "Adults are about 8 to 15 millimetres long; females are a little bigger.",
+   "Larvae have legs and antennae and hunt underwater too."
+  ],
+  "clues": [
+   "It carries a bubble of air to breathe underwater.",
+   "It flies away to find new water when a pool dries up.",
+   "Its young eat mosquito larvae.",
+   "A shiny black beetle with yellow marks that dives."
+  ],
+  "legs": 6,
+  "active": "both",
+  "sources": [
+   "https://lazoo.org/?p=3999",
+   "https://ielc.libguides.com/sdzg/factsheets/sunburst-diving-beetle",
+   "https://en.wikipedia.org/wiki/Thermonectus_marmoratus",
+   "https://bugguide.net/node/view/472917"
+  ],
+  "checked": "search-extract",
+  "notes": "mm 12 within the 8-15 mm range (Wikipedia/search summary; zoo says up to half an inch). The exact yellow pattern in the drawing is stylised (black with yellow pronotum band and yellow blotches), not copied from a source. Day/night not in sources, so both."
+ },
+ {
+  "id": "american-rubyspot",
+  "name": "American Rubyspot",
+  "sci": "Hetaerina americana",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 45,
+  "move": {
+   "dash": 80,
+   "startle": 0.9,
+   "jitter": 0.9,
+   "burst": true,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect (damselfly)",
+   "Eats": "Small flying insects",
+   "Job": "Perch guard",
+   "Young": "Nymphs that live underwater"
+  },
+  "chips": {
+   "eats": "Flying bugs",
+   "job": "Perch guard"
+  },
+  "bits": [
+   "Males have a red spot at each wing base.",
+   "The red spots take about two weeks to grow.",
+   "Males guard a perch and fight for it.",
+   "Males with bigger spots tend to win fights.",
+   "It perches on plants hanging over water.",
+   "Its belly end is bright green."
+  ],
+  "fact": "A damselfly with red at the bottom of its wings. Males guard a favorite perch over the water.",
+  "more": [
+   "Males have a lustrous red head and thorax; the abdomen of both sexes is bright green.",
+   "Males gather along streams and each defend a small perch where females come to mate.",
+   "In fights, males with larger red spots tended to win.",
+   "It has been seen at Sycamore Canyon and Bonita Creek in Arizona, and listed for Cochise County."
+  ],
+  "clues": [
+   "Males fight over perches, and the bigger red spot usually wins.",
+   "Its wing spots take about two weeks to turn red.",
+   "It sits on plants leaning over a stream.",
+   "A thin damselfly with a green tail and red wing bases."
+  ],
+  "legs": 6,
+  "active": "both",
+  "sources": [
+   "https://en.wikipedia.org/wiki/American_rubyspot",
+   "https://unsm-ento.unl.edu/Odonata/heam.html",
+   "https://www.greglasley.com/nonBirds/amerruby.html",
+   "https://bugguide.net/node/view/60380/bgimage",
+   "https://www.amnh.org/content/download/117362/2085275/file/Odonata%20checklist%20p.1.pdf",
+   "https://animaldiversity.org/collections/contributors/neil_losin/Hetaerina_americana-f/"
+  ],
+  "checked": "search-extract",
+  "notes": "mm = body length ~45 mm from general knowledge, not in extracts. Arizona records are real (Cochise County checklist, Sycamore Canyon in Santa Cruz County, Bonita Creek in Graham County) but habitat sources are mostly Nebraska/Wisconsin and say it prefers larger streams and rivers; a small spring is plausible but not shown. Look-alike Canyon Rubyspot (Hetaerina vulnerata) also occurs in Arizona. Day/night not in sources, so both. Female (without red) not drawn; males shown."
+ },
+ {
+  "id": "desert-pond-snail",
+  "name": "Desert Pond Snail",
+  "sci": "Physa virgata",
+  "rank": "species",
+  "mount": "jar",
+  "mm": 12,
+  "move": {
+   "dash": 25,
+   "startle": 2.4,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": false,
+   "size": 2
+  },
+  "quick": {
+   "Group": "Mollusk (snail)",
+   "Eats": "Slimy film and bits of dead plants",
+   "Job": "Pond cleaner",
+   "Young": "Not confirmed in sources"
+  },
+  "chips": {
+   "eats": "Slimy film",
+   "job": "Pond cleaner"
+  },
+  "bits": [
+   "It was first named from the Gila River in Arizona.",
+   "It is one of the most widespread pond snails here.",
+   "It eats slimy film and bits of dead plants.",
+   "Warm places can mean more than one generation yearly.",
+   "Pools and marshes are its home."
+  ],
+  "fact": "A small pond snail of the Southwest, first described from the Gila River in Arizona. It cleans pools by eating the slimy film on things.",
+  "more": [
+   "It was named in 1855 from the Gila River area of Arizona.",
+   "Scientists call it the most widespread freshwater snail of the American Southwest.",
+   "Some scientists think it is the same species as the worldwide Physa acuta, so its name may change.",
+   "Snails in this family mostly eat slimy film and bits of dead plants."
+  ],
+  "clues": [
+   "It was first found in the Gila River in Arizona.",
+   "It cleans the slimy film off rocks and plants.",
+   "In warm places it can have more than one generation a year.",
+   "A small snail with a see-through amber shell."
+  ],
+  "legs": 0,
+  "active": "both",
+  "sources": [
+   "https://bioone.org/journals/the-southwestern-naturalist/volume-50/issue-4/0038-4909(2005)050[0415:NRIBFP]2.0.CO;2/NO-REPRODUCTIVE-ISOLATION-BETWEEN-FRESHWATER-PULMONATE-SNAILS-PHYSA-VIRGATA-AND/10.1894/0038-4909(2005)050[0415:NRIBFP]2.0.CO;2.full",
+   "https://animaldiversity.org/accounts/Physidae/",
+   "https://complete.bioone.org/journals/the-southwestern-naturalist/volume-56/issue-2/F11-JS-34.1/Use-and-Apparent-Partitioning-of-Habitat-by-an-Imperiled-Springsnail/10.1894/F11-JS-34.1.full",
+   "https://birdandhike.com/Wildlife/Invert/Ph_Mollusca/Cl_Gastropoda/Physa-spp/_Phy-spp.htm"
+  ],
+  "checked": "search-extract",
+  "notes": "NAME UNCERTAIN: a 2005 Southwestern Naturalist study found no reproductive isolation between Physa virgata and Physa acuta and argues virgata is a junior synonym of acuta. Search summary of a 1988 Fish Springs (Utah) survey says P. virgata was found in shallow pools, not in the spring heads themselves; none of the sources mention tinajas. mm 12 is general knowledge for a physid shell, not in extracts. Shell is actually usually left-coiling in Physidae; drawing is a simple symmetrical top-down shell (game needs symmetry). Day/night not in sources, so both. \"Desert Pond Snail\" is my own friendly name, not a standard common name; true springsnails (Hydrobiidae) are a different animal."
+ },
+ {
+  "id": "gila-topminnow",
+  "name": "Gila Topminnow",
+  "sci": "Poeciliopsis occidentalis",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 40,
+  "rare": true,
+  "move": {
+   "dash": 70,
+   "startle": 0.9,
+   "jitter": 1.2,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Not confirmed in sources",
+   "Job": "Spring dweller",
+   "Young": "Live babies, 10 to 15 at a time"
+  },
+  "chips": {
+   "eats": "Tiny water bugs",
+   "job": "Spring dweller"
+  },
+  "bits": [
+   "It is an endangered fish, listed in 1967.",
+   "Once it was the most common fish in the Gila.",
+   "It gives birth to 10 to 15 live babies.",
+   "Breeding males turn black with yellow fins.",
+   "Mosquitofish from elsewhere eat it and crowd it out.",
+   "It is only about two inches long."
+  ],
+  "fact": "A tiny, endangered fish of Arizona springs and marshes. Look at it, but do not catch it for keeps.",
+  "more": [
+   "It was listed as endangered in 1967 and was once the most common fish in the Gila River drainage.",
+   "Mosquitofish that people brought in eat it and compete with it.",
+   "It lives in vegetated springs, pools and creek edges, and is most common in marshes fed by warm springs.",
+   "Biologists breed it at the Phoenix Zoo and a hatchery to put it back in the wild."
+  ],
+  "clues": [
+   "A female gives birth to live young, not eggs.",
+   "Fish brought in from elsewhere eat it and crowd it out.",
+   "Once it was the most common fish in the Gila.",
+   "A tiny endangered fish of desert springs."
+  ],
+  "legs": 0,
+  "releaseNote": "It is a federally endangered fish, so it is only photographed and goes straight back in the water.",
+  "active": "both",
+  "sources": [
+   "https://awcs.azgfd.com/conservation-highlights/gila-topminnow-recovery",
+   "https://en.wikipedia.org/wiki/Gila_topminnow",
+   "https://encyclopedia.com/environment/science-magazines/gila-topminnow-yaqui-topminnow",
+   "https://www.phoenixzoo.org/local-conservation/gila-topminnow/",
+   "https://www.usbr.gov/lc/phoenix/biology/azfish/pdf/DX1803_final_report_2022.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "Endangered (federal listing 1967; both subspecies). The record is mount=photo and has NO safety field on purpose: in scatter.js any safety value (care or observe) makes the animal warn and bite or nip the cup, which would be wrong for a harmless fish. There is no look-only/protected flag in the engine, so the lead may want one. mm 40: sources say 3 to 4 cm or about two inches (50 mm); 40 chosen as typical body length. Colours drawn: olive-tan body, golden midline, pale amber fins (breeding males are black with yellow fins, per Encyclopedia.com); the scale marks are generic. Eating habits not in extracts. Not collected in real life: Arizona Game and Fish \"do not collect\" guidance was not found in the extracts, only agency recovery work."
+ }
+]

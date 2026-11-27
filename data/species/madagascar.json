@@ -6,6 +6,8 @@
   "rank": "species",
   "mount": "pin",
   "mm": 65,
+  "active": "night",
+  "activeSource": "https://extension.okstate.edu/fact-sheets/madagascar-hissing-cockroaches-information-and-care.html",
   "move": {
    "dash": 60,
    "startle": 1.2,
@@ -67,6 +69,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 25,
+  "active": "both",
   "move": {
    "dash": 30,
    "startle": 2.2,
@@ -125,6 +128,7 @@
   "rank": "genus",
   "mount": "photo",
   "mm": 60,
+  "active": "both",
   "move": {
    "dash": 30,
    "startle": 2.2,
@@ -187,6 +191,7 @@
   "rank": "genus",
   "mount": "photo",
   "mm": 110,
+  "active": "both",
   "move": {
    "dash": 30,
    "startle": 2.2,
@@ -251,6 +256,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 20,
+  "active": "both",
   "move": {
    "dash": 30,
    "startle": 2.2,
@@ -310,6 +316,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 100,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 30,
@@ -373,6 +380,8 @@
   "rank": "species",
   "mount": "pin",
   "mm": 40,
+  "active": "day",
+  "activeSource": "https://en.wikipedia.org/wiki/Chrysiridia_rhipheus",
   "move": {
    "dash": 90,
    "startle": 0.7,
@@ -432,6 +441,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 20,
+  "active": "both",
   "move": {
    "dash": 30,
    "startle": 2.2,
@@ -496,6 +506,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 150,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 30,
@@ -559,6 +570,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 90,
+  "active": "day",
+  "activeSource": "https://wildmadagascar.org/wildlife/chameleons.html",
   "move": {
    "dash": 30,
    "startle": 2.2,

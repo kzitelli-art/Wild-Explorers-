@@ -6,6 +6,8 @@ import { S } from './state.js';
 import { lockOf, badgeBook, rank, kit } from './progress.js';
 import { $, esc, spk, toast, show } from './ui.js';
 import { enterHabitat, TRAIL_ON } from './field.js';
+import { areasOf, areaLock } from './trail.js';
+import { todayLine } from './conditions.js';
 import { avatar } from './me.js';
 import { currentId } from './explorers.js';
 import { BANNERS } from './banners.js';
@@ -61,7 +63,7 @@ function renderWorlds() {
       ${r.id === last ? '<span class="wlast">You were here</span>' : ''}
       ${r.geo ? globe(r.geo) : ''}
       <button class="about" data-about="${r.id}" aria-label="About ${esc(r.name)}">?</button></div>
-     <div class="wfoot"><div class="wname"><b>${esc(r.name)}</b><span>${esc(r.where)}</span><em>${book.earned} of ${book.slots} badges</em></div>
+     <div class="wfoot"><div class="wname"><b>${esc(r.name)}</b><span>${esc(r.where)}</span><em>${book.earned} of ${book.slots} badges</em><span class="wtoday">${todayLine(r.id)}</span>${(ar => ar.length > 1 ? `<span class="wareas">${ar.length} places${(k => k ? ` &middot; ${k} to unlock` : '')(ar.filter(x => areaLock(r, x)).length)}</span>` : '')(areasOf(r))}</div>
 <span class="wgo">Explore<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
      <div class="rblurb" id="about-${r.id}" hidden>${spk(r.blurb)}${r.blurb}</div></div>`; }).join('')}</div>`;
   if (hint) $('map').prepend(hint);
@@ -83,7 +85,7 @@ export function renderMap() {
     const book = badgeBook(r.id), pct = Math.round(100 * book.earned / book.slots);
     const walk = TRAIL_ON && r.trail, wl = walk && r.habitats.map(h => lockOf(h)).find(Boolean);
     const places = walk ? `<button class="place" data-go="${r.habitats[0]}"><b>Walk the trail</b><i>${r.trailBlurb || 'Explore on foot.'}</i><span class="chev" aria-hidden="true">&rsaquo;</span></button>${wl ? `<div class="place locked"><i>${wl.text}</i></div>` : ''}`
-      : r.habitats.map(hid => { const h = HABITATS[hid], lock = lockOf(hid);
+      : r.habitats.filter(hid => !(r.areas || []).some(a => a.land === hid)).map(hid => { const h = HABITATS[hid], lock = lockOf(hid);       // area habitats are reached by walking
       return lock ? `<div class="place locked"><b>${h.name}</b><i>${lock.text}</i></div>`
                   : `<button class="place" data-go="${hid}"><b>${h.name}</b><i>${h.blurb || ''}</i><span class="chev" aria-hidden="true">&rsaquo;</span></button>`; }).join('');
     return `<div class="region">

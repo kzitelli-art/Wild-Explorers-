@@ -10,12 +10,14 @@ import { S, save } from './state.js';
 import { rOf, weightOf } from './research.js';
 import { pickSpawn } from './spawn.js';
 import { vigour } from './rarity.js';
+import { todayFactor } from './conditions.js';
+import { kit } from './progress.js';
 import { blocked, useTurn } from './stamina.js';
 import { COARSE, perf, perfReset, dbg, prewarm } from './render.js';
 import { $, openSheet, closeSheet, toast, show, spk } from './ui.js';
 import { renderMap } from './map.js';
 import { SFX } from './sound.js';
-import { trailFor, enterTrail, leaveTrail, resumeTrail, worldOf } from './trail.js';
+import { trailFor, enterTrail, leaveTrail, resumeTrail, worldOf, timeOfDay } from './trail.js';
 import { QS } from './render.js';
 
 export const TRAIL_ON = QS.get('trail') !== '0';
@@ -169,7 +171,8 @@ export function flip(site) {
   u.innerHTML = coverArt(siteCfg(), uw, uh);
   stage.appendChild(u);
 
-  const { picks, hasRare } = pickSpawn(siteCfg(), { weight: weightOf, cap: F.SCALE < .7 ? 4 : Infinity, site: F.site.type });
+  const { picks, hasRare } = pickSpawn(siteCfg(), { weight: weightOf, cap: F.SCALE < .7 ? 4 : Infinity, site: F.site.type, time: timeOfDay(), cond: s => todayFactor(s, habitat().region) });
+  stage.classList.toggle('dusk', timeOfDay() === 'dusk'); stage.classList.toggle('night', timeOfDay() === 'night');
   F.hasRare = hasRare;
   F.enc = ENCOUNTERS[habitat().encounter];
   $('timer').style.display = F.enc.limit ? 'block' : 'none';
@@ -181,8 +184,11 @@ export function makeCrit(s, x, y, dir, html, scale, mul) {
   const el = document.createElement('div'); el.className = 'crit hot';
   el.innerHTML = SHADOW + html; stage.appendChild(el);
   const c = { s, el, x, y, t: 0, state: 'live', dir, mul, mm: Math.round(s.mm * mul), scale, vig: vigour(s) };
+  if (s.uv && uvLight()) el.classList.add('uvglow');                 // the UV flashlight after dark: scorpions glow
   F.crits.push(c); return c;
 }
+/** he has the UV flashlight and it is dusk or dark on the trail */
+export const uvLight = () => timeOfDay() !== 'day' && kit().some(k => k.id === 'uvlight' && k.have);
 export const SHADOW = '<i class="cs"></i>';      // a soft shadow that travels with the animal
 export const rollSize = () => TUNING.sizeRoll[0] + Math.random() * (TUNING.sizeRoll[1] - TUNING.sizeRoll[0]);
 function spotted(c) {

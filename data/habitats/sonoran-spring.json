@@ -1,0 +1,116 @@
+{
+ "id": "sonoran-spring",
+ "region": "sonoran",
+ "name": "Desert Spring",
+ "encounter": "scatter",
+ "backdrop": {
+  "bg": [
+   "#6f8a4a",
+   "#4f6a34",
+   "#2f4a22"
+  ],
+  "litter": [
+   "#7a9a4a",
+   "#9ab05a",
+   "#5a7a34",
+   "#c8b070",
+   "#4a6a2a"
+  ],
+  "kind": "grass"
+ },
+ "blurb": "A rare pool of water in the desert. Everything comes here to drink.",
+ "hello": "Water in the desert! Toads, bugs and turtles come to the spring.",
+ "nothing": "That is fine. You do not have to catch everything up here.",
+ "sites": {
+  "spring-reeds": {
+   "name": "reeds",
+   "verb": "Part them",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "grass",
+   "pool": {
+    "sonoran-desert-toad": 3,
+    "red-spotted-toad": 3,
+    "great-plains-toad": 2,
+    "sonoran-green-toad": 1,
+    "sonoran-mud-turtle": 3,
+    "couchs-spadefoot": 2,
+    "canyon-treefrog": 2,
+    "lowland-leopard-frog": 1,
+    "flame-skimmer": 2,
+    "common-water-strider": 3,
+    "american-rubyspot": 2,
+    "desert-pond-snail": 2,
+    "gila-topminnow": 1
+   }
+  },
+  "spring-stone": {
+   "name": "wet stone",
+   "verb": "Lift it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "stone",
+   "pool": {
+    "sonoran-desert-toad": 2,
+    "red-spotted-toad": 3,
+    "sonoran-mud-turtle": 2,
+    "ornate-tree-lizard": 3,
+    "desert-termite": 2,
+    "desert-millipede": 2,
+    "canyon-treefrog": 3,
+    "lowland-leopard-frog": 1,
+    "herberts-giant-water-bug": 2,
+    "common-water-strider": 2,
+    "desert-pond-snail": 2,
+    "sunburst-diving-beetle": 2
+   }
+  },
+  "spring-log": {
+   "name": "cottonwood log",
+   "verb": "Roll it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "log",
+   "pool": {
+    "sonoran-desert-toad": 3,
+    "great-plains-toad": 3,
+    "sonoran-green-toad": 1,
+    "couchs-spadefoot": 3,
+    "ornate-tree-lizard": 3,
+    "desert-termite": 2,
+    "canyon-treefrog": 2,
+    "american-rubyspot": 2,
+    "sunburst-diving-beetle": 2
+   }
+  },
+  "spring-mud": {
+   "name": "damp mud",
+   "verb": "Dig a little",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "sand",
+   "pool": {
+    "red-spotted-toad": 2,
+    "great-plains-toad": 2,
+    "sonoran-green-toad": 1,
+    "sonoran-mud-turtle": 3,
+    "couchs-spadefoot": 3,
+    "desert-millipede": 2,
+    "lowland-leopard-frog": 1,
+    "flame-skimmer": 3,
+    "herberts-giant-water-bug": 3,
+    "sunburst-diving-beetle": 3,
+    "desert-pond-snail": 3,
+    "gila-topminnow": 1
+   }
+  }
+ }
+}

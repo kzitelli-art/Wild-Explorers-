@@ -6,7 +6,8 @@
  "habitats": [
   "amazon",
   "amazon-stream",
-  "amazon-river"
+  "amazon-river",
+  "amazon-canopy"
  ],
  "badges": 100,
  "place": "Amazon rainforest, Brazil",
@@ -67,7 +68,15 @@
     0.09,
     0.72
    ]
-  }
+  },
+  "links": [
+   {
+    "to": "canopy",
+    "edge": "south",
+    "at": 0.4,
+    "label": "Treetop Walkway"
+   }
+  ]
  },
  "trailBlurb": "Rainforest along a big brown river. Listen for rustling.",
  "heroes": [
@@ -77,5 +86,51 @@
  "geo": [
   -60,
   -3
- ]
+ ],
+ "areas": [
+  {
+   "id": "canopy",
+   "name": "Treetop Walkway",
+   "land": "amazon-canopy",
+   "unlock": {
+    "n": 10
+   },
+   "trail": {
+    "trees": "canopy",
+    "treeCount": 26,
+    "decor": "jungle",
+    "ground": "#24361c",
+    "path": "#a07a4a",
+    "links": [
+     {
+      "to": "home",
+      "edge": "south",
+      "at": 0.4,
+      "label": "Down to the river"
+     }
+    ]
+   }
+  }
+ ],
+ "homeName": "River Forest",
+ "climate": "tropical",
+ "rain": {
+  "wet": 0.65,
+  "dry": 0.25
+ },
+ "seasons": {
+  "wet": {
+   "amphibian": 1.4,
+   "wet": 1.2
+  },
+  "dry": {
+   "reptile": 1.2,
+   "flier": 1.2
+  }
+ },
+ "rainBoost": {
+  "amphibian": 2,
+  "wet": 2,
+  "flier": 0.5
+ }
 }

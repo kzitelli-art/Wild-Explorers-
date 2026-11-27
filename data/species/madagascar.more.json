@@ -8,6 +8,8 @@
   "sci": "Uroplatus fimbriatus",
   "mount": "photo",
   "mm": 160,
+  "active": "night",
+  "activeSource": "https://www.wildmadagascar.org/wildlife/uroplatus.html",
   "move": {
    "dash": 35,
    "startle": 2.2,
@@ -71,6 +73,8 @@
   "sci": "Phelsuma laticauda",
   "mount": "photo",
   "mm": 55,
+  "active": "day",
+  "activeSource": "https://en.wikipedia.org/wiki/Gold_dust_day_gecko",
   "move": {
    "dash": 85,
    "startle": 0.7,
@@ -131,6 +135,8 @@
   "sci": "Furcifer oustaleti",
   "mount": "photo",
   "mm": 280,
+  "active": "day",
+  "activeSource": "https://wildmadagascar.org/wildlife/chameleons.html",
   "move": {
    "dash": 30,
    "startle": 2.4,
@@ -191,6 +197,8 @@
   "sci": "Calumma brevicorne",
   "mount": "photo",
   "mm": 110,
+  "active": "day",
+  "activeSource": "https://wildmadagascar.org/wildlife/chameleons.html",
   "move": {
    "dash": 28,
    "startle": 2.4,
@@ -251,6 +259,8 @@
   "sci": "Furcifer lateralis",
   "mount": "photo",
   "mm": 100,
+  "active": "day",
+  "activeSource": "https://wildmadagascar.org/wildlife/chameleons.html",
   "move": {
    "dash": 30,
    "startle": 2.2,
@@ -310,6 +320,8 @@
   "sci": "Brookesia stumpffi",
   "mount": "photo",
   "mm": 50,
+  "active": "day",
+  "activeSource": "https://wildmadagascar.org/wildlife/chameleons.html",
   "move": {
    "dash": 25,
    "startle": 2.6,
@@ -370,6 +382,7 @@
   "sci": "Oplurus cuvieri",
   "mount": "photo",
   "mm": 130,
+  "active": "both",
   "move": {
    "dash": 80,
    "startle": 0.8,
@@ -429,6 +442,8 @@
   "sci": "Zonosaurus madagascariensis",
   "mount": "photo",
   "mm": 110,
+  "active": "day",
+  "activeSource": "https://zoo.kyiv.ua/en/madagascar-girdled-lizard/",
   "move": {
    "dash": 90,
    "startle": 0.6,
@@ -487,6 +502,8 @@
   "sci": "Acrantophis madagascariensis",
   "mount": "photo",
   "mm": 2500,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Acrantophis_madagascariensis",
   "move": {
    "dash": 30,
    "startle": 2.4,
@@ -549,6 +566,8 @@
   "sci": "Madagascarophis colubrinus",
   "mount": "photo",
   "mm": 700,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Madagascarophis",
   "move": {
    "dash": 70,
    "startle": 0.9,
@@ -611,6 +630,7 @@
   "sci": "Pyxis arachnoides",
   "mount": "photo",
   "mm": 130,
+  "active": "both",
   "move": {
    "dash": 25,
    "startle": 2.6,
@@ -675,6 +695,7 @@
   "sci": "Astrochelys radiata",
   "mount": "photo",
   "mm": 380,
+  "active": "both",
   "move": {
    "dash": 25,
    "startle": 2.6,
@@ -740,6 +761,7 @@
   "sci": "Mantella madagascariensis",
   "mount": "photo",
   "mm": 24,
+  "active": "both",
   "move": {
    "dash": 60,
    "startle": 0.6,
@@ -804,6 +826,7 @@
   "sci": "Mantella cowanii",
   "mount": "photo",
   "mm": 26,
+  "active": "both",
   "move": {
    "dash": 55,
    "startle": 0.7,
@@ -865,6 +888,8 @@
   "sci": "Heterixalus madagascariensis",
   "mount": "photo",
   "mm": 35,
+  "active": "night",
+  "activeSource": "https://www.oaklandzoo.org/animals/madagascar-reed-frog/",
   "move": {
    "dash": 70,
    "startle": 0.5,
@@ -923,6 +948,8 @@
   "sci": "Boophis viridis",
   "mount": "photo",
   "mm": 35,
+  "active": "night",
+  "activeSource": "https://amphibiaweb.org/species/4363",
   "move": {
    "dash": 65,
    "startle": 0.5,
@@ -980,6 +1007,8 @@
   "sci": "Mantidactylus grandidieri",
   "mount": "photo",
   "mm": 85,
+  "active": "night",
+  "activeSource": "https://doaj.org/article/f299f8236ae140df9b6dc02bd9f9c0c6",
   "move": {
    "dash": 75,
    "startle": 0.5,
@@ -1038,6 +1067,7 @@
   "sci": "Scaphiophryne marmorata",
   "mount": "photo",
   "mm": 40,
+  "active": "both",
   "move": {
    "dash": 45,
    "startle": 1,
@@ -1101,6 +1131,7 @@
   "sci": "Elliptorhina javanica",
   "mount": "pin",
   "mm": 45,
+  "active": "both",
   "move": {
    "dash": 45,
    "startle": 1.2,
@@ -1161,6 +1192,7 @@
   "sci": "Antherina suraka",
   "mount": "pin",
   "mm": 35,
+  "active": "both",
   "move": {
    "dash": 60,
    "startle": 1.4,
@@ -1221,6 +1253,8 @@
   "sci": "Eriauchenius workmani",
   "mount": "jar",
   "mm": 5,
+  "active": "night",
+  "activeSource": "https://si.edu/stories/newly-discovered-pelican-spiders-madagascar",
   "move": {
    "dash": 40,
    "startle": 1.6,
@@ -1280,6 +1314,7 @@
   "sci": "Gasteracantha versicolor",
   "mount": "jar",
   "mm": 9,
+  "active": "both",
   "move": {
    "dash": 30,
    "startle": 2,
@@ -1338,6 +1373,7 @@
   "sci": "Zanna tenebrosa",
   "mount": "pin",
   "mm": 55,
+  "active": "both",
   "move": {
    "dash": 40,
    "startle": 1.6,
@@ -1395,6 +1431,7 @@
   "sci": "Zoosphaerium neptunus",
   "mount": "photo",
   "mm": 81,
+  "active": "both",
   "move": {
    "dash": 25,
    "startle": 2.4,

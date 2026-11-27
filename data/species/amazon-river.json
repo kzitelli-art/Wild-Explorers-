@@ -6,6 +6,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 250,
+  "active": "both",
   "lengthIn": [
    5,
    11
@@ -83,6 +84,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 300,
+  "active": "both",
   "lengthIn": [
    7,
    15
@@ -164,6 +166,8 @@
   "rank": "genus",
   "mount": "photo",
   "mm": 450,
+  "active": "day",
+  "activeSource": "https://www.fws.gov/sites/default/files/documents/Ecological-Risk-Screening-Summary-Butterfly-Peacock-Bass.pdf",
   "lengthIn": [
    12,
    26
@@ -239,6 +243,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 700,
+  "active": "both",
   "lengthIn": [
    12,
    30
@@ -313,6 +318,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 600,
+  "active": "both",
   "lengthIn": [
    16,
    32
@@ -385,6 +391,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 300,
+  "active": "both",
   "lengthIn": [
    6,
    13
@@ -457,6 +464,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 600,
+  "active": "both",
   "lengthIn": [
    14,
    40
@@ -526,6 +534,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 700,
+  "active": "night",
+  "activeSource": "https://fishbase.se/summary/8695",
   "lengthIn": [
    18,
    40
@@ -596,6 +606,7 @@
   "rank": "genus",
   "mount": "photo",
   "mm": 500,
+  "active": "both",
   "lengthIn": [
    12,
    30
@@ -668,6 +679,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 2000,
+  "active": "both",
   "lengthIn": [
    36,
    84
@@ -747,6 +759,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 400,
+  "active": "both",
   "lengthIn": [
    10,
    20
@@ -822,6 +835,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 450,
+  "active": "both",
   "lengthIn": [
    10,
    20

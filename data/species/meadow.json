@@ -1,0 +1,864 @@
+[
+ {
+  "id": "monarch-caterpillar",
+  "name": "Monarch Caterpillar",
+  "sci": "Danaus plexippus",
+  "rank": "species",
+  "mount": "jar",
+  "mm": 45,
+  "active": "both",
+  "rare": true,
+  "move": {
+   "dash": 30,
+   "startle": 2.2,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect (butterfly caterpillar)",
+   "Eats": "Milkweed leaves",
+   "Job": "Leaf eater",
+   "Young": "It grows for about five weeks, then makes a chrysalis"
+  },
+  "chips": {
+   "eats": "Milkweed",
+   "job": "Leaf eater"
+  },
+  "bits": [
+   "It eats milkweed leaves.",
+   "Milkweed chemicals make it taste bad to birds.",
+   "It has two pairs of long black tentacles.",
+   "Its stripes are yellow, black and white.",
+   "It grows to about two inches long.",
+   "The migrating monarch butterfly is now endangered."
+  ],
+  "fact": "A fat striped caterpillar with yellow, black and white bands and long black tentacles. It eats milkweed leaves, which make it taste bad to birds.",
+  "more": [
+   "A full-grown one is about two inches long, with bands of black, white and yellow.",
+   "It has two pairs of black filaments, one pair at the front and one at the back.",
+   "It feeds on milkweed. The chemicals it takes in from the leaves make it taste bad to birds.",
+   "It spends about five weeks as a caterpillar, in five growing stages, before it makes a chrysalis.",
+   "In 2022 the IUCN listed the migratory monarch butterfly as Endangered, partly because milkweed has been lost."
+  ],
+  "clues": [
+   "The migrating butterfly it becomes was listed as Endangered in 2022.",
+   "It takes bad-tasting chemicals from its food and keeps them.",
+   "It feeds on milkweed leaves.",
+   "A striped yellow, black and white caterpillar with tentacles."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://extension.psu.edu/programs/master-gardener/counties/york/native-plants/fact-sheets/save-the-monarch",
+   "https://heritagegarden.uic.edu/s/Monarch-Instars.pdf",
+   "https://texasinsects.tamu.edu/monarch-butterfly",
+   "https://www.iucn.org/Press-Release/202207/Migratory-Monarch-Butterfly-Now-Endangered-Iucn-Red-List",
+   "https://edis.ifas.ufl.edu/publication/IN780/pdf",
+   "https://www.usanpn.org/files/nn/photoguides/Danaus-plexippus_PhotoGuide-RPZ.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is full-grown caterpillar length, about 2 in (Penn State York County sheet); UIC instar chart gives roughly 45 mm for the fifth stage. Rare because the migratory monarch is IUCN Endangered (2022) and a caterpillar needs milkweed; that status is for the migratory butterfly population, not a count of caterpillars. \"Eats only milkweed\" was NOT used: extracts say it feeds on milkweed but none stated \"only\". Food-plant bad taste from TAMU extract (written about the adult). Chrysalis timing (about 9 days) is TAMU."
+ },
+ {
+  "id": "red-milkweed-beetle",
+  "name": "Red Milkweed Beetle",
+  "sci": "Tetraopes tetrophthalmus",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 11,
+  "active": "both",
+  "move": {
+   "dash": 45,
+   "startle": 1.4,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Beetle (longhorn)",
+   "Eats": "Milkweed leaves, buds and flowers; its grubs eat milkweed roots",
+   "Job": "Leaf eater",
+   "Young": "Grubs that live in milkweed roots"
+  },
+  "chips": {
+   "eats": "Milkweed",
+   "job": "Leaf eater"
+  },
+  "bits": [
+   "Its feelers cut each eye into two.",
+   "Bright red warns birds: I taste bad.",
+   "It squeaks when you pick it up.",
+   "Its grubs eat milkweed roots underground.",
+   "Its feelers and legs are all black.",
+   "It is a kind of longhorn beetle."
+  ],
+  "fact": "A bright red beetle with big black spots and long black feelers. It lives on milkweed, and its name means four eyes because the feelers split each eye.",
+  "more": [
+   "Its Latin name means four eyes: the base of each feeler divides the eye in two.",
+   "It gets poison from milkweed. The bright red warns predators to stay away.",
+   "It can squeak when it is handled.",
+   "Grown-ups chew leaves, buds and flowers. The grubs feed on milkweed roots.",
+   "Its feelers and legs are all black, which tells it from the red-femured milkweed borer."
+  ],
+  "clues": [
+   "The grubs live underground, eating milkweed roots.",
+   "It can squeak when picked up.",
+   "Its red warning colour tells birds it tastes bad.",
+   "A red longhorn beetle found on milkweed."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://pollinators.psu.edu/assets/uploads/documents/Bug-of-the-Month-Tetraopes-tetraophthalmus.pdf",
+   "https://extension.illinois.edu/blogs/good-growing/2021-07-30-more-monarchs-what-are-those-bugs-my-milkweed",
+   "https://mastergardener.extension.wisc.edu/files/2018/08/MilkweedInsects.pdf",
+   "https://mdc.mo.gov/discover-nature/field-guide/milkweed-longhorns",
+   "https://franklin.ca.uky.edu/milkweed-beetles",
+   "https://animaldiversity.org/accounts/Tetraopes_tetrophthalmus",
+   "https://bioone.org/journals/Environmental-Entomology/volume-30/issue-2/0046-225X-30.2.333/Effects-of-Above-and-Below-Ground-Herbivory-by-Tetraopes-tetraophthalmus/10.1603/0046-225X-30.2.333.full"
+  ],
+  "checked": "search-extract",
+  "notes": "mm 11 is NOT confirmed: no extract gave a length (a typical figure is 10 to 14 mm; check BugGuide). Penn State spells the species tetraophthalmus; the usual spelling is tetrophthalmus. No Pennsylvania-specific page was found in extracts, but the Penn State pollinator centre wrote it up as a Bug of the Month and milkweed beetles are eastern North American. The art draws two black spots on the pronotum and two per wing cover: the count was NOT in extracts (MDC says only \"relatively large black spots\"); recheck against a photo."
+ },
+ {
+  "id": "milkweed-tussock-caterpillar",
+  "name": "Milkweed Tussock Caterpillar",
+  "sci": "Euchaetes egle",
+  "rank": "species",
+  "mount": "jar",
+  "mm": 35,
+  "active": "both",
+  "move": {
+   "dash": 28,
+   "startle": 2.2,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect (moth caterpillar)",
+   "Eats": "Milkweed and dogbane leaves",
+   "Job": "Leaf eater",
+   "Young": "It is the young of a tiger moth"
+  },
+  "chips": {
+   "eats": "Milkweed",
+   "job": "Leaf eater"
+  },
+  "bits": [
+   "Black, white and orange tufts cover it.",
+   "Bright tufts warn that it tastes bad.",
+   "Babies eat milkweed together in a group.",
+   "It spends winter in a cocoon of its hairs.",
+   "It also eats dogbane leaves.",
+   "It grows to about an inch and a half."
+  ],
+  "fact": "A hairy caterpillar with tufts of black, white and orange. It eats milkweed, often looks like a monarch caterpillar at first glance, and grows into a tiger moth.",
+  "more": [
+   "Young ones are off-white with black heads and feed together in groups.",
+   "Older ones are alone and carry bristly tufts of black, white and orange hairs.",
+   "Like the monarch caterpillar, its bright colours warn that it holds milkweed chemicals.",
+   "It overwinters as a pupa inside a cocoon lined with its own hairs.",
+   "Gardeners sometimes mistake it for a monarch caterpillar."
+  ],
+  "clues": [
+   "It spends the winter inside a cocoon made with its own hairs.",
+   "Young ones feed together, older ones go solo.",
+   "It eats milkweed and dogbane, like the monarch.",
+   "A tufted caterpillar in black, white and orange."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Its hairs may make some skin itchy, so look but do not touch, and tell an adult if your skin itches.",
+  "sources": [
+   "https://hgic.clemson.edu/milkweed-tussock-moth-caterpillars/",
+   "https://hgic.clemson.edu/question-of-the-week-milkweed-tussock-moth-caterpillar/",
+   "https://northernwoodlands.org/pdf/tos-milkweed-tussock-moths.pdf",
+   "https://agrawal.eeb.cornell.edu/2018/11/24/caterpillars-revenge-redux",
+   "https://www.butterfliesandmoths.org/species/Euchaetes-egle",
+   "https://extension.missouri.edu/publications/ipm1019/53",
+   "https://mdc.mo.gov/discover-nature/field-guide/tussock-moths"
+  ],
+  "checked": "search-extract",
+  "notes": "mm is about 35 mm (1.4 to 1.5 in, Missouri extracts). Sources disagree on the hairs: Clemson says they may sting or cause a rash, Northern Woodlands says barbed but not venomous, Cornell says caterpillars are safe to touch but the cocoon hairs itched. So a gentle \"care\" note. Pennsylvania records: Butterflies and Moths of North America lists Cambria, Butler, Bucks and Lehigh counties."
+ },
+ {
+  "id": "chinese-mantis",
+  "name": "Chinese Mantis",
+  "sci": "Tenodera sinensis",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 90,
+  "active": "both",
+  "move": {
+   "dash": 55,
+   "startle": 1.6,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Insect (mantis)",
+   "Eats": "Other insects, even hornets and grasshoppers",
+   "Job": "Ambush hunter",
+   "Young": "Dozens of babies hatch from one egg case in spring"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It was brought here by accident in 1896.",
+   "It grabs grasshoppers and other bugs.",
+   "Big females grow over four inches long.",
+   "One egg case hatches 50 to 200 babies.",
+   "Many hatchlings eat each other.",
+   "A yellow spot between its front legs names it."
+  ],
+  "fact": "A long green and brown hunting insect with grabbing front legs. It is not from here: it came from Asia by accident near Philadelphia in 1896.",
+  "more": [
+   "It was accidentally introduced to the United States at a nursery in Mt. Airy near Philadelphia in 1896.",
+   "Males are about 3 inches long and females up to about 4 and 3/8 inches.",
+   "It eats other insects, and sometimes spiders or even small frogs and lizards.",
+   "Eggs spend the winter in a foamy case. Fifty to 200 babies can hatch in spring.",
+   "Most hatchlings do not survive: they starve or are eaten, sometimes by their own brothers and sisters."
+  ],
+  "clues": [
+   "It is an introduced species, here since 1896.",
+   "Hatchlings sometimes eat each other.",
+   "It waits very still, then grabs its prey.",
+   "A very long green and brown insect with grabbing front legs."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://www.brandywine.org/conservancy/blog/invasive-mantis-species",
+   "https://content.ces.ncsu.edu/chinese-mantid",
+   "https://bookstore.ksre.ksu.edu/pubs/MF3593.pdf",
+   "https://extension.illinois.edu/blogs/flowers-fruits-and-frass/2020-10-23-fall-finds-praying-mantis-egg-cases",
+   "https://arthropod.uark.edu/?p=27373",
+   "https://en.wikipedia.org/wiki/Chinese_mantis",
+   "https://mdc.mo.gov/discover-nature/field-guide/chinese-mantis"
+  ],
+  "checked": "search-extract",
+  "notes": "INTRODUCED, not native: accidentally introduced near Philadelphia in 1896 (extracts quoting Wikipedia and another source; no Penn State page found). mm 90 is the mid of NC State length 3 in (males) to 4 3/8 in (females), measured body length. The Brandywine page says it can reach 5 in; one extract says \"largest mantis in North America\"; not used. Yellow spot between front legs (Chinese) vs orange (narrow-winged) is from the Brandywine/iNaturalist extract. Habitat (tall grass and weeds in sunny fields) is NOT in the extracts; I pooled it from general knowledge in meadow-grass and the fence post. \"Spiders and small frogs and lizards\" from NC State/Brandywine extract lists."
+ },
+ {
+  "id": "differential-grasshopper",
+  "name": "Differential Grasshopper",
+  "sci": "Melanoplus differentialis",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 28,
+  "active": "day",
+  "activeSource": "https://www.uwyo.edu/entomology/grasshoppers/field-guide/medi.html",
+  "move": {
+   "dash": 100,
+   "startle": 0.6,
+   "jitter": 1.2,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Insect (grasshopper)",
+   "Eats": "Many plants, including weeds and crops",
+   "Job": "Plant eater",
+   "Young": "Eggs wait in the soil all winter"
+  },
+  "chips": {
+   "eats": "Plants",
+   "job": "Plant eater"
+  },
+  "bits": [
+   "Its back legs have a black herringbone pattern.",
+   "Its back legs are yellow with black spikes.",
+   "Mothers push egg pods into the soil.",
+   "One pod holds 50 to 150 eggs.",
+   "Eggs sleep in the ground all winter.",
+   "It can be nearly two inches long."
+  ],
+  "fact": "A big yellow-brown grasshopper with a black herringbone pattern on its back legs. Its eggs spend the winter in the soil, and the young hatch in spring.",
+  "more": [
+   "The big back leg has a black herringbone pattern, and the lower leg is yellow with black spikes.",
+   "The female presses a pod of 50 to 150 eggs into the soil, one to two inches down.",
+   "The eggs overwinter, and the young grasshoppers hatch the next spring.",
+   "Grown-ups mate in late summer or early fall.",
+   "Adults are about 1 to 1 1/4 inches long, and some reach two inches."
+  ],
+  "clues": [
+   "Its eggs wait in the soil for spring.",
+   "The mother pushes her egg pod into the ground.",
+   "It jumps away fast through tall plants.",
+   "A yellow grasshopper with herringbone back legs."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://ndsu.edu/ndmoths/hopper/index/melanoplus_differentialis.htm",
+   "https://mdc.mo.gov/discover-nature/field-guide/differential-grasshopper",
+   "https://extensionpubs.unl.edu/publication/g1627/html/view",
+   "https://extension.entm.purdue.edu/4h/default.php?page=49",
+   "https://ars.usda.gov/ARSUserFiles/30320505/grasshopper/Extras/PDFs/Species%20Fact%20Sheets/Differen.pdf",
+   "https://www.uwyo.edu/entomology/grasshoppers/field-guide/medi.html"
+  ],
+  "checked": "search-extract",
+  "notes": "UNCERTAIN FOR PENNSYLVANIA: three searches found no Penn State or Pennsylvania page; extracts only say it ranges widely in North America (Midwest and Plains pages). Treat as likely but unconfirmed in western PA and check before shipping. mm 28 is the Nebraska figure: male 1.0 in, female 1.25 in. Eats weeds and crops is from the corn/soybean extension pages (generic grasshopper pages)."
+ },
+ {
+  "id": "carolina-grasshopper",
+  "name": "Carolina Grasshopper",
+  "sci": "Dissosteira carolina",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 35,
+  "active": "day",
+  "activeSource": "https://en.wikipedia.org/wiki/Dissosteira_carolina",
+  "move": {
+   "dash": 105,
+   "startle": 0.5,
+   "jitter": 1.3,
+   "burst": true,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Insect (grasshopper)",
+   "Eats": "Grasses and other plants",
+   "Job": "Plant eater",
+   "Young": "Eggs in bare, sunny ground"
+  },
+  "chips": {
+   "eats": "Grass",
+   "job": "Plant eater"
+  },
+  "bits": [
+   "Its hidden back wings are black with a yellow edge.",
+   "In flight it flashes them like a butterfly.",
+   "It blends in on dirt roads and gravel.",
+   "Its other name is road-duster.",
+   "Mothers lay eggs in hard, sunny, bare ground.",
+   "It is one of our biggest grasshoppers."
+  ],
+  "fact": "A big dusty-brown grasshopper that hides on bare ground. When it flies it flashes black back wings with a pale yellow edge, like a butterfly.",
+  "more": [
+   "At rest the black wings stay hidden under tough brown front wings, so it blends into gravel and soil.",
+   "When it takes off, the black and yellow wings are revealed very quickly.",
+   "Its flight is a lazy bobbing one, and people often mistake it for a butterfly.",
+   "Females lay eggs in hard, bare, sunny ground, often at the edge of a dirt or gravel road.",
+   "It is also called road-duster or black-winged grasshopper, and is one of the largest native grasshoppers."
+  ],
+  "clues": [
+   "The mother lays her eggs in hard, bare, sunny ground.",
+   "It looks like a butterfly when it flies.",
+   "It is the one you find on dirt roads and paths.",
+   "A dusty brown grasshopper with hidden black wings."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dissosteira_carolina",
+   "https://www.uwyo.edu/entomology/grasshoppers/field-guide/dica.html",
+   "https://ars.usda.gov/ARSUserFiles/30320505/grasshopper/Extras/PDFs/Species%20Fact%20Sheets/Carolina.pdf",
+   "https://mdc.mo.gov/discover-nature/field-guide/carolina-grasshopper",
+   "https://extension.msstate.edu/newsletters/bugs-eye-view/2016/carolina-grasshopper-vol-2-no-31",
+   "https://www.uwyo.edu/entomology/grasshoppers/colorado/fact-sheets/dissosteira-carolina.html"
+  ],
+  "checked": "search-extract",
+  "notes": "mm 35: Colorado fact sheet males 24 to 33 mm, females 33 to 40 mm. \"One of the largest\" is from a search summary (Wikipedia; one source says one of the largest native). The extract did not mention a crackling sound, so none claimed. Pennsylvania occurrence not shown in extracts (range pages are Plains and southern); the species is widespread across North America, to confirm. \"Eats grasses and other plants\" is the usual grasshopper diet, not stated in the extracts: weakest claim."
+ },
+ {
+  "id": "meadow-katydid",
+  "name": "Meadow Katydid",
+  "sci": "Conocephalus",
+  "rank": "genus",
+  "mount": "pin",
+  "mm": 20,
+  "active": "both",
+  "move": {
+   "dash": 80,
+   "startle": 0.9,
+   "jitter": 0.9,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect (katydid)",
+   "Eats": "Grasses and grass seeds, sometimes small insects",
+   "Job": "Grass eater",
+   "Young": "Small copies of the grown-up that grow up through the summer"
+  },
+  "chips": {
+   "eats": "Grass seeds",
+   "job": "Grass eater"
+  },
+  "bits": [
+   "Males sing from grass tops by day.",
+   "Its song is ticks and buzzes.",
+   "It lives in grassy fields.",
+   "Some females have an egg tube longer than their body.",
+   "Its ears are on its front legs.",
+   "It mostly eats grass and grass seeds."
+  ],
+  "fact": "A slim green and brown katydid of tall grass. The males sing quiet ticks and buzzes from the grass tops, even in the daytime.",
+  "more": [
+   "Meadow katydids live in grassy fields and the edges of wet meadows.",
+   "Males sing from grass tops, mostly by day. The songs are ticks, buzzes and purrs.",
+   "The straight-lanced meadow katydid has an egg-laying tube longer than its body.",
+   "They mainly eat grasses and grass seedheads, and sometimes small insects.",
+   "Katydids hear with small slit-like ears on their front legs."
+  ],
+  "clues": [
+   "Its ears are on its front legs.",
+   "The female has a long egg-laying tube.",
+   "Males sing ticks and buzzes from grass tops by day.",
+   "A slim green and brown katydid in tall grass."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/straight-lanced-meadow-katydid",
+   "https://uwm.edu/field-station/bug-of-the-week/long-tailed-meadow-katydid/",
+   "https://marylandbiodiversity.com/view/8105",
+   "https://marylandbiodiversity.com/view/8106",
+   "https://en.wikipedia.org/wiki/Conocephalus_fasciatus",
+   "https://dnr.illinois.gov/education/wildaboutpages/wildaboutinvertebrates/wildaboutinsectskatydids/wakdslendermeadowkatydid.html",
+   "https://uwm.edu/field-station/katydids/",
+   "https://bugguide.net/node/view/1863222"
+  ],
+  "checked": "search-extract",
+  "notes": "Recorded at GENUS level because several Conocephalus species live in PA fields (BugGuide has a short-winged meadow katydid from Lancaster County, PA) and they are hard to tell apart. A true katydid (Pterophylla) was dropped: it lives in tree canopy, not meadows. mm 20: slender meadow katydid 18 to 26 mm (Wikipedia), short-winged about 13 to 19 mm (Illinois DNR). Egg tube longer than body is for C. strictus only, so the bit says \"some\". Ears on front legs: from a katydid-family search extract (true katydid page), not a Conocephalus page. Diet from Wikipedia (C. fasciatus, C. strictus). Art shows green sides with a brown back stripe, a brown and green mix per Wikipedia; real colour varies by species."
+ },
+ {
+  "id": "seven-spotted-lady-beetle",
+  "name": "Seven-Spotted Lady Beetle",
+  "sci": "Coccinella septempunctata",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 7,
+  "active": "both",
+  "move": {
+   "dash": 40,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Beetle (lady beetle)",
+   "Eats": "Aphids",
+   "Job": "Aphid hunter",
+   "Young": "Hungry larvae that also eat aphids"
+  },
+  "chips": {
+   "eats": "Aphids",
+   "job": "Aphid hunter"
+  },
+  "bits": [
+   "It came from Europe to eat aphids.",
+   "It has seven black spots.",
+   "One larva can eat about 500 aphids.",
+   "A grown-up can eat thousands of aphids.",
+   "In winter, grown-ups huddle in groups."
+  ],
+  "fact": "A round red beetle with seven black spots. It is not from here: people brought it from Europe to eat aphids.",
+  "more": [
+   "It was brought to North America from Europe to control aphids, and it has spread widely.",
+   "Its spots follow a pattern: three on each side and one in the middle, seven in all.",
+   "A larva eats up to about 500 aphids in the three weeks before it changes.",
+   "Over a summer one grown-up may eat thousands of aphids.",
+   "Grown-ups spend winter sheltered in leaf litter, low plants or under loose bark, often in groups."
+  ],
+  "clues": [
+   "It was brought here on purpose, from Europe.",
+   "It spends winter huddled with others.",
+   "It hunts aphids, as grown-ups and as larvae.",
+   "A round red beetle with seven black spots."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://smallgrains.wsu.edu/insect-resources/beneficial-insects/seven-spotted-lady-beetle/",
+   "https://biokids.umich.edu/critters/Coccinella_septempunctata",
+   "https://www.insectweek.org/?p=6779",
+   "https://mdc.mo.gov/discover-nature/field-guide/seven-spotted-lady-beetle",
+   "https://en.wikipedia.org/wiki/Seven-spot_ladybird",
+   "https://www.canr.msu.edu/ipm/uploads/files/Natural_Enemies_PDFs/SevenSpottedLadyBeetles.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "INTRODUCED (not native): repeatedly introduced from Europe as aphid control; established in New Jersey in the early 1970s (extracts). mm 7: UK sources 6 to 8 mm, WSU 7 to 10. Thousands of aphids (about 5,000 in a summer) is from a UK source and the \"500 per larva\" is from WSU/Michigan State. No Pennsylvania-specific page, but it is established across the East. Debated impact on native lady beetles NOT put on the card."
+ },
+ {
+  "id": "black-swallowtail-caterpillar",
+  "name": "Black Swallowtail Caterpillar",
+  "sci": "Papilio polyxenes",
+  "rank": "species",
+  "mount": "jar",
+  "mm": 45,
+  "active": "both",
+  "move": {
+   "dash": 30,
+   "startle": 2,
+   "jitter": 0.2,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect (butterfly caterpillar)",
+   "Eats": "Leaves of carrot-family plants, like Queen Anne's lace",
+   "Job": "Leaf eater",
+   "Young": "It makes a chrysalis; late ones spend winter in it"
+  },
+  "chips": {
+   "eats": "Queen Anne's lace",
+   "job": "Leaf eater"
+  },
+  "bits": [
+   "It eats carrot-family plants, like Queen Anne's lace.",
+   "A stinky orange fork pops out when scared.",
+   "It is green with black bands and spots.",
+   "It grows to about two inches long.",
+   "Young ones are dark with a pale saddle.",
+   "Late ones spend winter as a chrysalis."
+  ],
+  "fact": "A plump green caterpillar with black bands and bright dots. If it is scared, a stinky orange fork pops out from behind its head.",
+  "more": [
+   "It eats plants in the carrot family, such as Queen Anne's lace, parsley, dill and fennel.",
+   "The orange forked gland behind its head is called an osmeterium. It pops out and smells bad.",
+   "Full-grown ones are green with black bands marked with yellow or orange spots.",
+   "Young caterpillars are dark with a pale saddle on the back.",
+   "Caterpillars that finish late in the year spend the winter as a chrysalis."
+  ],
+  "clues": [
+   "It spends the winter as a chrysalis if it grows up late.",
+   "It pops out a smelly orange fork when scared.",
+   "It eats carrot-family plants like Queen Anne's lace.",
+   "A green caterpillar with black bands and dots."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://texasinsects.tamu.edu/lepidoptera/black-swallowtail/",
+   "https://mdc.mo.gov/discover-nature/field-guide/black-swallowtail-parsnip-swallowtail",
+   "https://hort.extension.wisc.edu/articles/black-swallowtail-papilio-polyxenes/",
+   "https://mastergardener.extension.wisc.edu/files/2015/12/BlackSwallowtail.pdf",
+   "https://www.natlands.org/news/eastern-black-swallowtail-emergence-hildacy/",
+   "https://en.wikipedia.org/wiki/Papilio_polyxenes"
+  ],
+  "checked": "search-extract",
+  "notes": "This replaces the eastern tiger swallowtail caterpillar: that one eats the leaves of trees (not open-field plants). Black swallowtail on Queen Anne's lace and carrot-family plants fits old fields. mm 45 is the 1.5 to 2 in full-grown length (Wisconsin, Texas A&M). Spot colour: Missouri says orange-spotted bands, Wikipedia yellow: the art uses yellow-orange. Pennsylvania occurrence: a Natural Lands (Hildacy, southeastern PA) emergence page appeared in the search; no Penn State page opened. Overwintering as pupa is from Wisconsin Extension (diapause in the fall generation)."
+ },
+ {
+  "id": "black-and-yellow-garden-spider",
+  "name": "Black-and-Yellow Garden Spider",
+  "sci": "Argiope aurantia",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 24,
+  "active": "both",
+  "move": {
+   "dash": 50,
+   "startle": 1.8,
+   "jitter": 0.3,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Spider",
+   "Eats": "Flying insects caught in her web",
+   "Job": "Web trapper",
+   "Young": "Eggs in a sac that hangs in the web, hatching in spring"
+  },
+  "chips": {
+   "eats": "Flying bugs",
+   "job": "Web trapper"
+  },
+  "bits": [
+   "She weaves a white zigzag stripe into her web.",
+   "Her web can be 50 to 100 centimeters wide.",
+   "Females are up to three times bigger than males.",
+   "Her egg sac hangs in the web in fall.",
+   "The eggs live through winter. The adults do not.",
+   "Her bite is mild, like a bee sting."
+  ],
+  "fact": "A big yellow and black spider that sits in the middle of a round web. The web has a white zigzag stripe down the middle.",
+  "more": [
+   "Her web is large, often 50 to 100 centimeters across, with a zigzag stripe called a stabilimentum.",
+   "Scientists are not sure what the zigzag is for.",
+   "Females are about 19 to 28 millimeters long. Males are much smaller, about a quarter inch.",
+   "In fall she makes an egg sac that hangs in the web.",
+   "Adults die after the first hard frost, but the eggs survive the winter."
+  ],
+  "clues": [
+   "The eggs spend the winter. The adults do not.",
+   "Nobody is sure why her web has a zigzag stripe.",
+   "She waits in the middle of a big round web.",
+   "A big yellow and black spider in tall plants."
+  ],
+  "legs": 8,
+  "safety": "care",
+  "safetyNote": "Her bite is mild, about like a bee sting, and she hardly ever bites, but watch her from a little way off.",
+  "releaseNote": "She hangs in her web, so a photograph is kinder than moving her.",
+  "sources": [
+   "https://extension.psu.edu/yellow-garden-spider",
+   "https://content.ces.ncsu.edu/black-and-yellow-garden-spider",
+   "https://mdc.mo.gov/discover-nature/field-guide/black-yellow-garden-spider",
+   "https://www.chesapeakebay.net/discover/field-guide/entry/yellow-garden-spider",
+   "https://extension.sdstate.edu/black-and-yellow-garden-spiders",
+   "https://dnr.illinois.gov/outreach/kidsconservation/archive/2017/archivesep2017.html",
+   "https://edis.ifas.ufl.edu/publication/IN1273/pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm 24 is the adult female body, 19 to 28 mm (Penn State). Web 50 to 100 cm and the zigzag are Penn State. \"Up to three times\" is Chesapeake Bay; Illinois DNR says the male is about a quarter inch. Bite \"comparable to a bee sting\" is one extension extract; \"hardly ever bites\" is NOT in the extracts, so it is only a soft hint in the safety note (remove if you want strict sourcing). Winter and frost claims are South Dakota State (Penn State excerpt did not cover them)."
+ },
+ {
+  "id": "goldenrod-soldier-beetle",
+  "name": "Goldenrod Soldier Beetle",
+  "sci": "Chauliognathus pensylvanicus",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 12,
+  "active": "both",
+  "move": {
+   "dash": 55,
+   "startle": 1.2,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Beetle (soldier beetle)",
+   "Eats": "Pollen, nectar, aphids and small caterpillars",
+   "Job": "Flower visitor and hunter",
+   "Young": "Larvae in the soil that hunt soft insects"
+  },
+  "chips": {
+   "eats": "Pollen, aphids",
+   "job": "Flower visitor"
+  },
+  "bits": [
+   "It is named for Pennsylvania, where it was first found.",
+   "Grown-ups eat pollen and drink nectar.",
+   "They also eat aphids and small caterpillars.",
+   "Its babies live in the soil and hunt.",
+   "It visits goldenrod in late summer.",
+   "It has one family a year."
+  ],
+  "fact": "An orange and black beetle that crowds onto goldenrod flowers in late summer. It is called the Pennsylvania leatherwing too.",
+  "more": [
+   "Its Latin name means Pennsylvania: the first specimens that were described came from Pennsylvania.",
+   "Adults eat pollen and nectar, and also hunt aphids and small caterpillars.",
+   "The larvae live in the soil and eat grasshopper eggs, and may come out to eat soft insects.",
+   "Adults are out in mid to late summer and early fall, active in the heat of the day.",
+   "It has only one generation each year, and it does not harm the plants it visits."
+  ],
+  "clues": [
+   "Its babies live in the soil and eat grasshopper eggs.",
+   "It is named after the state where you are.",
+   "It crowds onto goldenrod flowers in late summer.",
+   "An orange beetle with black spots on its back."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://www.k-state.edu/news/kansasbugs/articles/2015/09/be-on-the-look-out-for-goldenrod-soldier-beetles.html",
+   "https://content.ces.ncsu.edu/goldenrod-soldier-beetle",
+   "https://arthropod.uark.edu/?p=27540",
+   "https://bygl.osu.edu/index.php/node/584",
+   "https://apps.extension.umn.edu/garden/diagnose/insect/garden/beetles/medium/soldbeetle.html",
+   "https://pubs.ext.vt.edu/ENTO/ENTO-53/ENTO-53.html",
+   "https://pollinators.psu.edu/assets/uploads/documents/BOTM-June-2026-Chauliognathus-pensylvanicus.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm 12: K-State says about 1/2 in; Canadian record 9 to 12 mm; Wisconsin 5/8 in. Markings: Minnesota Extension describes a rectangular black spot on the thorax and a black oval spot on each wing cover (art follows this). Penn State pollinator centre has a Bug of the Month sheet (title only seen in search results, not opened). No claim about the beetle being rare or common in western PA beyond \"common throughout the East\" (uark). Larvae diet: Kansas State (grasshopper eggs) and NC State (caterpillars)."
+ },
+ {
+  "id": "common-eastern-bumble-bee",
+  "name": "Common Eastern Bumble Bee",
+  "sci": "Bombus impatiens",
+  "rank": "species",
+  "mount": "photo",
+  "mm": 12,
+  "active": "both",
+  "move": {
+   "dash": 85,
+   "startle": 0.8,
+   "jitter": 1,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect (bee)",
+   "Eats": "Flower nectar and pollen",
+   "Job": "Flower pollinator",
+   "Young": "Grubs raised by workers in a nest"
+  },
+  "chips": {
+   "eats": "Nectar, pollen",
+   "job": "Pollinator"
+  },
+  "bits": [
+   "It is the most common bumble bee in Pennsylvania.",
+   "Its nest is often an old mouse hole.",
+   "One colony has about 300 to 500 bees.",
+   "Early on, only the queen lays eggs.",
+   "Queens sleep through winter all alone.",
+   "It can sting, but is not aggressive."
+  ],
+  "fact": "A fuzzy yellow and black bee that nests in the ground. A whole colony is raised by one queen and her daughters, the workers.",
+  "more": [
+   "Penn State calls it the most common bumble bee in Pennsylvania.",
+   "It likes to nest underground, often in holes left by mice and other rodents.",
+   "A colony is usually 300 to 500 bees, and most are workers.",
+   "The colony lasts one year. New queens sleep through winter alone and start new nests in spring.",
+   "It can sting more than once, but it is not an aggressive bee."
+  ],
+  "clues": [
+   "A new queen sleeps alone through the winter.",
+   "It nests in old mouse holes underground.",
+   "Only the queen lays eggs at first; her daughters do the work.",
+   "A fuzzy yellow and black bee."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "It can sting, and bumble bees can sting more than once, so watch it on the flower and do not grab it.",
+  "releaseNote": "It is a stinging bee and the colony needs its workers, so a photograph is the safe way to keep it.",
+  "sources": [
+   "https://pollinators.psu.edu/assets/uploads/documents/Bug-of-the-Month-Bombus-impatiens.pdf",
+   "https://extension.psu.edu/the-bumble-bee-lifestyle",
+   "https://extension.psu.edu/common-social-bees-and-wasps-of-pennsylvania-behavior-lifecycle-and-management",
+   "https://www.huck.psu.edu/assets/uploads/documents/2021-07-Common-Eastern-bumble-bee.pdf",
+   "https://biodiversity.earthathome.org/species/bombus-impatiens",
+   "https://en.wikipedia.org/wiki/Bombus_impatiens",
+   "https://espacepourlavie.ca/node/4753?lang=en"
+  ],
+  "checked": "search-extract",
+  "notes": "mm 12: worker body length 8.5 to 16 mm (Wikipedia). \"Most common\" is the Penn State extract wording. Colony 300 to 500 (Penn State) or over 450 (another extract). Can sting but not aggressive: Earth@Home page; multiple stings from a Quebec wildlife page (smooth stinger). The colour pattern in the art (black head, yellow thorax with a black spot, a yellow band then black abdomen) was NOT confirmed in extracts; it is from general field-guide knowledge, please check with a photo. Not a rare find."
+ },
+ {
+  "id": "allegheny-mound-ant",
+  "name": "Allegheny Mound Ant",
+  "sci": "Formica exsectoides",
+  "rank": "species",
+  "mount": "pin",
+  "mm": 5,
+  "active": "both",
+  "rare": true,
+  "move": {
+   "dash": 70,
+   "startle": 0.9,
+   "jitter": 0.7,
+   "burst": true,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Insect (ant)",
+   "Eats": "Insects and sweet honeydew",
+   "Job": "Mound builder",
+   "Young": "Grubs raised in huge mounds with many queens"
+  },
+  "chips": {
+   "eats": "Bugs, honeydew",
+   "job": "Mound builder"
+  },
+  "bits": [
+   "It builds mounds about one meter tall.",
+   "One mound can hold thousands of ants.",
+   "A mound can have dozens of queens.",
+   "It uses acid to kill plants near its mound.",
+   "It likes open, sunny places.",
+   "Its head and chest are red."
+  ],
+  "fact": "A red and black ant that builds big grass-covered mounds in open, sunny places. The ants kill the plants around their mound with acid.",
+  "more": [
+   "Many mounds are about one meter high and two meters across.",
+   "A mound can hold thousands of ants, and some colonies are far bigger.",
+   "A colony can have dozens of queens in one mound.",
+   "The ants put formic acid into nearby plants to kill them and keep the mound sunny.",
+   "A Pennsylvania study near Huntingdon found mounds in open brush, not in forest."
+  ],
+  "clues": [
+   "A mound can have dozens of queens.",
+   "Its mounds can stand taller than you can reach down.",
+   "It kills plants around its home to keep it in the sun.",
+   "A red and black ant that builds huge mounds."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "It can bite if its mound is disturbed, so watch it from a little way off and leave the mound alone.",
+  "sources": [
+   "https://bygl.osu.edu/node/2416",
+   "https://en.wikipedia.org/wiki/Allegheny_mound_ant",
+   "https://more.juniata.edu/academics-classes/ecology/journal/volumes/media-folders/media-volume-6/DAmbrosia_etal.pdf",
+   "https://entomology.mgcafe.uky.edu/ef015",
+   "https://bugoftheweek.com/blog/2016/7/25/mounds-of-mountain-marvels-allegheny-mound-ant-iformica-exsectoidesi",
+   "https://www.orkin.com/pests/ants/allegheny-mound-ants",
+   "https://antwiki.org/wiki/Formica_exsectoides"
+  ],
+  "checked": "search-extract",
+  "notes": "Marked RARE as a trophy find because a mound is a spectacular and patchy sight (only where a colony has built one), NOT because any source calls it rare or threatened: none did. Name and range include Pennsylvania (Juniata College study at Huntingdon, PA; the extract lists PA, MD, WV). mm 5: Orkin 3.2 to 6.3 mm; Terminix says about 3/8 in. Does-not-sting is from pest-company pages (Orkin, Terminix): moderate sourcing, hence \"can bite\". Mound size 1 m by 2 m from Wikipedia; Kentucky extension gives 3,000 to 10,000 ants for the largest mounds; \"dozens of queens\" from Bug of the Week/antwiki summary. Pooled once, weight 1."
+ },
+ {
+  "id": "meadow-spittlebug",
+  "name": "Meadow Spittlebug",
+  "sci": "Philaenus spumarius",
+  "rank": "species",
+  "mount": "jar",
+  "mm": 6,
+  "active": "both",
+  "move": {
+   "dash": 25,
+   "startle": 2.6,
+   "jitter": 0.1,
+   "burst": false,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Insect (froghopper)",
+   "Eats": "Sap from plants",
+   "Job": "Sap drinker",
+   "Young": "It is the young: a nymph hiding in foam"
+  },
+  "chips": {
+   "eats": "Plant sap",
+   "job": "Sap drinker"
+  },
+  "bits": [
+   "It hides inside a blob of its own foam.",
+   "The foam keeps it from drying out.",
+   "The foam helps hide it from enemies.",
+   "It changes from orange to yellow to green.",
+   "It is only a quarter inch long.",
+   "It has just one family a year."
+  ],
+  "fact": "A tiny soft nymph that hides in a blob of white foam on plant stems. The foam is its own, made to keep it safe and damp.",
+  "more": [
+   "The nymph feeds on plant sap while hidden in a frothy mass often called spittle.",
+   "The foam protects it from drying out and from enemies.",
+   "Nymphs are soft, up to a quarter inch long, and turn from orange to yellow to green.",
+   "It molts two to four times over a month or two.",
+   "There is one generation a year. The foam is mostly harmless to the plant."
+  ],
+  "clues": [
+   "It changes colour from orange to yellow to green as it grows.",
+   "It drinks plant sap while hidden.",
+   "It is protected inside a blob of foam on a stem.",
+   "A tiny soft bug hiding in white foam."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://ipm.cahnr.uconn.edu/spittlebugs/",
+   "https://apps.extension.umn.edu/garden/diagnose/insect/garden/beetles/small/spittlebugs.html",
+   "https://extension.umn.edu/yard-and-garden-insects/spittlebugs",
+   "https://hort.extension.wisc.edu/articles/spittlebugs/",
+   "https://bugoftheweek.com/blog/2019/6/3/spitting-image-meadow-spittle-bug-philaenus-spumarius",
+   "https://ipm-cahnr.media.uconn.edu/wp-content/uploads/sites/3216/2024/03/meadowSpittlebugs.pdf"
+  ],
+  "checked": "search-extract",
+  "notes": "mm 6 is the Minnesota \"up to 1/4 inch\". No Penn State page appeared in search (UConn, Minnesota, Wisconsin used). The nymph is drawn pale green with foam bubbles; the cards say it changes orange to yellow to green. Whether the nymph itself makes the foam: UConn/Minnesota extracts say the foam protects the nymph; \"its own foam\" is the standard account but the extract did not state that the nymph makes it; the extract wording is \"its spittle\"."
+ }
+]

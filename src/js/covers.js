@@ -41,6 +41,25 @@ export const COVERS = {
   burrow: (w, h) => svg(w, h, `
   <ellipse cx="${w / 2}" cy="${h * .58}" rx="${w * .46}" ry="${h * .36}" fill="#a88860"/><ellipse cx="${w / 2}" cy="${h * .58}" rx="${w * .26}" ry="${h * .22}" fill="#2a1e14"/>
   <ellipse cx="${w * .46}" cy="${h * .54}" rx="${w * .16}" ry="${h * .12}" fill="#17100a"/>`),
+  grass: (w, h) => svg(w, h, `
+  <ellipse cx="${w / 2}" cy="${h * .82}" rx="${w * .44}" ry="${h * .14}" fill="#3f5a26" opacity=".6"/>
+  ${Array.from({ length: 15 }, (_, i) => { const x = w * (.1 + i * .057), t = h * (.05 + (i % 4) * .08), c = ['#6f9a3a', '#86b048', '#5c8a30'][i % 3];
+    return `<path d="M${x} ${h * .86} Q${x + (i % 2 ? 6 : -6)} ${h * .5} ${x + (i % 2 ? -4 : 5)} ${t}" stroke="${c}" stroke-width="${Math.max(3, w * .028)}" fill="none" stroke-linecap="round"/>`; }).join('')}
+  <circle cx="${w * .3}" cy="${h * .2}" r="${w * .03}" fill="#f2d24a"/><circle cx="${w * .72}" cy="${h * .28}" r="${w * .028}" fill="#e9e6f2"/>`),
+  milkweed: (w, h) => svg(w, h, `
+  <ellipse cx="${w / 2}" cy="${h * .86}" rx="${w * .3}" ry="${h * .1}" fill="#3f5a26" opacity=".55"/>
+  <path d="M${w / 2} ${h * .9} L${w / 2} ${h * .12}" stroke="#5f7f3a" stroke-width="${Math.max(3, w * .03)}" stroke-linecap="round"/>
+  ${[[.3, -1], [.48, 1], [.64, -1]].map(([y, k]) => `<ellipse cx="${w / 2 + k * w * .16}" cy="${h * y}" rx="${w * .17}" ry="${h * .07}" fill="#7aa04a" transform="rotate(${k * 22} ${w / 2 + k * w * .16} ${h * y})"/>`).join('')}
+  <circle cx="${w / 2}" cy="${h * .13}" r="${w * .09}" fill="#d98aa8"/><circle cx="${w / 2 - w * .04}" cy="${h * .11}" r="${w * .03}" fill="#f0b8cc"/>`),
+  crevice: (w, h) => svg(w, h, `
+  <path d="M${w * .04} ${h * .9} L${w * .12} ${h * .2} L${w * .46} ${h * .08} L${w * .9} ${h * .18} L${w * .97} ${h * .88}Z" fill="#7d7a70"/>
+  <path d="M${w * .12} ${h * .2} L${w * .46} ${h * .08} L${w * .9} ${h * .18} L${w * .7} ${h * .3} L${w * .3} ${h * .32}Z" fill="#9a978c"/>
+  <path d="M${w * .5} ${h * .3} L${w * .44} ${h * .6} L${w * .54} ${h * .9}" stroke="#2f2c27" stroke-width="${Math.max(4, w * .04)}" fill="none" stroke-linejoin="round"/>
+  <ellipse cx="${w * .25}" cy="${h * .55}" rx="${w * .08}" ry="${h * .06}" fill="#a8b86a" opacity=".7"/><ellipse cx="${w * .76}" cy="${h * .5}" rx="${w * .07}" ry="${h * .05}" fill="#c8c87a" opacity=".7"/>`),
+  ledge: (w, h) => svg(w, h, `
+  <path d="M${w * .02} ${h * .62} L${w * .1} ${h * .3} L${w * .92} ${h * .26} L${w * .98} ${h * .6} L${w * .9} ${h * .9} L${w * .08} ${h * .92}Z" fill="#6f6b62"/>
+  <path d="M${w * .1} ${h * .3} L${w * .92} ${h * .26} L${w * .86} ${h * .44} L${w * .14} ${h * .48}Z" fill="#8f8b80"/>
+  ${[[.24, .36], [.5, .33], [.72, .38], [.36, .7], [.66, .72]].map(([x, y], i) => `<ellipse cx="${w * x}" cy="${h * y}" rx="${w * .06}" ry="${h * .05}" fill="${['#b8c47a', '#d8c86a', '#9ab06a'][i % 3]}" opacity=".75"/>`).join('')}`),
   moss: (w, h) => svg(w, h, `
   <ellipse cx="${w / 2}" cy="${h * .58}" rx="${w * .46}" ry="${h * .38}" fill="#5e5c57"/>
   <path d="M${w * .08} ${h * .5} Q${w * .3} ${h * .08} ${w * .6} ${h * .2} Q${w * .9} ${h * .3} ${w * .9} ${h * .5} Q${w * .6} ${h * .42} ${w * .4} ${h * .56} Q${w * .2} ${h * .62} ${w * .08} ${h * .5}Z" fill="#5a7a34"/>

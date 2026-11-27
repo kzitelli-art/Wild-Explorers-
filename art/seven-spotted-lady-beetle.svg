@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="38" viewBox="0 0 32 38">
+<defs><radialGradient id="seven-spotted-lady-beetle-r" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#ff6a50"/><stop offset="0.45" stop-color="#e02210"/><stop offset="1" stop-color="#8a0e06"/></radialGradient><radialGradient id="seven-spotted-lady-beetle-k" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#4a4a54"/><stop offset="0.5" stop-color="#15151a"/><stop offset="1" stop-color="#040406"/></radialGradient></defs>
+<path d="M8 14 L3 12 L2 8" fill="none" stroke="#15151a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M24 14 L29 12 L30 8" fill="none" stroke="#15151a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M7 20 L2 21 L1 26" fill="none" stroke="#15151a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M25 20 L30 21 L31 26" fill="none" stroke="#15151a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 26 L4 31 L5 35" fill="none" stroke="#15151a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M24 26 L28 31 L27 35" fill="none" stroke="#15151a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M14 7 L11 3 L8 3" fill="none" stroke="#15151a" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M18 7 L21 3 L24 3" fill="none" stroke="#15151a" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="16" cy="22" rx="11.5" ry="14.5" fill="url(#seven-spotted-lady-beetle-r)" stroke="#6a0c04" stroke-width="0.9" />
+<path d="M16 8.5 L16 36" stroke="#4a0a04" stroke-width=".8"/>
+<ellipse cx="16" cy="13.5" rx="2.2" ry="2.4" fill="url(#seven-spotted-lady-beetle-k)" stroke="none" stroke-width="0.8" />
+<ellipse cx="9.5" cy="19" rx="2.4" ry="2.6" fill="url(#seven-spotted-lady-beetle-k)" stroke="none" stroke-width="0.8" />
+<ellipse cx="22.5" cy="19" rx="2.4" ry="2.6" fill="url(#seven-spotted-lady-beetle-k)" stroke="none" stroke-width="0.8" />
+<ellipse cx="9" cy="27" rx="2.4" ry="2.6" fill="url(#seven-spotted-lady-beetle-k)" stroke="none" stroke-width="0.8" />
+<ellipse cx="23" cy="27" rx="2.4" ry="2.6" fill="url(#seven-spotted-lady-beetle-k)" stroke="none" stroke-width="0.8" />
+<ellipse cx="12.4" cy="32" rx="1.8" ry="1.9" fill="url(#seven-spotted-lady-beetle-k)" stroke="none" stroke-width="0.8" />
+<ellipse cx="19.6" cy="32" rx="1.8" ry="1.9" fill="url(#seven-spotted-lady-beetle-k)" stroke="none" stroke-width="0.8" />
+<ellipse cx="12.4" cy="21.5" rx="0" ry="0" fill="url(#seven-spotted-lady-beetle-k)" stroke="none" stroke-width="0.8" />
+<ellipse cx="19.6" cy="21.5" rx="0" ry="0" fill="url(#seven-spotted-lady-beetle-k)" stroke="none" stroke-width="0.8" />
+<ellipse cx="12.2" cy="24" rx="2.2" ry="2.4" fill="url(#seven-spotted-lady-beetle-k)" stroke="none" stroke-width="0.8" />
+<ellipse cx="19.8" cy="24" rx="2.2" ry="2.4" fill="url(#seven-spotted-lady-beetle-k)" stroke="none" stroke-width="0.8" />
+<path d="M16 4.5 C9.5 4.5 8 10 8.8 12 L16 12 Z" fill="url(#seven-spotted-lady-beetle-k)" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M 16 4.5C 22.5 4.5 24 10 23.2 12L 16 12Z" fill="url(#seven-spotted-lady-beetle-k)" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="11.4" cy="9" rx="2" ry="2.6" fill="#fbfbf2" stroke="none" stroke-width="0" />
+<ellipse cx="20.6" cy="9" rx="2" ry="2.6" fill="#fbfbf2" stroke="none" stroke-width="0" />
+<ellipse cx="16" cy="4" rx="4" ry="3" fill="url(#seven-spotted-lady-beetle-k)" stroke="none" stroke-width="0.8" />
+<ellipse cx="14" cy="3.2" rx="1" ry="0.8" fill="#fbfbf2" stroke="none" stroke-width="0.8" />
+<ellipse cx="18" cy="3.2" rx="1" ry="0.8" fill="#fbfbf2" stroke="none" stroke-width="0.8" />
+<ellipse cx="11.4" cy="15" rx="2.6" ry="5" fill="#ffffff" stroke="none" stroke-width="0" opacity=".4"/>
+<ellipse cx="20.6" cy="15" rx="2.6" ry="5" fill="#ffffff" stroke="none" stroke-width="0" opacity=".4"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="96" viewBox="0 0 52 96">
+<defs><radialGradient id="meadow-katydid-g" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#c4ec7a"/><stop offset="0.5" stop-color="#7cbc3a"/><stop offset="1" stop-color="#3e7a1c"/></radialGradient><linearGradient id="meadow-katydid-n" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a07a3c"/><stop offset="0.5" stop-color="#80602a"/><stop offset="1" stop-color="#583c14"/></linearGradient><radialGradient id="meadow-katydid-p" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#c4ec7a"/><stop offset="1" stop-color="#4a8a22"/></radialGradient><radialGradient id="meadow-katydid-h" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#d2f08a"/><stop offset="0.6" stop-color="#88c44a"/><stop offset="1" stop-color="#3e7a1c"/></radialGradient></defs>
+<path d="M24.5 10 L16 3 L6 1 L2 9" fill="none" stroke="#6a5a2a" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M27.5 10 L36 3 L46 1 L50 9" fill="none" stroke="#6a5a2a" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M24.5 10 L14 6 L4 10 L1 20" fill="none" stroke="#6a5a2a" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M27.5 10 L38 6 L48 10 L51 20" fill="none" stroke="#6a5a2a" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M23 28 L16 30 L11 38" fill="none" stroke="#5a9a2a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M29 28 L36 30 L41 38" fill="none" stroke="#5a9a2a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M23 24 L15 22 L11 28" fill="none" stroke="#5a9a2a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M29 24 L37 22 L41 28" fill="none" stroke="#5a9a2a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M23 34 L15 46 L9 70 L13 90" fill="none" stroke="#5a9a2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M29 34 L37 46 L43 70 L39 90" fill="none" stroke="#5a9a2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M15 44 L9 64" fill="none" stroke="#4a8a22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M37 44 L43 64" fill="none" stroke="#4a8a22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M26 28 C18 30 18 70 22 88 Q24 92 26 92 Z" fill="url(#meadow-katydid-g)" stroke="#2e5c12" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M 26 28C 34 30 34 70 30 88Q 28 92 26 92Z" fill="url(#meadow-katydid-g)" stroke="#2e5c12" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M26 28 C23 32 23 70 24 88 L26 90 Z" fill="url(#meadow-katydid-n)" stroke="#3a2a0c" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M 26 28C 29 32 29 70 28 88L 26 90Z" fill="url(#meadow-katydid-n)" stroke="#3a2a0c" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M26 18 C20 18 20 26 21 29 L26 29 Z" fill="url(#meadow-katydid-p)" stroke="#2e5c12" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M 26 18C 32 18 32 26 31 29L 26 29Z" fill="url(#meadow-katydid-p)" stroke="#2e5c12" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M26 18.5 C24 19 24 26 24.4 28.5 L26 28.5 Z" fill="url(#meadow-katydid-n)" stroke="none" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M 26 18.5C 28 19 28 26 27.6 28.5L 26 28.5Z" fill="url(#meadow-katydid-n)" stroke="none" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M26 8 C20.5 8 19 14 21.2 19 L26 19 Z" fill="url(#meadow-katydid-h)" stroke="#2e5c12" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M 26 8C 31.5 8 33 14 30.8 19L 26 19Z" fill="url(#meadow-katydid-h)" stroke="#2e5c12" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="21.2" cy="12.5" rx="1.7" ry="2.4" fill="#2a2a10" stroke="#1a1a08" stroke-width="0.4" />
+<ellipse cx="30.8" cy="12.5" rx="1.7" ry="2.4" fill="#2a2a10" stroke="#1a1a08" stroke-width="0.4" />
+<ellipse cx="20.8" cy="11.6" rx="0.5" ry="0.6" fill="#fff" stroke="none" stroke-width="0" opacity=".8"/>
+<ellipse cx="31.2" cy="11.6" rx="0.5" ry="0.6" fill="#fff" stroke="none" stroke-width="0" opacity=".8"/>
+</svg>

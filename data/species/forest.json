@@ -7,6 +7,7 @@
   "rank": "species",
   "mount": "jar",
   "mm": 10,
+  "active": "both",
   "move": {
    "dash": 46,
    "startle": 1.9,
@@ -72,6 +73,7 @@
   "rank": "suborder",
   "mount": "jar",
   "mm": 11,
+  "active": "both",
   "move": {
    "dash": 52,
    "startle": 1.6,
@@ -134,6 +136,7 @@
   "rank": "class",
   "mount": "jar",
   "mm": 2,
+  "active": "both",
   "move": {
    "dash": 96,
    "startle": 0.4,
@@ -199,6 +202,8 @@
   "rank": "class",
   "mount": "jar",
   "mm": 45,
+  "active": "night",
+  "activeSource": "https://ask.ifas.ufl.edu/publication/IG093",
   "move": {
    "dash": 26,
    "startle": 2.6,
@@ -259,6 +264,7 @@
   "rank": "class",
   "mount": "jar",
   "mm": 20,
+  "active": "both",
   "move": {
    "dash": 18,
    "startle": 2.8,
@@ -317,6 +323,7 @@
   "rank": "family",
   "mount": "jar",
   "mm": 110,
+  "active": "both",
   "move": {
    "dash": 40,
    "startle": 1.3,
@@ -383,6 +390,7 @@
   "rank": "class",
   "mount": "jar",
   "mm": 55,
+  "active": "both",
   "move": {
    "dash": 62,
    "startle": 1.2,
@@ -447,6 +455,8 @@
   "rank": "class",
   "mount": "jar",
   "mm": 45,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.com/wiki/Centipede",
   "move": {
    "dash": 186,
    "startle": 0.35,
@@ -508,6 +518,7 @@
   "rank": "order",
   "mount": "photo",
   "mm": 6,
+  "active": "both",
   "move": {
    "dash": 120,
    "startle": 0.7,
@@ -572,6 +583,7 @@
   "rank": "family",
   "mount": "photo",
   "mm": 22,
+  "active": "both",
   "move": {
    "dash": 250,
    "startle": 0.5,
@@ -628,6 +640,7 @@
   "rank": "order",
   "mount": "jar",
   "mm": 4,
+  "active": "both",
   "move": {
    "dash": 44,
    "startle": 1.5,
@@ -686,6 +699,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 35,
+  "active": "both",
   "move": {
    "dash": 88,
    "startle": 0.9,
@@ -745,6 +759,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 30,
+  "active": "both",
   "move": {
    "dash": 80,
    "startle": 1,
@@ -803,6 +818,8 @@
   "rank": "species",
   "mount": "pin",
   "mm": 40,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Prionus_laticollis",
   "move": {
    "dash": 96,
    "startle": 0.8,
@@ -862,6 +879,7 @@
   "rank": "family",
   "mount": "pin",
   "mm": 15,
+  "active": "both",
   "move": {
    "dash": 104,
    "startle": 0.7,
@@ -921,6 +939,8 @@
   "rank": "family",
   "mount": "pin",
   "mm": 20,
+  "active": "night",
+  "activeSource": "https://hort.extension.wisc.edu/articles/ground-beetles/",
   "move": {
    "dash": 172,
    "startle": 0.4,
@@ -980,6 +1000,7 @@
   "rank": "family",
   "mount": "pin",
   "mm": 8,
+  "active": "both",
   "move": {
    "dash": 150,
    "startle": 0.5,
@@ -1039,6 +1060,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 18,
+  "active": "both",
   "move": {
    "dash": 92,
    "startle": 0.8,
@@ -1097,6 +1119,8 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 22,
+  "active": "night",
+  "activeSource": "https://extension.psu.edu/wood-cockroaches",
   "move": {
    "dash": 200,
    "startle": 0.3,
@@ -1159,6 +1183,7 @@
   "rank": "genus",
   "mount": "jar",
   "mm": 4,
+  "active": "both",
   "move": {
    "dash": 44,
    "startle": 1.4,
@@ -1223,6 +1248,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 10,
+  "active": "both",
   "move": {
    "dash": 110,
    "startle": 0.6,
@@ -1286,6 +1312,7 @@
   "rank": "family",
   "mount": "pin",
   "mm": 20,
+  "active": "both",
   "move": {
    "dash": 150,
    "startle": 0.6,
@@ -1345,6 +1372,7 @@
   "rank": "superfamily",
   "mount": "jar",
   "mm": 25,
+  "active": "both",
   "move": {
    "dash": 22,
    "startle": 2.2,
@@ -1404,6 +1432,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 75,
+  "active": "night",
+  "activeSource": "https://www.virginiaherpetologicalsociety.com/amphibians/salamanders/eastern-red-backed-salamander/index.php",
   "move": {
    "dash": 130,
    "startle": 0.8,
@@ -1470,6 +1500,8 @@
   "rank": "species",
   "mount": "pin",
   "mm": 55,
+  "active": "night",
+  "activeSource": "https://edis.ifas.ufl.edu/publication/IN1142/pdf",
   "rare": true,
   "move": {
    "dash": 70,
@@ -1536,6 +1568,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 45,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 78,
@@ -1602,6 +1635,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 35,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 96,
@@ -1663,6 +1697,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 32,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 190,
@@ -1726,6 +1761,7 @@
   "rank": "genus",
   "mount": "jar",
   "mm": 40,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 52,

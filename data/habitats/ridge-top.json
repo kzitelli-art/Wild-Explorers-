@@ -1,0 +1,99 @@
+{
+ "id": "ridge-top",
+ "region": "chestnut-ridge",
+ "name": "Ridge-top Rocks",
+ "encounter": "scatter",
+ "backdrop": {
+  "bg": [
+   "#7d7a70",
+   "#5f5c54",
+   "#3f3d38"
+  ],
+  "litter": [
+   "#8a877c",
+   "#9a978c",
+   "#6f6b62",
+   "#a8a294",
+   "#5f5c54"
+  ],
+  "kind": "rock"
+ },
+ "blurb": "Sandstone ledges on top of the ridge. Look in the cracks.",
+ "hello": "Rocks warm up in the sun up here. Lizards and snakes like that. Salamanders hide in the cool cracks.",
+ "nothing": "That is fine. Ridge-top animals hide deep in the rocks.",
+ "sites": {
+  "ridge-crevice": {
+   "name": "rock crevice",
+   "verb": "Look in",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "crevice",
+   "pool": {
+    "green-salamander": 2,
+    "northern-slimy-salamander": 3,
+    "wehrles-salamander": 2,
+    "northern-ravine-salamander": 2,
+    "northern-copperhead": 1,
+    "woodlouse-spider": 2,
+    "centipede": 3,
+    "harvestman": 2
+   }
+  },
+  "ridge-ledge": {
+   "name": "sunny ledge",
+   "verb": "Peek over",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "ledge",
+   "pool": {
+    "common-five-lined-skink": 3,
+    "eastern-fence-lizard": 3,
+    "timber-rattlesnake": 1,
+    "northern-racer": 2,
+    "wolf-spider": 3,
+    "six-spotted-tiger-beetle": 2,
+    "bold-jumping-spider": 2
+   }
+  },
+  "ridge-talus": {
+   "name": "loose stones",
+   "verb": "Lift one",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "stone",
+   "pool": {
+    "eastern-milksnake": 2,
+    "ring-necked-snake": 3,
+    "mountain-earthsnake": 1,
+    "ground-beetle": 3,
+    "camel-cricket": 3,
+    "millipede": 3,
+    "cherry-millipede": 2
+   }
+  },
+  "ridge-log": {
+   "name": "old log on the rocks",
+   "verb": "Roll it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "log",
+   "pool": {
+    "eastern-ratsnake": 2,
+    "stag-beetle": 2,
+    "elephant-stag-beetle": 1,
+    "black-carpenter-ant": 3,
+    "bess-beetle": 3,
+    "redback-salamander": 3,
+    "eastern-box-turtle": 1
+   }
+  }
+ }
+}

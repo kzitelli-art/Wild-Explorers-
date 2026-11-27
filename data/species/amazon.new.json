@@ -6,6 +6,8 @@
   "rank": "family",
   "mount": "photo",
   "mm": 50,
+  "active": "night",
+  "activeSource": "https://animaldiversity.org/accounts/Onychophora",
   "rare": true,
   "move": {
    "dash": 28,
@@ -65,6 +67,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 350,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 30,
@@ -124,6 +127,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 45,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 70,
@@ -184,6 +188,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 88,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 45,
@@ -243,6 +248,8 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 70,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Owl_butterfly",
   "rare": false,
   "move": {
    "dash": 70,
@@ -304,6 +311,8 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 27,
+  "active": "night",
+  "activeSource": "https://canopytower.com/rusted-clearwing-satyr/",
   "rare": false,
   "move": {
    "dash": 55,
@@ -363,6 +372,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 65,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 40,
@@ -422,6 +432,8 @@
   "rank": "genus",
   "mount": "photo",
   "mm": 35,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Phoneutria",
   "rare": false,
   "move": {
    "dash": 100,
@@ -483,6 +495,7 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 12,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 85,
@@ -543,6 +556,7 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 15,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 35,
@@ -603,6 +617,7 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 12,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 80,
@@ -663,6 +678,8 @@
   "rank": "species",
   "mount": "pin",
   "mm": 40,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Coprophanaeus_lancifer",
   "rare": false,
   "move": {
    "dash": 40,
@@ -721,6 +738,8 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 30,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Pyrophorus_nyctophanus",
   "rare": false,
   "move": {
    "dash": 60,
@@ -779,6 +798,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 100,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 40,
@@ -837,6 +857,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 125,
+  "active": "night",
+  "activeSource": "https://animaldiversity.org/accounts/Rhinella_marina",
   "rare": false,
   "move": {
    "dash": 45,
@@ -899,6 +921,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 150,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Smoky_jungle_frog",
   "rare": false,
   "move": {
    "dash": 80,
@@ -957,6 +981,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 300,
+  "active": "day",
+  "activeSource": "https://tb.plazi.org/GgServer/html/03C087CC484DFF85FF4AFBF3FC6B29EB",
   "rare": false,
   "move": {
    "dash": 100,
@@ -1018,6 +1044,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 1600,
+  "active": "night",
+  "activeSource": "https://animaldiversity.org/accounts/Epicrates_cenchria",
   "rare": true,
   "move": {
    "dash": 40,
@@ -1079,6 +1107,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 80,
+  "active": "night",
+  "activeSource": "https://www.ntnu.no/ub/scorpion-files/t_obscurus_biography.pdf",
   "rare": false,
   "move": {
    "dash": 70,
@@ -1104,7 +1134,8 @@
    "It comes out at night to hunt insects.",
    "It can climb up into the trees.",
    "Mothers carry their babies on their backs.",
-   "Scorpions glow blue under ultraviolet light."
+   "Scorpions glow blue under ultraviolet light.",
+   "It glows blue-green under a UV flashlight."
   ],
   "fact": "A big black scorpion of the Amazon. It hides under logs and loose bark by day and hunts insects at night.",
   "more": [
@@ -1128,10 +1159,14 @@
    "https://doi.org/10.1016/j.toxicon.2023.107125",
    "https://www.ntnu.no/ub/scorpion-files/t_obscurus_biography.pdf",
    "https://museumsvictoria.com.au/article/scorpion-facts-and-fallacies/",
-   "https://www.thisiscolossal.com/2021/07/scorpion-uv-light/"
+   "https://www.thisiscolossal.com/2021/07/scorpion-uv-light/",
+   "https://desertmuseum.org/books/nhsd_scorpions.php",
+   "https://www.nps.gov/articles/bark-scorpion.htm"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked in this session (animaldiversity.org and amphibiaweb.org would not resolve), so facts come from WebSearch result summaries. mm is body length including tail (65 to 100 mm, Wikipedia). \"One of the largest scorpion species in the Amazon Basin\" and the climbing (arboreal) habit: Martins et al. 2023, Toxicon (abstract only). Hiding under stones, logs and loose bark by day: Scorpion Files biography summary. Mothers carrying babies and UV glow are GENERAL scorpion facts (Museums Victoria, Colossal), not specific studies of this species. Black colour from the common name; juveniles may differ. Fatalities have been reported, so the safety level is observe."
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (animaldiversity.org and amphibiaweb.org would not resolve), so facts come from WebSearch result summaries. mm is body length including tail (65 to 100 mm, Wikipedia). \"One of the largest scorpion species in the Amazon Basin\" and the climbing (arboreal) habit: Martins et al. 2023, Toxicon (abstract only). Hiding under stones, logs and loose bark by day: Scorpion Files biography summary. Mothers carrying babies and UV glow are GENERAL scorpion facts (Museums Victoria, Colossal), not specific studies of this species. Black colour from the common name; juveniles may differ. Fatalities have been reported, so the safety level is observe.",
+  "uv": true,
+  "uvSource": "https://desertmuseum.org/books/nhsd_scorpions.php"
  },
  {
   "id": "actaeon-beetle",
@@ -1140,6 +1175,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 90,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 30,
@@ -1198,6 +1234,8 @@
   "rank": "species",
   "mount": "pin",
   "mm": 75,
+  "active": "night",
+  "activeSource": "https://earthpedia.earth.com/animal-encyclopedia/arthropoda/blaberidae/blaberus-giganteus",
   "rare": false,
   "move": {
    "dash": 95,
@@ -1256,6 +1294,7 @@
   "rank": "genus",
   "mount": "jar",
   "mm": 4,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 35,
@@ -1316,6 +1355,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 60,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 55,
@@ -1374,6 +1414,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 15,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 90,
@@ -1433,6 +1474,7 @@
   "rank": "species",
   "mount": "jar",
   "mm": 1200,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 25,
@@ -1489,6 +1531,8 @@
   "rank": "genus",
   "mount": "jar",
   "mm": 100,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/Megalobulimus",
   "rare": false,
   "move": {
    "dash": 25,

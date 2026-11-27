@@ -6,6 +6,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 22,
+  "active": "both",
   "move": {
    "dash": 45,
    "startle": 1.4,
@@ -65,6 +66,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 20,
+  "active": "both",
   "move": {
    "dash": 115,
    "startle": 0.5,
@@ -131,6 +133,7 @@
   "rank": "species",
   "mount": "jar",
   "mm": 40,
+  "active": "both",
   "move": {
    "dash": 35,
    "startle": 1.8,
@@ -193,6 +196,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 25,
+  "active": "both",
   "move": {
    "dash": 100,
    "startle": 0.6,
@@ -258,6 +262,7 @@
   "rank": "species",
   "mount": "jar",
   "mm": 23,
+  "active": "both",
   "move": {
    "dash": 40,
    "startle": 1.4,
@@ -327,6 +332,7 @@
   "rank": "family",
   "mount": "jar",
   "mm": 15,
+  "active": "both",
   "move": {
    "dash": 30,
    "startle": 2.2,

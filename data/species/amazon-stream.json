@@ -6,6 +6,7 @@
   "rank": "family",
   "mount": "photo",
   "mm": 40,
+  "active": "both",
   "rare": false,
   "water": null,
   "move": {
@@ -76,6 +77,7 @@
   "rank": "species",
   "mount": "jar",
   "mm": 50,
+  "active": "both",
   "rare": false,
   "water": null,
   "move": {
@@ -139,6 +141,7 @@
   "rank": "genus",
   "mount": "jar",
   "mm": 50,
+  "active": "both",
   "rare": false,
   "water": null,
   "move": {
@@ -203,6 +206,7 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 25,
+  "active": "both",
   "rare": false,
   "water": null,
   "move": {
@@ -272,6 +276,7 @@
   "rank": "family",
   "mount": "jar",
   "mm": 20,
+  "active": "both",
   "rare": false,
   "stage": "young",
   "water": null,
@@ -340,6 +345,7 @@
   "rank": "genus",
   "mount": "pin",
   "mm": 35,
+  "active": "both",
   "rare": false,
   "water": null,
   "move": {
@@ -409,6 +415,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 30,
+  "active": "both",
   "rare": false,
   "water": null,
   "move": {
@@ -477,6 +484,7 @@
   "rank": "genus",
   "mount": "photo",
   "mm": 50,
+  "active": "both",
   "rare": false,
   "water": null,
   "move": {
@@ -540,6 +548,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 80,
+  "active": "both",
   "rare": true,
   "water": null,
   "move": {
@@ -607,6 +616,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 70,
+  "active": "both",
   "rare": false,
   "water": null,
   "move": {
@@ -674,6 +684,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 450,
+  "active": "both",
   "rare": false,
   "water": null,
   "move": {
@@ -740,6 +751,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 120,
+  "active": "both",
   "rare": true,
   "water": null,
   "move": {

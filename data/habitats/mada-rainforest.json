@@ -1,0 +1,97 @@
+{
+ "id": "mada-rainforest",
+ "region": "madagascar",
+ "name": "Rainforest",
+ "encounter": "scatter",
+ "backdrop": {
+  "bg": [
+   "#3f7a4a",
+   "#2a5a34",
+   "#183a22"
+  ],
+  "litter": [
+   "#2f7a3a",
+   "#3f9a4a",
+   "#1f5a2a",
+   "#5aa04a",
+   "#2a4a22"
+  ],
+  "kind": "jungle"
+ },
+ "blurb": "Wet green forest in the east of Madagascar. Mossy and dripping.",
+ "hello": "The rainforest is wet and green. Frogs and geckos hide on mossy trunks and in the leaves.",
+ "nothing": "That is fine. You do not have to catch everything up here.",
+ "sites": {
+  "rain-moss": {
+   "name": "mossy trunk",
+   "verb": "Look closely",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "moss",
+   "pool": {
+    "mossy-leaf-tailed-gecko": 3,
+    "fringed-leaf-tailed-gecko": 3,
+    "satanic-leaf-tailed-gecko": 1,
+    "comet-moth": 1,
+    "spiny-stick-insect": 2,
+    "tree-tiger-beetle": 2
+   }
+  },
+  "rain-bark": {
+   "name": "tree bark",
+   "verb": "Peek round it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "bark",
+   "pool": {
+    "lined-day-gecko": 3,
+    "gold-dust-day-gecko": 2,
+    "malagasy-lantern-bug": 2,
+    "tree-tiger-beetle": 3,
+    "fringed-leaf-tailed-gecko": 2,
+    "satanic-leaf-tailed-gecko": 1
+   }
+  },
+  "rain-leaves": {
+   "name": "wet leaf litter",
+   "verb": "Rake it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "leaves",
+   "pool": {
+    "brown-leaf-chameleon": 3,
+    "painted-mantella": 3,
+    "barons-mantella": 3,
+    "golden-mantella": 1,
+    "giant-helicophanta-snail": 2,
+    "grandidiers-stream-frog": 2,
+    "fire-millipede": 2
+   }
+  },
+  "rain-branch": {
+   "name": "low branch",
+   "verb": "Look along it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "branch",
+   "pool": {
+    "giraffe-weevil": 3,
+    "comet-moth": 1,
+    "spiny-stick-insect": 2,
+    "short-horned-chameleon": 3,
+    "parsons-chameleon": 1,
+    "green-bright-eyed-frog": 3,
+    "lined-day-gecko": 2,
+    "gold-dust-day-gecko": 2
+   }
+  }
+ }
+}

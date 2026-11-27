@@ -4,7 +4,9 @@
  "name": "Sonoran Desert",
  "where": "Arizona",
  "habitats": [
-  "sonoran"
+  "sonoran",
+  "sonoran-canyon",
+  "sonoran-spring"
  ],
  "badges": 100,
  "place": "Sonoran Desert, Arizona",
@@ -30,7 +32,21 @@
   "tent": "#c84a3a",
   "night": "stars",
   "flow": "across",
-  "wash": true
+  "wash": true,
+  "links": [
+   {
+    "to": "canyon",
+    "edge": "east",
+    "at": 0.5,
+    "label": "Rocky Canyon"
+   },
+   {
+    "to": "spring",
+    "edge": "south",
+    "at": 0.55,
+    "label": "Desert Spring"
+   }
+  ]
  },
  "trailBlurb": "Rocks, cactus and sandy washes. Look under things.",
  "heroes": [
@@ -40,5 +56,86 @@
  "geo": [
   -112,
   32.5
- ]
+ ],
+ "areas": [
+  {
+   "id": "canyon",
+   "name": "Rocky Canyon",
+   "land": "sonoran-canyon",
+   "unlock": {
+    "n": 10
+   },
+   "trail": {
+    "trees": "desert",
+    "treeCount": 10,
+    "decor": "desert",
+    "ground": "#9a5a3a",
+    "path": "#d8a878",
+    "night": "stars",
+    "links": [
+     {
+      "to": "home",
+      "edge": "west",
+      "at": 0.5,
+      "label": "Back to the wash"
+     }
+    ]
+   }
+  },
+  {
+   "id": "spring",
+   "name": "Desert Spring",
+   "land": "sonoran-spring",
+   "unlock": {
+    "n": 20
+   },
+   "trail": {
+    "trees": "desert",
+    "treeCount": 12,
+    "decor": "desert",
+    "ground": "#8a7a4a",
+    "path": "#d8c090",
+    "night": "stars",
+    "links": [
+     {
+      "to": "home",
+      "edge": "north",
+      "at": 0.5,
+      "label": "Back to the wash"
+     }
+    ],
+    "pond": true
+   }
+  }
+ ],
+ "homeName": "Sandy Wash",
+ "climate": "desert",
+ "rain": {
+  "monsoon": 0.45,
+  "winter": 0.15,
+  "spring": 0.05,
+  "autumn": 0.08
+ },
+ "seasons": {
+  "monsoon": {
+   "amphibian": 3,
+   "flier": 1.3,
+   "other": 1.2,
+   "wet": 1.5
+  },
+  "winter": {
+   "reptile": 0.3,
+   "amphibian": 0.3,
+   "flier": 0.6
+  },
+  "spring": {
+   "flier": 1.4,
+   "reptile": 1.2
+  }
+ },
+ "rainBoost": {
+  "amphibian": 3,
+  "wet": 2,
+  "flier": 0.5
+ }
 }

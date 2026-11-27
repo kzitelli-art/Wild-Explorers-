@@ -1,0 +1,98 @@
+{
+ "id": "amazon-canopy",
+ "region": "amazon",
+ "name": "Treetop Walkway",
+ "encounter": "scatter",
+ "backdrop": {
+  "bg": [
+   "#3f7a4a",
+   "#2a5a34",
+   "#183a22"
+  ],
+  "litter": [
+   "#2f7a3a",
+   "#3f9a4a",
+   "#1f5a2a",
+   "#5aa04a",
+   "#2a4a22"
+  ],
+  "kind": "jungle"
+ },
+ "blurb": "A rope walkway up in the trees. Animals live on every branch.",
+ "hello": "High up, frogs, snakes and butterflies live on branches and in the cups of bromeliads.",
+ "nothing": "That is fine. You do not have to catch everything up here.",
+ "sites": {
+  "canopy-branch": {
+   "name": "mossy branch",
+   "verb": "Look along it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "branch",
+   "pool": {
+    "emerald-tree-boa": 1,
+    "amazon-tree-boa": 3,
+    "parrot-snake": 3,
+    "green-iguana": 2,
+    "boa-constrictor": 2,
+    "giant-monkey-frog": 2,
+    "blue-morpho": 2,
+    "bullet-ant": 2
+   }
+  },
+  "canopy-bark": {
+   "name": "tree trunk",
+   "verb": "Peek round it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "bark",
+   "pool": {
+    "white-witch-moth": 1,
+    "lantern-bug": 1,
+    "bridled-forest-gecko": 3,
+    "collared-tree-runner": 3,
+    "pinktoe-tarantula": 2,
+    "giant-cicada": 2,
+    "bullet-ant": 2
+   }
+  },
+  "canopy-bromeliad": {
+   "name": "bromeliad",
+   "verb": "Look in the cup",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "leaves",
+   "pool": {
+    "amazon-milk-frog": 3,
+    "giant-monkey-frog": 3,
+    "parrot-snake": 2,
+    "pinktoe-tarantula": 2,
+    "orchid-bee": 2,
+    "bridled-forest-gecko": 2
+   }
+  },
+  "canopy-flowers": {
+   "name": "flowering vine",
+   "verb": "Look in the flowers",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "fruit",
+   "pool": {
+    "orchid-bee": 3,
+    "blue-morpho": 3,
+    "bullet-ant": 2,
+    "parrot-snake": 2,
+    "amazon-tree-boa": 2,
+    "bridled-forest-gecko": 2,
+    "giant-cicada": 2
+   }
+  }
+ }
+}

@@ -11,6 +11,7 @@
    up rolls its own vigour, so no two catches feel quite the same.
    Pure functions; the day and the random source can be passed in for tests. */
 import { SITES, byId } from './data.js';
+import { TUNING } from './config.js';
 
 export const TIERS = {
   //            odds: share of its pool weight it keeps; speed/startle/jitter: running; window/fight: fishing; spread: individual vigour
@@ -44,8 +45,10 @@ export function luck(site, id, day = today()) {
   const s = byId(id), [lo, hi] = T(s).luck, u = (hash(`${day}|${site}|${id}`) % 100000) / 100000;
   return lo * Math.pow(hi / lo, u);
 }
-/** the spot's weight for an animal today: pool weight x tier odds x today's luck */
-export const weightToday = (site, id, w, day) => w * T(byId(id)).odds * luck(site, id, day);
+/** how much more or less likely it is out at this time of day ('day', 'dusk' or 'night') */
+export const awake = (s, time) => !time || !s ? 1 : ((TUNING.activity[time] || {})[s.active || 'both'] || 1);
+/** the spot's weight for an animal today: pool weight x tier odds x today's luck x whether it is out now */
+export const weightToday = (site, id, w, day, time) => w * T(byId(id)).odds * luck(site, id, day) * awake(byId(id), time);
 
 /* ---------- this one animal ---------- */
 /** how this individual moves and fights: the tier, then its own vigour */

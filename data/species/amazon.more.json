@@ -6,6 +6,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 1800,
+  "active": "night",
+  "activeSource": "https://www.reptilesofecuador.com/corallus_batesii.html",
   "rare": true,
   "move": {
    "dash": 45,
@@ -67,6 +69,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 2000,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 40,
@@ -128,6 +131,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 60,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 60,
@@ -184,6 +188,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 130,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 35,
@@ -245,6 +250,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 450,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 25,
@@ -302,6 +308,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 500,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 30,
@@ -361,6 +368,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 20,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 75,
@@ -418,6 +426,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 1500,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 50,
@@ -476,6 +485,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 1200,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 105,
@@ -535,6 +545,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 700,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 35,
@@ -592,6 +603,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 1000,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 45,
@@ -650,6 +662,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 150,
+  "active": "day",
+  "activeSource": "https://www.animaldiversity.org/accounts/Ameiva_ameiva/",
   "rare": false,
   "move": {
    "dash": 110,
@@ -708,6 +722,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 35,
+  "active": "day",
+  "activeSource": "https://reptilesofecuador.com/gonatodes_humeralis.html",
   "rare": false,
   "move": {
    "dash": 90,
@@ -765,6 +781,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 150,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 95,
@@ -823,6 +840,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 90,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 90,
@@ -882,6 +900,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 2000,
+  "active": "night",
+  "activeSource": "https://www.britannica.com/animal/boa-constrictor",
   "rare": false,
   "move": {
    "dash": 35,
@@ -942,6 +962,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 21,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 70,
@@ -1002,6 +1023,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 80,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 80,
@@ -1063,6 +1085,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 110,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 40,
@@ -1124,6 +1147,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 30,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 85,
@@ -1181,6 +1205,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 28,
+  "active": "day",
+  "activeSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3974440",
   "rare": false,
   "move": {
    "dash": 75,
@@ -1239,6 +1265,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 50,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 70,
@@ -1299,6 +1326,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 33,
+  "active": "both",
   "rare": false,
   "move": {
    "dash": 80,

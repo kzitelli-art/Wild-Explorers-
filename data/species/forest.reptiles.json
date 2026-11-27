@@ -7,6 +7,8 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 760,
+  "active": "night",
+  "activeSource": "https://heritageconservancy.org/know-thy-snake-neighbor-eastern-milksnake-lampropeltis-triangulum/",
   "move": {
    "dash": 60,
    "startle": 1.2,
@@ -69,6 +71,7 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 1300,
+  "active": "both",
   "move": {
    "dash": 55,
    "startle": 1.6,
@@ -130,6 +133,8 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 250,
+  "active": "night",
+  "activeSource": "https://animaldiversity.org/accounts/Storeria_occipitomaculata",
   "move": {
    "dash": 45,
    "startle": 1.4,
@@ -190,6 +195,7 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 400,
+  "active": "both",
   "move": {
    "dash": 85,
    "startle": 0.8,
@@ -251,6 +257,8 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 1200,
+  "active": "day",
+  "activeSource": "https://www.mass.gov/info-details/learn-about-north-american-racers",
   "move": {
    "dash": 115,
    "startle": 0.4,
@@ -311,6 +319,7 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 250,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 35,
@@ -371,6 +380,7 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 760,
+  "active": "both",
   "move": {
    "dash": 30,
    "startle": 2.4,
@@ -438,6 +448,7 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 1100,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 30,
@@ -508,6 +519,8 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 70,
+  "active": "day",
+  "activeSource": "https://www.nps.gov/cwdw/learn/nature/five-lined-skink.htm",
   "move": {
    "dash": 105,
    "startle": 0.5,
@@ -571,6 +584,7 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 75,
+  "active": "both",
   "move": {
    "dash": 100,
    "startle": 0.5,
@@ -628,6 +642,7 @@
   "mount": "photo",
   "checked": "search-extract",
   "mm": 190,
+  "active": "both",
   "rare": true,
   "move": {
    "dash": 28,

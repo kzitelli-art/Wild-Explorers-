@@ -36,7 +36,7 @@ test('his existing collection has already earned the creek', async () => {
   const h = await open(browser, TABLET, { place: null, init: withSave(V3.data) });
   const { page } = h;
   assert.deepEqual(await page.locator('#map [data-go]').evaluateAll(els => els.map(e => e.dataset.go)), ['forest', 'creek', 'amazon', 'sonoran', 'madagascar']);
-  assert.match(await page.locator('#map .region').first().innerText(), /22 of 125 badges/);
+  assert.match(await page.locator('#map .region').first().innerText(), /22 of 150 badges/);
   await shot(h, 'map-zayn');
   await h.ctx.close();
 });
@@ -147,7 +147,7 @@ test('guide: one badge book per region', async () => {
   const { page } = h;
   await tap(h, page.locator('.tab[data-v=guide]'));
   assert.equal(await page.locator('#guidechips .chip').count(), 4);
-  assert.equal(await page.locator('.gcard').count(), 125, 'Chestnut Ridge: 75 forest, 34 creek and 16 at the fishing hole');
+  assert.equal(await page.locator('.gcard').count(), 139, 'Chestnut Ridge: 75 forest, 34 creek, 16 fishing hole and 14 meadow');
   await tap(h, page.locator('.chip[data-r=madagascar]'));
   assert.equal(await page.locator('.gcard').count(), 60);
   await shot(h, 'guide-madagascar');

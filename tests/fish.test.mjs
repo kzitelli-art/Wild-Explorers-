@@ -32,7 +32,7 @@ for (const vp of [PHONE, TABLET]) test(`fishing at ${vp.name}: cast, bite, reel,
     if (cast === 0) await shot(h, `fish-reel-${vp.name}`);
     // reel like a careful angler: hold, and let go whenever the line goes orange
     const t0 = Date.now(); let down = false;
-    while (Date.now() - t0 < 100000) {         // a big rare fish is meant to be a long fight
+    while (Date.now() - t0 < 200000) {         // a big rare fish is meant to be a long fight: reel until it lands or snaps
       if (await page.locator('.crit.landed').count()) { landed = true; break; }
       if (await page.locator('.fishmeter[hidden]').count()) break;           // it snapped: cast again
       const w = await page.evaluate(() => parseFloat(document.querySelector('.fm-line').style.width) || 0);

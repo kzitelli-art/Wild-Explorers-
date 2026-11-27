@@ -6,6 +6,7 @@
   "rank": "species",
   "mount": "pin",
   "mm": 22,
+  "active": "both",
   "water": null,
   "move": {
    "dash": 55,
@@ -79,6 +80,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 65,
+  "active": "both",
   "water": null,
   "move": {
    "dash": 50,

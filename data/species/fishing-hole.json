@@ -6,6 +6,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 180,
+  "active": "both",
   "lengthIn": [
    4,
    9
@@ -81,6 +82,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 165,
+  "active": "both",
   "lengthIn": [
    4,
    8
@@ -157,6 +159,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 250,
+  "active": "both",
   "lengthIn": [
    6,
    11
@@ -229,6 +232,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 150,
+  "active": "both",
   "lengthIn": [
    3,
    9
@@ -302,6 +306,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 165,
+  "active": "both",
   "lengthIn": [
    5,
    10
@@ -374,6 +379,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 300,
+  "active": "both",
   "lengthIn": [
    8,
    18
@@ -447,6 +453,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 280,
+  "active": "both",
   "lengthIn": [
    9,
    16
@@ -526,6 +533,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 300,
+  "active": "night",
+  "activeSource": "https://www.si.com/onsi/fishing/fly-fishing/how-to-fly-fish-for-brown-trout-in-the-moonlight",
   "lengthIn": [
    8,
    20
@@ -601,6 +610,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 200,
+  "active": "both",
   "lengthIn": [
    5,
    10
@@ -680,6 +690,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 360,
+  "active": "both",
   "lengthIn": [
    12,
    20
@@ -754,6 +765,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 350,
+  "active": "both",
   "lengthIn": [
    8,
    18
@@ -827,6 +839,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 380,
+  "active": "both",
   "lengthIn": [
    10,
    20
@@ -906,6 +919,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 510,
+  "active": "night",
+  "activeSource": "https://mdc.mo.gov/discover-nature/field-guide/channel-catfish",
   "lengthIn": [
    12,
    26
@@ -982,6 +997,8 @@
   "rank": "species",
   "mount": "photo",
   "mm": 450,
+  "active": "night",
+  "activeSource": "https://dnr.state.mn.us/fish/walleye/biology.html",
   "lengthIn": [
    13,
    24
@@ -1054,6 +1071,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 860,
+  "active": "both",
   "lengthIn": [
    28,
    45
@@ -1135,6 +1153,7 @@
   "rank": "species",
   "mount": "photo",
   "mm": 300,
+  "active": "both",
   "lengthIn": [
    8,
    14

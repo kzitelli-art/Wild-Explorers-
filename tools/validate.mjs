@@ -82,6 +82,21 @@ export function validate(d, { needSources = true } = {}) {
     if (r.unlock && !r.kit) err(who, 'a region that has to be earned needs a kit item');
     const n = d.species.filter(s => d.habitats[s.habitat] && d.habitats[s.habitat].region === r.id).length;
     if (n > (r.badges || 100)) err(who, `has ${n} species but only ${r.badges || 100} badge slots`);
+    // areas: each has its own land habitat in this region; every signpost goes somewhere that exists, and back
+    const areas = [{ id: 'home', trail: r.trail || {} }, ...(r.areas || [])], aids = new Set(areas.map(x => x.id));
+    for (const ar of r.areas || []) {
+      const aw = `${who} area ${ar.id}`;
+      if (!isStr(ar.name)) err(aw, 'missing name');
+      if (!ar.land || !(r.habitats || []).includes(ar.land)) err(aw, `land "${ar.land}" must be one of this region's habitats`);
+      else if (d.habitats[ar.land] && d.habitats[ar.land].encounter !== 'scatter') err(aw, 'land must be a habitat you turn things over in (scatter)');
+    }
+    for (const ar of areas) for (const l of (ar.trail && ar.trail.links) || []) {
+      const aw = `${who} area ${ar.id}`;
+      if (!aids.has(l.to)) err(aw, `signpost goes to "${l.to}", which is not an area`);
+      if (!['north', 'south', 'east', 'west'].includes(l.edge) || !(l.at > 0 && l.at < 1)) err(aw, 'signpost needs an edge (north, south, east, west) and "at" between 0 and 1');
+      const back = areas.find(x => x.id === l.to);
+      if (back && !((back.trail && back.trail.links) || []).some(m => m.to === ar.id)) err(aw, `"${l.to}" has no signpost back here`);
+    }
   }
   for (const [name, a] of Object.entries(d.art)) {
     const who = `art ${name}.svg`;
