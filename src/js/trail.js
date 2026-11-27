@@ -533,8 +533,9 @@ export function enterTrail(region, areaId = 'home', from = null) {
   grid = null; T.path = null; T.camSet = false;                     // a change of clothes or companion since last time
   const pn = $('placename'); if (pn) pn.textContent = areaId === 'home' ? region.name : `${region.name} · ${WD.areaName}`;
   light(T.day.t); last = performance.now();
-  const cond = conditions(region.id), today = `${SEASON_WORD[cond.season]}${cond.rain ? ', and it is raining. Worms, snails and salamanders like the wet' : ''}.`;
-  F.say(T.day.t < .05 && areaId === 'home' && !from ? `${today} Put your finger where you want to walk.` : from ? WD.areaName : '');
+  // one short line at most: how to walk for a new explorer, otherwise only the rain (the world card already gave the season)
+  const cond = conditions(region.id), isNew = !Object.keys(S.found).length;
+  F.say(T.day.t < .05 && areaId === 'home' && !from ? (isNew ? 'Put your finger where you want to walk.' : cond.rain ? 'It is raining. Worms, snails and salamanders like the wet.' : '') : from ? WD.areaName : '');
 }
 /** the trail's time of day, from how far the sun has gone: day, dusk or night (off the trail it is day) */
 export const timeOfDay = () => !T.on ? 'day' : T.day.t < .6 ? 'day' : T.day.t < .88 ? 'dusk' : 'night';

@@ -21,7 +21,7 @@ export function renderBadges() {
    <div class="rkinfo"><h2>${rk.title}</h2>
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="menext">${rk.badges} animal badge${rk.badges === 1 ? '' : 's'} &middot; ${rk.next ? `${rk.next.need} more to become a ${rk.next.title}` : 'the highest rank there is'}</div>
-    <div class="mestat">&#11088; ${taskStars()} field task${taskStars() === 1 ? '' : 's'} done &middot; ${(t => [`${t.m} mastered`, t.rel && `${t.rel} let go`, t.w && `${t.w} found outside`, t.p && `${t.p} in the real case`].filter(Boolean).join(' &middot; '))(tally())}</div></div>
+    <div class="mestat pills">${(t => [`&#11088; ${taskStars()} task${taskStars() === 1 ? '' : 's'}`, `${t.m} mastered`, t.rel && `${t.rel} let go`, t.w && `${t.w} found outside`, t.p && `${t.p} in the real case`].filter(Boolean).map(x => `<span>${x}</span>`).join(''))(tally())}</div></div>
   </div>
   ${meritsHtml()}
   <h3 class="mehead">Skills</h3>

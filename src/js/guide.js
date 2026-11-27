@@ -37,8 +37,8 @@ export function renderGuide(region) {
   const rid = guideRegion || HABITATS[F.habitat].region;
   const cyc = cycles();
   $('guidechips').innerHTML = REGIONS.map(r => { const b = badgeBook(r.id);
-    return `<button class="chip${r.id === rid ? ' on' : ''}" data-r="${r.id}">${r.name} <i>${b.earned}/${b.slots}</i></button>`; }).join('')
-    + (cyc.length ? `<button class="chip cyc${rid === 'cycles' ? ' on' : ''}" data-r="cycles">Life cycles <i>${cyc.filter(c => c.done).length}/${cyc.length}</i></button>` : '');
+    return `<button class="chip${r.id === rid ? ' on' : ''}" data-r="${r.id}" aria-label="${r.name}, ${b.earned} of ${b.slots}">${r.name.replace(/ (Rainforest|Desert)$/, '')}${r.id === rid ? ` <i>${b.earned}/${b.slots}</i>` : ''}</button>`; }).join('')
+    + (cyc.length ? `<button class="chip cyc${rid === 'cycles' ? ' on' : ''}" data-r="cycles">Life cycles${rid === 'cycles' ? ` <i>${cyc.filter(c => c.done).length}/${cyc.length}</i>` : ''}</button>` : '');
   $('guidechips').querySelectorAll('.chip').forEach(c => c.onclick = () => renderGuide(c.dataset.r));
   if (rid === 'cycles') return renderCycles(cyc);
   $('guidegrid').innerHTML = SPECIES.filter(s => HABITATS[s.habitat].region === rid).map(s => {
@@ -49,7 +49,7 @@ export function renderGuide(region) {
     const sub = mast ? 'Mastered' : { hidden: 'Not yet seen', spotted: 'Seen — it got away', caught: 'Caught', studied: 'Studied' }[st];
     return `<div class="gcard ${cls}${s.rare ? ' rare' : ''}" data-id="${s.id}">${st !== 'hidden' ? tierTag(s, 'raretag') : ''}${
       (f && (f.wild || f.physical)) ? `<div class="wildtag">${f.physical ? '&#10003;' : '&#9873;'}</div>` : ''}${artFit(s, 88)}
-   <div class="gn">${st === 'hidden' ? '?????' : s.name}</div><div class="gs">${sub}</div>
+   <div class="gn">${st === 'hidden' ? '?????' : s.name}</div>${st === 'caught' || st === 'studied' ? '' : `<div class="gs">${sub}</div>`}
    <div class="dots">${RESEARCH.map((_, k) => `<span class="dot ${k < n ? 'on' : ''}"></span>`).join('')}</div></div>`; }).join('');
   document.querySelectorAll('.gcard').forEach(el => el.onclick = () => {
     const s = byId(el.dataset.id); if (S.found[s.id]) detail(s); });

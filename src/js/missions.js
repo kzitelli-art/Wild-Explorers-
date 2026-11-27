@@ -55,6 +55,8 @@ export function countCatches(list, ctx) {
 }
 export function tasksHtml() {
   const ts = todaysTasks(); if (!ts.length) return '';
-  return `<div class="tasks"><div class="tkhead"><span class="tkranger" aria-hidden="true">&#129517;</span><b>Today's field tasks</b><span class="tkstars">&#11088; ${stars()}</span></div>
-   ${ts.map(m => `<div class="task${m.done ? ' done' : ''}"><span class="tkbox" aria-hidden="true">${m.done ? '&#10003;' : ''}</span><span class="tktext">${m.text}</span><span class="tkn">${m.have} of ${m.n}</span></div>`).join('')}</div>`;
+  const done = ts.filter(m => m.done).length;
+  // one quiet line; a tap opens the two tasks
+  return `<details class="tasks"><summary class="tkhead"><span class="tkranger" aria-hidden="true">&#129517;</span><b>Today's field tasks</b><span class="tkcount">${done} of ${ts.length}</span><span class="tkstars">&#11088; ${stars()}</span></summary>
+   ${ts.map(m => `<div class="task${m.done ? ' done' : ''}"><span class="tkbox" aria-hidden="true">${m.done ? '&#10003;' : ''}</span><span class="tktext">${m.text}</span><span class="tkn">${m.have} of ${m.n}</span></div>`).join('')}</details>`;
 }

@@ -55,7 +55,7 @@ function renderWorlds() {
   const rk = rank(), hint = document.getElementById('hshint'), last = lastRegion(), start = !last && rk.badges === 0 ? REGIONS[0].id : null;   // a new explorer: start at home
   $('map').innerHTML = `
   <div class="worldhead"><h2>Pick a world</h2>
-   <button class="mapme" id="mapme" aria-label="Change explorer">${avatar(S.profile.look, S, 48)}<span><b>${esc(S.profile.name || 'Explorer')}</b><i>${rk.badges} badge${rk.badges === 1 ? '' : 's'} &middot; change</i></span></button></div>
+   <button class="mapme slim" id="mapme" aria-label="Change explorer: ${esc(S.profile.name || 'Explorer')}, ${rk.badges} badges">${avatar(S.profile.look, S, 40)}<span><b>${esc(S.profile.name || 'Explorer')}</b></span></button></div>
   ${tasksHtml()}
   <div class="regions worlds">${REGIONS.map(r => {
     const book = badgeBook(r.id), heroes = (r.heroes || []).map(byId).filter(Boolean);
@@ -63,11 +63,10 @@ function renderWorlds() {
      <div class="wscene">${withSky((BANNERS[r.id] || (() => ''))().replace('viewBox="0 0 400 130"', 'viewBox="0 -70 400 200"'), r.id)}
       ${heroes.map((s, i) => `<span class="whero h${i}">${artFit(s, i ? 74 : 112)}</span>`).join('')}
       ${r.id === last ? '<span class="wlast">You were here</span>' : r.id === start ? '<span class="wlast">Start here</span>' : ''}
-      ${r.geo ? globe(r.geo) : ''}
       <button class="about" data-about="${r.id}" aria-label="About ${esc(r.name)}">?</button></div>
-     <div class="wfoot"><div class="wname"><b>${esc(r.name)}</b><span>${esc(r.where)}</span><em>${book.earned} of ${book.slots} badges</em><span class="wtoday">${todayLine(r.id)}</span>${(ar => ar.length > 1 ? `<span class="wareas">${ar.length} places${(k => k ? ` &middot; ${k} to unlock` : '')(ar.filter(x => areaLock(r, x)).length)}</span>` : '')(areasOf(r))}</div>
+     <div class="wfoot"><div class="wname"><b>${esc(r.name)}</b><em>${book.earned} of ${book.slots} badges</em><span class="wtoday">${todayLine(r.id)}</span></div>
 <span class="wgo">Explore<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-     <div class="rblurb" id="about-${r.id}" hidden>${spk(r.blurb)}${r.blurb}</div></div>`; }).join('')}</div>`;
+     <div class="rblurb" id="about-${r.id}" hidden>${r.geo ? globe(r.geo) : ''}<b class="rwhere">${esc(r.where)}</b>${(ar => ar.length > 1 ? `<span class="wareas">${ar.length} places to walk${(k => k ? ` &middot; ${k} to unlock` : '')(ar.filter(x => areaLock(r, x)).length)}</span>` : '')(areasOf(r))}<p>${spk(r.blurb)}${r.blurb}</p></div></div>`; }).join('')}</div>`;
   if (hint) $('map').prepend(hint);
   $('map').querySelectorAll('[data-about]').forEach(b => b.onclick = e => { e.stopPropagation(); const el = $('about-' + b.dataset.about); el.hidden = !el.hidden; });
   $('map').querySelectorAll('.world').forEach(w => { const go = () => enterHabitat(w.dataset.go);
