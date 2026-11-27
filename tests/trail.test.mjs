@@ -170,3 +170,20 @@ test('he walks around a tree in his way instead of getting stuck on it', async (
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
 });
+
+test('a trail buddy: an animal he caught walks behind him, and follows when he walks', async () => {
+  const save = { found: { 'red-eft': { state: 'caught', place: 'x', wild: null, physical: null } }, placed: [], research: {}, profile: { name: 'Zayn', buddy: 'red-eft' }, meta: { version: 5 } };
+  const h = await open(browser, TABLET, { place: null, trail: true, init: withSave(save) });
+  await enter(h);
+  await h.page.waitForSelector('#field.trail .tbuddy', { state: 'attached' });
+  const b0 = await h.page.evaluate(() => ({ ...window.__cc.trail.buddy }));
+  const t = await T(h.page);
+  await walkTo(h, t.me.x + 160, t.me.y + 40);
+  await h.page.waitForTimeout(800);
+  const b1 = await h.page.evaluate(() => ({ ...window.__cc.trail.buddy })), me = (await T(h.page)).me;
+  assert.ok(Math.hypot(b1.x - b0.x, b1.y - b0.y) > 60, 'the buddy came along');
+  assert.ok(Math.hypot(b1.x - me.x, b1.y - me.y) < 110, 'and stays close');
+  await shot(h, 'trail-buddy');
+  assert.deepEqual(h.errors, []);
+  await h.ctx.close();
+});

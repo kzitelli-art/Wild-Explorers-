@@ -13,7 +13,7 @@ import { S } from './state.js';
 import { F, flip, stageScenery, streamLine } from './field.js';
 import { coverArt } from './covers.js';
 import { sceneSvg } from './scene.js';
-import { avatar, petSvg, wornPet } from './character.js';
+import { avatar, petSvg, wornPet, buddyOf } from './character.js';
 import { kit, isOpen, lockOf, badgeBook } from './progress.js';
 import { conditions, SEASON_WORD } from './conditions.js';
 import { SFX, ambient, hush } from './sound.js';
@@ -42,7 +42,7 @@ const onBoulder = p => { const b = boulderAt(); return !!b && Math.hypot(p.x - b
 const along = t => across() ? { x: t * W, y: creekY(t * W) } : { x: creekX(t * H), y: t * H };
 export const T = { on: false, region: null, me: { x: CAMP.x + 70, y: CAMP.y + 30, face: 1 }, target: null, pending: null, down: false,
   spots: [], beams: [], trees: [], day: { t: 0, left: false, dark: false, caught: new Set() }, cam: { x: 0, y: 0 }, creekX, creekY, side: p => side(p), W, H, CAMP };
-let world = null, meEl = null, petEl = null, patchEl = null, last = 0, stepT = 0, bumpT = -1e9, cricketT = 0, rng = Math.random;
+let world = null, meEl = null, petEl = null, buddyEl = null, patchEl = null, last = 0, stepT = 0, bumpT = -1e9, cricketT = 0, rng = Math.random;
 
 const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -249,6 +249,10 @@ function build() {
   const pk = wornPet(S.profile.look);
   petEl = pk ? ent('tpet', 0, 0, `<span class="tbody">${petSvg(pk, 46)}</span>`, T.me.y) : null;
   if (petEl) petEl.style.left = petEl.style.top = '0';
+  const bs = buddyOf(S);                             // a trail buddy: an animal he caught, walking with him
+  T.buddy = { x: T.me.x - (pk ? 84 : 44), y: T.me.y + 10, a: 0 };
+  buddyEl = bs ? ent('tbuddy', 0, 0, `<span class="tbody"><span class="tturn">${artFit(bs, 54)}</span></span>`, T.me.y) : null;
+  if (buddyEl) buddyEl.style.left = buddyEl.style.top = '0';
   patchEl.appendChild(world);
   const flies = document.createElement('div'); flies.className = 'tflies';
   flies.innerHTML = [...Array(16)].map((_, i) => `<i style="left:${(i * 61 + 13) % 100}%;top:${(i * 37 + 29) % 100}%;animation-delay:${-(i * .53).toFixed(2)}s;animation-duration:${3 + (i % 5)}s"></i>`).join('');
@@ -356,6 +360,15 @@ function tick(now) {
     if (Math.abs(gx - P.x) > 2) P.face = gx < P.x ? -1 : 1;
     petEl.style.transform = `translate3d(${P.x.toFixed(1)}px,${P.y.toFixed(1)}px,0)`; petEl.style.zIndex = Math.round(P.y);
     petEl.classList.toggle('walk', pm > 6); petEl.classList.toggle('left', (P.face || 1) < 0);
+  }
+  if (buddyEl) {                                     // the buddy follows behind (behind the pet, if there is one), and turns the way it walks
+    const B = T.buddy, lead = petEl ? T.pet : me, gap = petEl ? 40 : 46;
+    const dx = lead.x - B.x, dy = lead.y + 4 - B.y, d = Math.hypot(dx, dy);
+    if (d > gap) { const k = Math.min(1, dt * 3) * (d - gap) / d; B.x += dx * k; B.y += dy * k;
+      const want = Math.atan2(dy, dx) * 180 / Math.PI + 90; let da = ((want - B.a + 540) % 360) - 180; B.a += da * Math.min(1, dt * 6); }
+    buddyEl.style.transform = `translate3d(${B.x.toFixed(1)}px,${B.y.toFixed(1)}px,0)`; buddyEl.style.zIndex = Math.round(B.y);
+    buddyEl.firstChild.firstChild.style.transform = `rotate(${B.a.toFixed(0)}deg)`;
+    buddyEl.classList.toggle('walk', d > gap + 2);
   }
 }
 

@@ -249,3 +249,11 @@ test('life cycles: every stage is a real animal with art, and colour forms have 
     assert.ok(d.art[`${s.id}--${m.id}`], `${s.id}--${m.id} has art`);
   }
 });
+
+test('trail buddy: kept in the profile only for an animal he has found', () => {
+  const base = { found: { 'red-eft': { state: 'caught', place: 'x' } }, placed: [], research: {}, meta: { version: 5 } };
+  assert.equal(migrate({ ...base, profile: { name: 'Z', buddy: 'red-eft' } }).profile.buddy, 'red-eft');
+  assert.ok(!('buddy' in migrate({ ...base, profile: { name: 'Z', buddy: 'slug' } }).profile), 'not one he has not found');
+  assert.ok(!('buddy' in migrate({ ...base, profile: { name: 'Z', buddy: '<x>' } }).profile));
+  assert.ok(!('buddy' in migrate(JSON.parse(JSON.stringify(V3.data))).profile), 'old saves have none');
+});

@@ -8,7 +8,7 @@ import { rOf, mastered, RESEARCH } from './research.js';
 import { photoGet, photoPut, photoDel, shrink } from './photos.js';
 import { $, card, openSheet, closeSheet, toast, spk, esc } from './ui.js';
 import { renderCase } from './museum.js';
-import { checkRewards } from './character.js';
+import { checkRewards, canBuddy } from './character.js';
 import { cardHtml, factList, tierTag } from './cards.js';
 
 let guideRegion = null;
@@ -139,6 +139,7 @@ export function lookCloser(s) {
   z.onclick = () => z.remove();
   document.body.appendChild(z);
 }
+const buddyLabel = s => S.profile.buddy === s.id ? '&#128062; Your trail buddy &middot; tap to stop' : '&#128062; Make it my trail buddy';
 export async function detail(s) {
   const r = rOf(s.id), st = S.found[s.id].state, studied = st === 'studied', mast = mastered(s);
   const q = s.quick || {};
@@ -147,6 +148,7 @@ export async function detail(s) {
     ? `<button class="bigart zoomable" id="zoomart" aria-label="Look closer">${artFit(s, 230)}<span class="zoomhint">Look closer</span></button>
        <h3>${s.name}</h3><div class="fact">You have seen it, but it reached cover before you got a proper look.</div>`
     : `${cardHtml(s, { fact: 0, studied })}
+     ${canBuddy(s) ? `<button class="buddybtn" id="buddy">${buddyLabel(s)}</button>` : ''}
      <div class="morehead">Facts</div>${factList(s)}
      ${s.safetyNote ? `<div class="mixup">${spk(s.safetyNote)}<b>${s.safety === 'observe' ? 'Look, do not touch' : 'Handle with care'}</b>${s.safetyNote}</div>` : ''}
      ${who ? `<div class="mixup">${spk('Often mixed up with the ' + who + '. ' + s.confuse.how)}<b>Not the same as the ${who}</b>${s.confuse.how}</div>` : ''}
@@ -164,6 +166,13 @@ export async function detail(s) {
   <div class="measure">Caught ${r.n} &middot; best ${r.best || 0} mm &middot; ${(r.sites || []).length} kind${(r.sites || []).length === 1 ? '' : 's'} of cover</div>
   <button id="ok" style="margin-top:16px">Close</button>`, { close: true });
   $('ok').onclick = closeSheet;
+  if ($('buddy')) $('buddy').onclick = () => {
+    const on = S.profile.buddy === s.id;
+    if (on) delete S.profile.buddy; else S.profile.buddy = s.id;
+    save(); SFX.found();
+    $('buddy').innerHTML = buddyLabel(s);
+    toast(on ? `The ${s.name} goes back to the museum.` : `The ${s.name} will walk the trail with you!`);
+  };
   const za = $('zoomart') || card.querySelector('.tc-art'); if (za) za.onclick = () => lookCloser(s);
   const holder = $('fieldrec');
   if (holder) {

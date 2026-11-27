@@ -1058,3 +1058,9 @@ body.choosing nav h1{display:none!important}
 .tktext{flex:1;font:600 16px/1.3 var(--read)}
 .task.done .tktext{color:#5f6f4a}
 .tkn{font:600 15px/1 var(--read);color:#6b5a2a}
+/* trail buddy: an animal he caught, walking behind him (art is top-down, so it turns, not flips) */
+.tbuddy{transform:none;left:0;top:0;will-change:transform}
+.tbuddy .tbody{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:block;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.tbuddy .tturn{display:block;line-height:0}
+.tbuddy.walk .tturn>*{animation:bob .25s infinite alternate ease-in-out}
+.buddybtn{display:block;width:100%;margin:12px 0 4px;min-height:48px;font-size:17px;font-weight:700;border-radius:14px;background:#3d5a2a;color:#f6f1e1;border:2px solid #6f9348}
