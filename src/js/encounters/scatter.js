@@ -54,7 +54,7 @@ function pounce(F, tx, ty) {
         if (d < 130 * F.SCALE) {
           if (c.s.move.curl && d < 70 * F.SCALE) { c.curled = true; c.el.innerHTML = SHADOW + critArt(c.s, c.scale, true); F.pop(c.x, c.y, c.s.move.curlWord || 'rolled up');
             setTimeout(() => { if (c.state === 'live') { c.curled = false; c.el.innerHTML = SHADOW + critArt(c.s, c.scale, false); } }, 2600); }
-          else { c.t = 99; c.dir += (Math.random() - .5) * 1.2; }
+          else { c.t = 99; c.dir += (Math.random() - .5) * 1.2; c.boost = TUNING.spook; }
         } });
       F.mark(tx, ty); F.pop(tx, ty, 'missed'); SFX.miss();
     }
@@ -83,18 +83,19 @@ export const scatter = {
     F.crits.forEach(c => {
       if (c.state !== 'live') return; alive++; c.t += dt;
       const m = c.s.move;
-      if (F.phase === 'run' && c.t > m.startle && !c.curled) {
+      if (F.phase === 'run' && c.t > m.startle / F.pace && !c.curled) {
         if (m.burst) { c.burstT -= dt; if (c.burstT <= 0) { c.running = !c.running;
           c.burstT = c.running ? .5 + Math.random() * .4 : .25 + Math.random() * .3; } }
         if (c.running) {
           c.dir += (Math.random() - .5) * m.jitter * dt * 5;
-          const v = m.dash * F.SCALE * TUNING.closeSpeed;   // zoomed in, so it has to move
+          if (c.boost > 1) c.boost = Math.max(1, c.boost - dt * .5);
+          const v = m.dash * F.SCALE * TUNING.closeSpeed * F.pace * (c.boost || 1);   // zoomed in, so it has to move
           c.x += Math.cos(c.dir) * v * dt; c.y += Math.sin(c.dir) * v * dt;
         }
         const e = 40;
         if (c.x < -e || c.x > W + e || c.y < -e || c.y > H + e) F.spotted(c);
       }
-      const moving = F.phase === 'run' && c.t > m.startle && !c.curled && c.running;
+      const moving = F.phase === 'run' && c.t > m.startle / F.pace && !c.curled && c.running;
       if (moving !== c.moving) { c.moving = moving; c.el.classList.toggle('run', moving); }      // legs going
       c.el.style.transform = `translate(${c.x}px,${c.y}px) translate(-50%,-50%) rotate(${c.dir * 180 / Math.PI + 90}deg)`;
     });

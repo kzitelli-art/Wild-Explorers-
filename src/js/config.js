@@ -15,15 +15,17 @@ export const DEFAULTS = {
 
 export const TUNING = {
   roundSeconds: 9,        // scatter round length
-  cupDelayMs: 200,        // the cup takes this long to land: tap ahead of the target
+  cupDelayMs: 230,        // the cup takes this long to land: tap ahead of the target (was 200; Zayn: too easy)
   recoverMs: 260,         // before the cup can drop again
-  grabTouch: 48,          // grab radius in px at a 900px field
-  grabMouse: 34,
-  freezeMs: 640,          // everything holds still before it scatters
-  freezeRareMs: 1000,     // longer when a rare is under there
+  grabTouch: 42,          // grab radius in px at a 900px field (was 48)
+  grabMouse: 30,
+  freezeMs: 480,          // everything holds still before it scatters (was 640)
+  freezeRareMs: 800,      // longer when a rare is under there (was 1000)
   rareChance: 0.14,       // per flip
   closeScale: 1.5,        // close-up art scale
-  closeSpeed: 1.25,       // close-up speed multiplier
+  closeSpeed: 1.55,       // close-up speed multiplier (was 1.25)
+  pace: [0.9, 1.5],       // the game keeps up with him: speed rises when he catches most of them, eases when he misses
+  spook: 1.5,             // after a miss, animals near the cup run this much faster for a moment
   sizeRoll: [0.8, 1.25],  // each spawn rolls its size in this range
   masteredWeight: 0.25,   // familiar things recede
   familiarWeight: 0.55,

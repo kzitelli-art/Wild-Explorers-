@@ -22,6 +22,7 @@ import { queue, needsNaming, addSpecimen } from './naming.js';
 import { coverArt } from './covers.js';
 import { sceneSvg } from './scene.js';
 import { ENCOUNTERS } from './encounters/index.js';
+import { currentId } from './explorers.js';
 
 const patchEl = $('field'), stage = $('closeup');
 const notesP = $('notes'), notesC = $('notes2'), TBAR = $('timerbar');
@@ -35,6 +36,7 @@ export const F = {
   box: null,
   say, pop, mark, spotted,
   visit: new Set(), trail: false,
+  pace: 1,
 };
 export const habitat = () => HABITATS[F.habitat];
 /** where a catch is stamped: the real place they are playing for the home region, the region itself elsewhere */
@@ -78,6 +80,7 @@ export function scenery() {
 /* ---------- the map: choose a place ---------- */
 export function enterHabitat(id) {
   if (!HABITATS[id]) return;
+  loadPace();
   const tr = TRAIL_ON && trailFor(id);
   F.habitat = tr ? worldOf(tr).land : id; F.visit = new Set();
   $('map').hidden = true; $('play').hidden = false;
@@ -219,6 +222,17 @@ function say(t) {
   noteT = setTimeout(() => { el.textContent = t; el.style.opacity = '1'; }, 150);
 }
 
+/* The game keeps up with him. If he caught most of what ran out, the next
+   ones are quicker; if most got away, they ease off. Never below a gentle
+   floor, never a punishment, and remembered for each explorer. */
+const paceKey = () => 'cc-pace.' + currentId();
+export function loadPace() { try { const v = +localStorage.getItem(paceKey()); F.pace = v >= TUNING.pace[0] && v <= TUNING.pace[1] ? v : 1.1; } catch (e) { F.pace = 1.1; } }
+function adjustPace(got, total) {
+  if (!total) return;
+  const rate = got / total, [lo, hi] = TUNING.pace;
+  F.pace = Math.max(lo, Math.min(hi, F.pace + (rate >= .75 ? .07 : rate >= .5 ? .03 : rate < .25 ? -.06 : 0)));
+  try { localStorage.setItem(paceKey(), F.pace.toFixed(2)); } catch (e) {}
+}
 function finish() {
   if (F.phase === 'done') return; F.phase = 'done';
   $('timer').style.display = 'none';
@@ -226,6 +240,7 @@ function finish() {
   F.crits.forEach(c => { if (c.state === 'live') spotted(c); });
   if (F.site) F.site.el.classList.add('spent');
   const got = F.crits.filter(c => c.state === 'caught');
+  adjustPace(got.length, F.crits.length);
   got.forEach(c => { const r = rOf(c.s.id); r.n++; F.visit.add(c.s.id);
     if (!r.sites.includes(F.site.type)) r.sites.push(F.site.type);
     if (c.mm > r.best) r.best = c.mm; });

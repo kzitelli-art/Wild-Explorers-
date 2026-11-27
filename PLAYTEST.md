@@ -113,6 +113,12 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - [ ] When he earns something new mid-game, a small "New!" card appears at the bottom and the Me tab gets a gold dot. Does he notice it? Does it distract him from catching?
 - [ ] Is the dress-up sheet too long to scroll on the iPad?
 
+## Faster animals
+
+- [ ] Is it too hard now? A good sign: he catches some, misses some, and goes straight back for another log.
+- [ ] After a few good rounds the animals get quicker; after a few bad ones they ease off. Does he notice? Does it ever feel unfair?
+- [ ] If it's too fast or too slow overall, tell me which: I change one number (`closeSpeed` in `src/js/config.js`).
+
 ## Questions I still need answered
 1. Home Screen icon or Safari tab?
 2. What has Zayn said or done since July that should change the order of work?

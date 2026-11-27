@@ -79,7 +79,7 @@ export const drift = {
   },
   update(F, dt, W, H) {
     let alive = 0;
-    const v0 = TUNE.current * Math.max(.6, F.SCALE) * (H / 520);
+    const v0 = TUNE.current * Math.max(.6, F.SCALE) * (H / 520) * F.pace;
     // the net moves slowly through water: better to set it ahead than to chase
     if (net.down) { const dx = net.tx - net.x, dy = net.ty - net.y, d = Math.hypot(dx, dy), step = TUNE.follow * dt;
       if (d > step) { net.x += dx / d * step; net.y += dy / d * step; } else { net.x = net.tx; net.y = net.ty; }
