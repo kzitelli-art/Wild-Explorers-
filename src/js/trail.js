@@ -513,9 +513,7 @@ export function worldOf(region, areaId = 'home') {
 }
 /** where a signpost stands, on its edge of the map */
 const signAt = l => l.edge === 'north' ? { x: l.at * W, y: 80 } : l.edge === 'south' ? { x: l.at * W, y: H - 60 } : l.edge === 'west' ? { x: 60, y: l.at * H } : { x: W - 60, y: l.at * H };
-const signSvg = (label, locked) => `<svg width="120" height="92" viewBox="0 0 120 92"><ellipse cx="60" cy="86" rx="22" ry="5" fill="rgba(0,0,0,.3)"/><rect x="56" y="30" width="8" height="58" fill="#5e4126"/>
-  <path d="M8 8 H100 L114 24 L100 40 H8Z" fill="${locked ? '#8a8376' : '#c99a5a'}" stroke="#3b2a18" stroke-width="3" stroke-linejoin="round"/>
-  ${locked ? '<g transform="translate(18 15)"><rect x="0" y="6" width="14" height="11" rx="2" fill="#3b2a18"/><path d="M3 7 V4 Q7 -2 11 4 V7" fill="none" stroke="#3b2a18" stroke-width="2.5"/></g>' : ''}</svg><span class="tsignlab">${esc(label)}</span>`;
+const signSvg = (label, locked) => `<svg width="120" height="92" viewBox="0 0 120 92"><ellipse cx="60" cy="86" rx="22" ry="5" fill="rgba(0,0,0,.3)"/><rect x="56" y="30" width="8" height="58" fill="#5e4126"/></svg><span class="tsignlab${locked ? ' lk' : ''}">${locked ? '<svg class="tlock" width="14" height="19" viewBox="0 0 14 19" aria-hidden="true"><rect x="0" y="8" width="14" height="11" rx="2" fill="#3b2a18"/><path d="M3 9 V6 Q7 0 11 6 V9" fill="none" stroke="#3b2a18" stroke-width="2.5"/></svg>' : ''}${esc(label)}</span>`;
 
 export function enterTrail(region, areaId = 'home', from = null) {
   T.on = true; F.trail = true;

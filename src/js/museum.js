@@ -22,7 +22,7 @@ function tabs() {
   const el = $('casetabs'); if (!el) return;
   const n = id => S.placed.filter(p => caseOf(p.id) === id).length;
   /* short names (first word) and the count only on the open case, so all five fit on a phone without sideways scrolling */
-  el.innerHTML = CASES().map(c => `<button class="ctab${c.id === museum.tab ? ' on' : ''}${c.id === 'fish' ? ' fishtab' : ''}" data-c="${c.id}" role="tab" aria-selected="${c.id === museum.tab}" aria-label="${esc(c.name)}, ${n(c.id)} mounted">${esc(c.name.split(' ')[0])}${c.id === museum.tab ? `<b>${n(c.id)}</b>` : ''}</button>`).join('');
+  el.innerHTML = CASES().map(c => `<button class="ctab${c.id === museum.tab ? ' on' : ''}${c.id === 'fish' ? ' fishtab' : ''}" data-c="${c.id}" role="tab" aria-selected="${c.id === museum.tab}" aria-label="${esc(c.name)}, ${n(c.id)} mounted"><span class="cn">${esc(c.name.split(' ')[0])}</span>${c.id === museum.tab ? `<b>${n(c.id)}</b>` : ''}</button>`).join('');
   const on = el.querySelector('.ctab.on');                       // keep the open case's tab in view on a phone
   if (on && (on.offsetLeft < el.scrollLeft || on.offsetLeft + on.offsetWidth > el.scrollLeft + el.clientWidth)) el.scrollLeft = on.offsetLeft - 12;
   el.querySelectorAll('.ctab').forEach(b => b.onclick = () => { museum.tab = b.dataset.c; museum.sel = null; resetTouch(); renderCase(); });
@@ -84,6 +84,9 @@ export function renderCase() {
   $('empty').style.display = shown.length ? 'none' : 'grid';
   $('empty').innerHTML = museum.tab === 'fish' ? 'No fish on the wall yet.<br>Find the fishing hole by the creek.' : 'Nothing here yet.<br>Go turn something over.';
   updateTools();
+  if (refit === museum.tab) { const t = refit; requestAnimationFrame(() => requestAnimationFrame(() => { if (refit !== t || museum.tab !== t) return; refit = null;
+    const W2 = foam.clientWidth, H2 = foam.clientHeight; if (W2 < 40 || H2 < 40) return;
+    loadViews()[t] = fitView(S.placed.filter(p => caseOf(p.id) === t && p.x != null), W2, H2); applyView(); })); }
 }
 function updateTools() {
   const t = $('mtools'), sel = museum.sel;
@@ -137,11 +140,27 @@ function viewOf(tab, W, H) {
   const vs = loadViews();
   if (W < 40 || H < 40) return vs[tab] || { z: 1, px: 0, py: 0 };     // the case is hidden: work nothing out, remember nothing
   if (!vs[tab]) { vs[tab] = { z: 1, px: 0, py: 0 }; const list = S.placed.filter(p => caseOf(p.id) === tab && p.x != null);
-    if (list.some(p => p.x < 110 || p.x > W - 110 || p.y > H - 170)) vs[tab] = fitView(list, W, H); }
+    if (list.some(p => p.x < 110 || p.x > W - 110 || p.y > H - 170)) { vs[tab] = fitView(list, W, H); refit = tab; } }   // a rough fit now, the measured one once the pieces are drawn
   return vs[tab];
+}
+let refit = null;
+/** the pieces' real outline (with their labels) in board units, or null if they are not drawn yet */
+function measured(n) {
+  const els = [...board.querySelectorAll('.spec')]; if (!els.length || els.length !== n) return null;
+  const br = board.getBoundingClientRect(), k = br.width / (board.offsetWidth || 1) || 1;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  els.forEach(e => [e, ...e.querySelectorAll('.label,.plaque,.cardmount,.jarmount')].forEach(n => { const r = n.getBoundingClientRect(); if (!r.width) return;
+    x0 = Math.min(x0, (r.left - br.left) / k); x1 = Math.max(x1, (r.right - br.left) / k); y0 = Math.min(y0, (r.top - br.top) / k); y1 = Math.max(y1, (r.bottom - br.top) / k); }));
+  return x1 > x0 ? { x0, y0, x1, y1 } : null;
 }
 function fitView(list, W, H) {
   if (!list.length) return { z: 1, px: 0, py: 0 };
+  const m = measured(list.length);
+  if (m) {                                                   // frame the real outline: as big as the case allows, never past 100%
+    const mg = 14, bot = 64, aw = W - 2 * mg, ah = H - mg - bot, bwid = m.x1 - m.x0, bhei = m.y1 - m.y0;   // bot: the zoom bar sits over the case's foot
+    const z = Math.max(zmin(), Math.min(1, aw / bwid, ah / bhei));
+    return { z, px: mg + (aw - bwid * z) / 2 - m.x0 * z, py: mg + (ah - bhei * z) / 2 - m.y0 * z };
+  }
   const wall = museum.tab === 'fish', mx = wall ? 140 : 110, top = wall ? 100 : 70, bot = wall ? 100 : 170;   // room for the paper labels under pinned pieces
   const x0 = Math.min(...list.map(p => p.x)) - mx, x1 = Math.max(...list.map(p => p.x)) + mx, y0 = Math.min(...list.map(p => p.y)) - top, y1 = Math.max(...list.map(p => p.y)) + bot;
   const z = Math.max(zmin(), Math.min(1.4, W / (x1 - x0), H / (y1 - y0)));
@@ -155,7 +174,7 @@ function applyView(save = false) {
   v.z = Math.max(zmin(), Math.min(ZMAX, v.z));
   const keep = 80;                                         // never lose the board off screen
   v.px = Math.min(W - keep, Math.max(keep - bw * v.z, v.px)); v.py = Math.min(H - keep, Math.max(keep - bh * v.z, v.py));
-  board.style.transform = `translate(${v.px}px,${v.py}px) scale(${v.z})`;
+  board.style.transform = `translate(${v.px}px,${v.py}px) scale(${v.z})`; board.style.setProperty('--z', v.z);
   const zl = $('zlevel'); if (zl) zl.textContent = Math.round(v.z * 100) + '%';
   if (save) saveViews();
 }
@@ -167,7 +186,7 @@ function zoomAt(f, fx, fy) {
 }
 export function showAll() {
   const W = foam.clientWidth, H = foam.clientHeight, vs = loadViews();
-  vs[museum.tab] = fitView(S.placed.filter(p => caseOf(p.id) === museum.tab && p.x != null), W, H); applyView(true);
+  refit = null; vs[museum.tab] = fitView(S.placed.filter(p => caseOf(p.id) === museum.tab && p.x != null), W, H); applyView(true);
 }
 function initBoard() {
   const zb = document.createElement('div'); zb.className = 'zoombar';

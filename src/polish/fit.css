@@ -1,0 +1,7 @@
+/* fit: bigger pieces on a phone, reachable taps, small text raised to 15px */
+/* a piece smaller than 44px on screen keeps its look but gets a 44px tap area (--z is the case's zoom) */
+.spec::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,calc(44px / var(--z,1)));height:max(100%,calc(44px / var(--z,1)));transform:translate(-50%,-50%);z-index:-1}
+.wname em,.wname .wtoday{font-size:15px}
+.gcard .gs{font-size:15px;line-height:1.3}
+.wildtag{font-size:15px}
+.rbox{width:18px;height:18px;font-size:15px;line-height:1}

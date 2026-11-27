@@ -1,12 +1,10 @@
 /* MUSEUM chrome + top navigation: calmer, nothing removed */
 
-/* case tabs: five short names that fit, no sideways scrolling */
-.casetabs{overflow:visible;flex-wrap:wrap;gap:6px;padding:2px 0 10px}
-.casetabs{gap:3px;padding:6px 0 10px}
-.ctab{flex:1 1 auto;position:relative;justify-content:center;gap:0;padding:8px 4px;border-color:transparent;background:rgba(255,255,255,.05);white-space:nowrap}
+/* case tabs: five short names that fit one row, no sideways scrolling; the open case's count sits inside its tab after the name */
+.casetabs{overflow:visible;flex-wrap:nowrap;gap:3px;padding:6px 0 10px;margin:0 -4px}
+.ctab{flex:1 1 auto;min-width:44px;position:relative;justify-content:center;align-items:center;gap:4px;padding:8px 4px;border-color:transparent;background:rgba(255,255,255,.05);white-space:nowrap}
 .ctab.fishtab:not(.on){border-color:transparent}
-/* the count of the open case rides on its corner so the names keep their room */
-.ctab b{position:absolute;right:-3px;top:-7px;font-size:15px;line-height:1;padding:3px 7px;background:#2b2620;color:#efe6d4;box-shadow:0 0 0 2px #15110e}
+.ctab b{position:static;font-size:15px;line-height:1;padding:3px 6px;background:#2b2620;color:#efe6d4;box-shadow:none}
 .ctab.on b{background:#2b2620;color:#efe6d4}
 
 /* tools: name on its own line, then the controls; Backup is a quiet text button */
@@ -36,7 +34,7 @@ nav .mute{width:44px;height:44px;margin-left:2px}
 @media (min-width:761px){ nav{gap:6px;padding:0 2px} nav .tab{padding:11px 16px} nav .mute{margin-left:auto} nav .energy{margin-left:auto} nav .energy ~ .mute{margin-left:0} }
 @media (max-width:760px){
   nav{justify-content:space-between;gap:2px}
-  nav .tab{flex:1 1 auto;min-width:0;min-height:48px;justify-content:center;padding:6px 3px}
+  nav .tab{flex:1 1 auto;min-width:44px;min-height:48px;justify-content:center;padding:6px 5px}
   nav .tab svg{display:none}
   nav .tab span{font-size:15px;line-height:1.1;text-align:center;white-space:nowrap}
   nav .mute{flex:0 0 44px;width:44px;height:44px;margin:0}

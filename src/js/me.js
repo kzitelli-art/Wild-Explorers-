@@ -40,7 +40,8 @@ function bindGrownup() {
   if ($('g-off')) $('g-off').onclick = () => { turnOff(); redraw(); toast('Online saving is off. Everything is still on this iPad.'); };
 }
 
-const kitRow = k => `<div class="kit${k.have ? ' have' : ''}"><b>${esc(k.name)}</b><span>${k.have ? `Opens ${esc(k.opens)}` : `Find ${k.need} more to earn it. Opens ${esc(k.opens)}.`}</span></div>`;
+const kitOpens = k => k.place ? `Opens ${esc(k.opens)}, a place in ${esc(k.world)}` : `Opens a whole new world: ${esc(k.opens)}`;
+const kitRow = k => `<div class="kit${k.have ? ' have' : ''}"><b>${esc(k.name)}</b><span>${k.have ? `${kitOpens(k)}.` : `Find ${k.need} more to earn it. ${kitOpens(k)}.`}</span></div>`;
 
 export function renderMe() {
   const rk = rank(), ks = kit(), look = S.profile.look, bud = buddyOf();

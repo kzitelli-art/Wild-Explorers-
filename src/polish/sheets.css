@@ -1,0 +1,24 @@
+/* Toasts: a banner under the tab bar, never over a button; sheets: reachable on short phones, roomier on tablets. */
+#toast{bottom:auto;top:calc(max(7px,env(safe-area-inset-top)) + 62px);left:50%;transform:translate(-50%,-10px);
+ width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;
+ font:600 15px/1.35 var(--read);padding:10px 18px;border-radius:14px;z-index:300;pointer-events:none}
+#toast.on{transform:translate(-50%,0)}
+@media (min-width:761px){#toast{top:76px;font-size:16px;max-width:min(640px,calc(100vw - 48px))}}
+
+/* short phones: shrink the jar picture so the answers and "Give me a clue" fit without scrolling */
+@media (max-height:800px){
+ .card .jarview{min-width:0;min-height:0;padding:4px 16px;margin-top:8px}
+ .card .jarview svg{max-height:128px;width:auto;height:auto}
+ .card .q{margin:12px 0 10px}
+}
+.card .ghostclue{min-height:44px}
+.card{padding-bottom:max(26px,env(safe-area-inset-bottom))}
+
+/* iPad: wider cards, roomier type */
+@media (min-width:761px){
+ .card{max-width:560px;padding:32px 34px}
+ .card .q{font-size:21px}
+ .card .opt{font-size:18px}
+ .card .clue{font-size:17px}
+ .card .tcard{max-width:480px}
+}

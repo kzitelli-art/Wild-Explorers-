@@ -154,10 +154,10 @@ function newExplorer(first) {
       $('who').innerHTML = `<div class="maker">${dots()}
        <h2 class="whohead">${spk('What is your name?')}What is your name?</h2>
        <div class="mkstage small">${avatar(look, blank(), 150)}</div>
-       <label class="whoname">Your name<input type="text" id="w-name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(name)}" placeholder="Type your name"></label>
-       <div class="btnrow mkbtns"><button class="ghost" id="w-back">Back</button><button class="ghost" id="w-later">Add it later</button><button id="w-go"${name.trim() ? '' : ' disabled'}>Next &rsaquo;</button></div></div>`;
+       <label class="whoname"><span class="whoname-t">Type your name here</span><input type="text" id="w-name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(name)}" placeholder="Type your name"></label>
+       <div class="btnrow mkbtns namebtns"><button id="w-later" class="mkprimary"${name.trim() ? ' hidden' : ''}>Skip for now</button><button id="w-go" class="mkprimary"${name.trim() ? '' : ' hidden disabled'}>Next &rsaquo;</button><button class="ghost quiet" id="w-back">&lsaquo; Back</button></div></div>`;
       const inp = $('w-name');
-      inp.oninput = () => { name = inp.value; $('w-go').disabled = !name.trim(); };
+      inp.oninput = () => { name = inp.value; const has = !!name.trim(); $('w-go').disabled = !has; $('w-go').hidden = !has; $('w-later').hidden = has; };
       inp.onkeydown = e => { if (e.key === 'Enter' && name.trim()) { step = 3; paint(); } };
       $('w-back').onclick = () => { name = inp.value; step = 1; q = 99; paint(); };
       $('w-later').onclick = () => { name = ''; step = 3; paint(); };

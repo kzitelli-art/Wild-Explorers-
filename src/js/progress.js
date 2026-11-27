@@ -40,11 +40,11 @@ export const isOpen = (habitatId, st = S) => !lockOf(habitatId, st);
 
 /** the field kit: each piece opens a place */
 export function kit(st = S) {
-  const items = [{ id: 'cup', name: 'Catching cup', blurb: 'Where every naturalist starts.', have: true, opens: 'Forest floor' }];
+  const items = [{ id: 'cup', name: 'Catching cup', blurb: 'Where every naturalist starts.', have: true, opens: 'Forest floor', place: true, world: 'Chestnut Ridge' }];
   for (const r of REGIONS) {
-    if (r.kit) items.push({ ...r.kit, have: need(r.unlock, st) === 0 || !!(st.profile && st.profile.openAll), opens: r.name, need: need(r.unlock, st) });
+    if (r.kit) items.push({ ...r.kit, have: need(r.unlock, st) === 0 || !!(st.profile && st.profile.openAll), opens: r.name, world: true, need: need(r.unlock, st) });
     for (const hid of r.habitats) { const h = HABITATS[hid];
-      if (h.kit) items.push({ ...h.kit, have: need(h.unlock, st) === 0 || !!(st.profile && st.profile.openAll), opens: h.name, need: need(h.unlock, st) }); }
+      if (h.kit) items.push({ ...h.kit, have: need(h.unlock, st) === 0 || !!(st.profile && st.profile.openAll), opens: h.name, place: true, world: r.name, need: need(h.unlock, st) }); }
   }
   return items;
 }

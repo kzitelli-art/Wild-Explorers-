@@ -41,3 +41,15 @@ for (const vp of [PHONE, TABLET]) test(`getting around at ${vp.name}`, async () 
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
 });
+
+// A row that is wider than a phone widens the whole page, and then taps land in the wrong place.
+test('no screen is wider than a phone', async () => {
+  const h = await open(browser, PHONE, { place: null });
+  const { page } = h;
+  for (const v of ['field', 'guide', 'museum', 'badges', 'me']) {
+    await tap(h, page.locator(`.tab[data-v=${v}]`)); await page.waitForTimeout(250);
+    const [doc, win] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    assert.ok(doc <= win, `${v}: the page is ${doc}px wide on a ${win}px screen`);
+  }
+  await h.ctx.close();
+});
