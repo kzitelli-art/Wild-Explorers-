@@ -63,5 +63,13 @@
   ],
   "boulder": 0.52
  },
- "trailBlurb": "The Loyalhanna past the cabin, from the deck to the causeway. Listen for rustling."
+ "trailBlurb": "The Loyalhanna past the cabin, from the deck to the causeway. Listen for rustling.",
+ "heroes": [
+  "red-eft",
+  "eastern-box-turtle"
+ ],
+ "geo": [
+  -79.3,
+  40.2
+ ]
 }

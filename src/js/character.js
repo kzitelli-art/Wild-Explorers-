@@ -171,7 +171,10 @@ const mSeenKey = () => 'cc-merits.' + currentId();
 const meritKeys = () => MERITS.filter(m => meets(m.earn)).map(m => 'merit:' + m.id);
 export function markMeritsSeen() { try { localStorage.setItem(mSeenKey(), JSON.stringify(meritKeys())); } catch (e) {} checkDot(); }
 const unseenMerits = () => { try { const v = JSON.parse(localStorage.getItem(mSeenKey())); return v == null ? [] : meritKeys().filter(k => !v.includes(k)); } catch (e) { return []; } };
-function checkDot() { document.querySelector('.tab[data-v=me]')?.classList.toggle('new', unseen().length > 0 || unseenMerits().length > 0); }
+function checkDot() {
+  document.querySelector('.tab[data-v=me]')?.classList.toggle('new', unseen().length > 0);            // new clothes
+  document.querySelector('.tab[data-v=badges]')?.classList.toggle('new', unseenMerits().length > 0);  // new merit badges
+}
 let mAnnounced = null;
 function checkMerits() {
   let seen = null; try { seen = JSON.parse(localStorage.getItem(mSeenKey())); } catch (e) {}
@@ -181,7 +184,7 @@ function checkMerits() {
   if (!fresh.length) return;
   fresh.forEach(k => mAnnounced.add(k));
   const m = MERITS.find(x => 'merit:' + x.id === fresh[0]);
-  import('./merits.js').then(({ patchSvg }) => showReward(patchSvg(m, 62), `New badge! ${esc(m.name)}`, `${fresh.length > 1 ? `and ${fresh.length - 1} more. ` : ''}See it in Me.`));
+  import('./merits.js').then(({ patchSvg }) => showReward(patchSvg(m, 62), `New badge! ${esc(m.name)}`, `${fresh.length > 1 ? `and ${fresh.length - 1} more. ` : ''}See it in Badges.`));
 }
 /* one notice at a time: if two things are earned together, the second waits its turn */
 const rewardQueue = [];

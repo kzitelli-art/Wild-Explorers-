@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Creek Catcher">
-<title>Creek Catcher</title>
+<meta name="apple-mobile-web-app-title" content="Wild Explorers">
+<title>Wild Explorers</title>
 <!-- build {{BUILD}} -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -18,10 +18,11 @@
 </head>
 <body>
 <nav>
-  <h1>Creek Catcher</h1>
+  <h1>Wild Explorers</h1>
   <button class="tab on" data-v="field"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6 L9 3 L15 6 L21 3 V18 L15 21 L9 18 L3 21Z M9 3 V18 M15 6 V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Explore</span></button>
+  <button class="tab" data-v="guide"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5 Q8 4 12 6 Q16 4 20 5 V19 Q16 18 12 20 Q8 18 4 19Z M12 6 V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Field Guide</span></button>
   <button class="tab" data-v="museum"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10 l2 3 M15 9 v5 M12 15 h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Museum</span></button>
-  <button class="tab" data-v="guide"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5 Q8 4 12 6 Q16 4 20 5 V19 Q16 18 12 20 Q8 18 4 19Z M12 6 V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Guide</span></button>
+  <button class="tab" data-v="badges"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3 L10 9 M16 3 L14 9 M12 11.5 L12.9 13.3 L14.8 13.5 L13.4 14.8 L13.8 16.7 L12 15.8 L10.2 16.7 L10.6 14.8 L9.2 13.5 L11.1 13.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Badges</span></button>
   <button class="tab" data-v="me"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21 Q5 14 12 14 Q19 14 20 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Me</span></button>
   <span class="energy" id="energy" hidden></span>
   <span class="tally" id="tally"></span>
@@ -63,7 +64,7 @@
     <span class="selonly rowlab">Angle</span>
     <input class="selonly" type="range" id="rot" min="-30" max="30" value="0">
     <button class="selonly" id="pin">Pin it</button>
-    <button class="selonly ghost" id="unpin">Move it</button>
+    <button class="selonly ghost" id="unpin">Pull the pin</button>
     <button class="selonly ghost" id="swap">Let it go</button>
     <span class="spacer"></span>
     <button class="ghost" id="backup">Backup</button>
@@ -73,6 +74,7 @@
 
 <section class="view" id="v-guide"><div class="chips" id="guidechips"></div><div class="guidegrid" id="guidegrid"></div></section>
 <section class="view" id="v-who"><div class="who" id="who"></div></section>
+<section class="view" id="v-badges"><div class="me" id="badgesview"></div></section>
 <section class="view" id="v-me"><div class="me" id="me"></div></section>
 <div class="sheet" id="sheet"><div class="card" id="card"></div></div>
 

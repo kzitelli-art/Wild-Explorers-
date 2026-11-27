@@ -101,29 +101,43 @@ test('creek: hold the net in the current, then read the stream', async () => {
   await h.ctx.close();
 });
 
-for (const vp of [PHONE, TABLET]) test(`Me page at ${vp.name}: rank, kit, skills and badge books from the save`, async () => {
+for (const vp of [PHONE, TABLET]) test(`Badges at ${vp.name}: rank, merit badges and skills from the save`, async () => {
+  const h = await open(browser, vp, { place: null, init: withSave(V3.data) });
+  const { page } = h;
+  await tap(h, page.locator('.tab[data-v=badges]'));
+  await page.waitForSelector('#badgesview .rankcard');
+  assert.match(await page.locator('.rankcard h2').innerText(), /Field Naturalist/);
+  assert.match(await page.locator('.rklevel b').innerText(), /^4$/);
+  assert.match(await page.locator('.rankcard .menext').innerText(), /22 animal badges · 3 more to become a Senior Naturalist/);
+  assert.equal(await page.locator('#badgesview .merit.got').count(), 10, 'ten merit badges from his collection');
+  assert.equal(await page.locator('#badgesview .skill').count(), 5);
+  await shot(h, 'badges');
+  const small = await page.evaluate(() => [...document.querySelectorAll('#badgesview *')].filter(e => e.children.length === 0 && e.textContent.trim().length > 3 && parseFloat(getComputedStyle(e).fontSize) < 15).map(e => e.className + ':' + e.textContent.slice(0, 20)));
+  assert.deepEqual(small, [], 'everything he reads on this page is 15px or larger');
+  assert.deepEqual(h.errors, []);
+  await h.ctx.close();
+});
+
+for (const vp of [PHONE, TABLET]) test(`Me at ${vp.name}: his character, dress up and field kit, nothing else`, async () => {
   const h = await open(browser, vp, { place: null, init: withSave(V3.data) });
   const { page } = h;
   await tap(h, page.locator('.tab[data-v=me]'));
   await page.waitForSelector('#me .mecard');
   assert.match(await page.locator('.merank').innerText(), /Level 4 · Field Naturalist/);
-  assert.match(await page.locator('.menext').innerText(), /3 more badges to become a Senior Naturalist/);
-  assert.equal(await page.locator('#me .merit.got').count(), 10, 'ten merit badges from his collection');
-  assert.equal(await page.locator('#me .skill').count(), 5);
-  assert.equal(await page.locator('#me .badges').count(), 4);
-  for (let i = 0; i < 4; i++) assert.equal(await page.locator('#me .badges').nth(i).locator('.bdg').count(), i ? 100 : 125, 'a hundred slots in every book, 125 for home');
-  assert.equal(await page.locator('#me .badges .bdg.gold').count(), 1);
-  assert.equal(await page.locator('#me .badges .bdg.gold, #me .badges .bdg.silver, #me .badges .bdg.bronze').count(), 22);
+  assert.equal(await page.locator('#me .merit, #me .badges, #me .skill').count(), 0, 'badges live on Badges and in the Field Guide, not here');
+  assert.ok(await page.locator('#me .kit.have').count() >= 2, 'his earned kit');
+  assert.match(await page.locator('#me .kitlist').innerText(), /Waders[\s\S]*Opens Creek/);
   await shot(h, 'me');
   await tap(h, page.locator('#dress'));
   await page.locator('.dcol[data-col=vest][data-i="1"]').evaluate(e => e.click());
   await page.locator('#d-ok').evaluate(e => e.click());
   assert.equal((await readSave(page)).profile.look.vest, 1, 'his look is saved');
-  await tap(h, page.locator('#me .badges .bdg.gold'));
-  await page.waitForSelector('#sheet.on .rlist');
-  await tap(h, page.locator('#sheet #ok'));
   const small = await page.evaluate(() => [...document.querySelectorAll('#me *')].filter(e => e.children.length === 0 && e.textContent.trim().length > 3 && parseFloat(getComputedStyle(e).fontSize) < 15).map(e => e.className + ':' + e.textContent.slice(0, 20)));
   assert.deepEqual(small, [], 'everything he reads on this page is 15px or larger');
+  // his mastered beetle opens its research from the Field Guide
+  await tap(h, page.locator('.tab[data-v=guide]'));
+  await tap(h, page.locator('.gcard[data-id=bess-beetle]'));
+  await page.waitForSelector('#sheet.on .rlist');
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
 });

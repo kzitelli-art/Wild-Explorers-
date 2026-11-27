@@ -1,6 +1,6 @@
 /* A small landscape for each region's card on the map. */
 const wrap = body => `<svg class="banner" viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${body}</svg>`;
-const sky = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="130" fill="url(#${id})"/>`;
+const sky = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect y="-80" width="400" height="210" fill="url(#${id})"/>`;
 const tree = (x, y, h, c) => `<path d="M${x} ${y - h} L${x + h * .34} ${y} L${x - h * .34} ${y}Z" fill="${c}"/>`;
 const round = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
 const saguaro = (x, y, h, c) => `<path d="M${x} ${y} L${x} ${y - h} M${x} ${y - h * .45} L${x - h * .22} ${y - h * .45} L${x - h * .22} ${y - h * .72} M${x} ${y - h * .58} L${x + h * .2} ${y - h * .58} L${x + h * .2} ${y - h * .86}" stroke="${c}" stroke-width="${h * .11}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;

@@ -134,7 +134,7 @@ export function legacyPhotoKey(k) {
 
 /** Check and convert an export file. Returns {ok, error} or {ok, data, photos, summary}. */
 export function readExport(p) {
-  if (!p || typeof p !== 'object' || p.app !== 'creek-catcher') return { ok: false, error: 'That is not a Creek Catcher save.' };
+  if (!p || typeof p !== 'object' || p.app !== 'creek-catcher') return { ok: false, error: 'That is not a Wild Explorers save.' };
   if (+p.version > SAVE_VERSION) return { ok: false, error: 'That save is from a newer version of the game.' };
   let data;
   try {

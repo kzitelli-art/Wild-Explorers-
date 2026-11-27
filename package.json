@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "validate": "node tools/validate.mjs",
-    "test": "npm run -s build && node --test --test-concurrency=1 tests/*.test.mjs",
+    "test": "npm run -s build && node --test --test-concurrency=1 --test-force-exit --test-timeout=360000 tests/*.test.mjs",
     "test:unit": "npm run -s build && node --test tests/unit.test.mjs",
     "test:v0": "git show v0-single-file:index.html > tests/.v0.html && CC_FILE=tests/.v0.html CC_LEGACY=1 node --test tests/loop.test.mjs",
     "serve": "npm run -s build && node tools/serve.mjs"

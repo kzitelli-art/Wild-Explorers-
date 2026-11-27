@@ -97,7 +97,8 @@ test('with sw.js beside it, the page opens again with no connection', async () =
   await ctx.setOffline(true);
   await new Promise(r => srv.close(r)); srv.closeAllConnections && srv.closeAllConnections();
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await tap(h, page.locator('#playbtn'));          // straight back into the forest
+  await tap(h, page.locator('#playbtn'));          // pick the explorer, then the place
+  await tap(h, page.locator('#map [data-go=forest]'));
   await page.waitForSelector('#field .site');
   assert.equal(await page.locator('#field .site').count(), 3, 'the game is playable offline');
   await h.ctx.close();

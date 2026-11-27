@@ -32,5 +32,13 @@
   "flow": "across",
   "wash": true
  },
- "trailBlurb": "Rocks, cactus and sandy washes. Look under things."
+ "trailBlurb": "Rocks, cactus and sandy washes. Look under things.",
+ "heroes": [
+  "gila-monster",
+  "regal-horned-lizard"
+ ],
+ "geo": [
+  -112,
+  32.5
+ ]
 }

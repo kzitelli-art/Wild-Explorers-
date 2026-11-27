@@ -24,27 +24,37 @@ const cardFor = (id, st) => `<button class="whocard" data-who="${id}">
    and the name can be added later on the Me page. */
 const lastKey = id => 'cc-last.' + id;
 export const rememberPlace = hid => { try { localStorage.setItem(lastKey(currentId()), hid); } catch (e) {} };
-const lastPlace = id => { try { return localStorage.getItem(lastKey(id)) || 'forest'; } catch (e) { return 'forest'; } };
-const playIcon = '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 4.5 L20 12 L7 19.5Z" fill="currentColor"/></svg>';
+
+/* hills and a creek behind the title, so the first thing he sees is outdoors */
+const homeScene = `<svg class="homescene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3e6"/><stop offset=".7" stop-color="#e8f1dc"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#hsky)"/><circle cx="330" cy="60" r="26" fill="#fff2b8"/>
+  <g fill="#fff" opacity=".85"><ellipse cx="80" cy="60" rx="34" ry="12"/><ellipse cx="104" cy="54" rx="22" ry="12"/><ellipse cx="220" cy="40" rx="28" ry="10"/></g>
+  <path d="M0 190 Q70 140 150 170 T300 150 T400 168 L400 300 L0 300Z" fill="#8fb47e"/>
+  <path d="M0 215 Q90 175 190 205 T400 196 L400 300 L0 300Z" fill="#5f8f55"/>
+  ${[30, 64, 96, 300, 334, 368].map((x, i) => `<path d="M${x} ${200 + (i % 2) * 6 - 34} L${x + 13} ${206 + (i % 2) * 6} L${x - 13} ${206 + (i % 2) * 6}Z" fill="${i % 2 ? '#2f5a36' : '#3d6b3e'}"/>`).join('')}
+  <path d="M0 250 Q100 232 200 252 T400 244 L400 300 L0 300Z" fill="#46713f"/>
+  <path d="M150 300 Q190 262 250 256 Q320 250 400 262 L400 274 Q320 262 258 270 Q214 276 196 300Z" fill="#8ccbd8"/></svg>`;
 
 export function showWho() {
   document.body.classList.add('choosing');
   const list = explorers().map(e => [e.id, peek(e.id)]).filter(([, st]) => st);
-  const main = list.find(([id]) => id === currentId()) || list[0];
-  const others = list.filter(x => x !== main);
-  const st = main ? main[1] : null;
-  $('who').innerHTML = `<div class="home">
-   <h1 class="hometitle">Creek Catcher</h1>
-   <button class="homeplay" id="playbtn" data-who="${main ? main[0] : ''}">
-    <span class="homefig">${main ? avatar(st.profile.look, st, 210, { pet: true }) : avatar({ skin: 2, hair: 0, vest: 0, hat: 0 }, blank(), 210)}</span>
-    <span class="homego">${playIcon}<b>Play</b></span>
-    ${main ? `<i>${esc(st.profile.name || 'Explorer')} &middot; ${totalCaught(st)} badge${totalCaught(st) === 1 ? '' : 's'}</i>` : ''}</button>
-   ${others.length ? `<div class="homeothers"><span>Someone else?</span>${others.map(([id, o]) =>
-     `<button class="homeface" data-who="${id}">${avatar(o.profile.look, o, 76)}<b>${esc(o.profile.name || 'Explorer')}</b></button>`).join('')}</div>` : ''}
-   ${main ? `<button class="homenew" id="whonew">+ New explorer</button>` : ''}
-  </div>`;
+  const cur = list.find(([id]) => id === currentId()) || list[0];
+  const ordered = cur ? [cur, ...list.filter(x => x !== cur)] : [];
+  const badges = st => `${totalCaught(st)} badge${totalCaught(st) === 1 ? '' : 's'}`;
+  const starter = { skin: 2, hair: 0, vest: 0, hat: 0 };
+  $('who').innerHTML = `<div class="home">${homeScene}
+   <h1 class="hometitle">Wild Explorers</h1>
+   <h2 class="homeask">${spk("Who's exploring?")}Who's exploring?</h2>
+   <div class="whogrid">
+    ${ordered.length ? ordered.map(([id, st], i) => `<button class="whocard${i ? '' : ' main'}" ${i ? '' : 'id="playbtn" '}data-who="${id}">
+      <span class="whofig">${avatar(st.profile.look, st, 150, { pet: true })}</span>
+      <b>${esc(st.profile.name || 'Explorer')}</b><i>${badges(st)}</i></button>`).join('')
+    : `<button class="whocard main" id="playbtn" data-who=""><span class="whofig">${avatar(starter, blank(), 150)}</span><b>Start</b><i>Tap to begin</i></button>`}
+    <button class="whocard whoadd" id="whonew"><span class="whoplus" aria-hidden="true">+</span><b>New explorer</b><i>Make a character</i></button>
+   </div></div>`;
   $('who').querySelectorAll('[data-who]').forEach(b => b.onclick = () => b.dataset.who ? pick(b.dataset.who) : quickStart());
-  if ($('whonew')) $('whonew').onclick = () => newExplorer(false);
+  $('whonew').onclick = () => newExplorer(!ordered.length);
   show('who');
 }
 
@@ -55,7 +65,7 @@ function quickStart() {
   const id = addExplorer(st);
   choose(id); replaceState(st); save();
   SFX.chime(); document.body.classList.remove('choosing');
-  onPick({ fresh: true, place: 'forest' });
+  onPick({ fresh: true, place: null });
 }
 
 function pick(id) {
@@ -64,7 +74,7 @@ function pick(id) {
   if (r.fresh && !r.locked) replaceState(blank());
   SFX.found();
   document.body.classList.remove('choosing');
-  onPick({ ...r, place: lastPlace(id) });
+  onPick({ ...r, place: null });              // next: pick a world
 }
 
 function newExplorer(first) {
@@ -93,7 +103,7 @@ function newExplorer(first) {
     choose(id); replaceState(st); save();
     SFX.chime(); document.body.classList.remove('choosing');
     toast(`Welcome, ${n}.`);
-    onPick({ fresh: true, place: 'forest' });
+    onPick({ fresh: true, place: null });
   };
   paint(); show('who');
 }

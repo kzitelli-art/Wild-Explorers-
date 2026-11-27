@@ -51,7 +51,7 @@ export async function play(h, name = 'Sam') {
   await page.waitForSelector('#v-who.on #playbtn');
   const fresh = (await page.locator('#playbtn').getAttribute('data-who')) === '';
   await tap(h, page.locator('#playbtn'));
-  await page.waitForSelector('#v-field.on #play:not([hidden])');
+  await page.waitForSelector('#v-field.on');
   if (fresh && name) await setName(h, name);
   await toMap(h);
 }
@@ -75,7 +75,7 @@ export async function newExplorer(h, name) {
   await page.waitForSelector('#w-name');
   await page.fill('#w-name', name);
   await tap(h, page.locator('#w-go'));
-  await page.waitForSelector('#v-field.on #play:not([hidden])');
+  await page.waitForSelector('#v-field.on');
   await toMap(h);
 }
 /** from the map into a place */
@@ -154,3 +154,10 @@ export const shot = async (h, name) => {
   mkdirSync(SHOTS, { recursive: true });
   await h.page.screenshot({ path: path.join(SHOTS, `${h.vp.name}-${name}.png`) });
 };
+/** pin a specimen the way he does: the first tap picks it up, the next pushes the pin in */
+export async function pinFirst(h) {
+  const { page } = h;
+  for (let i = 0; i < 2 && !(await page.locator('#foam .spec.pinned').count()); i++) {
+    await tap(h, page.locator('#foam .spec').first()); await page.waitForTimeout(150);
+  }
+}

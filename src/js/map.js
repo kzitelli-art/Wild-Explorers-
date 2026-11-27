@@ -1,7 +1,7 @@
 /* ============ THE MAP ============
    The first screen. Four regions, each with its places. A place opens when
    he has earned the piece of kit for it, by finding animals. Never by paying. */
-import { REGIONS, HABITATS } from './data.js';
+import { REGIONS, HABITATS, byId, artFit } from './data.js';
 import { S } from './state.js';
 import { lockOf, badgeBook, rank, kit } from './progress.js';
 import { $, esc, spk, toast, show } from './ui.js';
@@ -18,7 +18,63 @@ function announceNewKit() {
   try { localStorage.setItem('cc-kit-seen.' + currentId(), JSON.stringify(have)); } catch (e) {}
 }
 
+/* the taller cards show more sky: something up there for each world */
+const cloud = (x, y, k = 1, c = '#fff', o = .85) => `<g opacity="${o}" fill="${c}"><ellipse cx="${x}" cy="${y}" rx="${26 * k}" ry="${10 * k}"/><ellipse cx="${x - 14 * k}" cy="${y + 3 * k}" rx="${16 * k}" ry="${8 * k}"/><ellipse cx="${x + 16 * k}" cy="${y + 2 * k}" rx="${18 * k}" ry="${8 * k}"/><ellipse cx="${x + 2 * k}" cy="${y - 7 * k}" rx="${14 * k}" ry="${9 * k}"/></g>`;
+const bird = (x, y, k = 1, c = '#3a2a20') => `<path d="M${x - 8 * k} ${y} Q${x - 4 * k} ${y - 5 * k} ${x} ${y} Q${x + 4 * k} ${y - 5 * k} ${x + 8 * k} ${y}" fill="none" stroke="${c}" stroke-width="${1.8 * k}" stroke-linecap="round"/>`;
+const SKY = {
+  'chestnut-ridge': cloud(70, -38, 1.1) + cloud(250, -52, .9) + cloud(340, -20, .7) + bird(170, -30) + bird(186, -38, .8),
+  amazon: cloud(90, -44, 1.2, '#eaf6ee', .7) + cloud(300, -30, 1, '#eaf6ee', .6) + `<g transform="translate(205 -40)"><path d="M0 0 Q10 -8 22 -2 L34 4 Q22 4 12 6 Z" fill="#d8322a"/><path d="M6 0 Q12 -16 24 -14 Q16 -6 14 2Z" fill="#2a6ad8"/><path d="M8 2 Q16 -2 22 6" stroke="#f2c230" stroke-width="3" fill="none"/><path d="M34 4 L52 14 L36 8Z" fill="#d8322a"/></g>`,
+  sonoran: [[40, -50], [90, -30], [140, -60], [200, -40], [250, -58], [330, -46], [370, -24], [20, -18], [300, -12]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.3 : 2}" fill="#fff7e0"/>`).join('') + `<circle cx="110" cy="-44" r="12" fill="#fff3c8"/><circle cx="116" cy="-48" r="11" fill="#5a3a6a"/>`,
+  madagascar: cloud(300, -40, 1, '#fff6e6', .8) + cloud(180, -56, .7, '#fff6e6', .7) + bird(230, -20, 1.1) + bird(250, -28, .9) + bird(268, -18, .8),
+};
+const withSky = (svg, id) => svg.replace(/(fill="url\(#[a-z]+\)"\/>)/, `$1${SKY[id] || ''}`);
+
+/* a little flat globe with a glowing dot: where in the world this is */
+const LAND = [
+  [[-165,65],[-140,70],[-95,72],[-75,62],[-55,50],[-80,25],[-97,18],[-85,10],[-105,22],[-118,33],[-125,48],[-150,58]],
+  [[-50,60],[-20,70],[-30,82],[-60,80]],
+  [[-80,10],[-60,8],[-35,-6],[-40,-22],[-55,-35],[-70,-55],[-75,-40],[-72,-18],[-81,-5]],
+  [[-17,15],[-5,35],[10,37],[32,31],[43,12],[51,11],[40,-15],[32,-28],[20,-35],[12,-17],[9,4],[-8,5]],
+  [[-10,36],[-9,43],[0,50],[10,55],[5,62],[25,70],[60,70],[100,77],[140,72],[170,66],[160,58],[140,45],[122,30],[108,18],[100,8],[80,8],[72,20],[57,25],[48,30],[35,36],[27,40],[15,40]],
+  [[114,-22],[130,-12],[142,-11],[153,-26],[147,-38],[136,-35],[115,-34]],
+  [[44,-25],[47,-25],[50,-15],[49,-12],[44,-17]],
+];
+const gx = lon => (lon + 180) / 360 * 120, gy = lat => (90 - lat) / 180 * 60;
+const globe = ([lon, lat]) => `<svg class="wglobe" viewBox="0 0 120 60" aria-hidden="true"><rect width="120" height="60" rx="8" fill="#2c5f7a"/>
+  ${LAND.map(p => `<path d="M${p.map(([a, b]) => `${gx(a).toFixed(1)} ${gy(b).toFixed(1)}`).join(' L')}Z" fill="#9cc27a"/>`).join('')}
+  <circle cx="${gx(lon)}" cy="${gy(lat)}" r="6" fill="#ffd34d" opacity=".45" class="wping"/><circle cx="${gx(lon)}" cy="${gy(lat)}" r="3.2" fill="#ffd34d" stroke="#3a2a00" stroke-width="1"/></svg>`;
+
+const lastRegion = () => { try { const h = localStorage.getItem('cc-last.' + currentId()); return h && HABITATS[h] ? HABITATS[h].region : null; } catch (e) { return null; } };
+
+/* The world picker: four places to walk, each a painted scene with its animals.
+   Tapping anywhere on a world walks straight onto its trail. */
+function renderWorlds() {
+  const rk = rank(), hint = document.getElementById('hshint'), last = lastRegion();
+  $('map').innerHTML = `
+  <div class="worldhead"><h2>Pick a world</h2>
+   <button class="mapme" id="mapme" aria-label="Change explorer">${avatar(S.profile.look, S, 48)}<span><b>${esc(S.profile.name || 'Explorer')}</b><i>${rk.badges} badge${rk.badges === 1 ? '' : 's'} &middot; change</i></span></button></div>
+  <div class="regions worlds">${REGIONS.map(r => {
+    const book = badgeBook(r.id), heroes = (r.heroes || []).map(byId).filter(Boolean);
+    return `<div class="region world${r.id === last ? ' last' : ''}" data-go="${r.habitats[0]}" data-r="${r.id}" role="button" tabindex="0" aria-label="Explore ${esc(r.name)}">
+     <div class="wscene">${withSky((BANNERS[r.id] || (() => ''))().replace('viewBox="0 0 400 130"', 'viewBox="0 -70 400 200"'), r.id)}
+      ${heroes.map((s, i) => `<span class="whero h${i}">${artFit(s, i ? 74 : 112)}</span>`).join('')}
+      ${r.id === last ? '<span class="wlast">You were here</span>' : ''}
+      ${r.geo ? globe(r.geo) : ''}
+      <button class="about" data-about="${r.id}" aria-label="About ${esc(r.name)}">?</button></div>
+     <div class="wfoot"><div class="wname"><b>${esc(r.name)}</b><span>${esc(r.where)}</span><em>${book.earned} of ${book.slots} badges</em></div>
+<span class="wgo">Explore<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+     <div class="rblurb" id="about-${r.id}" hidden>${spk(r.blurb)}${r.blurb}</div></div>`; }).join('')}</div>`;
+  if (hint) $('map').prepend(hint);
+  $('map').querySelectorAll('[data-about]').forEach(b => b.onclick = e => { e.stopPropagation(); const el = $('about-' + b.dataset.about); el.hidden = !el.hidden; });
+  $('map').querySelectorAll('.world').forEach(w => { const go = () => enterHabitat(w.dataset.go);
+    w.onclick = e => { if (!e.target.closest('.rblurb,.about')) go(); };
+    w.onkeydown = e => { if (e.target !== w) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+  $('mapme').onclick = () => dispatchEvent(new Event('cc-who'));
+  announceNewKit();
+}
+
 export function renderMap() {
+  if (TRAIL_ON) return renderWorlds();
   const rk = rank(), hint = document.getElementById('hshint');     // the install tip lives on the map; keep it across redraws
   $('map').innerHTML = `
   <button class="mapme" id="mapme">${avatar(S.profile.look, S, 64)}

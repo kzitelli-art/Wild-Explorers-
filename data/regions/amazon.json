@@ -69,5 +69,13 @@
    ]
   }
  },
- "trailBlurb": "Rainforest along a big brown river. Listen for rustling."
+ "trailBlurb": "Rainforest along a big brown river. Listen for rustling.",
+ "heroes": [
+  "emerald-tree-boa",
+  "blue-morpho"
+ ],
+ "geo": [
+  -60,
+  -3
+ ]
 }

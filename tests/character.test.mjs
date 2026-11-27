@@ -41,7 +41,8 @@ for (const vp of [PHONE, TABLET]) test(`dress up at ${vp.name}: earned things we
   // the pup walks the trail too
   await tap(h, page.locator('.tab[data-v=field]'));
   await page.goto(page.url().replace('trail=0', 'trail=1'));
-  await tap(h, page.locator('#playbtn'));          // Play puts him back on the trail, pup and all
+  await tap(h, page.locator('#playbtn'));          // pick the explorer, then a world: the pup comes along
+  await tap(h, page.locator('#map .world[data-r=chestnut-ridge]'));
   await page.waitForSelector('.tpet .pet', { state: 'attached' });
   assert.deepEqual(h.errors, []);
   await h.ctx.close(); srv.close(); srv.closeAllConnections && srv.closeAllConnections();
@@ -64,7 +65,8 @@ test('earning something new shows a "New!" note and a dot on Me, without stoppin
     if (await page.locator('#v-museum.on').count()) await tap(h, page.locator('.tab[data-v=field]'));
   }
   // notices take turns, so the pup may come after a badge or two
-  await page.waitForFunction(() => window.__notices.some(t => /New! Trail pup/.test(t)), null, { timeout: 30000 }).catch(async e => { throw new Error('notices: ' + JSON.stringify(await page.evaluate(() => [window.__notices, Object.values(window.__cc.S.found).filter(f => f.state !== 'spotted').length, localStorage.getItem('cc-earned.p1')]))); });
+  // the pup is named, or counted in "and N more" when it arrives with something else
+  await page.waitForFunction(() => window.__notices.some(t => /New! Trail pup/.test(t) || /New! .*and \d+ more/.test(t)), null, { timeout: 30000 }).catch(async e => { throw new Error('notices: ' + JSON.stringify(await page.evaluate(() => [window.__notices, Object.values(window.__cc.S.found).filter(f => f.state !== 'spotted').length, localStorage.getItem('cc-earned.p1')]))); });
   assert.equal(await page.locator('.tab[data-v=me].new').count(), 1);
   await shot(h, 'reward');
   await tap(h, page.locator('.tab[data-v=me]'));

@@ -2,7 +2,7 @@
 // museum, guide, detail sheet, save written. This is the safety net for every refactor.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, VIEWPORTS, open, tap, playRound, readSave, shot } from './helpers.mjs';
+import { chromium, VIEWPORTS, open, tap, playRound, readSave, shot, pinFirst } from './helpers.mjs';
 
 const LEGACY = !!process.env.CC_LEGACY;
 let browser;
@@ -25,8 +25,7 @@ for (const vp of VIEWPORTS) {
     // museum: the specimen is there, can be selected, pinned, and gets a label
     await tap(h, page.locator('.tab[data-v=museum]'));
     await page.waitForSelector('#foam .spec');
-    await tap(h, page.locator('#foam .spec').first());
-    await tap(h, page.locator('#pin'));
+    await pinFirst(h);                                           // pick it up, then push the pin in
     await page.waitForSelector('#foam .spec.pinned .label');
     await shot(h, '3-museum');
 

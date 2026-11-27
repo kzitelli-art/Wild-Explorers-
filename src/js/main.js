@@ -1,4 +1,6 @@
 import { BUILD, TUNING } from './config.js';
+import { renderBadges } from './badges.js';
+import { resetTouch } from './museum.js';
 import { initStamina, paint as paintStamina } from './stamina.js';
 import { S, loadStored } from './state.js';
 import { initExplorers } from './explorers.js';
@@ -18,9 +20,10 @@ import { initSound } from './sound.js';
 import { initTrail, T as trail, TRAIL_TUNE } from './trail.js';
 
 initTabs(); initSpeech(); initDebug(); initStamina();
-whenShown('museum', renderCase);
+whenShown('museum', () => { resetTouch(); renderCase(); });
 whenShown('guide', () => renderGuide());
 whenShown('me', renderMe);
+whenShown('badges', renderBadges);
 whenTappedAgain('field', () => { if (document.getElementById('map').hidden) toMap(); });
 whenShown('field', () => { if (!document.getElementById('map').hidden) toMap(); });
 initField(); initTrail(); initMuseum(); initBackup(); initShell(); initSound(document.getElementById('mute'));

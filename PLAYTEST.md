@@ -148,3 +148,11 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Top bar: lightning = turns left this hour (25), test tube = anti-venom. Does he notice the count going down? Does running out feel fair or upsetting?
 - Grab a glowing scorpion or rattlesnake on purpose: the first time uses anti-venom; with none left he rests 10 minutes. Is 10 minutes right?
 - To practise without limits, a grown-up can type in the browser console: localStorage.setItem('cc-dev-unlimited','1')
+
+## New opening, five tabs, museum zoom and pinning (2026-11-27)
+- Open the game: "Who's exploring?" with Zayn's card. Tap him, then pick a world. Is it obvious without help?
+- Museum: pinch to zoom out until everything fits, and in to arrange. Does pinching work smoothly on the iPad? (Not testable here: only the buttons and mouse were tested.)
+- Drag a pinned beetle: the pin should pop out and it floats. Tap it: the pin goes in with a click and the label appears.
+- Check his Chestnut Ridge case looks the way he left it.
+- Badges and Me: does he find his merit badges on Badges, and dress-up on Me?
+- Museum: the first tap on a loose specimen picks it up ("Tap to pin" shows, so he can turn it or let it go); the next tap pins it. A wobbly tap should never move anything. Two fingers on a full case should zoom, never drag pieces.

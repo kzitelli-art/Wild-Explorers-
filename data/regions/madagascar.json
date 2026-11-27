@@ -31,5 +31,13 @@
   "flow": "across",
   "avenue": true
  },
- "trailBlurb": "Baobabs, moss and fallen logs. Listen for rustling."
+ "trailBlurb": "Baobabs, moss and fallen logs. Listen for rustling.",
+ "heroes": [
+  "panther-chameleon",
+  "tomato-frog"
+ ],
+ "geo": [
+  47,
+  -19
+ ]
 }

@@ -18,7 +18,7 @@ for (const vp of [PHONE, TABLET]) test(`merit badges at ${vp.name}: his collecti
     Object.defineProperty(window, 'speechSynthesis', { value: { speak: u => window.__said.push(u.text), cancel() {} }, configurable: true }); };
   const h = await open(browser, vp, { place: null, init: { content: `(${stub})();(${seed})(${JSON.stringify(JSON.stringify(V3.data))})` } });
   const { page } = h;
-  await tap(h, page.locator('.tab[data-v=me]'));
+  await tap(h, page.locator('.tab[data-v=badges]'));           // merit badges live on their own tab
   await page.waitForSelector('.merits');
   assert.equal(await page.locator('.merit').count(), 20);
   assert.deepEqual((await page.locator('.merit.got b').allInnerTexts()).slice(0, 3), ['First Catch', 'Beetle Buff', 'Spider Spotter']);
@@ -39,8 +39,8 @@ test('earning a merit badge mid-game shows "New badge!" without stopping play', 
   await playRound(h, () => 'release');
   await page.waitForFunction(() => /New badge!/.test((document.getElementById('reward') || {}).textContent || ''), null, { timeout: 8000 })
     .catch(async () => { throw new Error('reward says: ' + await page.evaluate(() => (document.getElementById('reward') || {}).textContent + ' | merits seen ' + localStorage.getItem('cc-merits.p1') + ' | found ' + JSON.stringify(window.__cc.S.found))); });
-  assert.equal(await page.locator('.tab[data-v=me].new').count(), 1);
-  await tap(h, page.locator('.tab[data-v=me]'));
+  assert.equal(await page.locator('.tab[data-v=badges].new').count(), 1, 'the dot is on Badges');
+  await tap(h, page.locator('.tab[data-v=badges]'));
   assert.equal(await page.locator('.merit.got[data-merit=first-catch]').count(), 1);
   assert.ok((await page.evaluate(() => localStorage.getItem('cc-merits.p1'))).includes('merit:first-catch'), 'seeing it marks the badge as seen');
   assert.deepEqual(h.errors, []);
