@@ -1,4 +1,4 @@
-# Creek Catcher
+# Wild Explorers (repo: creek-catcher)
 
 A bug-catching and natural-history game for one child, Zayn (about six), played on an iPad in Safari. Owner: his dad, Kameron. Full context, code map and roadmap are in `HANDOFF.md`. Read it at the start of any session that plans work.
 
@@ -53,4 +53,4 @@ A bug-catching and natural-history game for one child, Zayn (about six), played 
 - `src/js/progress.js` derives the character (rank, skills, kit, badges) from the save; nothing about him is stored except his look.
 - `FACTS.md` says how each fact was checked. So far that is search extracts only, not full page reads.
 - `tests/fixtures/v3-export.json` is a real build `e` export. Every schema change must keep `migrate()` loading it.
-- Deploy: drag the whole `dist` folder onto Netlify. `index.html` alone still works, but `sw.js` beside it is what makes a Home Screen install open with no signal.
+- Deploy: `node tools/pack-deploy.mjs <dir>`, then deploy that folder to the personal Netlify site `thebugcatcher` through the connector (a dragged-in folder carries no function, so no online saves). `sw.js` beside `index.html` is what makes a Home Screen install open with no signal.
