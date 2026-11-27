@@ -83,3 +83,24 @@ test('pinning: drag pulls the pin and it floats; a tap pins it with its label', 
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
 });
+
+test('a picture of the case: the whole case, every piece, nothing moved', async () => {
+  const h = await open(browser, PHONE, { place: null, init: withSave });
+  const { page } = h;
+  await tap(h, page.locator('.tab[data-v=museum]'));
+  await page.waitForSelector('#foam .spec');
+  await tap(h, page.locator('#zsnap'));
+  await page.waitForSelector('.snapimg');
+  const size = await page.locator('.snapimg').evaluate(async i => { await i.decode(); return [i.naturalWidth, i.naturalHeight]; });
+  assert.ok(size[0] > 900 && size[1] > 700, 'big enough to hold the far piece too: ' + size);
+  await shot(h, 'museum-picture');
+  await tap(h, page.locator('.snapclose'));
+  assert.equal(await page.locator('.snapview').count(), 0);
+  const sv = await page.evaluate(() => JSON.parse(localStorage.getItem('creek-catcher-v2')));
+  assert.deepEqual(sv.placed.map(p => [p.x, p.y]), placed.map(p => [p.x, p.y]), 'taking a picture moves nothing');
+  await tap(h, page.locator('.ctab[data-c=amazon]'));
+  await tap(h, page.locator('#zsnap'));
+  assert.match(await page.locator('.snapview').innerText(), /Put some animals/);
+  assert.deepEqual(h.errors, []);
+  await h.ctx.close();
+});

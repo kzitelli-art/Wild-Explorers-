@@ -7,6 +7,7 @@ import { COARSE } from './render.js';
 import { $, toast, esc } from './ui.js';
 import { currentId } from './explorers.js';
 import { SFX } from './sound.js';
+import { snapCase } from './snapshot.js';
 
 const foam = $('foam');
 export const museum = { sel: null, tab: null };
@@ -169,12 +170,13 @@ export function showAll() {
 }
 function initBoard() {
   const zb = document.createElement('div'); zb.className = 'zoombar';
-  zb.innerHTML = `<button id="zout" aria-label="Zoom out">&minus;</button><span id="zlevel">100%</span><button id="zin" aria-label="Zoom in">+</button><button id="zfit">Show all</button>`;
+  zb.innerHTML = `<button id="zout" aria-label="Zoom out">&minus;</button><span id="zlevel">100%</span><button id="zin" aria-label="Zoom in">+</button><button id="zfit">Show all</button><button id="zsnap" aria-label="Save a picture of my case">&#128247;</button>`;
   foam.appendChild(zb);
   zb.addEventListener('pointerdown', e => e.stopPropagation());
   $('zin').onclick = () => zoomAt(1.25, foam.clientWidth / 2, foam.clientHeight / 2);
   $('zout').onclick = () => zoomAt(.8, foam.clientWidth / 2, foam.clientHeight / 2);
   $('zfit').onclick = showAll;
+  $('zsnap').onclick = () => { SFX.pin(); snapCase(museum.tab, caseOf); };
   /* Every finger goes through here. One finger on a piece moves it (after a
      small dead zone, keeping where he grabbed it); one finger on empty space
      pans; a second finger anywhere makes it a pinch, and a piece that was being

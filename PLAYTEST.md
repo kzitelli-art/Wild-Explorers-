@@ -174,3 +174,4 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Field Guide, Life cycles: does he get that the caterpillar and the moth are the same animal?
 - A rare colour form says "Rare colour: ..." when caught. They are rare (1–4 in 100), so may take days.
 - Field Guide, any animal he caught: "Make it my trail buddy". Then walk a trail: does he like it following him? Does it look right turning on the iPad?
+- Museum, camera button (bottom right): a picture of the whole case. On the iPad, Share should offer Save Image and Messages. Do the typewriter labels look right?

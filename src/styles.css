@@ -1068,3 +1068,11 @@ body.choosing nav h1{display:none!important}
 .mebuddy{position:absolute;right:-6px;bottom:-6px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fbf6e8;border:2px solid #6f9348;border-radius:14px;padding:6px 8px 4px;min-width:64px;min-height:64px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 .mebuddy i{font-style:normal;font-size:12px;font-weight:700;color:#3d5a2a;white-space:nowrap}
 .mebuddy svg,.mebuddy img{max-height:64px}
+/* a picture of his case */
+.snapview{position:fixed;inset:0;z-index:400;background:rgba(20,14,8,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px 16px;color:#f6ecd6;font:600 17px/1.4 var(--read);text-align:center}
+.snapimg{max-width:100%;max-height:calc(100svh - 170px);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);-webkit-touch-callout:default;user-select:auto}
+.snaphint{margin:0;font-size:16px;color:#e6d8bb}
+.snapbtns{display:flex;gap:12px}
+.snapbtns button,.snapbtns a{min-height:50px;min-width:120px;border-radius:14px;font:700 18px/1 var(--read);padding:0 20px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.snapshare,.snapdl{background:#c9a13b;color:#2b2010;border:0}
+.snapview .snapclose{background:transparent;color:#f6ecd6;border:2px solid rgba(246,236,214,.6)}
