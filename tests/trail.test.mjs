@@ -149,3 +149,24 @@ for (const [region, vp] of [['amazon', TABLET], ['sonoran', PHONE], ['madagascar
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
 });
+
+test('he walks around a tree in his way instead of getting stuck on it', async () => {
+  const h = await open(browser, DESKTOP, { place: null, trail: true });
+  const { page } = h; await enter(h);
+  // a tree with open ground on both sides, away from the creek
+  const t = await page.evaluate(() => { const T = window.__cc.trail;
+    const ok = (x, y) => x > 80 && x < T.W - 80 && y > 120 && y < T.H - 80 && T.side({ x, y }) < -140 && !T.trees.some(o => Math.hypot(o.x - x, o.y - y) < 40);
+    const tr = T.trees.find(o => ok(o.x - 90, o.y) && ok(o.x + 90, o.y));
+    if (tr) { T.me.x = tr.x - 90; T.me.y = tr.y; }
+    return tr && { x: tr.x, y: tr.y }; });
+  assert.ok(t, 'found a tree to walk around');
+  await page.waitForTimeout(300);
+  const box = await page.locator('#field').boundingBox(), cam = await page.evaluate(() => window.__cc.trail.cam);
+  await page.mouse.click(box.x + t.x + 90 - cam.x, box.y + t.y - cam.y);
+  const path = await page.evaluate(() => (window.__cc.trail.path || []).length);
+  assert.ok(path >= 2, `a path with a turn in it (${path} points)`);
+  await page.waitForFunction(([x, y]) => { const m = window.__cc.trail.me; return Math.hypot(m.x - x, m.y - y) < 20; }, [t.x + 90, t.y], { timeout: 8000 });
+  await shot(h, 'trail-around-tree');
+  assert.deepEqual(h.errors, []);
+  await h.ctx.close();
+});

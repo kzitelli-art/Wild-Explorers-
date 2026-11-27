@@ -241,6 +241,12 @@ function light(t) {
   patchEl.classList.toggle('night', t > .88);
   world.style.setProperty('--shadow', (10 + t * 34).toFixed(0) + 'px');
 }
+const prints = [];
+function footprint(me) {                                           // a short trail that fades behind him
+  const f = document.createElement('i'); f.className = 'tprint' + (prints.length % 2 ? ' r' : '');
+  f.style.cssText = `left:${me.x.toFixed(0)}px;top:${(me.y + 2).toFixed(0)}px;z-index:3`;
+  world.appendChild(f); prints.push(f); setTimeout(() => { f.remove(); prints.splice(prints.indexOf(f), 1); }, 2600);
+}
 function bubble(text, ms = 1600) { const b = meEl.querySelector('.tbubble'); b.textContent = text; b.classList.add('on'); clearTimeout(bubble.t); bubble.t = setTimeout(() => b.classList.remove('on'), ms); }
 function hop() { const b = meEl.querySelector('.tbody'); b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); }
 function leaves(x, y, n = 4) { for (let i = 0; i < n; i++) { const p = document.createElement('i'); p.className = 'tleaf'; p.style.cssText = `left:${x}px;top:${y}px;--dx:${(Math.random() * 70 - 35).toFixed(0)}px;--dy:${(-20 - Math.random() * 40).toFixed(0)}px;z-index:${Math.round(y + 40)}`; world.appendChild(p); setTimeout(() => p.remove(), 800); } }
@@ -255,7 +261,7 @@ function tick(now) {
   let walking = false, wet = inCreek(me.x, me.y);
   if (T.target) {
     const dx = T.target.x - me.x, dy = T.target.y - me.y, d = Math.hypot(dx, dy);
-    if (d < 7) { T.target = null; }
+    if (d < 7) { if (T.path && T.path.length > 1) { T.path.shift(); T.target = T.path[0]; } else { T.target = null; T.path = null; } }
     else {
       const v = (wet ? TRAIL_TUNE.wade : TRAIL_TUNE.walk) * dt, k = Math.min(1, v / d);
       let nx = me.x + dx * k, ny = me.y + dy * k;
@@ -269,7 +275,7 @@ function tick(now) {
       }
       const moved = Math.hypot(nx - me.x, ny - me.y);
       if (moved > .2) { walking = true; if (Math.abs(dx) > 2) me.face = dx < 0 ? -1 : 1; D.t = Math.min(1.2, D.t + moved * TRAIL_TUNE.dayPerPx);
-        stepT -= dt; if (stepT <= 0) { stepT = .3; wet ? SFX.splash() : SFX.step(); } }
+        stepT -= dt; if (stepT <= 0) { stepT = .3; wet ? SFX.splash() : SFX.step(); if (!wet) footprint(me); } }
       me.x = nx; me.y = ny;
     }
   }
@@ -301,7 +307,10 @@ function tick(now) {
   light(D.t);
 
   const vw = patchEl.clientWidth, vh = patchEl.clientHeight;
-  T.cam.x = Math.max(0, Math.min(W - vw, me.x - vw / 2)); T.cam.y = Math.max(0, Math.min(H - vh, me.y - vh * .56));
+  const lead = T.target ? Math.min(1, dist(me, T.target) / 200) : 0, ld = T.target ? Math.atan2(T.target.y - me.y, T.target.x - me.x) : 0;   // look ahead where he is going
+  const wx = Math.max(0, Math.min(W - vw, me.x + Math.cos(ld) * lead * vw * .18 - vw / 2)), wy = Math.max(0, Math.min(H - vh, me.y + Math.sin(ld) * lead * vh * .16 - vh * .56));
+  const ck = T.camSet ? Math.min(1, dt * 3.5) : 1; T.camSet = true;
+  T.cam.x += (wx - T.cam.x) * ck; T.cam.y += (wy - T.cam.y) * ck;
   if (vw > W) T.cam.x = (W - vw) / 2; if (vh > H) T.cam.y = (H - vh) / 2;
   world.style.transform = `translate3d(${-T.cam.x.toFixed(1)}px,${-T.cam.y.toFixed(1)}px,0)`;
   meEl.style.transform = `translate3d(${me.x.toFixed(1)}px,${me.y.toFixed(1)}px,0)`;
@@ -368,6 +377,61 @@ function newDay() {
   F.say('A new morning. Listen for something rustling.');
 }
 
+/* ---------- finding the way: around trees, and around water he cannot wade yet ---------- */
+const CELL = 30, GW = Math.ceil(W / CELL), GH = Math.ceil(H / CELL);
+let grid = null;
+function buildGrid() {
+  const wade = hasWaders();
+  grid = new Uint8Array(GW * GH); grid.wade = wade;
+  for (let cy = 0; cy < GH; cy++) for (let cx = 0; cx < GW; cx++) {
+    const x = (cx + .5) * CELL, y = (cy + .5) * CELL;
+    grid[cy * GW + cx] = (x < 30 || x > W - 30 || y < 60 || y > H - 20 || T.trees.some(t => Math.hypot(x - t.x, y - t.y) < 30) || (!wade && inCreek(x, y))) ? 1 : 0;
+  }
+}
+const cellOf = p => [Math.max(0, Math.min(GW - 1, Math.floor(p.x / CELL))), Math.max(0, Math.min(GH - 1, Math.floor(p.y / CELL)))];
+const free = (cx, cy) => cx >= 0 && cy >= 0 && cx < GW && cy < GH && !grid[cy * GW + cx];
+/** can he walk straight from a to b? */
+function clear(a, b) { const n = Math.ceil(dist(a, b) / (CELL / 2)); for (let i = 1; i <= n; i++) { const [cx, cy] = cellOf({ x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n }); if (!free(cx, cy)) return false; } return true; }
+/** the way from a to b as a few points; to the nearest place he can reach if b is out of bounds for him */
+export function findPath(a, b) {
+  if (!grid || grid.wade !== hasWaders()) buildGrid();
+  let [gx, gy] = cellOf(b);
+  if (!free(gx, gy)) {                                            // tapped a tree or the water: aim for the nearest free spot
+    // the free spot that is close to where he tapped and close to him: the near bank, not a long walk round to the far one
+    let best = null; const [ax, ay] = cellOf(a);
+    for (let r = 1; r < 12; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++)
+      if (Math.max(Math.abs(dx), Math.abs(dy)) === r && free(gx + dx, gy + dy)) { const d = Math.hypot(dx, dy) + Math.hypot(gx + dx - ax, gy + dy - ay) * .6; if (!best || d < best.d) best = { x: gx + dx, y: gy + dy, d }; }
+    if (!best) return [];
+    gx = best.x; gy = best.y; b = { x: (gx + .5) * CELL, y: (gy + .5) * CELL };
+  }
+  if (clear(a, b)) return [b];
+  const [sx, sy] = cellOf(a), N = GW * GH, g = new Float32Array(N).fill(Infinity), from = new Int32Array(N).fill(-1), open = [sy * GW + sx];
+  const h = i => Math.hypot(i % GW - gx, Math.floor(i / GW) - gy);
+  g[open[0]] = 0; const goal = gy * GW + gx; let found = false;
+  for (let it = 0; it < 6000 && open.length; it++) {
+    let bi = 0; for (let k = 1; k < open.length; k++) if (g[open[k]] + h(open[k]) < g[open[bi]] + h(open[bi])) bi = k;
+    const cur = open.splice(bi, 1)[0]; if (cur === goal) { found = true; break; }
+    const cx = cur % GW, cy = Math.floor(cur / GW);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const nx = cx + dx, ny = cy + dy; if (!free(nx, ny) || (dx && dy && (!free(cx + dx, cy) || !free(cx, cy + dy)))) continue;
+      const ni = ny * GW + nx, ng = g[cur] + (dx && dy ? 1.414 : 1);
+      if (ng < g[ni]) { g[ni] = ng; from[ni] = cur; if (!open.includes(ni)) open.push(ni); }
+    }
+  }
+  if (!found) return [];
+  const cells = []; for (let i = goal; i !== -1 && i !== sy * GW + sx; i = from[i]) cells.unshift({ x: (i % GW + .5) * CELL, y: (Math.floor(i / GW) + .5) * CELL });
+  cells[cells.length - 1] = b;
+  const out = []; let at = a;                                     // keep only the corners
+  for (let i = 0; i < cells.length; i++) { const next = cells[i + 1]; if (!next || !clear(at, next)) { out.push(cells[i]); at = cells[i]; } }
+  return out;
+}
+function walkTo(goal) {
+  T.path = findPath(T.me, goal); T.target = T.path.length ? T.path[0] : null;
+  if (inCreek(goal.x, goal.y) && !hasWaders() && performance.now() - bumpT > 2600) {      // he can walk to the edge, and hears why he stops there
+    bumpT = performance.now(); const lock = lockOf(WD.water), what = WD.flow === 'across' && WD.water !== 'creek' ? 'The water' : 'The creek';
+    F.say(lock ? `${what} is too deep for shoes. ${lock.text}` : `${what} is too deep for shoes.`); }
+}
+
 /* the first time, a hand shows where to touch */
 function teach() {
   try { if (localStorage.getItem('cc-trail-taught')) return; } catch (e) {}
@@ -395,7 +459,8 @@ export function enterTrail(region) {
   if (T.region !== region.id) { T.region = region.id; world = null; T.day = { t: 0, left: false, dark: false, caught: new Set() }; T.me = { x: CAMP.x + 70, y: CAMP.y + 30, face: 1 }; }
   WD = worldOf(region);
   if (!world || T.built !== region.id) { layout(); build(); T.built = region.id; teach(); }
-  else { layout(); build(); }                     // a change of clothes or companion since last time
+  else { layout(); build(); }
+  grid = null; T.path = null; T.camSet = false;                     // a change of clothes or companion since last time
   light(T.day.t); last = performance.now();
   F.say(T.day.t < .05 ? 'Put your finger where you want to walk.' : '');
 }
@@ -416,10 +481,11 @@ export function initTrail() {
     T.down = true; try { el.setPointerCapture(e.pointerId); } catch (err) {}
     const hit = e.target.closest && e.target.closest('.tspot');
     const s = hit && T.spots.find(x => x.el === hit && !x.rec.done);
-    if (s) { T.pending = s; T.target = { x: s.x, y: s.y + 34 }; }
-    else { T.pending = null; T.target = toWorld(e); }
+    if (s) { T.pending = s; walkTo({ x: s.x, y: s.y + 34 }); }
+    else { T.pending = null; walkTo(toWorld(e)); }
+    T.replan = performance.now();
   });
-  el.addEventListener('pointermove', e => { if (T.on && T.down && !T.pending) T.target = toWorld(e); }, { passive: true });
+  el.addEventListener('pointermove', e => { if (T.on && T.down && !T.pending && performance.now() - T.replan > 120) { T.replan = performance.now(); walkTo(toWorld(e)); } }, { passive: true });
   const up = () => { T.down = false; };
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   requestAnimationFrame(tick);

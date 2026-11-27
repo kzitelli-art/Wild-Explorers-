@@ -958,3 +958,7 @@ body.choosing nav h1{display:none!important}
 .gcard{position:relative}
 .rklevel span{font-size:15px;margin-top:-14px;letter-spacing:.02em}
 .region.world .about{width:44px;height:44px}
+/* footprints behind him on the trail */
+.tprint{position:absolute;width:9px;height:13px;margin:-6px 0 0 -8px;border-radius:50% 50% 45% 45%;background:rgba(40,28,16,.32);animation:tprint 2.6s ease-out forwards;pointer-events:none}
+.tprint.r{margin-left:2px}
+@keyframes tprint{0%{opacity:.9}100%{opacity:0}}
