@@ -250,7 +250,7 @@ export function wardrobe(openSheet, closeSheet, after) {
 }
 
 /* ---------- trail buddy: any animal he has caught can walk the trail with him ---------- */
-/** can this animal be a buddy? caught (not just spotted), and not a fish (fish stay in the water) */
-export const canBuddy = (s, st = S) => { const f = s && st.found[s.id]; return !!f && f.state !== 'spotted' && (HABITATS[s.habitat] || {}).encounter !== 'fish'; };
+/** can this animal be a buddy? caught (not just spotted); not a fish (fish stay in the water); not a protected animal (look, don't touch) */
+export const canBuddy = (s, st = S) => { const f = s && st.found[s.id]; return !!f && f.state !== 'spotted' && !s.protected && (HABITATS[s.habitat] || {}).encounter !== 'fish'; };
 /** the buddy's species, or null */
 export const buddyOf = (st = S) => { const s = st.profile && st.profile.buddy && byId(st.profile.buddy); return s && canBuddy(s, st) ? s : null; };

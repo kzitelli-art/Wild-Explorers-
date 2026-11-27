@@ -8,10 +8,10 @@ import { rank, skills, kit, badgeBook, badgeTier } from './progress.js';
 import { $, esc, show, toast } from './ui.js';
 import { syncState, turnOn, turnOff, syncAll } from './sync.js';
 import { detail, tally } from './guide.js';
-import { byId } from './data.js';
+import { byId, artFit } from './data.js';
 
 export { avatar } from './character.js';
-import { avatar, wardrobe, unseen, petSvg, markMeritsSeen } from './character.js';
+import { avatar, wardrobe, unseen, petSvg, markMeritsSeen, buddyOf } from './character.js';
 import { meritsHtml } from './merits.js';
 import { speak } from './ui.js';
 import { openSheet, closeSheet } from './ui.js';
@@ -41,10 +41,10 @@ function bindGrownup() {
 }
 
 export function renderMe() {
-  const rk = rank(), ks = kit(), look = S.profile.look;
+  const rk = rank(), ks = kit(), look = S.profile.look, bud = buddyOf();
   $('me').innerHTML = `
   <div class="mecard">
-   <div class="mefig">${avatar(look, S, 220, { pet: true })}</div>
+   <div class="mefig">${avatar(look, S, 220, { pet: true })}${bud ? `<button class="mebuddy" id="mebuddy" aria-label="Trail buddy: ${esc(bud.name)}">${artFit(bud, 64)}<i>Trail buddy</i></button>` : ''}</div>
    <div class="meinfo">
     <h2><button class="namebtn" id="namebtn">${S.profile.name ? esc(S.profile.name) : 'Add your name'}<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20 L5 15 L15 5 L19 9 L9 19Z M13 7 L17 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></h2>
     <div class="merank">Level ${rk.level} &middot; ${rk.title}</div>
@@ -57,6 +57,7 @@ export function renderMe() {
   <h3 class="mehead">For grown-ups</h3>
   <div class="grownup" id="grownup">${grownupHtml()}</div>`;
   bindGrownup();
+  if ($('mebuddy')) $('mebuddy').onclick = () => detail(bud);
   $('meswitch').onclick = () => window.dispatchEvent(new Event('cc-who'));
   $('namebtn').onclick = () => {
     openSheet(`<h3>What is your name?</h3><form class="recform" onsubmit="return false"><label class="whoname">Your name<input type="text" id="n-name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(S.profile.name || '')}"></label></form>
