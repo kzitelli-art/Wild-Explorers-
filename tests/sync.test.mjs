@@ -31,7 +31,7 @@ test('turn on online saves on one iPad, enter the code on another: everyone come
   // iPad B: a new device. Make an explorer, then use the family code from A.
   const ctx = await browser.newContext({ viewport: { width: TABLET.width, height: TABLET.height }, hasTouch: true, isMobile: true });
   const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(String(e)));
-  await ctx.addInitScript(() => localStorage.setItem('cc-dev-unlimited', '1'));
+  await ctx.addInitScript(() => { localStorage.setItem('cc-dev-unlimited', '1'); localStorage.setItem('cc-skip-title', '1'); });
   await page.goto(url + '?trail=0');
   const b = { page, ctx, vp: TABLET, errors };
   await page.waitForSelector('#v-who.on #playbtn'); await tap(b, page.locator('#playbtn'));

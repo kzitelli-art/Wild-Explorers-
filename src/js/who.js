@@ -8,7 +8,7 @@ import { explorers, choose, addExplorer, peek, currentId } from './explorers.js'
 import { kit, totalCaught } from './progress.js';
 import { avatar } from './character.js';
 import { $, esc, spk, show, toast } from './ui.js';
-import { WARDROBE } from './data.js';
+import { WARDROBE, REGIONS, byId, artFit } from './data.js';
 import { SFX } from './sound.js';
 
 let onPick = () => {};
@@ -37,7 +37,45 @@ const homeScene = `<svg class="homescene" viewBox="0 0 400 300" preserveAspectRa
   <path d="M0 250 Q100 232 200 252 T400 244 L400 300 L0 300Z" fill="#46713f"/>
   <path d="M150 300 Q190 262 250 256 Q320 250 400 262 L400 274 Q320 262 258 270 Q214 276 196 300Z" fill="#8ccbd8"/></svg>`;
 
+/* ============ THE TITLE ============
+   The first thing on the screen each time the game opens (Kameron,
+   2026-11-27: the opening "feels off, not impressive, and into the game
+   already"): a painted valley filling the screen, the name of the game, an
+   animal from each world, and one big Play. Nothing to read or decide. */
+let titleSeen = false;
+const skipTitle = () => { try { return localStorage.getItem('cc-skip-title') === '1'; } catch (e) { return false; } };
+const titleScene = `<svg class="titlescene" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb4d8"/><stop offset=".45" stop-color="#bfe4ea"/><stop offset=".7" stop-color="#f6ecc6"/></linearGradient>
+   <radialGradient id="tsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8cf"/><stop offset=".45" stop-color="#ffe98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe98a" stop-opacity="0"/></radialGradient></defs>
+  <rect width="400" height="700" fill="url(#tsky)"/>
+  <circle class="tsun" cx="318" cy="318" r="120" fill="url(#tsun)"/><circle cx="318" cy="318" r="30" fill="#fff6c4"/>
+  <g class="tcloud c1" fill="#fff" opacity=".9"><ellipse cx="70" cy="90" rx="46" ry="15"/><ellipse cx="100" cy="80" rx="30" ry="16"/><ellipse cx="46" cy="84" rx="22" ry="11"/></g>
+  <g class="tcloud c2" fill="#fff" opacity=".8"><ellipse cx="300" cy="60" rx="38" ry="12"/><ellipse cx="326" cy="53" rx="24" ry="12"/></g>
+  <path d="M0 420 L60 350 L110 392 L170 322 L240 398 L300 340 L360 384 L400 356 L400 700 L0 700Z" fill="#9fc0b4"/>
+  <path d="M0 450 Q70 398 150 430 T300 410 T400 428 L400 700 L0 700Z" fill="#8fb97c"/>
+  ${[18, 46, 78, 322, 352, 384].map((x, i) => `<path d="M${x} ${420 + (i % 2) * 8 - 44} L${x + 16} ${432 + (i % 2) * 8} L${x - 16} ${432 + (i % 2) * 8}Z" fill="${i % 2 ? '#2f5a36' : '#3d6b3e'}"/>`).join('')}
+  <path d="M0 492 Q90 446 190 480 T400 470 L400 700 L0 700Z" fill="#5f8f55"/>
+  <path d="M0 560 Q100 528 200 556 T400 544 L400 700 L0 700Z" fill="#46713f"/>
+  <path d="M120 700 Q150 610 230 580 Q300 556 400 574 L400 600 Q310 584 250 606 Q196 628 186 700Z" fill="#8ccbd8"/>
+  <path d="M150 700 Q170 630 236 598" fill="none" stroke="#c9ecf2" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M0 640 Q120 610 220 650 T400 640 L400 700 L0 700Z" fill="#35592f"/></svg>`;
+function showTitle() {
+  titleSeen = true;
+  document.body.classList.add('choosing', 'titling');
+  const heroes = REGIONS.map(r => byId((r.heroes || [])[1] || (r.heroes || [])[0])).filter(Boolean).slice(0, 4);
+  $('who').innerHTML = `<div class="titlepage">${titleScene}
+   <div class="titletop"><h1 class="titlename"><span>Wild</span><span>Explorers</span></h1>
+    <p class="titletag">Find them. Catch them. Know them.</p></div>
+   <div class="titleheroes" aria-hidden="true">${heroes.map((s, i) => `<span class="th th${i}">${artFit(s, i % 2 ? 96 : 120)}</span>`).join('')}</div>
+   <button class="titleplay" id="startbtn"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="currentColor"/></svg>Play</button></div>`;
+  $('startbtn').onclick = () => { SFX.chime(); document.body.classList.remove('titling');
+    const list = explorers().filter(e => peek(e.id));
+    if (list.length === 1) pick(list[0].id); else showWho(); };          // one explorer: straight in (the name pill on the next screen changes explorer)
+  show('who');
+}
+
 export function showWho() {
+  if (!titleSeen && !skipTitle()) return showTitle();
   document.body.classList.add('choosing');
   const list = explorers().map(e => [e.id, peek(e.id)]).filter(([, st]) => st);
   const cur = list.find(([id]) => id === currentId()) || list[0];
