@@ -3,3 +3,6 @@ dist/
 src/generated/
 tests/screenshots/
 tests/.v0.html
+
+# packaged copies, not source
+*.zip
