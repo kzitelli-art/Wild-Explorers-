@@ -64,7 +64,8 @@
   ],
   "checked": "search-extract",
   "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is a rough body length without tail; sources give total length 6.5 to 9 cm (2.5 to 3.5 in) with tail, so body length is NOT confirmed. Red mouth and tail drop from the Wikipedia summary plus a National Zoo passage on leaf-tailed geckos quoted on thekidshouldseethis.com. Clutch usually two eggs (some say two to three). Lives low in the forest, closer to the ground than many tree lizards (earth.com). Rare because it is a celebrated, hard-to-spot find; IUCN status not checked.",
-  "legs": 4
+  "legs": 4,
+  "tier": "legendary"
  },
  {
   "id": "mossy-leaf-tailed-gecko",
@@ -956,7 +957,8 @@
    "https://a-z-animals.com/animals/brookesia-micra/"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm is maximum male snout-vent length (16 mm, original description); total length up to about 29 mm. Colour (dark brown, beige in front of the eyes, tail dark brown at base, orange in the middle, yellowish at the tip) from the PLoS ONE description. Diet is NOT studied: only a popular site (a-z-animals) says springtails, mites and tiny insects, so Eats says 'Probably'. 'Hatch from eggs' is the general Brookesia/chameleon pattern, not a species record. Confused-with points at the existing brown-leaf-chameleon (Brookesia superciliaris)."
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (amphibiaweb.org and en.wikipedia.org did not resolve), facts come from WebSearch result summaries. mm is maximum male snout-vent length (16 mm, original description); total length up to about 29 mm. Colour (dark brown, beige in front of the eyes, tail dark brown at base, orange in the middle, yellowish at the tip) from the PLoS ONE description. Diet is NOT studied: only a popular site (a-z-animals) says springtails, mites and tiny insects, so Eats says 'Probably'. 'Hatch from eggs' is the general Brookesia/chameleon pattern, not a species record. Confused-with points at the existing brown-leaf-chameleon (Brookesia superciliaris).",
+  "tier": "legendary"
  },
  {
   "id": "parsons-chameleon",

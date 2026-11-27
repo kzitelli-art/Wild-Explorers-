@@ -363,7 +363,8 @@
   ],
   "checked": "search-extract",
   "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is FOREWING length and is an estimate (half of the roughly 20 cm wingspan); no forewing figure found. Lifespan varies by source (4 to 5 days, 4 to 6 days, about a week, under 12 days). All figures come from general fact sites and Wikipedia, no museum page was reached. Yellow with red tails is well known but was not in the snippets. curl=true means it sits still by day (not sourced).",
-  "legs": 6
+  "legs": 6,
+  "tier": "legendary"
  },
  {
   "id": "sunset-moth",

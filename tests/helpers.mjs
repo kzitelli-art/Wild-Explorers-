@@ -17,7 +17,7 @@ export const VIEWPORTS = [
   { name: 'desktop', width: 1280, height: 800,  touch: false },
 ];
 
-export async function open(browser, vp, { url = URL0, query = '', init, offline = true, place = 'forest', trail = false, explorer = 'Sam' } = {}) {
+export async function open(browser, vp, { url = URL0, query = '', init, offline = true, place = 'forest', trail = false, explorer = 'Sam', limits = false } = {}) {
   if (!trail && !process.env.CC_LEGACY) query += (query ? '&' : '?') + 'trail=0';      // the older tests drive the patch screen directly
   const ctx = await browser.newContext({
     viewport: { width: vp.width, height: vp.height },
@@ -34,6 +34,7 @@ export async function open(browser, vp, { url = URL0, query = '', init, offline 
     if (offline && !u.startsWith('http://127.0.0.1') && !u.startsWith('http://localhost')) { external.push(u); return route.abort(); }
     return route.continue();
   });
+  if (!limits) await ctx.addInitScript(() => { try { localStorage.setItem('cc-dev-unlimited', '1'); } catch (e) {} });   // the hourly turns would stop long tests
   if (init) await ctx.addInitScript(init);
   await page.goto(url + query, { waitUntil: 'domcontentloaded' });
   const h = { ctx, page, errors, external, vp };

@@ -9,6 +9,8 @@
 import { SITES, byId } from '../data.js';
 import { critArt } from '../render.js';
 import { makeCrit } from '../field.js';
+import { weightToday, vigour } from '../rarity.js';
+import { blocked, useTurn } from '../stamina.js';
 import { SFX } from '../sound.js';
 import { $ } from '../ui.js';
 
@@ -30,6 +32,7 @@ export const FISHING = {
   surge: [1.4, 3],       // seconds between the fish's runs
   surgeReel: .5,         // a run halves how fast he gains line
   surgePull: .9,         // and strains the line harder
+  maxFight: 1.9,         // the hardest any fish may pull: still landable, in about 28 s of careful reeling (tested in a simulation)
   heavy: .35,            // how much a hard fighter slows the reel (tuned so a muskie takes ~18 s, a bluegill ~5 s)
 };
 const R = (a, b) => a + Math.random() * (b - a);
@@ -37,9 +40,9 @@ let bait = 'worm';
 let root = null, svg = null, bar = null, meter = null, st = null, leaveText = '';
 
 /** what takes the bait at this spot: pool weight times how much it likes this bait */
-export function pickFish(pool, baitId, rnd = Math.random) {
+export function pickFish(pool, baitId, rnd = Math.random, site = '', day) {
   const list = Object.entries(pool).map(([id, w]) => [byId(id), w]).filter(([s]) => s && s.fish)
-    .map(([s, w]) => [s, w * ((s.fish.bait || {})[baitId] || 1)]);
+    .map(([s, w]) => [s, weightToday(site, s.id, w, day) * ((s.fish.bait || {})[baitId] || 1)]);   // the spot, the day, the tier, the bait
   let t = list.reduce((a, [, w]) => a + w, 0) * rnd();
   for (const [s, w] of list) if ((t -= w) <= 0) return s;
   return list.length ? list[list.length - 1][0] : null;
@@ -94,8 +97,10 @@ function toAim(F, line) {
   F.say(line || 'Pick a bait. Then tap the water to cast.');
 }
 function cast(F, x, y) {
+  const why = blocked(); if (why) { SFX.nope(); F.say(why); return; }
+  useTurn();
   const tip = rodTip();
-  st.fish = pickFish(SITES[F.site.type].pool, bait);
+  st.fish = pickFish(SITES[F.site.type].pool, bait, Math.random, F.site.type);
   if (!st.fish) return;
   bar.classList.add('off');
   Object.assign(st, { phase: 'cast', t: 0, from: tip, to: { x, y }, bob: { x: tip.x, y: tip.y, dip: 0, under: false } });
@@ -112,19 +117,19 @@ function land(F) {
 }
 function hook(F) {
   const f = st.fish.fish;
-  Object.assign(st, { phase: 'reel', t: 0, got: .08, tension: .25, over: 0, surgeIn: R(...FISHING.surge), surging: 0, fight: f.fight });
+  Object.assign(st, { phase: 'reel', t: 0, got: .08, tension: .25, over: 0, surgeIn: R(...FISHING.surge), surging: 0, fight: st.fight });
   st.bob.under = false; st.bob.dip = 0; SFX.bite();
   F.say('Got it! Hold to reel. Let go when the line goes red.');
 }
 function landed(F) {
-  const s = st.fish, inch = rollInches(s), mm = Math.round(inch * 25.4), mul = mm / s.mm;
+  const s = st.fish, inch = st.inch, mm = Math.round(inch * 25.4), mul = mm / s.mm;
   const sc = Math.min(2.2, Math.max(.9, F.ARTS * 1.6));
   const c = makeCrit(s, st.W * .5, st.H * .5, 0, critArt(s, sc, false), sc, mul);
   c.mm = mm; c.inches = inch; c.state = 'caught'; c.el.classList.add('landed');
   c.el.style.transform = `translate(${st.W * .5}px,${st.H * .5}px) translate(-50%,-50%)`;
   SFX.chime(); ripple(st.bob.x, st.bob.y, true);
   F.pop(st.W * .5, st.H * .3, `${inch} inches!`, true);
-  F.say(s.rare ? 'A real trophy. Hold still and look at it.' : 'Landed it!');
+  F.say(s.tier === 'legendary' ? 'A legend! Hardly anyone ever lands one of these.' : s.rare ? 'A real trophy. Hold still and look at it.' : 'Landed it!');
   Object.assign(st, { phase: 'landed', t: 0, bob: null, shadow: null });
 }
 function snapped(F) {
@@ -176,7 +181,9 @@ export const fish = {
       if (st.nibbles.length && st.t > st.nibbles[0]) { st.nibbles.shift(); st.nib = .22; ripple(st.bob.x, st.bob.y); SFX.curl(); }
       if (st.nib > 0) { st.nib -= dt; st.bob.dip += 5; }
       if (st.t > st.biteAt) {
-        Object.assign(st, { phase: 'bite', t: 0, window: FISHING.window * (1.15 - (f.fight - 1) * .25) / Math.sqrt(F.pace) });
+        const vg = vigour(st.fish), inch = rollInches(st.fish), [a, b] = st.fish.lengthIn, big = b > a ? (inch - a) / (b - a) : .5;
+        st.inch = inch; st.fight = Math.min(FISHING.maxFight, f.fight * (1 + (vg.fight * (.88 + big * .3) - 1) * .6));   // rarer and bigger pull harder, never past winnable
+        Object.assign(st, { phase: 'bite', t: 0, window: FISHING.window * (1.15 - (f.fight - 1) * .25) * vg.window / Math.sqrt(F.pace) });
         st.bob.under = true; st.bob.dip = 10; SFX.bite(); ripple(st.bob.x, st.bob.y, true);
         F.say('Now! Tap!');
       }

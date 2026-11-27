@@ -5,6 +5,9 @@
    favourite animal keeps having more to say. Everything on the card comes
    from the species record; nothing is invented for the card. */
 import { HABITATS, REGIONS, SPECIES, artFit } from './data.js';
+import { tierOf } from './rarity.js';
+/** a small tag for how rare it is: nothing for common, so the rare ones stand out */
+export const tierTag = (s, cls) => { const t = tierOf(s); return t === 'common' ? '' : `<em class="${cls} t-${t}">${{ uncommon: 'Uncommon', rare: '&#9733; Rare', legendary: '&#9733;&#9733; Legendary' }[t]}</em>`; };
 import { S } from './state.js';
 import { rOf, mastered } from './research.js';
 import { esc, spk } from './ui.js';
@@ -41,9 +44,9 @@ const chip = (k, v, wide = '') => `<div class="tc-chip${wide}"><svg viewBox="0 0
 export function cardHtml(s, { fact = 0, isNew = false, mm = null, st = S, studied = true } = {}) {
   const r = regionFor(s), facts = factsOf(s), n = learned(s, st), f = facts[Math.min(fact, facts.length - 1)];
   const gold = mastered(s, st), size = mm || s.mm, c = s.chips || {};
-  return `<div class="tcard${s.rare ? ' rare' : ''}${gold ? ' gold' : ''}" style="--c1:${r.colors[0]};--c2:${r.colors[1]}">
+  return `<div class="tcard${tierOf(s) === 'rare' || tierOf(s) === 'legendary' ? ' rare' : ''}${tierOf(s) === 'legendary' ? ' legend' : ''}${gold ? ' gold' : ''}" style="--c1:${r.colors[0]};--c2:${r.colors[1]}">
    <div class="tc-top"><b>${esc(s.name)}</b><span>#${cardNumber(s)} &middot; ${esc(r.name)}</span></div>
-   <button class="tc-art" data-zoom="${s.id}" aria-label="Look closer">${artFit(s, 190)}${s.rare ? '<em class="tc-rare">Rare</em>' : ''}</button>
+   <button class="tc-art" data-zoom="${s.id}" aria-label="Look closer">${artFit(s, 190)}${tierTag(s, 'tc-rare')}</button>
    ${studied ? `<div class="tc-sci"><i>${esc(s.sci)}</i></div>` : ''}
    <div class="tc-chips">
     ${chip('size', `<b>${size} mm</b> &middot; ${sizeLike(size)}<span class="tc-bar"><i style="width:${sizeBar(size)}%"></i></span>`, ' wide')}

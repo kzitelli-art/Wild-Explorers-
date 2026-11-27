@@ -744,7 +744,8 @@
    "https://triblive.com/sports/fishing-report-loyalhanna-creek-offering-steady-action-with-trout"
   ],
   "checked": "search-extract",
-  "notes": "RARE pick. A colour variant of the rainbow trout (same species, Oncorhynchus mykiss), not golden trout (O. aguabonita). STOCKED only: PFBC stocks about 18,000 in 2026 (up from about 14,000 in 2025), averaging 14 in and 1.5 lb. I found no PFBC record naming the Loyalhanna as a golden-rainbow water specifically; a fishing report describes a 19-inch golden rainbow caught in the Loyalhanna delayed-harvest stretch (likely from trophy brood stock). mm 360 = the 14 in PFBC average."
+  "notes": "RARE pick. A colour variant of the rainbow trout (same species, Oncorhynchus mykiss), not golden trout (O. aguabonita). STOCKED only: PFBC stocks about 18,000 in 2026 (up from about 14,000 in 2025), averaging 14 in and 1.5 lb. I found no PFBC record naming the Loyalhanna as a golden-rainbow water specifically; a fishing report describes a 19-inch golden rainbow caught in the Loyalhanna delayed-harvest stretch (likely from trophy brood stock). mm 360 = the 14 in PFBC average.",
+  "tier": "legendary"
  },
  {
   "id": "smallmouth-bass",
@@ -1124,7 +1125,8 @@
    "https://triblive.com/sports/fishing-report-loyalhanna-creek-offering-steady-action-with-trout"
   ],
   "checked": "search-extract",
-  "notes": "RARE pick. mm is typical adult total length (a source gives 30 to 36 in commonly; 860 mm is about 34 in). Native to the Allegheny/Ohio drainage. In the drainage: PFBC long stocked muskies in Loyalhanna Lake (catches were poor and stocking there was to be discontinued), and a fishing report says big muskies from the reservoir follow the creek upstream at night. A real but uncommon creek catch, which suits a trophy. 'Longer than you are tall' compares about 34 in or more with a six-year-old (about 45 in): true only for big ones, so the bit says 'can'."
+  "notes": "RARE pick. mm is typical adult total length (a source gives 30 to 36 in commonly; 860 mm is about 34 in). Native to the Allegheny/Ohio drainage. In the drainage: PFBC long stocked muskies in Loyalhanna Lake (catches were poor and stocking there was to be discontinued), and a fishing report says big muskies from the reservoir follow the creek upstream at night. A real but uncommon creek catch, which suits a trophy. 'Longer than you are tall' compares about 34 in or more with a six-year-old (about 45 in): true only for big ones, so the bit says 'can'.",
+  "tier": "legendary"
  },
  {
   "id": "common-snapping-turtle",

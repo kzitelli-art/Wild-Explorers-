@@ -21,7 +21,12 @@ export const TUNING = {
   grabMouse: 30,
   freezeMs: 480,          // everything holds still before it scatters (was 640)
   freezeRareMs: 800,      // longer when a rare is under there (was 1000)
-  rareChance: 0.14,       // per flip
+  rareChance: 0.14,       // per flip, on an ordinary day; today's luck at the spot moves it (rarity.js)
+  rareMax: 0.4,
+  turnsPerHour: 25,       // things turned over plus casts, in any rolling hour (Kameron)
+  antivenomDaily: 2,      // vials he starts each new day with
+  antivenomMax: 3,
+  venomRestMin: 10,       // resting after a bite with no anti-venom           // never more than this, however lucky the spot
   closeScale: 1.5,        // close-up art scale
   closeSpeed: 1.55,       // close-up speed multiplier (was 1.25)
   pace: [0.9, 1.5],       // the game keeps up with him: speed rises when he catches most of them, eases when he misses

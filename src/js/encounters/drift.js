@@ -90,7 +90,7 @@ export const drift = {
       const d = c.d;
       if (F.phase === 'run' && c.t > c.go) {
         const [fx, fy] = flow(c.x, c.y, W, H);
-        let k = d.speed, lat = 0;
+        let k = d.speed * c.vig.speed, lat = 0;
         if (d.burst || d.hold) { c.bt -= dt; if (c.bt <= 0) { c.moving = !c.moving;
           c.bt = c.moving ? .35 + Math.random() * .5 : (d.hold ? .5 + Math.random() * .9 * d.hold : .3 + Math.random() * .4);
           c.lat = (Math.random() - .5) * 2 * (d.sway || 0); } }
@@ -110,7 +110,7 @@ export const drift = {
         if (net.down && net.set && Math.abs(c.x - net.x) < net.w / 2 + c.s.move.size && c.y > net.y - 8 && c.y < net.y + net.w * .4) {
           c.state = 'caught'; c.el.classList.add('gone'); SFX.pop();
           const r = rOf(c.s.id), rec = r.n > 0 && c.mm > (r.best || 0);
-          F.pop(c.x, net.y, c.s.rare ? `${c.mm} mm, got it!` : rec ? `${c.mm} mm, a record` : `${c.mm} mm`, rec || c.s.rare);
+          F.pop(c.x, net.y, c.s.tier === 'legendary' ? 'Legendary!' : c.s.rare ? `${c.mm} mm, got it!` : rec ? `${c.mm} mm, a record` : `${c.mm} mm`, rec || c.s.rare);
         } else if (c.y > H + 40) F.spotted(c);
       }
       const crawl = F.phase === 'run' && c.t > c.go && d.style !== 'tumble' && c.moving !== false;

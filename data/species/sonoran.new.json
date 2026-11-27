@@ -61,7 +61,8 @@
    "https://www.desertmuseum.org/kids/oz/long-fact-sheets/Gila%20Monster.php"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is TOTAL length including the tail (18 to 22.5 inches, Desert Museum fact sheet); no snout-vent length was found. \"One of only two venomous lizards\" is the Desert Museum wording (Gila monster and beaded lizard). Colours in the drawing (pink-orange net on black, beaded scales) follow the real animal but were not confirmed in a search summary. How it raises young was not searched."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is TOTAL length including the tail (18 to 22.5 inches, Desert Museum fact sheet); no snout-vent length was found. \"One of only two venomous lizards\" is the Desert Museum wording (Gila monster and beaded lizard). Colours in the drawing (pink-orange net on black, beaded scales) follow the real animal but were not confirmed in a search summary. How it raises young was not searched.",
+  "tier": "legendary"
  },
  {
   "id": "regal-horned-lizard",

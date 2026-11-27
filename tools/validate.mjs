@@ -64,6 +64,7 @@ export function validate(d, { needSources = true } = {}) {
       if (!(f.fight >= .5 && f.fight <= 2)) err(who, 'a fish needs fish.fight between 0.5 and 2');
       if (!f.bait || !Object.keys(f.bait).every(b => BAITS.includes(b) && f.bait[b] > 0)) err(who, `fish.bait must map bait (${BAITS}) to a number above 0`);
       if (!(s.lengthIn && s.lengthIn.length === 2 && s.lengthIn[0] > 0 && s.lengthIn[1] >= s.lengthIn[0])) err(who, 'a fish needs lengthIn [smallest, biggest] in inches'); }
+    if (s.tier != null && !['legendary'].includes(s.tier)) err(who, 'tier, if given, must be "legendary" (the other tiers come from the data)');
     if (s.water != null && !['sensitive', 'moderate', 'tolerant'].includes(s.water)) err(who, 'water must be sensitive, moderate, tolerant or null');
     const urls = Array.isArray(s.sources) ? s.sources : [];
     if (!urls.every(u => /^https?:\/\/\S+$/.test(u))) err(who, 'sources must be URLs');

@@ -250,7 +250,8 @@
   ],
   "checked": "search-extract",
   "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is body length of a large adult; the largest reliably measured specimen is 167 mm. Source wording is 'largest reliably measured specimen is 16.7 cm' so the game says 'one of the largest', not 'the largest'. A grub size of 30 cm is only a guess from boreholes and is left out. Microhabitat is uncertain: adults are mostly seen flying to lights.",
-  "legs": 6
+  "legs": 6,
+  "tier": "legendary"
  },
  {
   "id": "hercules-beetle",

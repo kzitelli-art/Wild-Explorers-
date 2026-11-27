@@ -9,6 +9,8 @@ import { SITES, HABITATS, REGIONS, art, artFit, byId as SPECIES_BY } from './dat
 import { S, save } from './state.js';
 import { rOf, weightOf } from './research.js';
 import { pickSpawn } from './spawn.js';
+import { vigour } from './rarity.js';
+import { blocked, useTurn } from './stamina.js';
 import { COARSE, perf, perfReset, dbg, prewarm } from './render.js';
 import { $, openSheet, closeSheet, toast, show, spk } from './ui.js';
 import { renderMap } from './map.js';
@@ -35,7 +37,7 @@ export const F = {
   clock: 0, misses: 0, running: true,
   SCALE: 1, ARTS: .8, GRAB: 30, CUPR: 27,
   box: null,
-  say, pop, mark, spotted,
+  say, pop, mark, spotted, finish,
   visit: new Set(), trail: false,
   pace: 1,
 };
@@ -143,6 +145,10 @@ function clearStage() {
 /* ---------- the closeup ---------- */
 export function flip(site) {
   if (F.phase !== 'idle' || site.done) return;
+  if (habitat().encounter !== 'fish') {                       // fishing spends its turns on casts instead
+    const why = blocked(); if (why) { SFX.nope(); say(why); return; }
+    useTurn();
+  }
   SFX.thud();
   site.done = true; F.site = site; F.misses = 0; F.clock = 0;
   site.el.classList.add('flipped');
@@ -163,7 +169,7 @@ export function flip(site) {
   u.innerHTML = coverArt(siteCfg(), uw, uh);
   stage.appendChild(u);
 
-  const { picks, hasRare } = pickSpawn(siteCfg(), { weight: weightOf, cap: F.SCALE < .7 ? 4 : Infinity });
+  const { picks, hasRare } = pickSpawn(siteCfg(), { weight: weightOf, cap: F.SCALE < .7 ? 4 : Infinity, site: F.site.type });
   F.hasRare = hasRare;
   F.enc = ENCOUNTERS[habitat().encounter];
   $('timer').style.display = F.enc.limit ? 'block' : 'none';
@@ -174,7 +180,7 @@ export function flip(site) {
 export function makeCrit(s, x, y, dir, html, scale, mul) {
   const el = document.createElement('div'); el.className = 'crit hot';
   el.innerHTML = SHADOW + html; stage.appendChild(el);
-  const c = { s, el, x, y, t: 0, state: 'live', dir, mul, mm: Math.round(s.mm * mul), scale };
+  const c = { s, el, x, y, t: 0, state: 'live', dir, mul, mm: Math.round(s.mm * mul), scale, vig: vigour(s) };
   F.crits.push(c); return c;
 }
 export const SHADOW = '<i class="cs"></i>';      // a soft shadow that travels with the animal

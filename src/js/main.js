@@ -1,4 +1,5 @@
 import { BUILD, TUNING } from './config.js';
+import { initStamina, paint as paintStamina } from './stamina.js';
 import { S, loadStored } from './state.js';
 import { initExplorers } from './explorers.js';
 const QS0 = new URLSearchParams(location.search);
@@ -16,7 +17,7 @@ import { initShell } from './shell.js';
 import { initSound } from './sound.js';
 import { initTrail, T as trail, TRAIL_TUNE } from './trail.js';
 
-initTabs(); initSpeech(); initDebug();
+initTabs(); initSpeech(); initDebug(); initStamina();
 whenShown('museum', renderCase);
 whenShown('guide', () => renderGuide());
 whenShown('me', renderMe);
@@ -33,6 +34,7 @@ const enter = r => {
 };
 initWho(enter);
 addEventListener('cc-who', () => {
+  paintStamina();
   if (F.phase === 'freeze' || F.phase === 'run') return toast('Finish this turn first.');
   toMap(); showWho();
 });

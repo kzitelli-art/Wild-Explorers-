@@ -9,6 +9,7 @@ import { migrate, normalise, blank, readExport, photoKey, sizeFix, SAVE_VERSION 
 import { SPECIES, byId, LEGACY_IDS, SITES } from '../src/js/data.js';
 import { weightOf, mastered, RESEARCH } from '../src/js/research.js';
 import { pickSpawn, buildPool } from '../src/js/spawn.js';
+import { tierOf, TIERS, TIER_ORDER, luck, vigour } from '../src/js/rarity.js';
 
 const V3 = JSON.parse(fs.readFileSync(ROOT + '/tests/fixtures/v3-export.json', 'utf8'));
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -107,19 +108,41 @@ test('spawn weighting: familiar things recede', () => {
 });
 
 test('spawn: rares are held out of the normal draw, at most two of a kind, phone cap', () => {
-  const cfg = SITES.log, { pool, rares } = buildPool(cfg);
-  assert.ok(rares.length && rares.every(r => r.rare) && pool.every(p => !p.rare));
-  assert.equal(pool.length, Object.entries(cfg.pool).filter(([id]) => !byId(id).rare).reduce((a, [, w]) => a + w, 0));
+  const cfg = SITES.log, { pool, rares } = buildPool(cfg, undefined, 'log', '2026-6-1');
+  assert.ok(rares.length && rares.every(([r]) => r.rare || r.tier === 'legendary') && pool.every(([p]) => !p.rare));
+  assert.equal(pool.length + rares.length, Object.keys(cfg.pool).filter(id => byId(id)).length);
   let seed = 7; const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   let rareFlips = 0;
   for (let i = 0; i < 2000; i++) {
-    const { picks, hasRare } = pickSpawn(cfg, { rng, cap: 4 });
+    const { picks, hasRare } = pickSpawn(cfg, { rng, cap: 4, site: 'log', day: '2026-6-1' });
     assert.ok(picks.length >= 1 && picks.length <= 4);
     for (const p of picks) assert.ok(picks.filter(x => x.id === p.id).length <= 2);
-    assert.equal(picks.some(p => p.rare), hasRare); if (hasRare) rareFlips++;
+    assert.equal(picks.some(p => p.rare || p.tier === 'legendary'), hasRare); if (hasRare) rareFlips++;
   }
-  assert.ok(rareFlips > 200 && rareFlips < 360, `rare on about 14% of flips, got ${rareFlips / 20}%`);
-  assert.equal(pickSpawn(cfg, { rng: () => 0.99 }).hasRare, false);
+  assert.ok(rareFlips > 40 && rareFlips <= 800, `rares turn up now and then, never more than 40%: ${rareFlips / 20}%`);
+  assert.equal(pickSpawn(cfg, { rng: () => 0.99, site: 'log' }).hasRare, false);
+});
+
+test('rarity: tiers from the data, daily luck per spot, harder to catch the rarer it is', () => {
+  const rare = byId('hellbender') || SPECIES.find(s => s.rare), common = SPECIES.find(s => !s.rare && !s.tier && tierOf(s) === 'common');
+  assert.equal(tierOf(rare), rare.tier || 'rare'); assert.equal(tierOf(common), 'common');
+  const legend = SPECIES.filter(s => s.tier === 'legendary');
+  assert.ok(legend.length >= 4, 'a few legendary trophies');
+  for (const t of TIER_ORDER.slice(1)) {                        // each tier is rarer and harder than the one before
+    const a = TIERS[TIER_ORDER[TIER_ORDER.indexOf(t) - 1]], b = TIERS[t];
+    assert.ok(b.odds < a.odds && b.speed > a.speed && b.startle < a.startle && b.window < a.window && b.fight > a.fight, t);
+  }
+  // luck: the same all day, different from day to day and spot to spot, inside the tier's range
+  assert.equal(luck('log', rare.id, '2026-6-1'), luck('log', rare.id, '2026-6-1'));
+  const days = Array.from({ length: 60 }, (_, i) => luck('log', rare.id, `2026-${1 + (i % 12)}-${1 + i % 28}`));
+  assert.ok(new Set(days.map(x => x.toFixed(3))).size > 40, 'changes from day to day');
+  assert.ok(Math.max(...days) / Math.min(...days) > 3, 'some days are much luckier');
+  const [lo, hi] = TIERS[tierOf(rare)].luck; assert.ok(days.every(x => x >= lo && x <= hi));
+  // vigour: individuals differ, around the tier's numbers
+  let k = 0; const r = () => ((k = (k * 9301 + 49297) % 233280) / 233280);
+  const vs = Array.from({ length: 200 }, () => vigour(rare, r).speed);
+  assert.ok(Math.min(...vs) < TIERS[tierOf(rare)].speed && Math.max(...vs) > TIERS[tierOf(rare)].speed);
+  assert.ok(vigour(common, () => .5).speed === 1);
 });
 
 test('research goals read from data', () => {

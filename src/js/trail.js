@@ -8,6 +8,7 @@
    Nothing here is shown as a number or a meter. The day is the light.
    Each day's layout comes from a seed, so tomorrow's woods are different. */
 import { HABITATS, SITES, REGIONS, byId, art, artFit } from './data.js';
+import { blocked, restingMin } from './stamina.js';
 import { S } from './state.js';
 import { F, flip, stageScenery, streamLine } from './field.js';
 import { coverArt } from './covers.js';
@@ -330,6 +331,8 @@ const holeSvg = () => `<svg width="150" height="96" viewBox="0 0 150 96"><ellips
 /* ---------- touching a log ---------- */
 function open(s) {
   if (s.rec.done || F.phase !== 'idle') return;
+  const why = s.fishing ? (restingMin() ? blocked() : '') : blocked();
+  if (why) { SFX.nope(); F.say(why); return; }
   if (s.fishing && !isOpen(s.habitat)) { const lock = lockOf(s.habitat); SFX.nope(); F.say('A good fishing hole. You need a fishing rod. ' + (lock ? lock.text : '')); return; }
   hush(); SFX.thud(); leaves(s.x, s.y, 6);
   s.el.classList.remove('fresh', 'near', 'rustle');

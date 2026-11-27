@@ -1,6 +1,7 @@
 /* SCATTER: the forest floor. Everything freezes, then runs for the edges.
    The cup takes a moment to land, so the skill is tapping where it is going. */
 import { TUNING } from '../config.js';
+import { bitten } from '../stamina.js';
 import { critArt } from '../render.js';
 import { rOf } from '../research.js';
 import { makeCrit, rollSize, SHADOW } from '../field.js';
@@ -48,8 +49,15 @@ function pounce(F, tx, ty) {
     if (hit && hit.warn > 0) {                  // grabbed while it was warning: it defends itself
       cup.ready = false; dirty = true;
       F.stage.classList.remove('stung'); void F.stage.offsetWidth; F.stage.classList.add('stung');
-      SFX.nope(); F.pop(tx, ty, hit.s.safety === 'observe' ? 'Ouch! Wait for it to calm down' : 'It nipped the cup! Wait', true);
-      if (!stungOnce) { stungOnce = true; F.say('When it glows red, wait. Grab it when it calms down.'); }
+      SFX.nope();
+      if (hit.s.safety === 'observe') {                     // a dangerous one: bitten or stung
+        const how = bitten();
+        F.pop(tx, ty, how === 'saved' ? 'Ouch! Anti-venom!' : 'Bitten!', true);
+        F.say(how === 'saved' ? 'It got you! You used one anti-venom, so you are OK. Wait for it to calm down.'
+          : 'It got you, and you have no anti-venom. Time to rest. You can catch again in a few minutes.');
+        if (how === 'resting') { setTimeout(() => F.finish(), 900); return; }
+      } else F.pop(tx, ty, 'It nipped the cup! Wait', true);
+      if (!stungOnce && hit.s.safety !== 'observe') { stungOnce = true; F.say('When it glows red, wait. Grab it when it calms down.'); }
       F.crits.forEach(c => { if (c.state === 'live' && Math.hypot(c.x - tx, c.y - ty) < 160 * F.SCALE) { c.t = 99; c.boost = TUNING.spook; } });
       setTimeout(() => { cup.ready = true; dirty = true; }, TUNING.stingMs);
       return;
@@ -58,7 +66,7 @@ function pounce(F, tx, ty) {
       hit.state = 'caught'; hit.el.classList.add('gone'); SFX.pop();
       if (hit.s.sound && SFX[hit.s.sound]) setTimeout(SFX[hit.s.sound], 260);
       const r = rOf(hit.s.id), rec = r.n > 0 && hit.mm > (r.best || 0);
-      F.pop(tx, ty, hit.s.rare ? `${hit.mm} mm — got it!` : rec ? `${hit.mm} mm — a record` : `${hit.mm} mm`, rec || hit.s.rare);
+      F.pop(tx, ty, hit.s.tier === 'legendary' ? 'Legendary!' : hit.s.rare ? `${hit.mm} mm — got it!` : rec ? `${hit.mm} mm — a record` : `${hit.mm} mm`, rec || hit.s.rare);
     } else {
       F.misses++;
       F.crits.forEach(c => { if (c.state !== 'live') return;
@@ -100,19 +108,19 @@ export const scatter = {
         if (c.warn > 0) { c.warn -= dt; if (c.warn <= 0) { c.el.classList.remove('warn'); c.warnIn = nextWarn(); } }
         else if ((c.warnIn -= dt) <= 0) { c.warn = TUNING.warnFor; c.el.classList.add('warn'); SFX.buzz(); }
       }
-      if (F.phase === 'run' && c.t > m.startle / F.pace && !c.curled && !(c.warn > 0)) {
+      if (F.phase === 'run' && c.t > m.startle * c.vig.startle / F.pace && !c.curled && !(c.warn > 0)) {
         if (m.burst) { c.burstT -= dt; if (c.burstT <= 0) { c.running = !c.running;
           c.burstT = c.running ? .5 + Math.random() * .4 : .25 + Math.random() * .3; } }
         if (c.running) {
-          c.dir += (Math.random() - .5) * m.jitter * dt * 5;
+          c.dir += (Math.random() - .5) * m.jitter * c.vig.jitter * dt * 5;
           if (c.boost > 1) c.boost = Math.max(1, c.boost - dt * .5);
-          const v = m.dash * F.SCALE * TUNING.closeSpeed * F.pace * (c.boost || 1);   // zoomed in, so it has to move
+          const v = m.dash * c.vig.speed * F.SCALE * TUNING.closeSpeed * F.pace * (c.boost || 1);   // zoomed in, so it has to move
           c.x += Math.cos(c.dir) * v * dt; c.y += Math.sin(c.dir) * v * dt;
         }
         const e = 40;
         if (c.x < -e || c.x > W + e || c.y < -e || c.y > H + e) F.spotted(c);
       }
-      const moving = F.phase === 'run' && c.t > m.startle / F.pace && !c.curled && c.running && !(c.warn > 0);
+      const moving = F.phase === 'run' && c.t > m.startle * c.vig.startle / F.pace && !c.curled && c.running && !(c.warn > 0);
       if (moving !== c.moving) { c.moving = moving; c.el.classList.toggle('run', moving); }      // legs going
       c.el.style.transform = `translate(${c.x}px,${c.y}px) translate(-50%,-50%) rotate(${c.dir * 180 / Math.PI + 90}deg)`;
     });

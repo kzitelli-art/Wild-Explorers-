@@ -138,3 +138,13 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Reeling: hold anywhere, let go when the line turns red. Does he figure out the letting-go by feel? How often does it snap?
 - After a catch: the Museum opens on the Fish tab. Can he drag the plaques around? Do the region tabs make the bug cases easier to arrange?
 - Check his existing specimens are where he left them in the Chestnut Ridge case.
+
+## Rarity (2026-11-27)
+- Rare and legendary animals should feel harder: quicker to run, fewer seconds frozen. Is a rare beetle still catchable for him, or does it feel unfair?
+- Come back to the same log or fishing spot on different days: does it feel like different things live there?
+- A legendary (muskie, hellbender, Gila monster...) is about 1 in 170 animals. If he never sees one after a couple of weeks, it is too rare: tell me.
+
+## Turns and anti-venom (2026-11-27)
+- Top bar: lightning = turns left this hour (25), test tube = anti-venom. Does he notice the count going down? Does running out feel fair or upsetting?
+- Grab a glowing scorpion or rattlesnake on purpose: the first time uses anti-venom; with none left he rests 10 minutes. Is 10 minutes right?
+- To practise without limits, a grown-up can type in the browser console: localStorage.setItem('cc-dev-unlimited','1')

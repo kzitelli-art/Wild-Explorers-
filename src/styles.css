@@ -853,3 +853,20 @@ body.choosing nav h1{display:none!important}
 #closeup:has(.fishing) .catchpop{font:800 34px/1 var(--read);color:#fff;text-shadow:0 2px 0 #1d3a3a,0 0 14px rgba(0,0,0,.5);z-index:45}
 .tsign{position:absolute;left:50%;top:-14px;transform:translateX(-50%);white-space:nowrap;font:700 15px/1 var(--read);color:#2b2620;
  background:#e9dcc0;border:2px solid #3b2a18;border-radius:6px;padding:4px 8px;pointer-events:none}
+/* how rare: uncommon is quiet silver, rare is gold, legendary glows */
+.tc-rare.t-uncommon,.raretag.t-uncommon{background:#dfe3e6;color:#2f3a40}
+.tc-rare.t-legendary,.raretag.t-legendary{background:linear-gradient(135deg,#ffe58a,#f3a6ff 55%,#9ad8ff);color:#3a1450;box-shadow:0 0 12px rgba(243,166,255,.8)}
+.raretag{font-style:normal}
+.tcard.legend{box-shadow:0 0 0 3px #f3c6ff,0 0 26px rgba(214,140,255,.7)}
+/* turns left this hour, and anti-venom */
+.energy{display:inline-flex;gap:8px;align-items:center;margin-left:auto;background:rgba(255,255,255,.1);border-radius:999px;padding:7px 11px;
+ font:700 15px/1 var(--read);color:#fff;white-space:nowrap;flex:0 0 auto}
+.energy[hidden]{display:none}
+.energy span{display:inline-flex;align-items:center;gap:3px}
+.energy.low{background:#a8701c}
+.energy.out{background:#a8402c}
+.energy ~ .tally{margin-left:0}
+@media (max-width:760px){ .energy{padding:6px 8px;gap:5px;margin-left:0} }
+@media (min-width:761px) and (max-width:1180px){ nav h1{font-size:0;width:0;margin:0;overflow:hidden} }
+@media (max-width:760px){ nav{gap:3px} .tab{padding:10px 6px} .energy{padding:6px 7px;gap:4px} .tally{padding:8px 8px} }
+@media (max-width:400px){ .tab{padding:9px 4px} .tab span{font-size:11px} }

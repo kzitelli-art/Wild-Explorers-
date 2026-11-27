@@ -16,7 +16,7 @@ A bug-catching and natural-history game for one child, Zayn (about six), played 
 - The player names the creature from clues about behaviour and biology. Never ask him to read detail off the artwork.
 - One catching verb per habitat, parameterised by data.
 - He never has to catch anything and never has to pin anything. Release is an equal outcome.
-- Nothing punishes: no lives, no currency, no penalty for wrong answers, no lost progress.
+- Nothing punishes beyond what Kameron chose: no lives, no currency, no penalty for wrong answers, no lost progress. The exceptions he asked for (2026-11-27): 25 turns per rolling hour, and a 10-minute rest after a venomous bite without anti-venom. Both stay visible and never take anything away.
 - A game catch earns the museum specimen. A real-world find and a real-case mount are separate marks on the same record.
 - The museum is hand-arranged and positions persist exactly. Never a grid.
 - Anything he reads is plain sans, 15px or larger, contrast above 4.5:1. Offer read-aloud.

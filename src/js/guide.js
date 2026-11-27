@@ -8,7 +8,7 @@ import { photoGet, photoPut, photoDel, shrink } from './photos.js';
 import { $, card, openSheet, closeSheet, toast, spk, esc } from './ui.js';
 import { renderCase } from './museum.js';
 import { checkRewards } from './character.js';
-import { cardHtml, factList } from './cards.js';
+import { cardHtml, factList, tierTag } from './cards.js';
 
 let guideRegion = null;
 function renderTray() {
@@ -31,7 +31,7 @@ export function renderGuide(region) {
     const mast = mastered(s);
     const cls = mast ? 'mastered' : st === 'hidden' ? 'hidden-state' : st;
     const sub = mast ? 'Mastered' : { hidden: 'Not yet seen', spotted: 'Seen — it got away', caught: 'Caught', studied: 'Studied' }[st];
-    return `<div class="gcard ${cls}${s.rare ? ' rare' : ''}" data-id="${s.id}">${s.rare && st !== 'hidden' ? '<div class="raretag">Rare</div>' : ''}${
+    return `<div class="gcard ${cls}${s.rare ? ' rare' : ''}" data-id="${s.id}">${st !== 'hidden' ? tierTag(s, 'raretag') : ''}${
       (f && (f.wild || f.physical)) ? `<div class="wildtag">${f.physical ? '&#10003;' : '&#9873;'}</div>` : ''}${artFit(s, 88)}
    <div class="gn">${st === 'hidden' ? '?????' : s.name}</div><div class="gs">${sub}</div>
    <div class="dots">${RESEARCH.map((_, k) => `<span class="dot ${k < n ? 'on' : ''}"></span>`).join('')}</div></div>`; }).join('');
