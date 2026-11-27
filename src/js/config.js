@@ -10,7 +10,7 @@ export const LEGACY_PLAYER = 'Zayn';
 
 export const DEFAULTS = {
   player: '',
-  places: ['Mercer County Park, NJ', 'Loyalhanna Creek, PA', 'Home garden'],
+  places: ['Loyalhanna Creek, PA', 'Mercer County Park, NJ', 'Home garden'],   // where real finds were made; the first is the default for a new explorer
 };
 
 export const TUNING = {
@@ -25,6 +25,7 @@ export const TUNING = {
   rareMax: 0.4,
   // who is out at each time of day: multiplies an animal's chance by when it is active ("active" in its record)
   activity: { day: { day: 1.4, night: .2, both: 1 }, dusk: { day: .8, night: 1.3, both: 1 }, night: { day: .15, night: 2.4, both: 1 } },
+  beginner: { until: 3, speed: .65, startle: 1.6, window: 1.4, freezeMs: 1400 },   // a brand-new explorer's first catches are gentler
   turnsPerHour: 25,       // things turned over plus casts, in any rolling hour (Kameron)
   antivenomDaily: 2,      // vials he starts each new day with
   antivenomMax: 3,

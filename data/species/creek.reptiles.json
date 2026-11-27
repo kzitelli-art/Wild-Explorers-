@@ -70,7 +70,8 @@
    "https://www.paherps.com/counties/westmoreland-county/",
    "https://www.paherps.com/counties/fayette-county/"
   ],
-  "notes": "mm is total length; 600 mm (about 2 ft) is my estimate: no length was in the extracts. Verified in Westmoreland and Fayette (paherps lists); a TribLIVE piece names it among snakes residents are likely to meet. Not marked rare: it is protected in PA (no open season, limit 0, 58 Pa. Code 79.3) but locally one of the more often reported snakes. Freshly molted crayfish, over 90 percent of diet, ecdysone cue, hunts under rocks: dietary studies and ADW extracts. Live young, 5 to 23 (Tennessee), four brown belly stripes, yellow side stripe: Tennessee / Florida Museum. Decline from pollution reducing prey: thesis extract (core.ac.uk). water null as briefed; drift copied from the northern water snake (dart)."
+  "notes": "mm is total length; 600 mm (about 2 ft) is my estimate: no length was in the extracts. Verified in Westmoreland and Fayette (paherps lists); a TribLIVE piece names it among snakes residents are likely to meet. Not marked rare: it is protected in PA (no open season, limit 0, 58 Pa. Code 79.3) but locally one of the more often reported snakes. Freshly molted crayfish, over 90 percent of diet, ecdysone cue, hunts under rocks: dietary studies and ADW extracts. Live young, 5 to 23 (Tennessee), four brown belly stripes, yellow side stripe: Tennessee / Florida Museum. Decline from pollution reducing prey: thesis extract (core.ac.uk). water null as briefed; drift copied from the northern water snake (dart).",
+  "protected": true
  },
  {
   "id": "painted-turtle",

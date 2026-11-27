@@ -9,7 +9,7 @@ import { SFX } from '../sound.js';
 
 let cupEl = null, shadowEl = null, dirty = true, pending = null, freezeT = null, stungOnce = false;
 /** animals that sting, bite or pinch warn before they defend themselves (their record has a safety field) */
-const defends = s => s.safety === 'care' || s.safety === 'observe';
+const defends = s => !s.protected && (s.safety === 'care' || s.safety === 'observe');     // a protected animal is only photographed, never grabbed
 const nextWarn = () => TUNING.warnEvery[0] + Math.random() * (TUNING.warnEvery[1] - TUNING.warnEvery[0]);
 const cup = { x: -999, y: -999, ready: true };
 
@@ -62,6 +62,12 @@ function pounce(F, tx, ty) {
       setTimeout(() => { cup.ready = true; dirty = true; }, TUNING.stingMs);
       return;
     }
+    if (hit && hit.s.protected) {               // protected by law or endangered: a photo, never the cup
+      hit.state = 'caught'; hit.el.classList.add('gone', 'photo'); SFX.found(); cup.ready = true; dirty = true;
+      F.stage.classList.remove('flash'); void F.stage.offsetWidth; F.stage.classList.add('flash');
+      F.pop(tx, ty, 'Photo! Look, don\'t touch.', true);
+      return;
+    }
     if (hit) {
       hit.state = 'caught'; hit.el.classList.add('gone'); SFX.pop();
       if (hit.s.sound && SFX[hit.s.sound]) setTimeout(SFX[hit.s.sound], 260);
@@ -95,9 +101,9 @@ export const scatter = {
       if (defends(s)) { c.warn = 0; c.warnIn = .4 + Math.random() * 1.2; }
     });
     cup.ready = true; dirty = true;
-    F.say(F.hasRare ? 'Wait — something under there is bigger than the rest.' : 'Freeze — look before you grab.');
+    F.say(F.beginner ? 'Look! Tap an animal to catch it. The slow ones are easiest.' : F.hasRare ? 'Wait — something under there is bigger than the rest.' : 'Freeze — look before you grab.');
     clearTimeout(freezeT);
-    freezeT = setTimeout(() => { if (F.phase === 'freeze') { F.phase = 'run'; F.say('Go.'); } }, F.hasRare ? TUNING.freezeRareMs : TUNING.freezeMs);
+    freezeT = setTimeout(() => { if (F.phase === 'freeze') { F.phase = 'run'; F.say('Go.'); } }, F.beginner ? TUNING.beginner.freezeMs : F.hasRare ? TUNING.freezeRareMs : TUNING.freezeMs);
   },
   update(F, dt, W, H) {
     let alive = 0;

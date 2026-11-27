@@ -109,6 +109,7 @@ export const drift = {
         // into the net?
         if (net.down && net.set && Math.abs(c.x - net.x) < net.w / 2 + c.s.move.size && c.y > net.y - 8 && c.y < net.y + net.w * .4) {
           c.state = 'caught'; c.el.classList.add('gone'); SFX.pop();
+          if (c.s.protected) { F.pop(c.x, net.y, 'Photo! Then let it go.', true); return; }      // protected: a quick photo in the net, then straight back
           const r = rOf(c.s.id), rec = r.n > 0 && c.mm > (r.best || 0);
           F.pop(c.x, net.y, c.s.tier === 'legendary' ? 'Legendary!' : c.s.rare ? `${c.mm} mm, got it!` : rec ? `${c.mm} mm, a record` : `${c.mm} mm`, rec || c.s.rare);
         } else if (c.y > H + 40) F.spotted(c);

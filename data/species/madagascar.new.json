@@ -268,7 +268,8 @@
   ],
   "checked": "search-extract",
   "notes": "Not verified by reading the pages: page fetching was blocked in this session, facts come from WebSearch result summaries. mm is snout-vent length (sources: 20 to 26 mm, up to 31 mm; National Zoo about 2.5 cm). Status: Amphibian Ark says IUCN Critically Endangered; the Wikipedia infobox says Endangered. Range about 10 square kilometres. Toxins (alkaloids) come from prey.",
-  "legs": 4
+  "legs": 4,
+  "protected": true
  },
  {
   "id": "panther-chameleon",

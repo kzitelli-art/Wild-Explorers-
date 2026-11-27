@@ -527,6 +527,7 @@
    "https://www.usbr.gov/lc/phoenix/biology/azfish/pdf/DX1803_final_report_2022.pdf"
   ],
   "checked": "search-extract",
-  "notes": "Endangered (federal listing 1967; both subspecies). The record is mount=photo and has NO safety field on purpose: in scatter.js any safety value (care or observe) makes the animal warn and bite or nip the cup, which would be wrong for a harmless fish. There is no look-only/protected flag in the engine, so the lead may want one. mm 40: sources say 3 to 4 cm or about two inches (50 mm); 40 chosen as typical body length. Colours drawn: olive-tan body, golden midline, pale amber fins (breeding males are black with yellow fins, per Encyclopedia.com); the scale marks are generic. Eating habits not in extracts. Not collected in real life: Arizona Game and Fish \"do not collect\" guidance was not found in the extracts, only agency recovery work."
+  "notes": "Endangered (federal listing 1967; both subspecies). The record is mount=photo and has NO safety field on purpose: in scatter.js any safety value (care or observe) makes the animal warn and bite or nip the cup, which would be wrong for a harmless fish. There is no look-only/protected flag in the engine, so the lead may want one. mm 40: sources say 3 to 4 cm or about two inches (50 mm); 40 chosen as typical body length. Colours drawn: olive-tan body, golden midline, pale amber fins (breeding males are black with yellow fins, per Encyclopedia.com); the scale marks are generic. Eating habits not in extracts. Not collected in real life: Arizona Game and Fish \"do not collect\" guidance was not found in the extracts, only agency recovery work.",
+  "protected": true
  }
 ]

@@ -10,6 +10,7 @@ import { SITES, byId, HABITATS } from '../data.js';
 import { critArt } from '../render.js';
 import { makeCrit } from '../field.js';
 import { weightToday, vigour } from '../rarity.js';
+import { TUNING } from '../config.js';
 import { timeOfDay } from '../trail.js';
 import { todayFactor } from '../conditions.js';
 import { blocked, useTurn } from '../stamina.js';
@@ -184,7 +185,7 @@ export const fish = {
       if (st.nib > 0) { st.nib -= dt; st.bob.dip += 5; }
       if (st.t > st.biteAt) {
         const vg = vigour(st.fish), inch = rollInches(st.fish), [a, b] = st.fish.lengthIn, big = b > a ? (inch - a) / (b - a) : .5;
-        st.inch = inch; st.fight = Math.min(FISHING.maxFight, f.fight * (1 + (vg.fight * (.88 + big * .3) - 1) * .6));   // rarer and bigger pull harder, never past winnable
+        st.inch = inch; vg.window *= F.beginner ? TUNING.beginner.window : 1; st.fight = Math.min(FISHING.maxFight, f.fight * (1 + (vg.fight * (.88 + big * .3) - 1) * .6));   // rarer and bigger pull harder, never past winnable
         Object.assign(st, { phase: 'bite', t: 0, window: FISHING.window * (1.15 - (f.fight - 1) * .25) * vg.window / Math.sqrt(F.pace) });
         st.bob.under = true; st.bob.dip = 10; SFX.bite(); ripple(st.bob.x, st.bob.y, true);
         F.say('Now! Tap!');

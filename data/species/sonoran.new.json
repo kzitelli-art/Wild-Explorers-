@@ -1048,7 +1048,8 @@
    "https://www.desertmuseum.org/programs/tap_tortcare.php"
   ],
   "checked": "search-extract",
-  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is shell (carapace) length; FWS and NPS Saguaro give 8 to 15 in (20 to 38 cm), Organ Pipe NPS about 12 in; I used 300 mm. Lifespan sources differ (Desert Museum 35 to 40 years for many wild tortoises; FWS more than 50); the bit uses FWS wording \"can live more than 50 years\". Marked rare: a protected, declining tortoise that spends most of its time in shelters. Sonoran tortoises mostly use rock shelters and burrows of other animals rather than digging long burrows of their own (Desert Museum)."
+  "notes": "Not verified by reading the pages: page fetching was blocked, facts come from search-result summaries. mm is shell (carapace) length; FWS and NPS Saguaro give 8 to 15 in (20 to 38 cm), Organ Pipe NPS about 12 in; I used 300 mm. Lifespan sources differ (Desert Museum 35 to 40 years for many wild tortoises; FWS more than 50); the bit uses FWS wording \"can live more than 50 years\". Marked rare: a protected, declining tortoise that spends most of its time in shelters. Sonoran tortoises mostly use rock shelters and burrows of other animals rather than digging long burrows of their own (Desert Museum).",
+  "protected": true
  },
  {
   "id": "couchs-spadefoot",

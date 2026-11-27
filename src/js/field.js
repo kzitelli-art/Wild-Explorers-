@@ -171,6 +171,7 @@ export function flip(site) {
   u.innerHTML = coverArt(siteCfg(), uw, uh);
   stage.appendChild(u);
 
+  F.beginner = Object.values(S.found).filter(f => f.state !== 'spotted').length < TUNING.beginner.until;   // gentle until his first few catches
   const { picks, hasRare } = pickSpawn(siteCfg(), { weight: weightOf, cap: F.SCALE < .7 ? 4 : Infinity, site: F.site.type, time: timeOfDay(), cond: s => todayFactor(s, habitat().region) });
   stage.classList.toggle('dusk', timeOfDay() === 'dusk'); stage.classList.toggle('night', timeOfDay() === 'night');
   F.hasRare = hasRare;
@@ -184,6 +185,7 @@ export function makeCrit(s, x, y, dir, html, scale, mul) {
   const el = document.createElement('div'); el.className = 'crit hot';
   el.innerHTML = SHADOW + html; stage.appendChild(el);
   const c = { s, el, x, y, t: 0, state: 'live', dir, mul, mm: Math.round(s.mm * mul), scale, vig: vigour(s) };
+  if (F.beginner) { const b = TUNING.beginner; c.vig = { ...c.vig, speed: c.vig.speed * b.speed, startle: c.vig.startle * b.startle, window: c.vig.window * b.window }; }
   if (s.uv && uvLight()) el.classList.add('uvglow');                 // the UV flashlight after dark: scorpions glow
   F.crits.push(c); return c;
 }

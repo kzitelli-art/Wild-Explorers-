@@ -247,7 +247,8 @@
    "https://www.paherps.com/counties/westmoreland-county/",
    "https://www.paherps.com/counties/fayette-county/"
   ],
-  "notes": "mm is total length; 400 mm (about 16 in) is my estimate: no length was in the extracts this session. Verified in Westmoreland and Fayette (paherps county lists). Diet and eggs: Michigan NFI / ADW / Minnesota DNR extracts (clutch 3 to 13 is ADW). Turns blue after death: Connecticut DEEP only. PA: no open season, possession limit 0 (58 Pa. Code 79.3 via Cornell LII; PFBC summary via eRegulations). Prefers grassy openings more than deep woods; placed under leaves and logs because it nests in rotting logs."
+  "notes": "mm is total length; 400 mm (about 16 in) is my estimate: no length was in the extracts this session. Verified in Westmoreland and Fayette (paherps county lists). Diet and eggs: Michigan NFI / ADW / Minnesota DNR extracts (clutch 3 to 13 is ADW). Turns blue after death: Connecticut DEEP only. PA: no open season, possession limit 0 (58 Pa. Code 79.3 via Cornell LII; PFBC summary via eRegulations). Prefers grassy openings more than deep woods; placed under leaves and logs because it nests in rotting logs.",
+  "protected": true
  },
  {
   "id": "northern-racer",
@@ -370,7 +371,8 @@
    "https://www.eregulations.com/pennsylvania/fishing/reptiles-and-amphibians",
    "https://www.paherps.com/counties/fayette-county/"
   ],
-  "notes": "Swapped in because three animals on the brief (ring-necked snake, eastern box turtle, northern water snake) are already in the game. mm is total length (7 to 13 in). Verified in Fayette County (paherps list, PA Amphibian and Reptile Survey); the Westmoreland list extract did not name it, so pools are kept small. Range, smallest range of the three subspecies, worm diet, live birth, flecks: Virginia Herpetological Society / Virginia DWR / Kansas JNAH extracts. 'Pretended to play dead after capture' is one Pennsylvania specimen in a journal extract, so worded as 'one caught'. PA: no open season, limit 0 (58 Pa. Code 79.3). Rare: small range, special-concern listing in Virginia, secretive."
+  "notes": "Swapped in because three animals on the brief (ring-necked snake, eastern box turtle, northern water snake) are already in the game. mm is total length (7 to 13 in). Verified in Fayette County (paherps list, PA Amphibian and Reptile Survey); the Westmoreland list extract did not name it, so pools are kept small. Range, smallest range of the three subspecies, worm diet, live birth, flecks: Virginia Herpetological Society / Virginia DWR / Kansas JNAH extracts. 'Pretended to play dead after capture' is one Pennsylvania specimen in a journal extract, so worded as 'one caught'. PA: no open season, limit 0 (58 Pa. Code 79.3). Rare: small range, special-concern listing in Virginia, secretive.",
+  "protected": true
  },
  {
   "id": "northern-copperhead",
@@ -698,6 +700,7 @@
    "https://bioone.org/journals/annals-of-carnegie-museum/volume-90/issue-2/007.090.0202/Population-Trends-and-Demography-of-the-Wood-Turtle-Glyptemys-insculpta/10.2992/007.090.0202.full",
    "https://www.paherps.com/counties/westmoreland-county/"
   ],
-  "notes": "mm is top-shell length; 190 mm is my estimate (no length was in the extracts). Westmoreland: paherps county list; a 1959-2019 study at Powdermill Nature Reserve (Westmoreland County, near Laurel Ridge) monitored it (Annals of Carnegie Museum). PA law: no open season, daily and possession limit 0 (58 Pa. Code 79.3), and PFBC says it is unlawful to take or possess one. Keeled, sculptured shell, 'sculptured turtle', reddish-orange neck and front legs, most terrestrial PA turtle after the box turtle: PA Fish and Boat. Worm stomping: Massachusetts (front feet; Virginia says chest, so the card says 'stomps the ground'). Diet, 300 ft of streams, maturity at 17: Massachusetts; winter in streams: Virginia DWR. Western wood turtles can be more yellow-orange than red (Harding and Bloomer, in an NPS extract); drawn orange. Forest pools only: it lives near streams, so it is placed at logs and leaf litter, not out in open woods. Rare: PA Natural Heritage S3S4, Immediate Concern."
+  "notes": "mm is top-shell length; 190 mm is my estimate (no length was in the extracts). Westmoreland: paherps county list; a 1959-2019 study at Powdermill Nature Reserve (Westmoreland County, near Laurel Ridge) monitored it (Annals of Carnegie Museum). PA law: no open season, daily and possession limit 0 (58 Pa. Code 79.3), and PFBC says it is unlawful to take or possess one. Keeled, sculptured shell, 'sculptured turtle', reddish-orange neck and front legs, most terrestrial PA turtle after the box turtle: PA Fish and Boat. Worm stomping: Massachusetts (front feet; Virginia says chest, so the card says 'stomps the ground'). Diet, 300 ft of streams, maturity at 17: Massachusetts; winter in streams: Virginia DWR. Western wood turtles can be more yellow-orange than red (Harding and Bloomer, in an NPS extract); drawn orange. Forest pools only: it lives near streams, so it is placed at logs and leaf litter, not out in open woods. Rare: PA Natural Heritage S3S4, Immediate Concern.",
+  "protected": true
  }
 ]

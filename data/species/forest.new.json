@@ -322,7 +322,8 @@
    "https://www.osti.gov/pages/servlets/purl/1812490"
   ],
   "checked": "search-extract",
-  "notes": "Swapped in for the rainbow scarab (see FACTS). mm is shell length (PA Fish and Boat: 4 to 6 in). Marked rare: species of special concern in PA; a Fayette County paper (Chestnut Ridge area) calls it a rare find today. The 100-year figure is from the Smithsonian National Zoo; the 138-year record is for the species, not this subspecies, and is not used. The claim that eating a turtle that ate poisonous mushrooms can harm people came from a zoo page only and is not used. move.curl true because it shuts its shell."
+  "notes": "Swapped in for the rainbow scarab (see FACTS). mm is shell length (PA Fish and Boat: 4 to 6 in). Marked rare: species of special concern in PA; a Fayette County paper (Chestnut Ridge area) calls it a rare find today. The 100-year figure is from the Smithsonian National Zoo; the 138-year record is for the species, not this subspecies, and is not used. The claim that eating a turtle that ate poisonous mushrooms can harm people came from a zoo page only and is not used. move.curl true because it shuts its shell.",
+  "protected": true
  },
  {
   "id": "red-velvet-mite",
@@ -1728,7 +1729,8 @@
   ],
   "checked": "search-extract",
   "notes": "mm is total length including tail; Virginia DWR gives up to about 5.5 in, Tennessee 3.25 to 5 in; 110 is a typical adult. Marked rare. PA legal status: Threatened (PA Fish and Boat Commission; listed in 1991 per a PNHP newsletter), state rank S1 (critically imperiled), global G3G4, no federal status (PFBC 2023 species plan); IUCN Near Threatened (per Encyclopedia of Alabama). In PA it has been documented only in Fayette County (PARS 2014 newsletter), across much of Chestnut Ridge, in crevices of Pottsville sandstone outcrops (PFBC plan, PNHP fact sheet). It is not recorded from Westmoreland in anything I found. 'Only North American salamander with green markings' is from Wikipedia and echoed by the National Zoo's lichen-camouflage text. Incubation 80 to 90 days (National Zoo; Indiana DNR says 10 to 11 weeks), so 'about three months'. No 'safety' field because it cannot hurt anyone; the look-never-touch rule is in releaseNote because it is a protected threatened species. Game site: 'flat stone' and 'loose bark' are the closest covers; really it lives in cliff and outcrop crevices (and historically under loose bark), so it is pooled at weight 1. No page opened in full (pa.gov blocked).",
-  "tier": "legendary"
+  "tier": "legendary",
+  "protected": true
  },
  {
   "id": "jefferson-salamander",

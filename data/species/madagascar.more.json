@@ -684,7 +684,8 @@
    "https://resourcelibrary.clevelandmetroparks.com/animals/77",
    "https://www.welshmountainzoo.org/zoo-features/madagascar-spider-tortoise/"
   ],
-  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 130 is a typical carapace length (National Zoo: up to about 17 cm). The spider-web shell pattern is the reason for the name and is shown in every photo, but no extract stated it in words (Wikipedia listed). Sites: leaf litter only, as it shelters under vegetation in dry forest. \"Hinge closes the front\" simplified from \"semi-hinged plastron lets it pull its head and front legs in\" (hinge differs by subspecies)."
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 130 is a typical carapace length (National Zoo: up to about 17 cm). The spider-web shell pattern is the reason for the name and is shown in every photo, but no extract stated it in words (Wikipedia listed). Sites: leaf litter only, as it shelters under vegetation in dry forest. \"Hinge closes the front\" simplified from \"semi-hinged plastron lets it pull its head and front legs in\" (hinge differs by subspecies).",
+  "protected": true
  },
  {
   "rank": "species",
@@ -750,7 +751,8 @@
    "https://bioone.org/journals/chelonian-conservation-and-biology/volume-12/issue-1/CCB-0909.1/Habitat-Use-and-Diet-of-iAstrochelys-radiata-i-in-the/10.2744/CCB-0909.1.full",
    "https://animaldiversity.org/accounts/Astrochelys_radiata"
   ],
-  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 380 is a large adult carapace length (sources: up to 15.5 in, 16 in). Lifespan: SF Zoo 40 to 50 years; Paris zoo up to 100 in captivity. Diet: Tsimanampetsotsa study 91% leaves. Lives in spiny forest and scrub, not rainforest: pooled only in leaf litter, rare."
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 380 is a large adult carapace length (sources: up to 15.5 in, 16 in). Lifespan: SF Zoo 40 to 50 years; Paris zoo up to 100 in captivity. Diet: Tsimanampetsotsa study 91% leaves. Lives in spiny forest and scrub, not rainforest: pooled only in leaf litter, rare.",
+  "protected": true
  },
  {
   "rank": "species",
@@ -877,7 +879,8 @@
    "https://doaj.org/article/bfbfa60e70ea4537b2db19bd0ce8243a",
    "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Mantellidae/Mantellinae/Mantella/Mantella-cowanii"
   ],
-  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 26 is snout-vent length (22 to 29 mm). IUCN: Endangered; a 2024 PeerJ study suggests it may qualify as Critically Endangered and found 3 of 11 sites with no frogs. Population counts 13 to 137 adults at three sites. Day activity and diet are general for Mantella. Pooled at mossy stone (highland streams)."
+  "notes": "Not verified by reading the pages: page fetching was blocked in this session (host not allowed), so facts come from WebSearch result summaries of the listed pages. mm 26 is snout-vent length (22 to 29 mm). IUCN: Endangered; a 2024 PeerJ study suggests it may qualify as Critically Endangered and found 3 of 11 sites with no frogs. Population counts 13 to 137 adults at three sites. Day activity and diet are general for Mantella. Pooled at mossy stone (highland streams).",
+  "protected": true
  },
  {
   "rank": "species",

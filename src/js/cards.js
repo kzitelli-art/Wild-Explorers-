@@ -46,7 +46,7 @@ export function cardHtml(s, { fact = 0, isNew = false, mm = null, st = S, studie
   const gold = mastered(s, st), size = mm || s.mm, c = s.chips || {};
   return `<div class="tcard${tierOf(s) === 'rare' || tierOf(s) === 'legendary' ? ' rare' : ''}${tierOf(s) === 'legendary' ? ' legend' : ''}${gold ? ' gold' : ''}" style="--c1:${r.colors[0]};--c2:${r.colors[1]}">
    <div class="tc-top"><b>${esc(s.name)}</b><span>#${cardNumber(s)} &middot; ${esc(r.name)}</span></div>
-   <button class="tc-art" data-zoom="${s.id}" aria-label="Look closer">${artFit(s, 190)}${tierTag(s, 'tc-rare')}${s.active === 'night' ? '<em class="tc-when night">&#127769; Comes out at night</em>' : s.active === 'day' ? '<em class="tc-when day">&#9728;&#65039; Out by day</em>' : ''}</button>
+   <button class="tc-art" data-zoom="${s.id}" aria-label="Look closer">${artFit(s, 190)}${tierTag(s, 'tc-rare')}${s.active === 'night' ? '<em class="tc-when night">&#127769; Comes out at night</em>' : s.active === 'day' ? '<em class="tc-when day">&#9728;&#65039; Out by day</em>' : ''}${s.protected ? '<em class="tc-prot">&#128737;&#65039; Protected: photo only</em>' : ''}</button>
    ${studied ? `<div class="tc-sci"><i>${esc(s.sci)}</i></div>` : ''}
    <div class="tc-chips">
     ${chip('size', `<b>${size} mm</b> &middot; ${sizeLike(size)}<span class="tc-bar"><i style="width:${sizeBar(size)}%"></i></span>`, ' wide')}

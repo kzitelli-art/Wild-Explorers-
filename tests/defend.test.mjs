@@ -46,3 +46,21 @@ test('a stinging animal warns; wait for it to calm down, then grab', async () =>
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
 });
+
+test('a protected animal is photographed, never cupped, and counts as found', async () => {
+  const save = { found: { 'pill-bug': { state: 'caught', place: 'x' }, slug: { state: 'caught', place: 'x' }, snail: { state: 'caught', place: 'x' } }, placed: [], research: {}, profile: { name: 'Zayn', openAll: true }, meta: { version: 5 } };
+  const h = await open(browser, TABLET, { place: 'forest', init: { content: `(${seed})(${JSON.stringify(JSON.stringify(save))})` } });
+  const { page } = h;
+  await tap(h, page.locator('#field .site').first());
+  await page.waitForSelector('#closeup:not([hidden]) .crit');
+  await page.waitForFunction(() => window.__cc.F.phase === 'run');
+  const id = await page.evaluate(() => { const c = window.__cc.F.crits[0]; c.s = { ...c.s, protected: true, move: { ...c.s.move, dash: 0 } }; c.warnIn = null; return c.s.id; });
+  const b = await page.locator('#closeup .crit').first().boundingBox();
+  await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+  await page.waitForTimeout(400);
+  assert.equal(await page.evaluate(() => window.__cc.F.crits[0].state), 'caught');
+  assert.match(await page.locator('#closeup').innerText(), /Photo! Look, don.t touch/);
+  assert.ok(await page.locator('#closeup .crit.photo').count(), 'no cup: a photo');
+  assert.deepEqual(h.errors, []);
+  await h.ctx.close();
+});
