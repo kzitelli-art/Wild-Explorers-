@@ -148,21 +148,21 @@
   },
   "bits": [
    "It is the grown-up hickory tussock caterpillar.",
-   "Its caterpillar spent winter in the leaf litter.",
+   "Its caterpillar spun a hairy cocoon in the leaf litter for winter.",
    "Grown-ups fly in May and June.",
    "It has just one family a year.",
    "Its wings are about two inches across."
   ],
   "fact": "The grown-up hickory tussock caterpillar. It has yellowish front wings with white marks and mostly white back wings.",
   "more": [
-   "The caterpillar spends winter in the leaf litter, then becomes a moth.",
+   "The caterpillar spins a gray, hairy cocoon in the leaf litter. It spends winter inside as a pupa, then becomes a moth.",
    "Adults fly in May and June. There is one generation a year.",
    "Wingspan is about 37 to 55 mm. Front wings are yellowish with white marks; back wings mostly white.",
    "The caterpillar eats hickory, pecan and walnut leaves."
   ],
   "clues": [
    "It flies in late spring, not summer.",
-   "Its caterpillar slept the winter in the leaf litter.",
+   "Its caterpillar spent the winter in a hairy cocoon in the leaf litter.",
    "It has only one family each year.",
    "It is the moth a white fuzzy caterpillar turns into."
   ],
@@ -171,9 +171,12 @@
    "https://bugguide.net/node/view/5690",
    "https://www.butterfliesandmoths.org/species/Lophocampa-caryae",
    "https://extension.psu.edu/hickory-tussock-moth-caterpillar",
-   "https://www.wikiwand.com/en/articles/Hickory_tussock_moth"
+   "https://www.wikiwand.com/en/articles/Hickory_tussock_moth",
+   "https://www.maine.gov/dacf/mfs/forest_health/insects/hickory_tussock_moth.htm",
+   "https://mda.maryland.gov/plants-pests/Pages/hickory_tussock_moth.aspx",
+   "https://uwm.edu/field-station/hickory-tussock-moth/"
   ],
-  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (37 to 55 mm, BugGuide). CONFLICT on activity: BugGuide says nocturnal and comes to light, a University of Wisconsin-Milwaukee field-station post says adults fly by day; I used night. Overwintering of the caterpillar in leaf litter is from the Wikiwand extract (not a state source)."
+  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (37 to 55 mm, BugGuide). CONFLICT on activity: BugGuide says nocturnal and comes to light, a University of Wisconsin-Milwaukee field-station post says adults fly by day; I used night. Overwintering of the caterpillar in leaf litter is from the Wikiwand extract (not a state source). 2026-11-27 recheck: winter is spent as a PUPA in a cocoon in leaf litter (Maine Forest Service, Maryland Dept of Agriculture), not as a caterpillar; card text fixed. Activity still conflicts (BugGuide night and light; UWM field station says day); kept night, unresolved. Pages could not be opened in full this session (only search extracts)."
  },
  {
   "rank": "genus",
@@ -184,7 +187,7 @@
   "mount": "pin",
   "mm": 12,
   "active": "night",
-  "activeSource": "https://texasinsects.tamu.edu/firefly/",
+  "activeSource": "https://extension.psu.edu/natures-quiet-fireworks",
   "move": {
    "dash": 55,
    "startle": 1,
@@ -205,11 +208,11 @@
   },
   "bits": [
    "It is the grown-up firefly larva.",
-   "Some females copy other fireflies’ flashes.",
+   "Some females copy other fireflies\u2019 flashes.",
    "Then they eat the males who come.",
    "That meal makes them taste bad to birds.",
    "It spent one to two years underground first.",
-   "Pennsylvania’s state insect is a firefly."
+   "Pennsylvania\u2019s state insect is a firefly."
   ],
   "fact": "The flying grown-up of the firefly larva. Some Photuris females flash like other kinds of fireflies, then eat the males that come.",
   "more": [
@@ -220,7 +223,7 @@
    "Photuris adults are small: about 8 to 12 mm in one study of Photuris pennsylvanica."
   ],
   "clues": [
-   "Some of these fireflies fake another kind’s flash to trick a mate.",
+   "Some of these fireflies fake another kind\u2019s flash to trick a mate.",
    "It was a glowing larva in the soil for a year or two.",
    "It hunts other insects, even other fireflies.",
    "A flashing beetle that grows up from a glowing larva."
@@ -234,6 +237,6 @@
    "https://extension.psu.edu/natures-quiet-fireworks",
    "https://extension.okstate.edu/fact-sheets/an-introduction-to-fireflies.html"
   ],
-  "notes": "GENUS rank, to match firefly-larva (Photuris (larva)); the master-list already had id \"firefly\", so this uses it. Mimicry (flash copying, eating males, unpalatability) is documented for Photuris versicolor and other Photuris, NOT shown for every species: card says \"some\". mm 12 is the Bussey Institution range for P. pennsylvanica (8 to 12.5 mm). Night: the extracts say fireflies flash at night but no Photuris-specific \"nocturnal\" line was seen. Larva-to-adult change (1 to 2 years in ground) is from the firefly-larva sources (Penn State, DCNR) and the OSU/TAMU extracts."
+  "notes": "GENUS rank, to match firefly-larva (Photuris (larva)); the master-list already had id \"firefly\", so this uses it. Mimicry (flash copying, eating males, unpalatability) is documented for Photuris versicolor and other Photuris, NOT shown for every species: card says \"some\". mm 12 is the Bussey Institution range for P. pennsylvanica (8 to 12.5 mm). Night: the extracts say fireflies flash at night but no Photuris-specific \"nocturnal\" line was seen. Larva-to-adult change (1 to 2 years in ground) is from the firefly-larva sources (Penn State, DCNR) and the OSU/TAMU extracts. 2026-11-27 recheck: Penn State Extension describes the nocturnal flashing of adults, so night is supported for fireflies in general; no Photuris-only line found."
  }
 ]

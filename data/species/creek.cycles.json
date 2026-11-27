@@ -45,7 +45,7 @@
   "fact": "The grown-up green frog. It sits and waits for food, and its call sounds like someone plucking a loose banjo string.",
   "more": [
    "It is a sit-and-wait hunter. It eats insects, slugs, snails, spiders and crayfish, and sometimes small snakes and frogs.",
-   "The male’s call sounds like a plucked banjo string. It is heard from March through September.",
+   "The male\u2019s call sounds like a plucked banjo string. It is heard from March through September.",
    "Males have an eardrum bigger than the eye. Ridges run down each side of the back.",
    "Adults are usually 2 to 4 inches long.",
    "Green frogs are listed as abundant in Pennsylvania."
@@ -64,9 +64,12 @@
    "https://dnr.illinois.gov/education/wildaboutpages/wildaboutfrogs/waftgreenfrog.html",
    "https://mdc.mo.gov/discover-nature/field-guide/green-frog",
    "https://www.in.gov/dnr/fish-and-wildlife/wildlife-resources/animals/green-frog/",
-   "https://www.pa.gov/agencies/fishandboat/conservation/reptiles-and-amphibians/pa-native-species"
+   "https://www.pa.gov/agencies/fishandboat/conservation/reptiles-and-amphibians/pa-native-species",
+   "https://www.nps.gov/chat/learn/nature/green-frog.htm",
+   "https://animaldiversity.org/accounts/Lithobates_clamitans",
+   "https://dnr.state.mn.us/reptiles_amphibians/frogs_toads/truefrogs/green.html"
   ],
-  "notes": "mm is typical snout-to-vent length (Maine: 2 to 4 in; Missouri: usually 2 to 3 in, 65 mm is about 2.5 in). No Pennsylvania-specific extract for size or call; the \"abundant in PA\" line comes from the PFBC list already cited by green-frog-tadpole. Active \"both\": TWRA says the call is heard March to September; no extract gave day or night. Drift style burst copied from other creek records (hop-and-hold)."
+  "notes": "mm is typical snout-to-vent length (Maine: 2 to 4 in; Missouri: usually 2 to 3 in, 65 mm is about 2.5 in). No Pennsylvania-specific extract for size or call; the \"abundant in PA\" line comes from the PFBC list already cited by green-frog-tadpole. Active \"both\": TWRA says the call is heard March to September; no extract gave day or night. Drift style burst copied from other creek records (hop-and-hold). 2026-11-27 recheck: both kept. NPS says mainly nocturnal; Animal Diversity Web, BioKIDS and Minnesota DNR say active and calling day and night."
  },
  {
   "rank": "species",
@@ -106,35 +109,37 @@
   "bits": [
    "It is the grown-up hellgrammite.",
    "Its wings can be five inches across.",
-   "The male’s big jaws are too weak to bite.",
+   "The male\u2019s big jaws are too weak to bite, but a female can pinch.",
    "A grown-up lives only days to two weeks.",
    "It does not eat solid food.",
    "It comes to lights at night."
   ],
-  "fact": "The grown-up hellgrammite. It has huge wings, lives only days to two weeks, and the male’s big jaws are too weak to hurt anyone.",
+  "fact": "The grown-up hellgrammite. It has huge wings and lives only days to two weeks. The male\u2019s big jaws are weak, but a female can pinch hard.",
   "more": [
    "The hellgrammite spends one to three years in the creek, then crawls out and becomes this winged insect.",
-   "Wingspan is up to about 13 cm. Male jaws can be up to 40 mm long but cannot hurt people.",
+   "Wingspan is up to about 13 cm. Male jaws can be up to 40 mm long but are too weak to hurt people. A female has shorter jaws that can pinch hard.",
    "Adults live only a few days to about two weeks, and do not eat solid food.",
    "Adults are active at twilight and at night, and come to lights, mainly from May into early June."
   ],
   "clues": [
-   "It has huge jaws but they are too weak to bite.",
+   "The male has huge jaws, but they are too weak to bite.",
    "It lived two or three years under water first.",
    "It never eats solid food as a grown-up.",
    "It flies to lights at night."
   ],
   "legs": 6,
   "safety": "care",
-  "safetyNote": "The male’s big jaws are too weak to hurt people. Look gently and let it go.",
+  "safetyNote": "The male\u2019s big jaws are weak, but a female\u2019s small jaws can pinch hard. Look gently, do not grab, and let it go.",
   "releaseNote": "It has only days to find a mate.",
   "sources": [
    "https://www.mdc.mo.gov/discover-nature/field-guide/eastern-dobsonfly",
    "https://journals.flvc.org/edis/article/download/121042/119677/181241",
    "https://animaldiversity.org/accounts/Corydalus_cornutus",
    "https://www.ebsco.com/research-starters/zoology/dobsonflies-and-fishflies",
-   "https://mdc.mo.gov/discover-nature/field-guide/hellgrammite"
+   "https://mdc.mo.gov/discover-nature/field-guide/hellgrammite",
+   "https://edis.ifas.ufl.edu/publication/IN987/pdf",
+   "https://www.chesapeakebay.net/discover/field-guide/entry/eastern-dobsonfly"
   ],
-  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (about 13 cm, MDC and Canadian Encyclopedia extracts). Male-jaw harmlessness is from an extract of the Florida EENY 414 / Animal Diversity (\"incapable of hurting people due to lack of leverage\"); nothing was seen about FEMALE jaws, so the safety note covers males only and the card says \"look gently\". Mount pin though photo may suit better. Drift flutter copied from ebony-jewelwing. May to early June is from EBSCO (not PA-specific)."
+  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (about 13 cm, MDC and Canadian Encyclopedia extracts). Male-jaw harmlessness is from an extract of the Florida EENY 414 / Animal Diversity (\"incapable of hurting people due to lack of leverage\"); nothing was seen about FEMALE jaws, so the safety note covers males only and the card says \"look gently\". Mount pin though photo may suit better. Drift flutter copied from ebony-jewelwing. May to early June is from EBSCO (not PA-specific). 2026-11-27 recheck: search extracts (Missouri Dept of Conservation, UF/IFAS EDIS) say male jaws cannot bite effectively but female jaws are sharper and can draw blood; both sexes open their jaws when bothered. Safety note now covers females. Pages could not be opened in full."
  }
 ]

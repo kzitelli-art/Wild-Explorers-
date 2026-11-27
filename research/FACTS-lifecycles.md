@@ -115,3 +115,22 @@ Notes: the frog cycle fact (back legs first, tail shrinks) is a general tadpole 
   - https://hort.extension.wisc.edu/articles/white-lined-sphinx-moth-hyles-lineata/
 - Notes: mm is an ESTIMATE of body length; art sized by wingspan (BAMONA 6.3 to 9 cm). "Boom years" and the desert-food clue come from the existing white-lined-sphinx-caterpillar record (Tohono O’odham and Cahuilla gathering, Wisconsin extension and BAMONA). Pooled in the sandy wash like its caterpillar.
 
+
+## Recheck, 2026-11-27 (ten cycle records, lifecycle facts)
+
+Limit: page fetches failed (hosts not reachable from this session), so this recheck used WebSearch extracts only, not full pages. Nothing here is a full-page read.
+
+Changed:
+- hickory-tussock-moth (cards) and lifecycles.json fact: winter is spent as a pupa in a hairy cocoon in the leaf litter, not as a caterpillar. https://www.maine.gov/dacf/mfs/forest_health/insects/hickory_tussock_moth.htm , https://mda.maryland.gov/plants-pests/Pages/hickory_tussock_moth.aspx . Activity (night vs day) still conflicts: BugGuide night, https://uwm.edu/field-station/hickory-tussock-moth/ day. Kept night.
+- eastern-dobsonfly: safety note, fact, bits, clues and more now say a female can pinch hard; the male's big jaws are weak. https://mdc.mo.gov/discover-nature/field-guide/eastern-dobsonfly , https://edis.ifas.ufl.edu/publication/IN987/pdf
+- black-swallowtail: wingspan 8 to 11 cm -> 7 to 11 cm (sources range 6.7 to 11.5). Day confirmed: https://entnemdept.ufl.edu/projex/gallery/dl/Vegetable_Pests_III/text/parsleyworm.htm
+- monarch: day confirmed, https://journeynorth.org/node/604 , https://extension.illinois.edu/spotlight/hunt-orange-october-master-naturalists-track-monarchs
+- firefly: night supported (fireflies in general) by https://extension.psu.edu/natures-quiet-fireworks ; activeSource updated.
+- green-frog: kept "both". NPS says mainly nocturnal; ADW, BioKIDS, Minnesota DNR say day and night. https://www.nps.gov/chat/learn/nature/green-frog.htm , https://animaldiversity.org/accounts/Lithobates_clamitans , https://dnr.state.mn.us/reptiles_amphibians/frogs_toads/truefrogs/green.html
+
+Still unconfirmed:
+- milkweed-tussock-moth night (only a light record and bat-click evidence).
+- All mm values: the convention (see luna-moth) is an estimated BODY length with art sized by wingspan; no source gave body lengths, so they stay estimates.
+- Photuris-specific "nocturnal" wording; green frog is genuinely mixed.
+- Morphs (data/species morphs entries) were not rechecked.
+- hickory-tussock-caterpillar in forest.field.json already says pupa in cocoon (consistent now).

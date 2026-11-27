@@ -8,7 +8,7 @@
   "mount": "photo",
   "mm": 45,
   "active": "day",
-  "activeSource": "https://extension.umaine.edu/signs-of-the-seasons/?p=1978",
+  "activeSource": "https://journeynorth.org/node/604",
   "move": {
    "dash": 70,
    "startle": 1.2,
@@ -57,9 +57,11 @@
    "https://biologicaldiversity.org/species/invertebrates/monarch_butterfly/natural_history.html",
    "https://www.livescience.com/monarch-butterfly.html",
    "https://atlasobscura.com/articles/monarch-butterfly-poisonous-milkweed-science",
-   "https://ui.adsabs.harvard.edu/abs/2021PNAS..11824463A"
+   "https://ui.adsabs.harvard.edu/abs/2021PNAS..11824463A",
+   "https://journeynorth.org/node/604",
+   "https://extension.illinois.edu/spotlight/hunt-orange-october-master-naturalists-track-monarchs"
   ],
-  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (about 7 to 10 cm, search extracts). Active \"day\": no extract said day-flying (the extracts only describe summer adults and migration), so this is general knowledge, not sourced. Photo mount because it is a migratory species of concern (IUCN lists the migratory monarch as Endangered, per the existing monarch-caterpillar record). Master-list already has id monarch."
+  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (about 7 to 10 cm, search extracts). Active \"day\": no extract said day-flying (the extracts only describe summer adults and migration), so this is general knowledge, not sourced. Photo mount because it is a migratory species of concern (IUCN lists the migratory monarch as Endangered, per the existing monarch-caterpillar record). Master-list already has id monarch. 2026-11-27 recheck: day confirmed (Journey North, Illinois Extension: fly by day, gather in roosts at dusk)."
  },
  {
   "rank": "species",
@@ -70,7 +72,7 @@
   "mount": "pin",
   "mm": 40,
   "active": "day",
-  "activeSource": "https://hort.extension.wisc.edu/articles/black-swallowtail-papilio-polyxenes/",
+  "activeSource": "https://entnemdept.ufl.edu/projex/gallery/dl/Vegetable_Pests_III/text/parsleyworm.htm",
   "move": {
    "dash": 70,
    "startle": 1.2,
@@ -101,8 +103,8 @@
    "The caterpillar fastens itself with a silk belt and becomes a chrysalis.",
    "In the first summer brood, the chrysalis takes about 9 to 15 days.",
    "In northern places, the winter chrysalis waits until spring.",
-   "Its wings spread about 8 to 11 cm; females tend to be larger.",
-   "The caterpillar eats parsley-family plants such as Queen Anne’s lace, carrot, celery and dill."
+   "Its wings spread about 7 to 11 cm; females tend to be larger.",
+   "The caterpillar eats parsley-family plants such as Queen Anne\u2019s lace, carrot, celery and dill."
   ],
   "clues": [
    "It hung from a silk belt as a chrysalis.",
@@ -114,9 +116,11 @@
   "sources": [
    "https://hort.extension.wisc.edu/articles/black-swallowtail-papilio-polyxenes/",
    "https://www.butterfliesandmoths.org/species/papilio-polyxenes",
-   "https://animaldiversity.org/accounts/Papilio_polyxenes/"
+   "https://animaldiversity.org/accounts/Papilio_polyxenes/",
+   "https://entnemdept.ufl.edu/projex/gallery/dl/Vegetable_Pests_III/text/parsleyworm.htm",
+   "https://www.massaudubon.org/nature-wildlife/insects-arachnids/butterfly-atlas/find-a-butterfly?id=15"
   ],
-  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (8 to 11 cm). Active \"day\": the Wisconsin extension and BAMONA extracts describe adults flying in open sunny places, but nobody said \"day-flying\". \"Tails on hind wings\" in the last clue and the black colour are from general knowledge of the real butterfly, not an extract. Master-list already has id black-swallowtail."
+  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (8 to 11 cm). Active \"day\": the Wisconsin extension and BAMONA extracts describe adults flying in open sunny places, but nobody said \"day-flying\". \"Tails on hind wings\" in the last clue and the black colour are from general knowledge of the real butterfly, not an extract. Master-list already has id black-swallowtail. 2026-11-27 recheck: day confirmed (UF/IFAS: adults on the wing most of the day). Wingspan range widened to 7 to 11 cm: Mass Audubon 6.7 to 8.9 cm, Wikipedia 6.9 to 8.4, BioKIDS up to 11.5."
  },
  {
   "rank": "species",
@@ -174,6 +178,6 @@
    "https://en.wikipedia.com/wiki/Euchaetes_egle",
    "https://mdc.mo.gov/discover-nature/field-guide/tussock-moths"
   ],
-  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (3.2 to 4.3 cm, BAMONA). Night: only MDC \"tiger moths come to lights\" (family level); not seen for this species. The female-hair irritation was a hedged search summary (MDC tussock moths page), so the safety note says \"some tussock moths may\". Two flights a year is BAMONA (range-wide). Caterpillar is in milkweed so adult also pooled on milkweed."
+  "notes": "mm is an ESTIMATE of body length; art sized by wingspan (3.2 to 4.3 cm, BAMONA). Night: only MDC \"tiger moths come to lights\" (family level); not seen for this species. The female-hair irritation was a hedged search summary (MDC tussock moths page), so the safety note says \"some tussock moths may\". Two flights a year is BAMONA (range-wide). Caterpillar is in milkweed so adult also pooled on milkweed. 2026-11-27 recheck: night is STILL UNCONFIRMED for this species (only one BAMONA record of a moth at lights and the adults' bat-deterring ultrasonic clicks, per Wikipedia); kept night. Pages could not be opened in full. Source: https://www.butterfliesandmoths.org/node/6656"
  }
 ]
