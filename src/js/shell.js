@@ -53,13 +53,14 @@ function watchZoom() {
    top of an open sheet. */
 function homeScreenHint() {
   if (STANDALONE || !COARSE) return;
-  try { if (localStorage.getItem('cc-hint-dismissed')) return; } catch (e) { return; }
+  try { if (localStorage.getItem('cc-hint-dismissed')) return;
+    const n = +(localStorage.getItem('cc-opens') || 0) + 1; localStorage.setItem('cc-opens', String(n)); if (n < 3) return; } catch (e) { return; }
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent);
   const bar = document.createElement('div');
   bar.id = 'hshint';
   bar.innerHTML = `<div><b>Tip:</b> ${ios ? 'tap Share, then <b>Add to Home Screen</b>' : 'use the browser menu, then <b>Add to Home screen</b>'} to play full screen.</div>
    <button id="hsclose" aria-label="Dismiss">&times;</button>`;
-  document.querySelector('nav').after(bar);      // in the page flow: it can never sit on top of a button
+  document.getElementById('map').prepend(bar);      // on the map only, in the page flow: never on top of play or a button
   $('hsclose').addEventListener('click', () => {
     try { localStorage.setItem('cc-hint-dismissed', '1'); } catch (e) {}
     bar.remove();

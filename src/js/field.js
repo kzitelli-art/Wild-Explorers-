@@ -23,6 +23,7 @@ import { coverArt } from './covers.js';
 import { sceneSvg } from './scene.js';
 import { ENCOUNTERS } from './encounters/index.js';
 import { currentId } from './explorers.js';
+import { rememberPlace } from './who.js';
 
 const patchEl = $('field'), stage = $('closeup');
 const notesP = $('notes'), notesC = $('notes2'), TBAR = $('timerbar');
@@ -80,7 +81,7 @@ export function scenery() {
 /* ---------- the map: choose a place ---------- */
 export function enterHabitat(id) {
   if (!HABITATS[id]) return;
-  loadPace();
+  loadPace(); rememberPlace(id);
   const tr = TRAIL_ON && trailFor(id);
   F.habitat = tr ? worldOf(tr).land : id; F.visit = new Set();
   $('map').hidden = true; $('play').hidden = false;

@@ -41,7 +41,7 @@ for (const vp of [PHONE, TABLET]) test(`dress up at ${vp.name}: earned things we
   // the pup walks the trail too
   await tap(h, page.locator('.tab[data-v=field]'));
   await page.goto(page.url().replace('trail=0', 'trail=1'));
-  await page.waitForSelector('#map [data-go=forest]'); await tap(h, page.locator('#map [data-go=forest]'));
+  await tap(h, page.locator('#playbtn'));          // Play puts him back on the trail, pup and all
   await page.waitForSelector('.tpet .pet', { state: 'attached' });
   assert.deepEqual(h.errors, []);
   await h.ctx.close(); srv.close(); srv.closeAllConnections && srv.closeAllConnections();

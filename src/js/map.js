@@ -19,7 +19,7 @@ function announceNewKit() {
 }
 
 export function renderMap() {
-  const rk = rank();
+  const rk = rank(), hint = document.getElementById('hshint');     // the install tip lives on the map; keep it across redraws
   $('map').innerHTML = `
   <button class="mapme" id="mapme">${avatar(S.profile.look, S, 64)}
    <span><b>${esc(S.profile.name)}</b><i>${rk.title} &middot; ${rk.badges} badge${rk.badges === 1 ? '' : 's'}</i></span></button>
@@ -38,6 +38,7 @@ export function renderMap() {
       <div class="rprog"><div class="bar"><i style="width:${Math.max(pct, book.earned ? 3 : 0)}%"></i></div><em>${book.earned} of ${book.slots} badges</em></div>
       <div class="rblurb" id="about-${r.id}" hidden>${spk(r.blurb)}${r.blurb}</div>
       <div class="places">${places}</div></div></div>`; }).join('')}</div>`;
+  if (hint) $('map').prepend(hint);
   $('map').querySelectorAll('[data-about]').forEach(b => b.onclick = () => { const el = $('about-' + b.dataset.about); el.hidden = !el.hidden; });
   $('map').querySelectorAll('[data-go]').forEach(b => b.onclick = () => enterHabitat(b.dataset.go));
   $('mapme').onclick = () => show('me');

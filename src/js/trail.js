@@ -318,6 +318,7 @@ export function initTrail() {
   const toWorld = e => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left + T.cam.x, y: e.clientY - r.top + T.cam.y }; };
   el.addEventListener('pointerdown', e => {
     if (!T.on || F.phase !== 'idle') return;
+    if (e.target.closest && e.target.closest('button')) return;      // the Map button is a button, not a place to walk
     T.down = true; try { el.setPointerCapture(e.pointerId); } catch (err) {}
     const hit = e.target.closest && e.target.closest('.tspot');
     const s = hit && T.spots.find(x => x.el === hit && !x.rec.done);

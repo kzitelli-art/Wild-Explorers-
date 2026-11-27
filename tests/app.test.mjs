@@ -97,7 +97,8 @@ test('with sw.js beside it, the page opens again with no connection', async () =
   await ctx.setOffline(true);
   await new Promise(r => srv.close(r)); srv.closeAllConnections && srv.closeAllConnections();
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await go(h, 'forest');
+  await tap(h, page.locator('#playbtn'));          // straight back into the forest
+  await page.waitForSelector('#field .site');
   assert.equal(await page.locator('#field .site').count(), 3, 'the game is playable offline');
   await h.ctx.close();
 });
@@ -152,19 +153,22 @@ test('read-aloud: every clue and fact has a speaker that reads that text', async
   await h.ctx.close();
 });
 
-test('the install hint never covers an open sheet (known problem 5)', async () => {
-  const h = await open(browser, PHONE);
+test('the install hint waits until the third visit, shows only on the map, and never covers a sheet', async () => {
+  const h = await open(browser, PHONE, { place: null, init: { content: `localStorage.setItem('cc-opens', '2')` } });
   const { page } = h;
-  await page.waitForSelector('#hshint');
+  await page.waitForSelector('#map #hshint');
   await tap(h, page.locator('.tab[data-v=museum]'));
   await tap(h, page.locator('#backup'));
   await page.waitForSelector('#s-close');
   assert.equal(await page.locator('#hshint').isVisible(), false);
   await page.locator('#s-close').scrollIntoViewIfNeeded();
-  await tap(h, page.locator('#s-close'));            // would time out if anything sat on top of it
-  assert.equal(await page.locator('#hshint').isVisible(), true);
+  await tap(h, page.locator('#s-close'));
   await h.ctx.close();
+  const g = await open(browser, PHONE, { place: null });
+  assert.equal(await g.page.locator('#hshint').count(), 0, 'not on the first visit');
+  await g.ctx.close();
 });
+
 
 test('profile: the name and place come from the save, not the code', async () => {
   const h = await open(browser, DESKTOP, { init: { content: `(${seedV3})(${JSON.stringify(JSON.stringify(V3.data))})` } });

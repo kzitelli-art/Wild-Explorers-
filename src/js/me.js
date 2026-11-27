@@ -24,7 +24,7 @@ export function renderMe() {
   <div class="mecard"><button class="ghost meswitch" id="meswitch">Switch explorer</button>
    <div class="mefig">${avatar(look, S, 200, { pet: true })}</div>
    <div class="meinfo">
-    <h2>${esc(S.profile.name || 'Explorer')}</h2>
+    <h2><button class="namebtn" id="namebtn">${S.profile.name ? esc(S.profile.name) : 'Add your name'}<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20 L5 15 L15 5 L19 9 L9 19Z M13 7 L17 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></h2>
     <div class="merank">Level ${rk.level} &middot; ${rk.title}</div>
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="mestat">${(t => [`${t.m} mastered`, t.rel && `${t.rel} let go`, t.w && `${t.w} found outside`, t.p && `${t.p} in the real case`].filter(Boolean).join(' &middot; '))(tally())}</div>
@@ -47,6 +47,13 @@ export function renderMe() {
   <div class="legend"><span class="bdg seen"></span>seen <span class="bdg bronze"></span>caught <span class="bdg silver"></span>studied <span class="bdg gold"></span>mastered</div>`;
 
   $('meswitch').onclick = () => window.dispatchEvent(new Event('cc-who'));
+  $('namebtn').onclick = () => {
+    openSheet(`<h3>What is your name?</h3><form class="recform" onsubmit="return false"><label class="whoname">Your name<input type="text" id="n-name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(S.profile.name || '')}"></label></form>
+     <div class="btnrow"><button class="ghost" id="n-cancel">Cancel</button><button id="n-ok">Save</button></div>`, { close: true });
+    const done = () => { const v = $('n-name').value.replace(/[<>]/g, '').trim().slice(0, 20); if (v) { S.profile.name = v; save(); } closeSheet(); renderMe(); };
+    $('n-ok').onclick = done; $('n-name').onkeydown = e => { if (e.key === 'Enter') done(); }; $('n-cancel').onclick = closeSheet;
+    setTimeout(() => $('n-name').focus(), 50);
+  };
   $('dress').onclick = () => wardrobe(openSheet, closeSheet, renderMe);
   $('me').querySelectorAll('.merit').forEach(b => b.onclick = () => speak(b.dataset.say, null));
   markMeritsSeen();

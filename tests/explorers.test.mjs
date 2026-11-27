@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, VIEWPORTS, ROOT, open, tap, go, newExplorer, playRound, readSave, shot, URL0 } from './helpers.mjs';
+import { chromium, VIEWPORTS, ROOT, open, tap, go, newExplorer, setName, toMap, playRound, readSave, shot, URL0 } from './helpers.mjs';
 import { serve } from '../tools/serve.mjs';
 
 const [PHONE, TABLET, DESKTOP] = VIEWPORTS;
@@ -14,19 +14,20 @@ let browser;
 test.before(async () => { browser = await chromium.launch(); });
 test.after(async () => { await browser.close(); });
 
-test('a new device asks for a name; nothing says Zayn', async () => {
+test('a new device is one tap to play; nothing says Zayn; the name comes later', async () => {
   const ctx = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true });
   const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(String(e)));
   await ctx.route(/^https?:\/\//, r => r.abort());
   await page.goto(URL0 + '?trail=0');
-  await page.waitForSelector('#v-who.on #w-name');
+  await page.waitForSelector('#v-who.on #playbtn');
   assert.ok(!/Zayn/.test(await page.locator('body').innerText()), 'no name is assumed');
-  assert.equal(await page.locator('#w-go').isDisabled(), true, 'a name is needed first');
+  assert.equal(await page.locator('#v-who input').count(), 0, 'nothing to fill in before playing');
+  await page.screenshot({ path: path.join(ROOT, 'tests/screenshots/tablet-home-new.png') });
   const h = { page, ctx, vp: { ...TABLET }, errors };
-  await tap(h, page.locator('.dopt[data-slot=hatStyle][data-i="3"]'));
-  assert.equal(await page.locator('.dopt[data-slot=pet].locked').count(), 3, 'companions are earned, not given');
-  await h.page.screenshot({ path: path.join(ROOT, 'tests/screenshots/tablet-who-new.png') });
-  await newExplorer(h, 'Mia');
+  await tap(h, page.locator('#playbtn'));
+  await page.waitForSelector('#v-field.on #field .site', { timeout: 10000 });          // one tap, and he is turning logs over
+  await setName(h, 'Mia');
+  await toMap(h);
   assert.match(await page.locator('.mapme').innerText(), /Mia/);
   await go(h, 'forest');
   await playRound(h, () => 'pin');
@@ -35,8 +36,6 @@ test('a new device asks for a name; nothing says Zayn', async () => {
   await tap(h, page.locator('#foam .spec').first()); await tap(h, page.locator('#pin'));
   assert.match(await page.locator('#foam .spec.pinned .label').first().innerText(), /Found by Mia/);
   assert.ok(!/Zayn/.test(await page.locator('body').innerText()));
-  const s = await readSave(page);
-  assert.equal(s.profile.name, 'Mia');
   assert.deepEqual(errors, []);
   await ctx.close();
 });
@@ -50,18 +49,21 @@ test("Zayn's collection stays his; a second explorer starts empty; switching kee
   const before = await page.evaluate(() => localStorage.getItem('creek-catcher-v2'));
   await tap(h, page.locator('.tab[data-v=me]'));
   await tap(h, page.locator('#meswitch'));
-  await page.waitForSelector('#v-who.on .whocard[data-who=p1]');
-  assert.match(await page.locator('.whocard[data-who=p1]').innerText(), /Zayn[\s\S]*22 badges/);
+  await page.waitForSelector('#v-who.on #playbtn[data-who=p1]');
+  assert.match(await page.locator('#playbtn').innerText(), /Zayn · 22 badges/);
   await newExplorer(h, 'Ava');
   assert.match(await page.locator('.mapme').innerText(), /Ava[\s\S]*0 badges/);
   await go(h, 'forest'); await playRound(h, () => 'release');
   assert.equal(await page.evaluate(() => localStorage.getItem('creek-catcher-v2')), before, "Ava's game never touched Zayn's save");
   // reopening the game now asks who is playing
-  await page.reload(); await page.waitForSelector('#v-who.on .whocard');
-  assert.equal(await page.locator('.whocard[data-who]').count(), 2);
+  await page.reload(); await page.waitForSelector('#v-who.on #playbtn');
+  assert.match(await page.locator('#playbtn').innerText(), /Ava/, 'the last one to play is the big Play button');
+  assert.equal(await page.locator('.homeface[data-who=p1]').count(), 1, 'Zayn taps his own face');
   await shot(h, 'who-two');
-  await tap(h, page.locator('.whocard[data-who=p1]'));
-  await page.waitForSelector('#v-field.on #map .region');
+  await tap(h, page.locator('.homeface[data-who=p1]'));
+  await page.waitForSelector('#v-field.on #play:not([hidden])');
+  assert.equal(await page.locator('#field .site').count() + await page.locator('#field.trail').count() > 0, true, 'straight back into play');
+  await toMap(h);
   assert.match(await page.locator('.mapme').innerText(), /Zayn[\s\S]*22 badges/);
   await tap(h, page.locator('.tab[data-v=museum]')); await page.waitForSelector('#foam .spec');
   assert.equal(await page.locator('#foam .spec').count(), V3.data.placed.length);
@@ -84,9 +86,9 @@ test('a backup file can join as a new explorer, photos and all', async () => {
   await tap(h, page.locator('#sheet #ok'));
   // Leo is still there, with his own empty museum and no photo
   await tap(h, page.locator('.tab[data-v=me]')); await tap(h, page.locator('#meswitch'));
-  await page.waitForSelector('.whocard[data-who]');
-  const names = await page.locator('.whocard[data-who] b').allInnerTexts();
-  assert.deepEqual(names.sort(), ['Leo', 'Zayn']);
+  await page.waitForSelector('#playbtn');
+  const names = [(await page.locator('#playbtn').innerText()), ...(await page.locator('.homeface b').allInnerTexts())].join(' ');
+  assert.match(names, /Zayn/); assert.match(names, /Leo/);
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
 });

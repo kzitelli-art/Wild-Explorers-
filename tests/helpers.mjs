@@ -38,21 +38,44 @@ export async function open(browser, vp, { url = URL0, query = '', init, offline 
   await page.goto(url + query, { waitUntil: 'domcontentloaded' });
   const h = { ctx, page, errors, external, vp };
   if (process.env.CC_LEGACY) { await page.waitForSelector('.site'); return h; }
-  await page.waitForSelector('#v-field.on #map .region, #v-who.on #who > *');
-  if (await page.locator('#v-who.on').count()) await newExplorer(h, explorer);      // a device with no explorer yet
+  await play(h, explorer);
   await page.waitForSelector('#map .region');
   if (place) await go(h, place);
   return h;
 }
 
-/** make a new explorer on the who's-exploring screen */
+/** the title screen: tap Play (naming a brand-new explorer), then step back to the map */
+export async function play(h, name = 'Sam') {
+  const { page } = h;
+  await page.waitForSelector('#v-who.on #playbtn');
+  const fresh = (await page.locator('#playbtn').getAttribute('data-who')) === '';
+  await tap(h, page.locator('#playbtn'));
+  await page.waitForSelector('#v-field.on #play:not([hidden])');
+  if (fresh && name) await setName(h, name);
+  await toMap(h);
+}
+export async function setName(h, name) {
+  const { page } = h;
+  await tap(h, page.locator('.tab[data-v=me]'));
+  await tap(h, page.locator('#namebtn'));
+  await page.fill('#n-name', name);
+  await tap(h, page.locator('#n-ok'));
+  await tap(h, page.locator('.tab[data-v=field]'));
+}
+export async function toMap(h) {
+  const { page } = h;
+  if (await page.locator('#v-field.on #play:not([hidden]) #tomap').count()) await tap(h, page.locator('#tomap'));
+  await page.waitForSelector('#v-field.on #map:not([hidden]) .region');
+}
+/** make another explorer from the title screen (reached from Me, Switch explorer) */
 export async function newExplorer(h, name) {
   const { page } = h;
   if (await page.locator('#whonew').count()) await tap(h, page.locator('#whonew'));
   await page.waitForSelector('#w-name');
   await page.fill('#w-name', name);
   await tap(h, page.locator('#w-go'));
-  await page.waitForSelector('#v-field.on #map .region');
+  await page.waitForSelector('#v-field.on #play:not([hidden])');
+  await toMap(h);
 }
 /** from the map into a place */
 export async function go(h, place) {

@@ -770,3 +770,29 @@ button.bigart:hover{background:none}
  nav h1{display:none}
  .placename{display:none}
 }
+
+/* ============ THE START ============ */
+body.choosing #hshint,body.choosing .tally{display:none}
+.home{display:flex;flex-direction:column;align-items:center;gap:18px;padding:8px 0 30px;min-height:calc(100svh - 120px);justify-content:center}
+.hometitle{font:600 54px/1 'Caveat',cursive;color:#f6e7c0;text-shadow:0 4px 18px rgba(0,0,0,.5);display:block!important}
+.homeplay{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 34px 18px;border:0;border-radius:28px;white-space:normal;
+ background:radial-gradient(circle at 50% 35%,#f8f2e2,#e6dcc2);color:#241f19;box-shadow:0 24px 50px -22px #000}
+.homeplay:hover{background:radial-gradient(circle at 50% 35%,#fff,#ece3cc);color:#241f19}
+@keyframes breatheBtn{50%{transform:scale(1.06)}}
+.homefig{display:grid;place-items:center;width:200px;height:230px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#e9f0dc,#cfdcbc)}
+.homego{display:flex;align-items:center;gap:10px;padding:14px 40px 14px 30px;border-radius:999px;background:#5a8a3a;color:#fff;box-shadow:0 6px 0 #3d6428;animation:breatheBtn 2.4s infinite ease-in-out}
+.homego b{font:800 32px/1 var(--read);letter-spacing:.02em}
+.homeplay i{font:600 17px/1.2 var(--read);font-style:normal;color:#4a4237}
+.homeothers{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.homeothers>span{font:600 16px/1 var(--read);color:#cfc5b0;width:100%;text-align:center}
+.homeface{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 12px;border:0;border-radius:16px;background:rgba(255,255,255,.08);color:#f0e8da}
+.homeface b{font:600 16px/1 var(--read)}
+.homenew{border:0;background:none;color:#cfc5b0;font:600 16px/1 var(--read);padding:12px}
+.homenew:hover{background:none;color:#fff;text-decoration:underline}
+button.whofig.big{position:relative;border:0;padding:0;cursor:pointer}
+.shufflehint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font:600 15px/1 var(--read);color:#3d6428;background:rgba(255,255,255,.85);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.namebtn{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.namebtn:hover{background:none;color:#7a5d18}
+.namebtn svg{color:#a8842c}
+#map #hshint{margin-bottom:2px}
+body.choosing nav h1{display:none!important}
