@@ -78,7 +78,7 @@ export const NAME_OK = /^[\p{L}\p{N}][\p{L}\p{N} '-]{1,19}$/u, PIN_OK = /^\d{4,6
 export async function signIn(name, pin, create) {
   name = String(name || '').trim().replace(/\s+/g, ' '); pin = String(pin || '').trim();
   if (!NAME_OK.test(name)) return { ok: false, why: 'Type a name with 2 to 20 letters.' };
-  if (!PIN_OK.test(pin)) return { ok: false, why: 'The secret number is 4 numbers.' };
+  if (!PIN_OK.test(pin)) return { ok: false, why: 'The secret number is 4 to 6 numbers.' };
   if (!online()) return { ok: false, why: 'There is no connection just now. Try again in a minute.' };
   const c = { on: true, name, pin, last: null, err: '' };
   let remote;

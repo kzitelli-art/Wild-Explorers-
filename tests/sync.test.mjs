@@ -106,12 +106,12 @@ test('a secret number keeps the game: asked once on Play, and "I have played bef
   assert.match(await page.locator('#codebtn').innerText(), /played before/);
   await page.locator('#codebtn').tap();
   await page.fill('#si-name', '  zayn ');
-  await digits(page, '0000');
+  await digits(page, '0000'); await page.locator('.pinok').tap();
   await page.waitForFunction(() => /do not match/.test(document.getElementById('pin-msg').textContent));      // a wrong number says so, and the pad clears
   assert.equal(await page.locator('.pindots i.on').count(), 0);
   await page.screenshot({ path: new URL('./screenshots/tablet-played-before.png', import.meta.url).pathname });
   await page.fill('#si-name', 'ZAYN');                                                                          // capitals do not matter
-  await digits(page, '4821');
+  await digits(page, '4821'); await page.locator('.pinok').tap();
   await page.waitForSelector('#v-who.on .whocard[data-who]');
   const zid = await page.locator('.whocard[data-who]', { hasText: 'Zayn' }).getAttribute('data-who');
   const got = await page.evaluate(id => JSON.parse(localStorage.getItem(id === 'p1' ? 'creek-catcher-v2' : 'creek-catcher-v2.' + id)), zid);
@@ -170,4 +170,23 @@ test('sign-in on the server: name and number together, only hashes kept, wrong t
   assert.ok(![...mem.keys(), ...mem.values()].some(v => /mia|246813/i.test(v)), 'only hashes are kept');
   for (let i = 0; i < 8; i++) await post({ action: 'pull', name: 'Mia', pin: '0000' });
   assert.equal((await post({ action: 'pull', name: 'Mia', pin: '246813' })).status, 429, 'eight wrong numbers lock the name for a while');
+});
+
+test('a sign-in from the first morning (name only, a six-number PIN) still works, and its saves come with it', async () => {
+  const { handle } = await import('../deploy/netlify/functions/sync-core.mjs');
+  const { createHash } = await import('node:crypto');
+  const sha = s => createHash('sha256').update(s).digest('hex');
+  const mem = new Map(), store = { get: async k => mem.get(k) ?? null, set: async (k, v) => { mem.set(k, v); }, list: async p => [...mem.keys()].filter(k => k.startsWith(p)), del: async k => { mem.delete(k); } };
+  const post = body => handle(new Request('http://x/api/sync', { method: 'POST', body: JSON.stringify(body) }), store);
+  const one = { uid: 'abcdefgh12', saved: '2026-01-01', data: { found: { slug: {} }, profile: { name: 'Zed' } } };
+  // exactly what the first sign-in code stored
+  const ok = sha('wild-explorers|acct|zed');
+  mem.set(`acct/${ok}`, JSON.stringify({ pin: sha(`wild-explorers|pin|${ok}|135790`), fails: 0, until: 0, made: '2026-11-28T15:00:00Z' }));
+  mem.set(`latest/${ok}`, JSON.stringify({ explorers: [one], at: '2026-11-28T15:00:00Z' }));
+  assert.equal((await post({ action: 'pull', name: 'Zed', pin: '000000' })).status, 404, 'the wrong number still fails');
+  const got = await post({ action: 'pull', name: ' ZED ', pin: '135790' });
+  assert.equal(got.status, 200); assert.equal((await got.json()).explorers[0].uid, 'abcdefgh12', 'his saves came across');
+  const two = { ...one, saved: '2026-11-29' };
+  assert.equal((await post({ name: 'Zed', pin: '135790', explorers: [two] })).status, 200, 'and his iPad can save again with the same name and number');
+  assert.equal((await (await post({ action: 'pull', name: 'Zed', pin: '135790' })).json()).explorers[0].saved, '2026-11-29');
 });

@@ -46,6 +46,18 @@ async function account(store, body, create) {
     await store.set(`acct/${k}`, JSON.stringify({ made: new Date().toISOString() }));
     return { key: k, made: true };
   }
+  if (!have) {
+    // A sign-in made on the morning of 2026-11-28 was kept under the name alone, with the number as a hash.
+    // If this is one of those and the number is right, move it to the new key (its saves too) and carry on.
+    const ok = sha('wild-explorers|acct|' + name), old = await store.get(`acct/${ok}`);
+    let o = null; try { o = JSON.parse(old); } catch (e) {}
+    if (o && o.pin && o.pin === sha(`wild-explorers|pin|${ok}|${pin}`)) {
+      await store.set(`acct/${k}`, JSON.stringify({ made: o.made || new Date().toISOString(), from: 'name-only' }));
+      const saves = await store.get(`latest/${ok}`); if (saves && !(await store.get(`latest/${k}`))) await store.set(`latest/${k}`, saves);
+      if (g && g.fails) await store.set(`guard/${nk}`, JSON.stringify({ fails: 0, until: 0 }));
+      return { key: k };
+    }
+  }
   if (!have) {                                                        // no such name with that number: a wrong try for this name
     g = g || { fails: 0, until: 0 }; g.fails = (g.fails || 0) + 1; if (g.fails >= MAX_FAILS) { g.until = now + LOCK_MS; g.fails = 0; }
     await store.set(`guard/${nk}`, JSON.stringify(g));

@@ -13,19 +13,24 @@
 import { syncState, signIn, canReach } from './sync.js';
 import { $, esc, openSheet, closeSheet, toast } from './ui.js';
 
-/** four dots and a number pad; calls done(pin) on the fourth number */
-export function pinPad(done) {
+/** Dots and a number pad. Choosing a number (the default) is four numbers and done(pin) fires on the fourth.
+    Signing back in (anyLength) takes four to six, because early sign-ins could be six: the tick key sends it. */
+export function pinPad(done, { anyLength = false } = {}) {
   let pin = '';
-  const el = document.createElement('div'); el.className = 'pinpad';
-  el.innerHTML = `<div class="pindots" aria-live="polite" aria-label="Secret number">${'<i></i>'.repeat(4)}</div>
-   <div class="pinkeys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-k="${n}">${n}</button>`).join('')}<span></span><button type="button" data-k="0">0</button><button type="button" data-k="x" aria-label="Rub out">&#9003;</button></div>`;
-  const paint = () => el.querySelectorAll('.pindots i').forEach((d, i) => d.classList.toggle('on', i < pin.length));
+  const el = document.createElement('div'); el.className = 'pinpad' + (anyLength ? ' anylen' : '');
+  el.innerHTML = `<div class="pindots" aria-live="polite" aria-label="Secret number">${'<i></i>'.repeat(anyLength ? 6 : 4)}</div>
+   <div class="pinkeys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-k="${n}">${n}</button>`).join('')}<button type="button" data-k="x" aria-label="Rub out">&#9003;</button><button type="button" data-k="0">0</button>${anyLength ? '<button type="button" data-k="ok" class="pinok" aria-label="Done" disabled>&#10003;</button>' : '<span></span>'}</div>`;
+  const paint = () => { el.querySelectorAll('.pindots i').forEach((d, i) => { d.classList.toggle('on', i < pin.length); d.classList.toggle('extra', anyLength && i >= 4 && i >= pin.length); });
+    const ok = el.querySelector('.pinok'); if (ok) ok.disabled = pin.length < 4; };
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
     if (el.classList.contains('busy')) return;
-    if (b.dataset.k === 'x') pin = pin.slice(0, -1); else if (pin.length < 4) pin += b.dataset.k;
-    paint(); if (pin.length === 4) done(pin); });
+    const k = b.dataset.k;
+    if (k === 'ok') { if (pin.length >= 4) done(pin); return; }
+    if (k === 'x') pin = pin.slice(0, -1); else if (pin.length < (anyLength ? 6 : 4)) pin += k;
+    paint(); if (!anyLength && pin.length === 4) done(pin); });
   el.reset = () => { pin = ''; paint(); el.classList.remove('busy'); };
   el.busy = () => el.classList.add('busy');
+  paint();
   return el;
 }
 export const signedIn = () => { const c = syncState(); return !!(c.on && (c.name || c.code)); };
@@ -54,7 +59,7 @@ export function offerPin(name, after, force = false) {
 export function signBack(after) {
   openSheet(`<h3 class="pintitle">Welcome back</h3>
    <form class="recform signform" onsubmit="return false"><label class="whoname"><span class="whoname-t">Your name</span><input type="text" id="si-name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Your name"></label></form>
-   <p class="cloudp">And your secret number</p><div id="pinslot"></div>
+   <p class="cloudp">And your secret number, then the tick</p><div id="pinslot"></div>
    <p class="cloudp" id="pin-msg" role="status"></p>`, { close: true });
   const pad = pinPad(async pin => {
     const name = $('si-name').value;
@@ -62,7 +67,7 @@ export function signBack(after) {
     pad.busy(); const r = await signIn(name, pin, false);
     if (!$('pin-msg')) return;
     if (!r.ok) { $('pin-msg').textContent = r.why; $('pin-msg').classList.add('bad'); pad.reset(); return; }
-    closeSheet(); toast(r.changed ? 'Welcome back! Your game is here.' : `Signed in as ${r.name}.`); if (after) after(r); });
+    closeSheet(); toast(r.changed ? 'Welcome back! Your game is here.' : `Signed in as ${r.name}.`); if (after) after(r); }, { anyLength: true });
   $('pinslot').appendChild(pad);
   $('si-name').oninput = () => { $('pin-msg').textContent = ''; };
 }

@@ -27,3 +27,6 @@
 .titlecode:hover{background:rgba(20,50,30,.75);color:#fff}
 @media (max-height:700px){ .pinkeys{grid-template-columns:repeat(3,64px);gap:8px} .pinkeys button{width:64px;height:54px} }
 .maker.pinstep .namebtns{flex-direction:row;justify-content:center;gap:24px;margin-top:2px}
+.pindots i.extra{opacity:.22;transform:scale(.8)}
+.pinkeys .pinok{background:var(--go);color:#fff}
+.pinkeys .pinok:disabled{background:rgba(120,120,120,.25);color:rgba(120,120,120,.8)}
