@@ -6,3 +6,4 @@ tests/.v0.html
 
 # packaged copies, not source
 *.zip
+node_modules
