@@ -179,3 +179,5 @@ Watch him the first time without helping. What he does unprompted is the whole p
 ## Saving outside the browser (2026-11-28)
 - World screen: tap Save online. Photograph the family code.
 - Open the game in a different browser (or the Home Screen copy): on the title page tap "I have a family code", type it. Zayn and his museum should appear.
+- World screen: Save my game, name and PIN. Then in another browser: title page, Sign in. Everything should come back.
+- Always open the game the same way (Safari bookmark or the Home Screen icon). A link tapped inside another app can open a separate browser with its own empty storage.

@@ -11,7 +11,7 @@ import { $, esc, spk, show, toast } from './ui.js';
 import { WARDROBE, REGIONS, byId, artFit } from './data.js';
 import { SFX } from './sound.js';
 import { paint as paintTurns } from './stamina.js';
-import { askCode } from './cloud.js';
+import { signSheet } from './cloud.js';
 
 let onPick = () => {};
 export function initWho(after) { onPick = after; }
@@ -70,11 +70,11 @@ function showTitle() {
     <p class="titletag">Find them. Catch them. Know them.</p></div>
    <div class="titleheroes" aria-hidden="true">${heroes.map((s, i) => `<span class="th th${i}">${artFit(s, i % 2 ? 96 : 120)}</span>`).join('')}</div>
    <div class="titlebtns"><button class="titleplay" id="startbtn"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="currentColor"/></svg>Play</button>
-    <button class="titlecode" id="codebtn">I have a family code</button></div></div>`;
+    <button class="titlecode" id="codebtn">Sign in to get my game back</button></div></div>`;
   $('startbtn').onclick = () => { SFX.chime(); document.body.classList.remove('titling');
     const list = explorers().filter(e => peek(e.id));
     if (list.length === 1) pick(list[0].id); else showWho(); };          // one explorer: straight in (the name pill on the next screen changes explorer)
-  $('codebtn').onclick = () => askCode(r => { if (r.changed) { document.body.classList.remove('titling'); showWho(); } });
+  $('codebtn').onclick = () => signSheet(false, r => { if (r.ok) { document.body.classList.remove('titling'); showWho(); } });
   show('who');
 }
 

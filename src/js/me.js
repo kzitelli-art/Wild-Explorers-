@@ -15,14 +15,19 @@ import { avatar, wardrobe, unseen, petSvg, markMeritsSeen, buddyOf } from './cha
 import { meritsHtml } from './merits.js';
 import { speak } from './ui.js';
 import { openSheet, closeSheet } from './ui.js';
+import { signSheet } from './cloud.js';
 
 const stars = (n, of = 5) => `<span class="stars" aria-label="${n} of ${of} stars">${'★'.repeat(n)}<i>${'★'.repeat(of - n)}</i></span>`;
 
 const ago = iso => { if (!iso) return 'not yet'; const m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
 function grownupHtml() {
   const c = syncState();
-  if (!c.on) return `<p><b>Save online.</b> Keep every explorer's progress on your website, so it survives a reset and can be opened on another iPad with a family code. Photos of real finds stay on this iPad.</p>
-    <div class="btnrow"><button id="g-on">Turn on</button><button class="ghost" id="g-code">I have a code</button></div>`;
+  if (!c.on) return `<p><b>Save online.</b> Keep every explorer's progress on your website, so it survives a reset and can be opened on another iPad. Photos of real finds stay on this iPad.</p>
+    <div class="btnrow"><button id="g-sign">Save with a name and PIN</button></div>
+    <div class="btnrow"><button class="ghost" id="g-on">Use a family code instead</button><button class="ghost" id="g-code">I have a code</button></div>`;
+  if (c.name) return `<p><b>Saving online</b> as <b>${esc(c.name)}</b>. Last saved: ${ago(c.last)}${c.err ? ' &middot; could not reach the website, will try again' : ''}.</p>
+    <p>On another iPad, phone or browser: open the game, tap <b>Sign in</b> under Play, and type this name and your PIN.</p>
+    <div class="btnrow"><button id="g-sync">Save now</button><button class="ghost" id="g-off">Sign out</button></div>`;
   return `<p><b>Saving online.</b> Last saved: ${ago(c.last)}${c.err ? ' &middot; could not reach the website, will try again' : ''}.</p>
     <p>Family code, to open this collection on another iPad:</p><div class="famcode">${esc(c.code)}</div>
     <div class="btnrow"><button id="g-sync">Save now</button><button class="ghost" id="g-off">Turn off</button></div>`;
@@ -30,6 +35,7 @@ function grownupHtml() {
 function bindGrownup() {
   const redraw = () => { $('grownup').innerHTML = grownupHtml(); bindGrownup(); };
   const on = async code => { const r = await turnOn(code); redraw(); toast(r.ok ? (r.changed ? 'Saved online, and explorers arrived from your other device.' : 'Saving online.') : r.why); if (r.changed) window.dispatchEvent(new Event('cc-who')); };
+  if ($('g-sign')) $('g-sign').onclick = () => signSheet(true, r => { redraw(); if (r.changed) window.dispatchEvent(new Event('cc-who')); });
   if ($('g-on')) $('g-on').onclick = () => on();
   if ($('g-code')) $('g-code').onclick = () => {
     openSheet(`<h3>Family code</h3><form class="recform" onsubmit="return false"><label class="whoname">The code from your other iPad<input type="text" id="g-in" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="otter-maple-river-ridge-482"></label></form>

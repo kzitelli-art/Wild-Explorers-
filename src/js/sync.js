@@ -49,25 +49,50 @@ function mergeIn(remote) {
   }
   return changed;
 }
-async function pull(code) {
-  const res = await fetch(`${API}?code=${encodeURIComponent(code)}`, { cache: 'no-store' });
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error('pull ' + res.status);
+const post = body => fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+/** c is the stored config: signed in with a name and PIN, or (older) a family code */
+async function pull(c, action = 'pull') {
+  const res = c.name ? await post({ action, name: c.name, pin: c.pin }) : await fetch(`${API}?code=${encodeURIComponent(c.code)}`, { cache: 'no-store' });
+  if (res.status === 404 && !c.name) return null;
+  if (!res.ok) { const e = new Error('pull ' + res.status); e.status = res.status; try { e.body = await res.json(); } catch (x) {} throw e; }
   return res.json();
 }
-async function push(code) {
-  const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code, explorers: localPayload() }) });
-  if (!res.ok) throw new Error('push ' + res.status);
+async function push(c) {
+  const res = await post(c.name ? { name: c.name, pin: c.pin, explorers: localPayload() } : { code: c.code, explorers: localPayload() });
+  if (!res.ok) { const e = new Error('push ' + res.status); e.status = res.status; throw e; }
 }
 /** pull and merge (only when the game opens or the code is entered), then send everything back */
 export async function syncAll(withPull = true) {
-  const c = get(); if (!c.on || !c.code || !online()) return { ok: false, changed: 0 };
+  const c = get(); if (!c.on || !(c.code || c.name) || !online()) return { ok: false, changed: 0 };
   try {
-    const changed = withPull ? mergeIn(await pull(c.code)) : 0;
-    await push(c.code);
+    const changed = withPull ? mergeIn(await pull(c)) : 0;
+    await push(c);
     set({ ...get(), last: new Date().toISOString(), err: '' });
     return { ok: true, changed };
-  } catch (e) { set({ ...get(), err: String(e.message || e) }); return { ok: false, changed: 0 }; }
+  } catch (e) { set({ ...get(), err: String(e.message || e) }); return { ok: false, changed: 0, status: e.status }; }
+}
+/** sign in with a name and a PIN. create: make the sign-in if the name is free. */
+export const NAME_OK = /^[\p{L}\p{N}][\p{L}\p{N} '-]{1,19}$/u, PIN_OK = /^\d{4,6}$/;
+export async function signIn(name, pin, create) {
+  name = String(name || '').trim().replace(/\s+/g, ' '); pin = String(pin || '').trim();
+  if (!NAME_OK.test(name)) return { ok: false, why: 'Type a name with 2 to 20 letters.' };
+  if (!PIN_OK.test(pin)) return { ok: false, why: 'The PIN is 4 numbers.' };
+  if (!online()) return { ok: false, why: 'There is no connection just now. Try again in a minute.' };
+  const c = { on: true, name, pin, last: null, err: '' };
+  let remote;
+  try { remote = await pull(c, create ? 'register' : 'pull'); }
+  catch (e) {
+    const why = e.status === 409 ? 'That name is taken. If it is yours, the PIN is wrong. Otherwise pick another name, like your name and a favourite animal.'
+      : e.status === 401 ? 'That PIN is not right. Try again.'
+      : e.status === 404 ? 'There is no sign-in with that name yet. Check the spelling, or make a new one.'
+      : e.status === 429 ? `Too many wrong tries. Wait ${(e.body && e.body.minutes) || 15} minutes.`
+      : 'Could not reach the website just now. Try again in a minute.';
+    return { ok: false, why, status: e.status };
+  }
+  set(c);
+  const changed = mergeIn(remote);
+  try { await push(c); set({ ...get(), last: new Date().toISOString(), err: '' }); } catch (e) { set({ ...get(), err: String(e.message || e) }); }
+  return { ok: true, changed, name };
 }
 let pushT = null;
 /** after a save: send a little later, so a burst of saves is one upload */

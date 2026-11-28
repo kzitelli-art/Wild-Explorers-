@@ -13,3 +13,13 @@
 .famcode.big{background:#2b2620;font-size:22px;padding:14px 12px;text-align:center;word-break:break-word}
 .titlecode{position:relative;z-index:2;margin-top:14px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(20,50,30,.55);color:#fff;font:600 16px/1 var(--read)}
 .titlecode:hover{background:rgba(20,50,30,.75);color:#fff}
+.signform .whoname{color:#3a3326;margin:10px 0 0;max-width:none}
+.signform .whoname .whoname-t{color:#3a3326;font-size:17px}
+.signform .whoname input{font-size:22px;padding:12px 14px}
+#si-pin{letter-spacing:.3em;max-width:220px}
+#si-msg:empty{display:none}
+.signalt{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px}
+.linkbtn{min-height:44px;background:transparent;border:0;color:#5a4a2a;font:600 16px/1.2 var(--read);text-decoration:underline;text-underline-offset:4px;padding:0 10px}
+.linkbtn:hover{background:transparent;color:#2b2010}
+.card #si-ok{background:#5f8f3a;color:#fff;border:0;font-weight:700}
+.card #si-ok:disabled{background:#8aa37a}
