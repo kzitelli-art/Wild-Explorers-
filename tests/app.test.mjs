@@ -44,6 +44,29 @@ test('a version 3 save already on the device is upgraded in place, with a copy k
   await h.ctx.close();
 });
 
+test('a hostile save file cannot put markup on the page through a photo', async () => {
+  const h = await open(browser, TABLET);
+  const { page } = h;
+  const v3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/v3-export.json'), 'utf8'));
+  const realPhoto = Object.values(v3.photos || {}).find(v => typeof v === 'string' && v.startsWith('data:image/jpeg;base64,'));
+  const evil = { ...v3, photos: {
+    'bess-beetle:wild': 'data:image/png;base64,AAAA" onerror="window.__pwned=1" x="',
+    'bess-beetle:physical': 'data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9IndpbmRvdy5fX3B3bmVkPTEiLz4=',
+    ...(realPhoto ? { 'slug:wild': realPhoto } : {}) } };
+  const file = path.join(ROOT, 'tests/screenshots/evil-save.json'); fs.writeFileSync(file, JSON.stringify(evil));
+  await page.locator('#impfile').setInputFiles(file);
+  await page.waitForSelector('#yes'); await tap(h, page.locator('#yes'));
+  await page.waitForFunction(() => /22 badges/.test(document.getElementById('tally').textContent));
+  await page.waitForTimeout(800);
+  await tap(h, page.locator('.tab[data-v=guide]'));
+  await tap(h, page.locator('.gcard[data-id=bess-beetle]'));
+  await page.waitForTimeout(800);
+  assert.equal(await page.evaluate(() => window.__pwned), undefined, 'nothing ran');
+  assert.equal(await page.locator('[onerror], [onload]').count(), 0, 'no handler attribute reached the page');
+  assert.equal(await page.locator('#sheet img.recphoto').count(), 0, 'the hostile photos were dropped');
+  fs.unlinkSync(file); await h.ctx.close();
+});
+
 test('a version 3 export file restores through Backup, photo included', async () => {
   const h = await open(browser, TABLET);
   const { page } = h;

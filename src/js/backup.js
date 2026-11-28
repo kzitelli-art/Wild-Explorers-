@@ -4,9 +4,9 @@
 import { BUILD } from './config.js';
 import { SPECIES, byId } from './data.js';
 import { S, save, replaceState, player } from './state.js';
-import { blank, readExport, SAVE_VERSION } from './save.js';
+import { blank, readExport, SAVE_VERSION, PHOTO_LIMITS } from './save.js';
 import { mastered } from './research.js';
-import { photoAll, photoPut } from './photos.js';
+import { photoAll, photoPut, reencode } from './photos.js';
 import { $, openSheet, closeSheet, toast, esc } from './ui.js';
 import { renderCase, museum } from './museum.js';
 import { renderGuide, tally } from './guide.js';
@@ -43,7 +43,14 @@ async function exportSave() {
   toast('Saved a copy to your downloads' + (Object.keys(payload.photos).length ? ', photos included.' : '.'));
 }
 
+/** every imported photo is decoded and drawn again before it is kept; ones that fail are left out */
+async function putPhotos(photos) {
+  let kept = 0;
+  for (const [k, v] of Object.entries(photos)) { try { if (await photoPut(k, await reencode(v))) kept++; } catch (e) {} }
+  return kept;
+}
 function importSave(file) {
+  if (!file || file.size > PHOTO_LIMITS.fileBytes) return toast('That file is too big to be a save.');
   const fr = new FileReader();
   fr.onerror = () => toast('Could not read that file.');
   fr.onload = () => {
@@ -57,7 +64,7 @@ function importSave(file) {
    <dl class="quick"><dt>Saved</dt><dd>${when}</dd>
     <dt>Species</dt><dd>${r.collected} collected</dd>
     <dt>Mounted</dt><dd>${r.data.placed.filter(x => x.pinned).length} pinned in the case</dd>
-    ${r.summary.wildFinds ? `<dt>Wild finds</dt><dd>${+r.summary.wildFinds} recorded outside</dd>` : ''}
+    ${r.summary.wildFinds ? `<dt>Wild finds</dt><dd>${Math.max(0, Math.floor(+r.summary.wildFinds) || 0)} recorded outside</dd>` : ''}
     ${np ? `<dt>Photos</dt><dd>${np} included</dd>` : ''}</dl>
    <div class="release">"Replace" puts this collection in place of ${esc(player())}'s. "New explorer" keeps ${esc(player())} and adds ${esc(r.data.profile.name || 'this one')} beside them.</div>
    <div class="stack"><button id="asnew">Add as a new explorer${r.data.profile.name ? ': ' + esc(r.data.profile.name) : ''}</button>
@@ -65,12 +72,12 @@ function importSave(file) {
     $('no').onclick = closeSheet;
     $('yes').onclick = async () => {
       replaceState(r.data); save(); closeSheet();
-      for (const [k, v] of Object.entries(r.photos)) await photoPut(k, v);
+      await putPhotos(r.photos);
       refresh(); toast('Collection restored.');
     };
     $('asnew').onclick = async () => {
       addFromFile(r.data); save(); closeSheet();
-      for (const [k, v] of Object.entries(r.photos)) await photoPut(k, v);
+      await putPhotos(r.photos);
       refresh(); toast(`${player()} has joined.`);
     };
   };

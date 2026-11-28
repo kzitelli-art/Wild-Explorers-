@@ -4,7 +4,7 @@
    it. The save file only records that a photo exists; the bytes live here. */
 import { PHOTO_DB } from './config.js';
 import { S } from './state.js';
-import { legacyPhotoKey } from './save.js';
+import { legacyPhotoKey, isSafePhoto, PHOTO_LIMITS } from './save.js';
 import { photoPrefix } from './explorers.js';
 const P = k => photoPrefix() + k;
 
@@ -19,6 +19,7 @@ function pdb() {
   });
 }
 export async function photoPut(key, dataUrl) {
+  if (!isSafePhoto(dataUrl)) return false;                 // never store anything that is not a plain raster photo
   try { const d = await pdb(); return await new Promise((res, rej) => {
     const t = d.transaction('p', 'readwrite'); t.objectStore('p').put(dataUrl, P(key));
     t.oncomplete = () => res(true); t.onerror = () => rej(t.error); }); } catch (e) { return false; }
@@ -32,7 +33,7 @@ async function rawGet(key) {
     and copied to its new key the first time it is read. The old copy is left alone. */
 export async function photoGet(key) {
   const v = await rawGet(key);
-  if (v) return v;
+  if (v) return isSafePhoto(v) ? v : null;                // an unsafe value stored by an older build is never shown
   const old = !photoPrefix() && legacyPhotoKey(key);      // build e photos belong to the first explorer only
   if (!old) return null;
   const ov = await rawGet(old);
@@ -71,5 +72,26 @@ export function shrink(file, max = 900, q = .72) {
       im.src = fr.result;
     };
     fr.readAsDataURL(file);
+  });
+}
+
+/** Decode an untrusted photo and draw it again as a fresh JPEG: what comes out is pixels only
+    (no metadata such as location, nothing but an image). Rejects anything that does not decode,
+    or is larger than PHOTO_LIMITS.pixels on a side. */
+export function reencode(dataUrl, max = 900, q = .72) {
+  return new Promise((res, rej) => {
+    if (!isSafePhoto(dataUrl)) return rej(new Error('not a photo'));
+    const im = new Image();
+    im.onerror = () => rej(new Error('does not decode'));
+    im.onload = () => {
+      let w = im.naturalWidth, h = im.naturalHeight;
+      if (!(w > 0 && h > 0) || w > PHOTO_LIMITS.pixels || h > PHOTO_LIMITS.pixels) return rej(new Error('bad size'));
+      if (w > max || h > max) { const k = max / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(im, 0, 0, w, h);
+      const out = cv.toDataURL('image/jpeg', q);
+      isSafePhoto(out) ? res(out) : rej(new Error('bad output'));
+    };
+    im.src = dataUrl;
   });
 }

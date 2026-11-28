@@ -6,6 +6,7 @@ import { badgeBook } from './progress.js';
 import { S, save, player, possessive } from './state.js';
 import { rOf, mastered, RESEARCH } from './research.js';
 import { photoGet, photoPut, photoDel, shrink } from './photos.js';
+import { isSafePhoto } from './save.js';
 import { $, card, openSheet, closeSheet, toast, spk, esc } from './ui.js';
 import { renderCase } from './museum.js';
 import { checkRewards, canBuddy } from './character.js';
@@ -83,7 +84,7 @@ async function recordForm(s, kind) {
       placeholder="Under a log by the creek. It squeaked.">${esc(cur.note || '')}</textarea></label>` : ''}
     <label>Photo${wild ? ' of the animal' : ' of the mounted specimen'}
      <input type="file" id="f-photo" accept="image/*" capture="environment"></label>
-    <div class="photoprev" id="prev">${pending ? `<img src="${pending}" alt="">
+    <div class="photoprev" id="prev">${isSafePhoto(pending) ? `<img src="${pending}" alt="">
       <button type="button" class="tiny" id="dropphoto">Remove photo</button>` : '<span>No photo yet</span>'}</div>
    </form>
    <div class="btnrow">
@@ -129,7 +130,7 @@ async function recBlock(s, kind) {
   return `<div class="rec ${kind}">
   <div class="rechead">${wild ? 'FOUND IN THE WILD' : 'IN ' + esc(possessive()).toUpperCase() + ' REAL CASE'}</div>
   <div class="recmeta">${prettyDate(r.date)}${r.place ? ' &middot; ' + esc(r.place) : ''}</div>
-  ${img ? `<img class="recphoto" src="${img}" alt="">` : ''}
+  ${isSafePhoto(img) ? `<img class="recphoto" src="${img}" alt="">` : ''}
   ${r.note ? `<div class="recnote">&ldquo;${esc(r.note)}&rdquo;</div>` : ''}
   <button class="tiny" data-add="${kind}">Edit</button></div>`;
 }

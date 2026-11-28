@@ -136,6 +136,12 @@ export function legacyPhotoKey(k) {
 }
 
 /** Check and convert an export file. Returns {ok, error} or {ok, data, photos, summary}. */
+/* ---------- photos: what an untrusted photo may look like ---------- */
+export const PHOTO_LIMITS = { chars: 3_000_000, count: 800, total: 60_000_000, pixels: 8000, fileBytes: 80_000_000 };
+const PHOTO_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
+/** a photo value that is safe to put in an image's src: strict base64 raster data URL, bounded */
+export const isSafePhoto = v => typeof v === 'string' && v.length <= PHOTO_LIMITS.chars && PHOTO_RE.test(v);
+
 export function readExport(p) {
   if (!p || typeof p !== 'object' || p.app !== 'creek-catcher') return { ok: false, error: 'That is not a Wild Explorers save.' };
   if (+p.version > SAVE_VERSION) return { ok: false, error: 'That save is from a newer version of the game.' };
@@ -147,8 +153,15 @@ export function readExport(p) {
   } catch (e) { return { ok: false, error: 'That save could not be read.' }; }
   const n = Object.values(data.found).filter(f => f.state !== 'spotted').length;
   if (!n && !data.placed.length) return { ok: false, error: 'That save is empty — nothing to restore.' };
-  const photos = {};
-  for (const [k, v] of Object.entries(p.photos || {}))
-    if (typeof v === 'string' && v.startsWith('data:image')) photos[photoKey(k)] = v;
+  // Photos from a file are untrusted. Only plain base64 JPEG/PNG/WebP data URLs pass (no SVG, no quotes or
+  // markup can appear in that alphabet), each bounded in size, the set bounded in count and total. The caller
+  // still decodes and re-encodes each one before storing it (photos.js reencode).
+  const photos = {}; let total = 0;
+  const entries = p.photos && typeof p.photos === 'object' && !Array.isArray(p.photos) ? Object.entries(p.photos) : [];
+  for (const [k, v] of entries.slice(0, PHOTO_LIMITS.count)) {
+    if (!isSafePhoto(v) || typeof k !== 'string' || !/^[a-z0-9-]{1,60}:(wild|physical)$/.test(photoKey(k))) continue;
+    if ((total += v.length) > PHOTO_LIMITS.total) break;
+    photos[photoKey(k)] = v;
+  }
   return { ok: true, data, photos, collected: n, summary: p.summary || {}, exported: p.exported || null };
 }

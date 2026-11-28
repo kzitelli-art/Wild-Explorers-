@@ -257,3 +257,23 @@ test('trail buddy: kept in the profile only for an animal he has found', () => {
   assert.ok(!('buddy' in migrate({ ...base, profile: { name: 'Z', buddy: '<x>' } }).profile));
   assert.ok(!('buddy' in migrate(JSON.parse(JSON.stringify(V3.data))).profile), 'old saves have none');
 });
+
+test('imported photos: only plain base64 JPEG/PNG/WebP pass; markup, SVG and oversized values are dropped', async () => {
+  const { readExport, isSafePhoto, PHOTO_LIMITS } = await import('../src/js/save.js');
+  const good = 'data:image/jpeg;base64,' + 'A'.repeat(64);
+  const bad = {
+    'bess-beetle:wild': 'data:image/png;base64,AAAA" onerror="alert(1)',
+    'bess-beetle:physical': 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=',
+    'slug:wild': 'data:image/png,<svg onload=alert(1)>',
+    'snail:wild': 'data:image/jpeg;base64,' + 'A'.repeat(PHOTO_LIMITS.chars),
+    'x" onerror="y:wild': good,
+  };
+  const r = readExport({ ...V3, photos: { ...bad, 'pill-bug:wild': good } });
+  assert.ok(r.ok);
+  assert.deepEqual(Object.keys(r.photos), ['pill-bug:wild']);
+  for (const v of Object.values(bad)) if (v !== good) assert.equal(isSafePhoto(v), false, v.slice(0, 40));
+  assert.equal(isSafePhoto(good), true);
+  assert.ok(!/["<>]/.test(Object.values(r.photos).join('')), 'nothing that could leave an attribute');
+  const many = Object.fromEntries(Array.from({ length: PHOTO_LIMITS.count + 50 }, (_, i) => [`a${i}:wild`, good]));
+  assert.ok(Object.keys(readExport({ ...V3, photos: many }).photos).length <= PHOTO_LIMITS.count, 'the count is bounded');
+});
