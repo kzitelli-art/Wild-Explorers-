@@ -1,0 +1,194 @@
+/* The design system pass (DESIGN.md). Loads last. Colour, type, radius, border and shadow only,
+   plus button height and padding. Uses only the tokens in 00-tokens.css. */
+
+/* ---------- ground and type ---------- */
+body{font:var(--t-body);color:var(--ink)}
+.whohead,.maker .whohead{font:var(--t-title);text-transform:none;letter-spacing:0}
+.maker .whohead{color:var(--ink)}
+.mehead,.mehead em{font:var(--t-head);color:var(--ink);text-transform:none;letter-spacing:0}
+.mehead em{color:var(--gold)}
+.rkinfo h2,.mecard .meinfo h2{font:var(--t-title);letter-spacing:0}
+.mecard .meinfo h2{color:var(--card-ink)}
+.rkinfo h2{color:var(--ink)}
+.menext,.menote,.mkwelcome,.mklab,.rowlab,.tally,.kit span,.skill span,.merit i,.mbar #mwho,.mestat span{font:var(--t-small);text-transform:none;letter-spacing:0}
+.menext,.menote,.kit span,.skill span,.rowlab,.mkwelcome{color:var(--dim)}
+.mkwelcome{font:var(--t-body)}
+.mklab,.mbar #mwho{color:var(--ink);font-weight:700}
+.kit b,.skill b,.merit b{font:var(--t-body);font-weight:700;color:var(--ink)}
+.kitmore .kit b,.kitmore .kit span,.kitmore summary,.kitmore summary em{color:var(--dim)}
+.kitmore summary{font:var(--t-small);font-weight:700;color:var(--dim)}
+.kitmore summary em,.kit.have b::before{color:var(--gold)}
+.kit,.kit.have{border-bottom-color:var(--line)}
+.mehead + .grownup{border-top-color:var(--line)}
+.grownup,.grownup p,.cloudp{font:var(--t-body)}
+.rowlab,.quick dt,.morehead,.rhead span,.tc-k,.wname span,.rklevel span,.raretag,.recform label,.rechead{text-transform:none!important;letter-spacing:0!important}
+.rklevel span{font:700 15px/1 var(--read)}
+.raretag{font:700 15px/1 var(--read);color:var(--gold);border:0}
+.rklevel{background:var(--gold);color:var(--gold-ink)}
+.stars{color:var(--gold)}
+
+/* typewriter and handwriting stay on museum labels and the game's name only */
+.card h3,.card .q,.whonewcard .whohead{font:var(--t-head);color:var(--card-ink);text-transform:none;letter-spacing:0}
+.card .sci,.tc-sci{font-family:var(--read);font-style:italic;font-size:15px;line-height:1.4}
+.card .sci{color:var(--card-dim)}
+.found{font:var(--t-head);color:var(--card-ink)}
+.say{font:var(--t-body);color:var(--card-dim)}
+.rank{font:700 17px/1.2 var(--read);color:var(--card-dim)}
+.recnote{font:var(--t-body);font-weight:600;color:var(--card-ink)}
+.recform textarea{font-family:var(--read);font-size:17px}
+.catchpop{font:var(--t-head)}
+.famcode{font-family:var(--read);letter-spacing:0}
+
+/* ---------- sheets and light cards ---------- */
+.card,.whonewcard{background:var(--card);color:var(--card-ink);border-radius:var(--r-card);box-shadow:var(--lift)}
+.card .measure,.card .missed,.card .haul .n,.card .dlab,.card .whoname,.card .dopt i,.card .recmeta,.card .rline{color:var(--card-dim)}
+.card .measure,.card .missed{font:var(--t-small)}
+.card .recmeta,.card .fact,.card .clue,.card .morefact,.card .tc-fact p,.card .tc-list li{color:var(--card-ink)}
+.card .fact,.card .clue,.card .morefact,.card .mixup,.card .release,.card .rec,.card .jarview{background:rgba(36,31,25,.06);border-radius:var(--r-ctl);border:0}
+.card .tc-list li{background:none;border-radius:0}
+.card .tc-list li.locked,.card .tc-list li{border-color:var(--line)}
+.card .tc-list li.locked{color:var(--card-dim)}
+.card .tc-list li::before,.tc-dots span.on,.pindots i.on{background:var(--gold)}
+.card .rec.wild,.card .rec.physical{border-left:0}
+.card .mixup b,.card .morehead,.card .tc-fact b,.card .tc-k{color:var(--card-dim)}
+.card .morehead,.card .readmore .quick dt,.card .fieldbox summary,.card .rechead{font:var(--t-small);font-weight:700;color:var(--card-dim)}
+.card .recphoto,.card .opt{border-color:var(--line)}
+.card .pip.on,.dot.on{background:var(--gold)}
+.card .pip{background:var(--line)}
+.card .pinpad{color:var(--card-ink)}
+.card .pinkeys button{background:rgba(36,31,25,.08);color:var(--card-ink)}
+.card .pindots i{border-color:var(--card-ink)}
+.card .pinkeys button:active,.pinkeys button:active{background:var(--gold);color:var(--gold-ink)}
+.signform .whoname,.signform .whoname .whoname-t,.cloudp{color:var(--card-ink)}
+.cloudp.bad,.pinmsg:not(:empty){color:var(--bad)}
+.maker .pinmsg:not(:empty){color:var(--bad-on-dark)}
+#toast,#hshint{background:var(--ground-2);color:var(--ink);border:0;border-radius:var(--r-ctl);box-shadow:var(--lift)}
+#toast{font:var(--t-small);font-weight:600}
+#hshint b{color:var(--gold)}
+#hshint button{color:var(--dim)}
+.whoname,.whoname .whoname-t{font:var(--t-head);color:var(--ink)}
+.card .whoname,.card .whoname .whoname-t{color:var(--card-ink)}
+.whoname input{background:var(--card);color:var(--card-ink);border:2px solid var(--line);border-radius:var(--r-ctl)}
+.whoname input::placeholder{color:var(--card-dim)}
+.whoname input:focus{border-color:var(--gold);box-shadow:none}
+.recform label,.recform input,.recform textarea{color:var(--card-ink)}
+.dopt{background:rgba(36,31,25,.06);border:2px solid transparent;color:var(--card-ink);border-radius:var(--r-ctl)}
+.dopt.on{background:var(--card);border-color:var(--gold)}
+.dopt:hover{background:rgba(36,31,25,.1);color:var(--card-ink)}
+.dopt.fresh::before{color:var(--gold)}
+.dcol{border-color:var(--line)}
+.dcol.on{border-color:var(--card-ink);box-shadow:0 0 0 2px var(--gold)}
+.mecard{background:var(--card);color:var(--card-ink);border-radius:var(--r-card)}
+.mecard .merank{color:var(--card-dim)}
+.mebuddy i{color:var(--card-dim)}
+.lookcloser span{color:var(--card-ink)}
+
+/* ---------- buttons: three looks ---------- */
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45}
+
+/* 1. primary: --go pill, white 700 18px, 56px */
+.mkgo,#w-next,#w-go,#d-ok,#n-ok,#g-ok,#yes,#s-exp,#asnew,.snapshare,#dress,.dressbtn,#fitbtn,.namebtns .mkprimary,.card:has(.haul) #ok,.card #ok:not(.cardok){
+ background:var(--go)!important;color:var(--go-ink)!important;border:0!important;border-radius:999px!important;
+ font:700 18px/1.15 var(--read)!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;
+ min-height:56px!important;padding:0 28px!important;box-shadow:none}
+.mkgo:hover,#w-next:hover,#w-go:hover,#d-ok:hover,#n-ok:hover,#g-ok:hover,#yes:hover,#s-exp:hover,#asnew:hover,.snapshare:hover,#dress:hover,.dressbtn:hover,#fitbtn:hover,.card #ok:not(.cardok):hover,
+.mkgo:active,#w-next:active,#w-go:active,#d-ok:active,#n-ok:active,#g-ok:active,#yes:active,#s-exp:active,#asnew:active,.snapshare:active,#dress:active,.dressbtn:active,#fitbtn:active,.card #ok:not(.cardok):active{background:var(--go-press)!important;color:var(--go-ink)!important}
+#w-go:disabled{background:var(--go)!important;opacity:.45}
+.dressbtn .newstar{color:var(--gold)}
+
+/* 2. equal choice: cream fill, dark text, 2px line border */
+.opt,#pinit,#letgo,#stay,#newday,#pin,#unpin,#swap,.buddybtn,.addrec,.card:has(#letgo) .btnrow button{
+ background:var(--card)!important;color:var(--card-ink)!important;border:2px solid var(--line)!important;border-radius:var(--r-ctl)!important;
+ font:var(--t-body)!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;
+ min-height:56px!important;padding:10px 16px!important;box-shadow:none}
+.opt{font-weight:600!important}
+.opt:hover,#pinit:hover,#letgo:hover,#stay:hover,#newday:hover,#pin:hover,#unpin:hover,#swap:hover,.buddybtn:hover,.addrec:hover{background:var(--card)!important;color:var(--card-ink)!important;border-color:var(--gold)!important}
+.opt.wrong{border-color:var(--bad)!important;color:var(--bad)!important}
+.addrec{border-style:solid!important;min-height:48px!important;font-size:15px!important}
+.mbar #pin,.mbar #unpin,.mbar #swap{min-height:48px!important}
+
+/* 3. quiet: a text link, dim, underlined, 44px */
+button.ghost,.ghostclue,.linkbtn,#w-back,#w-shuffle,#w-later,#pin-skip,#pin-later,#no,#cancel,#d-cancel,#n-cancel,#g-cancel,#s-imp,#s-rst,#s-rm,#s-close,
+.snapclose,.cardok,.tiny,#movealong,#backup,.meswitch,#more,.grownup button:not(#g-ok),.btnrow button.ghost,.card .btnrow button.ghost{
+ background:none!important;color:var(--dim)!important;border:0!important;border-radius:var(--r-ctl)!important;
+ font:var(--t-small)!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;
+ text-decoration:underline!important;text-underline-offset:4px;min-height:44px!important;padding:8px 14px!important;box-shadow:none}
+button.ghost:hover,.ghostclue:hover,.linkbtn:hover,#w-back:hover,#w-shuffle:hover,#w-later:hover,#pin-skip:hover,#pin-later:hover,#no:hover,#cancel:hover,#d-cancel:hover,#n-cancel:hover,#g-cancel:hover,#s-imp:hover,#s-rst:hover,#s-rm:hover,#s-close:hover,
+.snapclose:hover,.cardok:hover,.tiny:hover,#movealong:hover,#backup:hover,.meswitch:hover,#more:hover,.grownup button:not(#g-ok):hover{background:none!important;color:var(--ink)!important}
+.card button.ghost,.card .ghostclue,.card .cardok,.card .tiny,.card .linkbtn,.mecard .meswitch,.card .btnrow button.ghost,.card #more,.card #cancel,.card #no,.card #d-cancel,.card #n-cancel,.card #g-cancel,.card #s-imp,.card #s-rst,.card #s-rm,.card #s-close,.card .snapclose{color:var(--card-dim)!important}
+.card button.ghost:hover,.card .ghostclue:hover,.card .cardok:hover,.card .tiny:hover,.card .linkbtn:hover,.mecard .meswitch:hover,.card #more:hover,.card #cancel:hover,.card #no:hover,.card #d-cancel:hover,.card #n-cancel:hover,.card #g-cancel:hover,.card #s-imp:hover,.card #s-rst:hover,.card #s-rm:hover,.card #s-close:hover,.card .snapclose:hover{color:var(--card-ink)!important}
+button.danger,#s-rst,#s-rm,#del{color:var(--bad)!important}
+button.danger:hover,#s-rst:hover,#s-rm:hover,#del:hover{color:var(--bad)!important}
+.card #del{color:var(--bad)!important}
+.mecard .meswitch{padding:8px 0!important}
+
+/* buttons that float over the picture keep a dark fill so they can be read, with no border */
+.leave,.tomap,.mapme{background:var(--ground-2);color:var(--ink);border:0;border-radius:999px;font:var(--t-small);font-weight:600;letter-spacing:0;box-shadow:none}
+.leave:hover,.tomap:hover,.mapme:hover{background:var(--ground-2);color:var(--ink)}
+.mapme b{font:var(--t-head);color:var(--ink)}
+.mapme i{font:var(--t-small);color:var(--dim)}
+.about{border:0;background:var(--ground-2);color:var(--ink);font:var(--t-small);font-weight:700}
+.about:hover{background:var(--ground-2);color:var(--ink)}
+.baitbar button{background:var(--ground-2);color:var(--ink);border:0;border-radius:var(--r-ctl)}
+.baitbar button.on{background:var(--gold);color:var(--gold-ink);border:0}
+.zoombar{background:var(--ground-2);box-shadow:var(--lift)}
+.zoombar button{background:var(--ground);color:var(--ink)}
+.mute,nav .mute{color:var(--ink)}
+.mute.off{color:var(--dim)}
+nav .tab{color:var(--dim)}
+nav .tab:hover{background:var(--ground-2);color:var(--ink)}
+nav .tab.on{background:var(--gold);color:var(--gold-ink)}
+nav .energy,nav .tally{background:var(--ground-2);color:var(--ink)}
+
+/* choices in the maker keep their picture look; selection is gold */
+.mksw,.mkhead{border-color:var(--line)}
+.mksw.on,.mkhead.on,.mkgrid .mksw.on,.mkgrid .mkhead.on{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold)}
+.mkhead{background:var(--card)}
+.mkdots i{background:var(--line)}
+.mkdots i.on{background:var(--gold)}
+.pindots i{border-color:var(--ink)}
+.pinkeys button{background:var(--ground-2);color:var(--ink)}
+.maker .pinpad{color:var(--ink)}
+.maker .pinkeys button{background:var(--ground-2);color:var(--ink)}
+.famcode.big{background:var(--ground-2);color:var(--ink)}
+
+/* ---------- chips, case tabs, pills: one pill ---------- */
+.chip,.ctab,.mestat.pills span,.look{
+ background:var(--ground-2);color:var(--ink);border:0;border-radius:999px;font:var(--t-small);font-weight:600;letter-spacing:0;text-transform:none}
+.chip:hover,.ctab:hover,.look:hover{background:var(--ground-2);color:var(--ink)}
+.chip.on,.ctab.on,.ctab.on:hover,.chip.on:hover,.ctab.fishtab.on{background:var(--gold);color:var(--gold-ink);border:0}
+.ctab.fishtab:not(.on){border:0}
+.ctab b,.ctab.on b{background:var(--ground);color:var(--ink);box-shadow:none}
+.chip i,.ctab i{opacity:1}
+.mestat.pills span{padding:6px 12px}
+.tc-rare{background:var(--gold);color:var(--gold-ink)}
+
+/* ---------- boxes: flat, no borders ---------- */
+.gcard{background:var(--ground-2);border:0;border-radius:var(--r-ctl);box-shadow:none}
+.gcard .gn{color:var(--ink);font:var(--t-small);font-weight:700}
+.gcard .gs{color:var(--dim)}
+.gcard.studied{box-shadow:none}
+.gcard.mastered{box-shadow:inset 0 0 0 2px var(--gold);background:var(--ground-2)}
+.gcard.mastered .gs{color:var(--gold)}
+.gcard.hidden-state{background:var(--ground-2);opacity:.6}
+.merit{background:var(--ground-2);color:var(--dim);border-radius:var(--r-ctl);box-shadow:none}
+.merit:hover{background:var(--ground-2);color:var(--ink)}
+.merit.got{background:var(--ground-2);box-shadow:inset 0 0 0 2px var(--gold)}
+.merit.got i{color:var(--gold)}
+.merit i{color:var(--dim)}
+.rankcard{background:var(--ground-2);border:0;border-radius:var(--r-card);box-shadow:none}
+.bar{background:var(--ground)}
+.bar i{background:var(--gold)}
+.skill{background:var(--ground-2);border:0;border-radius:var(--r-ctl)}
+.cycle{background:var(--ground-2);border:0;border-radius:var(--r-ctl)}
+.cycle.done{background:var(--ground-2);box-shadow:inset 0 0 0 2px var(--gold)}
+.mbar.has-sel{background:var(--ground-2);border-radius:var(--r-ctl)}
+.whogrid .whocard{background:var(--card);color:var(--card-ink);box-shadow:var(--lift);border-radius:var(--r-card)}
+.whogrid .whocard.main{border-color:var(--gold)}
+.whogrid .whocard.whoadd{background:rgba(251,246,233,.7)}
+.whocard i,.whogrid .whocard i{font:var(--t-small);color:var(--card-dim)}
+.whocard b{font:var(--t-head)}
+.whoadd .whoplus{border-color:var(--card-dim);color:var(--card-dim)}
+.place{background:var(--card);color:var(--card-ink)}
+.rankcard .mestat.pills span{background:var(--ground)}
