@@ -31,4 +31,3 @@ Deploy: `node tools/pack-deploy.mjs <dir>`, then deploy that folder to the Netli
 ## Branches
 
 - `main`: what is live.
-- `parked/animal-calls`: "hear an animal before you see it", built but not shipped.
