@@ -73,11 +73,14 @@ const INTRO = { antivenom: 'Anti-venom: it fixes a bite by itself.', bait: 'Spec
   repel: 'Bug repellent: tap it when something stings.', hook: 'Snake hook: it catches venomous snakes for you, with no bites.' };
 let noteT;
 /** a small notice with a picture, at the top of the screen */
+const noteQ = [];
+/** a small card with a picture and one line. Cards that arrive together wait their turn, so none is lost. */
 export function announce(id, text) {
   let el = $('bgnotice');
   if (!el) { el = document.createElement('div'); el.id = 'bgnotice'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  if (el.classList.contains('on')) { noteQ.push([id, text]); return; }
   el.innerHTML = `${iconSvg(id, 40)}<span>${esc(text)}</span>`; el.classList.add('on');
-  clearTimeout(noteT); noteT = setTimeout(() => el.classList.remove('on'), 4600);
+  clearTimeout(noteT); noteT = setTimeout(() => { el.classList.remove('on'); const n = noteQ.shift(); if (n) setTimeout(() => announce(...n), 350); }, 4600);
 }
 /** the first time this supply or piece of gear turns up for this explorer: its picture and one line. Returns true if it was shown. */
 export function introduce(id, lead = '') {
@@ -104,8 +107,8 @@ export function checkUpgrades(extra = []) {
   const up = TOOLS.filter(t => lv[t] > (seen[t] | 0));
   if (!up.length) return false;
   try { localStorage.setItem(key, JSON.stringify({ ...seen, ...Object.fromEntries(up.map(t => [t, lv[t]])) })); } catch (e) { return false; }
-  const t = up[0], g = gearStatus(t, virt);
-  announce(g.icon, `${g.name}: ${g.line}`); return true;
+  for (const t of up) { const g = gearStatus(t, virt); announce(g.icon, `${g.name}: ${g.line}`); }   // every upgrade earned this round gets its card
+  return true;
 }
 if (typeof window !== 'undefined') window.__gear = Object.assign(window.__gear || {}, { checkUpgrades });
 export function dailyGift() {
@@ -149,7 +152,7 @@ export function gear(st = S) {
 
 /** two small dots for a laddered tool: filled for each level he has */
 const pips = g => `<i class="bgpips" role="img" aria-label="Level ${g.level} of 2">${[1, 2].map(n => `<s class="${g.level >= n ? 'on' : ''}"></s>`).join('')}</i>`;
-const gearCard = g => `<button class="bgitem${g.have ? ' got' : ' locked'}${g.tool ? ' ladder' : ''}" data-gear="${esc(g.id)}" aria-label="${esc(g.name)}${g.have ? '' : ', not yet earned'}">${iconSvg(g.have && g.icon || g.id, 56, { dark: !g.have })}<b>${g.have ? esc(g.name) : 'Not yet'}</b>${g.tool && g.have ? pips(g) : ''}<span>${esc(g.have ? (g.next || g.does) : g.how)}</span></button>`;
+const gearCard = g => `<button class="bgitem${g.have ? ' got' : ' locked'}${g.tool ? ' ladder' : ''}" data-gear="${esc(g.id)}" aria-label="${esc(g.name)}${g.have ? '' : ', not yet earned'}">${iconSvg(g.have && g.icon || g.id, 56, { dark: !g.have })}<b>${esc(g.name)}</b>${g.tool && g.have ? pips(g) : ''}<span>${esc(g.have ? (g.next || g.does) : g.how)}</span></button>`;
 const supplyCard = x => `<button class="bgsupply" data-supply="${x.id}" aria-label="${esc(x.name)}: ${supplyCount(x.id)}">${iconSvg(x.id, 48)}<em class="bgcount">${supplyCount(x.id)}</em><b>${esc(x.name)}</b><span>${esc(x.does)}</span></button>`;
 
 export function renderBackpack() {
@@ -163,7 +166,7 @@ export function renderBackpack() {
   $('backpackview').querySelectorAll('[data-supply]').forEach(b => b.onclick = () => supplySheet(SUPPLIES.find(x => x.id === b.dataset.supply)));
 }
 function gearSheet(g) {
-  openSheet(`<div class="bgsheet">${iconSvg(g.have && g.icon || g.id, 96, { dark: !g.have })}<h3>${g.have ? esc(g.name) : 'Not yet earned'}</h3>
+  openSheet(`<div class="bgsheet">${iconSvg(g.have && g.icon || g.id, 96, { dark: !g.have })}<h3>${esc(g.name)}</h3>
    <p>${esc(g.have ? g.does : `${g.name}: ${g.does}`)}</p>
    ${g.have && g.next ? `<p class="bgnote">${esc(g.next)}</p>` : ''}
    ${g.have ? (g.opens ? `<p class="bgnote">${esc(g.opens)}</p>` : '') : `<p class="bgnote"><b>How to get it:</b> ${esc(g.how)}</p>`}
