@@ -85,3 +85,6 @@
 #card .rv-more .tc-dots span.on{background:var(--gold)}
 #card .rv-more .tc-dots span.cur{box-shadow:0 0 0 2px #fff}
 #card .rv-more .tc-dots em{color:#fff}
+/* director's notes at merge: a plain "Fact" label says nothing (keep "New fact!"); a message never sits on the animal */
+.rv > .tc-fact:not(.new) > b{display:none}
+body.sheet-open #toast{top:max(6px,env(safe-area-inset-top))}
