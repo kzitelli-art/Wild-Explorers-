@@ -12,7 +12,7 @@ import { pickSpawn } from './spawn.js';
 import { vigour } from './rarity.js';
 import { todayFactor } from './conditions.js';
 import { countCatches } from './missions.js';
-import { giveRandom, supplyName, introduce, checkGear } from './backpack.js';
+import { giveRandom, supplyName, introduce, checkGear, checkUpgrades } from './backpack.js';
 import { kit } from './progress.js';
 import { blocked, useTurn } from './stamina.js';
 import { COARSE, perf, perfReset, dbg, prewarm } from './render.js';
@@ -271,6 +271,7 @@ function finish() {
     if (!r.sites.includes(F.site.type)) r.sites.push(F.site.type);
     if (c.mm > r.best) r.best = c.mm; });
   save(); renderGuide(); tally(); checkGear();
+  if (got.length) setTimeout(() => checkUpgrades(got.filter(c => !c.s.protected).map(c => c.s.id)), 1100);       // a better tool, said once at the end of the round that earned it
   setTimeout(() => { F.running = false; requestAnimationFrame(() => haul(got)); }, got.length ? 420 : 120);
 }
 

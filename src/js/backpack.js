@@ -10,6 +10,7 @@ import { REGIONS, HABITATS, SPECIES } from './data.js';
 import { currentId } from './explorers.js';
 import { $, esc, toast, openSheet } from './ui.js';
 import { BAG_MAX, blankBag } from './save.js';
+import { LADDERS, TOOLS, toolOfKit, gearLevel, gearStatus } from './gear.js';
 import { paint as paintStamina } from './stamina.js';
 
 /* ---------- pictures: simple line drawings like the tab icons ---------- */
@@ -23,6 +24,7 @@ const ICONS = {
   boots: 'M7 3 H13.5 V12.5 Q19.5 12.5 20.5 17 V20.5 H6 L7 12Z M7 8 H13.5',
   torch: 'M10 21 L10.6 11 H13.4 L14 21Z M12 2.5 Q16.5 7 12 10.5 Q7.5 7 12 2.5Z',
   pack: 'M7 9 Q7 3.5 12 3.5 Q17 3.5 17 9 V19 Q17 21 15 21 H9 Q7 21 7 19Z M9.5 14 H14.5 V18 H9.5Z M7 10 H17 M12 3.5 V1.5',
+  gloves: 'M7 21 V13 L5.5 9 Q5 7.5 6.5 7.5 Q8 7.5 8.5 9 V4.5 Q8.5 3 10 3 Q11.5 3 11.5 4.5 V3.5 Q11.5 2 13 2 Q14.5 2 14.5 3.5 V4.5 Q14.5 3.5 16 3.5 Q17.5 3.5 17.5 5 V12 L19 10 Q20 9.5 20.5 10.5 Q21 11.5 20 12.5 L17 17 V21Z M7 17.5 H17',
   hook: 'M4 21 L15.5 6.5 Q18 3 21 5.5 Q22.5 8 19.5 9.2 M7 17 L9 18.5',
   antivenom: 'M9 3 H15 M10 3 V8 L6.5 19.5 Q6.5 21 8 21 H16 Q17.5 21 17.5 19.5 L14 8 V3 M8.5 14 H15.5 M12 15.5 V19.5 M10 17.5 H14',
   bait: 'M4 17 Q6 9 10 14 Q13 19 16 12 Q17.5 8.5 20 9.5 M20 9.5 a1.4 1.4 0 1 1 -0.01 0Z',
@@ -86,7 +88,26 @@ export function introduce(id, lead = '') {
   announce(id, (lead ? lead + ' ' : '') + INTRO[id]); return true;
 }
 /** the snake hook, the first time he has it */
-export function checkGear() { if (currentId() && hasHook()) introduce('hook'); }
+export function checkGear() { if (currentId() && hasHook()) introduce('hook'); checkUpgrades(); }
+
+/** tool upgrades: a short card the first time each is earned. `extra` = animals just caught this round that are not saved as found yet.
+    The first time for an explorer only records what he already has, so nobody gets a flood of cards. */
+export function checkUpgrades(extra = []) {
+  const id = currentId(); if (!id) return false;
+  const key = 'cc-gear-seen.' + id; let seen = null;
+  try { seen = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+  const now = st => Object.fromEntries(TOOLS.map(t => [t, gearLevel(t, st)]));
+  const base = now(S);
+  if (!seen || typeof seen !== 'object') { seen = base; try { localStorage.setItem(key, JSON.stringify(seen)); } catch (e) {} }
+  const virt = extra.length ? { ...S, found: { ...Object.fromEntries(extra.map(i => [i, { state: 'caught' }])), ...S.found } } : S;
+  const lv = extra.length ? now(virt) : base;
+  const up = TOOLS.filter(t => lv[t] > (seen[t] | 0));
+  if (!up.length) return false;
+  try { localStorage.setItem(key, JSON.stringify({ ...seen, ...Object.fromEntries(up.map(t => [t, lv[t]])) })); } catch (e) { return false; }
+  const t = up[0], g = gearStatus(t, virt);
+  announce(g.icon, `${g.name}: ${g.line}`); return true;
+}
+if (typeof window !== 'undefined') window.__gear = Object.assign(window.__gear || {}, { checkUpgrades });
 export function dailyGift() {
   const id = currentId(); if (!id) return '';
   let last = null; try { last = localStorage.getItem('cc-gift.' + id); } catch (e) {}
@@ -115,8 +136,10 @@ function howToEarn(k) {
 }
 /** every piece of gear, earned or not */
 export function gear(st = S) {
-  const list = kit(st).map(k => ({ id: k.id, name: k.name, have: !!k.have, does: k.blurb, how: k.have ? '' : howToEarn(k),
-    opens: k.opens && (k.place ? `Opens ${k.opens}.` : `Opens a whole new world: ${k.opens}.`) }));
+  const list = kit(st).map(k => { const tool = toolOfKit(k.id), g = tool && k.have ? gearStatus(tool, st) : null;
+    return { id: k.id, name: g ? g.name : k.name, have: !!k.have, does: g && g.level ? `Now ${g.line}.` : k.blurb, how: k.have ? '' : howToEarn(k),
+      opens: k.opens && (k.place ? `Opens ${k.opens}.` : `Opens a whole new world: ${k.opens}.`),
+      ...(g ? { tool, level: g.level, icon: g.icon, next: g.nextLine } : {}) }; });
   const seen = snakesSeen(st), left = Math.max(0, SNAKE_HOOK_AT - seen);
   list.push({ id: 'hook', name: 'Snake hook', have: hasHook(st), does: 'Lets you catch a venomous snake without getting bitten.',
     how: `Find ${left} more snake${left === 1 ? '' : 's'}. Even just seeing one counts.`,
@@ -124,7 +147,9 @@ export function gear(st = S) {
   return list;
 }
 
-const gearCard = g => `<button class="bgitem${g.have ? ' got' : ' locked'}" data-gear="${esc(g.id)}" aria-label="${esc(g.name)}${g.have ? '' : ', not yet earned'}">${iconSvg(g.id, 56, { dark: !g.have })}<b>${g.have ? esc(g.name) : 'Not yet'}</b><span>${esc(g.have ? g.does : g.how)}</span></button>`;
+/** two small dots for a laddered tool: filled for each level he has */
+const pips = g => `<i class="bgpips" role="img" aria-label="Level ${g.level} of 2">${[1, 2].map(n => `<s class="${g.level >= n ? 'on' : ''}"></s>`).join('')}</i>`;
+const gearCard = g => `<button class="bgitem${g.have ? ' got' : ' locked'}${g.tool ? ' ladder' : ''}" data-gear="${esc(g.id)}" aria-label="${esc(g.name)}${g.have ? '' : ', not yet earned'}">${iconSvg(g.have && g.icon || g.id, 56, { dark: !g.have })}<b>${g.have ? esc(g.name) : 'Not yet'}</b>${g.tool && g.have ? pips(g) : ''}<span>${esc(g.have ? (g.next || g.does) : g.how)}</span></button>`;
 const supplyCard = x => `<button class="bgsupply" data-supply="${x.id}" aria-label="${esc(x.name)}: ${supplyCount(x.id)}">${iconSvg(x.id, 48)}<em class="bgcount">${supplyCount(x.id)}</em><b>${esc(x.name)}</b><span>${esc(x.does)}</span></button>`;
 
 export function renderBackpack() {
@@ -138,8 +163,9 @@ export function renderBackpack() {
   $('backpackview').querySelectorAll('[data-supply]').forEach(b => b.onclick = () => supplySheet(SUPPLIES.find(x => x.id === b.dataset.supply)));
 }
 function gearSheet(g) {
-  openSheet(`<div class="bgsheet">${iconSvg(g.id, 96, { dark: !g.have })}<h3>${g.have ? esc(g.name) : 'Not yet earned'}</h3>
+  openSheet(`<div class="bgsheet">${iconSvg(g.have && g.icon || g.id, 96, { dark: !g.have })}<h3>${g.have ? esc(g.name) : 'Not yet earned'}</h3>
    <p>${esc(g.have ? g.does : `${g.name}: ${g.does}`)}</p>
+   ${g.have && g.next ? `<p class="bgnote">${esc(g.next)}</p>` : ''}
    ${g.have ? (g.opens ? `<p class="bgnote">${esc(g.opens)}</p>` : '') : `<p class="bgnote"><b>How to get it:</b> ${esc(g.how)}</p>`}
    ${g.fact ? `<p class="bgnote">${esc(g.fact)}</p>` : ''}
    <button id="bg-ok">OK</button></div>`, { close: true });

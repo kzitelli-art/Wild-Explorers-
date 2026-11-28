@@ -60,7 +60,7 @@ test('his real collection: the kit he earned is in the Backpack, the supplies st
   const { page } = h;
   await tap(h, page.locator('.tab[data-v=backpack]'));
   await page.waitForSelector('#backpackview .bgitem');
-  assert.match(await page.locator('#bggear .bgitem.got').first().innerText(), /Catching cup/);
+  assert.match(await page.locator('#bggear .bgitem.got').first().innerText(), /Catching cup|Field gloves|Pro gloves/);
   assert.ok(await page.locator('#bggear .bgitem.got').count() >= 2);
   assert.deepEqual(await page.locator('.bgcount').allInnerTexts(), ['0', '0', '0']);
   assert.deepEqual((await readSave(page)).bag, { antivenom: 0, bait: 0, repel: 0 });

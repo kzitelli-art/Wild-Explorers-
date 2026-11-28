@@ -1,0 +1,9 @@
+/* Gear ladders: the better tool is simply what he uses. Pips in the Backpack, a small mark on the cup and the rod. */
+.bgpips{display:inline-flex;gap:var(--s2);align-items:center;font-style:normal;min-height:12px}
+.bgpips s{display:block;width:10px;height:10px;border-radius:50%;border:2px solid var(--gold);box-sizing:border-box;background:transparent;text-decoration:none}
+.bgpips s.on{background:var(--gold)}
+.cup.lv1 .rim{stroke:var(--gold);stroke-width:3}
+.cup.lv2 .rim{stroke:var(--gold);stroke-width:4.5}
+.cup.lv1.cooling .rim,.cup.lv2.cooling .rim{stroke:rgba(245,235,210,.25)}
+.fishing.lv1 .rod{stroke-width:8}
+.fishing.lv2 .rod{stroke:var(--gold);stroke-width:9}

@@ -7,6 +7,7 @@
    What bites comes from the spot's pool and each fish's taste in bait
    (species data: fish.bait, fish.fight, lengthIn). */
 import { SITES, byId, HABITATS } from '../data.js';
+import { gearFx } from '../gear.js';
 import { critArt } from '../render.js';
 import { makeCrit } from '../field.js';
 import { weightToday, vigour, tierOf } from '../rarity.js';
@@ -157,7 +158,7 @@ export const fish = {
   start(F, picks, W, H) {
     [...F.stage.querySelectorAll('.underside')].forEach(n => n.remove());
     st = { W, H, phase: 'aim', bob: null, shadow: null, held: false, tension: 0, got: 0, t: 0 };
-    root = document.createElement('div'); root.className = 'fishing';
+    root = document.createElement('div'); root.className = 'fishing lv' + gearFx().rod;
     root.innerHTML = `<svg class="fishsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
       <g class="ripples"></g>
       <g class="shadow" style="display:none"><ellipse rx="34" ry="10" fill="rgba(10,25,25,.55)"/><path d="M-30 0 L-48 -10 L-48 10Z" fill="rgba(10,25,25,.55)"/></g>
@@ -197,7 +198,7 @@ export const fish = {
       if (st.t > st.biteAt) {
         const vg = vigour(st.fish), inch = rollInches(st.fish), [a, b] = st.fish.lengthIn, big = b > a ? (inch - a) / (b - a) : .5;
         st.inch = inch; vg.window *= F.beginner ? TUNING.beginner.window : 1; st.fight = Math.min(FISHING.maxFight, f.fight * (1 + (vg.fight * (.88 + big * .3) - 1) * .6));   // rarer and bigger pull harder, never past winnable
-        Object.assign(st, { phase: 'bite', t: 0, window: FISHING.window * (1.15 - (f.fight - 1) * .25) * vg.window / Math.sqrt(F.pace) });
+        Object.assign(st, { phase: 'bite', t: 0, window: FISHING.window * gearFx().window * (1.15 - (f.fight - 1) * .25) * vg.window / Math.sqrt(F.pace) });
         st.bob.under = true; st.bob.dip = 10; SFX.bite(); ripple(st.bob.x, st.bob.y, true);
         F.say('Now! Tap!');
       }
@@ -210,7 +211,7 @@ export const fish = {
       const surge = st.surging > 0 ? (st.surging -= dt, 1) : 0;
       if (st.held) {
         st.got += dt * FISHING.reel / Math.pow(st.fight, FISHING.heavy) * (surge ? FISHING.surgeReel : 1);
-        st.tension += dt * (FISHING.pull * st.fight + surge * FISHING.surgePull * st.fight);
+        st.tension += dt * (FISHING.pull * gearFx().pull * st.fight + surge * FISHING.surgePull * st.fight);
         if (Math.random() < dt * 9) SFX.reel();
       } else {
         st.tension -= dt * FISHING.ease;

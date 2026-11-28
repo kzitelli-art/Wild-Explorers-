@@ -6,6 +6,7 @@ import { critArt } from '../render.js';
 import { rOf } from '../research.js';
 import { makeCrit, rollSize, SHADOW } from '../field.js';
 import { SFX } from '../sound.js';
+import { gearFx } from '../gear.js';
 import { hasHook, isSnake, offerRepellent, dropRepellent } from '../backpack.js';
 
 let cupEl = null, shadowEl = null, dirty = true, pending = null, freezeT = null, stungOnce = false;
@@ -18,7 +19,7 @@ const cup = { x: -999, y: -999, ready: true };
 
 function buildCup(F) {
   const R = F.CUPR, D = R * 2 + 26;
-  cupEl = document.createElement('div'); cupEl.className = 'cup';
+  cupEl = document.createElement('div'); cupEl.className = 'cup lv' + gearFx().hands;
   cupEl.innerHTML = `<svg width="${D}" height="${D}" viewBox="0 0 ${D} ${D}">
   <ellipse class="rim" cx="${D / 2}" cy="${D / 2}" rx="${R}" ry="${R}"
    fill="rgba(255,255,255,.08)" stroke="rgba(245,235,210,.75)" stroke-width="2.5"/>
@@ -48,7 +49,7 @@ function pounce(F, tx, ty) {
     if (F.phase !== 'run' && F.phase !== 'freeze') { cup.ready = true; dirty = true; return; }
     let hit = null, best = 1e9;
     F.crits.forEach(c => { if (c.state !== 'live') return;
-      const d = Math.hypot(c.x - tx, c.y - ty); if (d < F.GRAB + c.s.move.size * F.SCALE && d < best) { best = d; hit = c; } });
+      const d = Math.hypot(c.x - tx, c.y - ty); if (d < F.GRAB * gearFx().grab + c.s.move.size * F.SCALE && d < best) { best = d; hit = c; } });
     if (hit && hit.warn > 0 && !hooked(hit.s)) {                  // grabbed while it was warning: it defends itself
       cup.ready = false; dirty = true;
       F.stage.classList.remove('stung'); void F.stage.offsetWidth; F.stage.classList.add('stung');
@@ -87,7 +88,7 @@ function pounce(F, tx, ty) {
         } });
       F.mark(tx, ty); F.pop(tx, ty, 'missed'); SFX.miss();
     }
-    setTimeout(() => { cup.ready = true; dirty = true; }, TUNING.recoverMs);
+    setTimeout(() => { cup.ready = true; dirty = true; }, TUNING.recoverMs * gearFx().recover);
   }, TUNING.cupDelayMs);
 }
 

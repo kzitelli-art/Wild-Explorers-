@@ -7,6 +7,7 @@
 import { COARSE, critArt } from '../render.js';
 import { rOf } from '../research.js';
 import { makeCrit, rollSize } from '../field.js';
+import { gearFx } from '../gear.js';
 import { SFX } from '../sound.js';
 
 const TUNE = { current: 78, settleMs: 220, netTouch: 112, netMouse: 92, follow: 70, lookMs: 1300, gapS: 0.85 };
@@ -54,7 +55,7 @@ function netSvg(w, cls) {
    <path class="rim" d="M0 6 Q${w / 2} -4 ${w} 6" fill="none" stroke="rgba(245,235,210,.95)" stroke-width="4" stroke-linecap="round"/></svg>`;
 }
 function buildNet(F) {
-  net.w = (COARSE ? TUNE.netTouch : TUNE.netMouse) * Math.max(.75, F.SCALE);
+  net.w = (COARSE ? TUNE.netTouch : TUNE.netMouse) * Math.max(.75, F.SCALE) * gearFx().net;
   netEl = document.createElement('div'); netEl.className = 'net'; netEl.innerHTML = netSvg(net.w, 'netsvg'); netEl.style.display = 'none';
   ghostEl = document.createElement('div'); ghostEl.className = 'net ghost'; ghostEl.innerHTML = netSvg(net.w, 'netsvg'); ghostEl.style.display = 'none';
   F.stage.appendChild(netEl); F.stage.appendChild(ghostEl);
