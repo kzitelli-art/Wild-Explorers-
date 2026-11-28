@@ -63,20 +63,14 @@ export function renderCase() {
     el.dataset.id = p.id;
     if (museum.tab === 'fish') el.innerHTML = s.fish ? `<div class="plaque">${artFit(s, Math.round(Math.max(96, Math.min(230, 70 + (p.mm || s.mm) * .28))))}<div class="brass">${esc(s.name.toUpperCase())} &middot; ${inches(p.mm || s.mm)}</div></div>`
       : `<div class="plaque">${artFit(s, 110)}<div class="brass">${esc(s.name.toUpperCase())}</div></div>`;
-    else if (p.pinned && p.released) el.innerHTML = `<div class="cardmount">${art(s, .68 * sc)}<div class="mountcap">PUT BACK</div></div>`;
-    else if (p.pinned && s.mount === 'jar') el.innerHTML = `<div class="jarmount">${art(s, .75 * sc)}<div class="mountcap">SPECIMEN JAR</div></div>`;
-    else el.innerHTML = art(s, (COARSE ? .85 : 1) * sc);
+    else el.innerHTML = art(s, (COARSE ? .85 : 1) * sc);           // the animal alone: no card or jar around it (Kameron: nothing more)
     if (p.pinned && museum.tab !== 'fish') {
       if (s.mount === 'pin' && !p.released) { const pin = document.createElement('div'); pin.className = 'pinhead'; el.appendChild(pin); }
-      const studied = rec.state === 'studied', mast = mastered(s), lab = document.createElement('div');
+      const mast = mastered(s), lab = document.createElement('div');
       lab.className = 'label' + (mast ? ' gold' : '');
-      // a small museum label, like a real pinned specimen's: name, Latin name once studied, size and where (the rest is in the Field Guide)
-      const where = esc((rec.place || '').split(',')[0]);
-      lab.innerHTML = `<b>${mast ? '<span class="star">&#9733;</span> ' : ''}${s.name.toUpperCase()}</b>` +
-        (studied ? `<i>${s.sci}</i>` : '') +
-        `<b class="lmeta">${p.mm || s.mm} mm${where ? ' &middot; ' + where : ''}</b>` +
-        (rec.wild || rec.physical ? `<span class="lstamps">${rec.wild ? '<span class="stampw">WILD FIND</span>' : ''}${rec.physical ? '<span class="stampr">REAL &#10003;</span>' : ''}</span>` : '');
-      el.appendChild(lab); requestAnimationFrame(() => lab.style.top = (el.offsetHeight / 2 + 4) + 'px');
+      // a tiny label just under the animal: its name and nothing more (the full record is in the Field Guide)
+      lab.innerHTML = `<b>${mast ? '<span class="star">&#9733;</span> ' : ''}${esc(s.name.toUpperCase())}</b>`;
+      el.appendChild(lab);                                    // sits just under the animal (CSS: top 100%)
     }
     if (!p.pinned && museum.sel === p) { const h = document.createElement('div'); h.className = 'pinhint'; h.textContent = 'Tap to pin'; el.appendChild(h); }   // only on the one he is holding: pinning is never required
     board.appendChild(el);

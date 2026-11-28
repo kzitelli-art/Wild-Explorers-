@@ -1,0 +1,8 @@
+/* museum labels (Kameron, 2026-11-28): tiny, just under the animal, the name and nothing more; nothing covers the specimen */
+#foam .spec .label{padding:1px 4px 1px;max-width:92px;width:max-content;box-shadow:0 1px 1px rgba(70,55,40,.25);border-width:1px;line-height:1.1;z-index:1}
+#foam .spec .label b{font-size:8.5px;line-height:1.15;letter-spacing:.02em}
+#foam .spec .label i,#foam .spec .label .lmeta,#foam .spec .label .lstamps{display:none}
+#foam .pinhead{width:6px;height:6px;margin:-3px 0 0 -3px;box-shadow:0 1px 1px rgba(0,0,0,.4)}
+#foam .spec.pinned .label{top:calc(100% + 1px)}
+#foam .spec.pinned{line-height:0}
+#foam .spec.pinned .label{line-height:1.1}

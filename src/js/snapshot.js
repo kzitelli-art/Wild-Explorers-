@@ -25,22 +25,15 @@ export function caseSvg(caseId, caseOf) {
   const items = shown.map(p => {
     const s = inForm(byId(p.id), p.morph), sc = p.mul || 1, rec = S.found[p.id] || {};
     const svg = fish ? artFit(s, Math.round(Math.max(96, Math.min(230, 70 + (p.mm || s.mm) * .28))))
-      : art(s, sc * (p.pinned && p.released ? .68 : p.pinned && s.mount === 'jar' ? .75 : 1));
+      : art(s, sc);
     const [w, h] = dims(svg);
     // what goes under it, as in the case: a typed label for a pinned piece, a brass plate for a fish
     let lines = [];
     if (fish) lines = [{ t: s.name.toUpperCase() + ' · ' + inches(p.mm || s.mm), f: TW, z: 11, c: '#3a2c10' }];
-    else if (p.pinned) {
-      const where = (rec.place || '').split(',')[0];
-      lines = [{ t: (mastered(s) ? '★ ' : '') + s.name.toUpperCase(), f: TW, z: 11, c: '#1f2942' }];
-      if (rec.state === 'studied') lines.push({ t: s.sci, f: TW, z: 10, c: '#1f2942', o: .8, it: 1 });
-      lines.push({ t: `${p.mm || s.mm} mm${where ? ' · ' + where : ''}`, f: TW, z: 10, c: '#1f2942', o: .7 });
-      const st = [rec.wild ? 'WILD FIND' : '', rec.physical ? 'REAL ✓' : ''].filter(Boolean).join('  ');
-      if (st) lines.push({ t: st, f: SANS, z: 8, c: '#2f5122', bold: 1 });
-    }
+    else if (p.pinned) lines = [{ t: (mastered(s) ? '★ ' : '') + s.name.toUpperCase(), f: TW, z: 9, c: '#1f2942' }];   // the name and nothing more, as in the case
     const lw = lines.length ? Math.max(...lines.map(l => l.t.length * l.z * (l.f === HAND ? .4 : l.f === SANS ? .62 : .54))) + 10 : 0;
     const lh = lines.reduce((a, l) => a + l.z * 1.3, 0) + (lines.length ? 6 : 0);
-    const top = h / 2 + (fish ? 8 : 4) + (p.pinned && !fish && (p.released || s.mount === 'jar') ? 22 : 0);
+    const top = h / 2 + (fish ? 8 : 2);
     return { p, s, rec, svg, w, h, lines, lw, lh, top, r: Math.max(Math.hypot(w, h) / 2, lw / 2, top + lh) + 6 };
   });
   const minX = Math.min(...items.map(i => i.p.x - i.r)), maxX = Math.max(...items.map(i => i.p.x + i.r));
@@ -55,9 +48,7 @@ export function caseSvg(caseId, caseOf) {
     const inner = svg.replace('<svg ', `<svg x="${(-w / 2).toFixed(1)}" y="${(-h / 2).toFixed(1)}" `);
     let mount = '';
     if (fish) mount = `<rect x="${(-w / 2 - 14).toFixed(1)}" y="${(-h / 2 - 14).toFixed(1)}" width="${(w + 28).toFixed(1)}" height="${(h + 28 + lh).toFixed(1)}" rx="10" fill="#8a5a34" stroke="#5a3a1f" stroke-width="2"/>`;
-    else if (p.pinned && p.released) mount = `<rect x="${(-w / 2 - 8).toFixed(1)}" y="${(-h / 2 - 8).toFixed(1)}" width="${(w + 16).toFixed(1)}" height="${(h + 30).toFixed(1)}" fill="#fbf6e9" stroke="rgba(120,100,70,.3)" transform="rotate(-1.2)"/><text y="${(h / 2 + 15).toFixed(1)}" text-anchor="middle" ${TW} font-size="10" fill="#4a4437">PUT BACK</text>`;
-    else if (p.pinned && s.mount === 'jar') mount = `<rect x="${(-w / 2 - 8).toFixed(1)}" y="${(-h / 2 - 8).toFixed(1)}" width="${(w + 16).toFixed(1)}" height="${(h + 30).toFixed(1)}" rx="5" fill="rgba(200,218,218,.55)" stroke="rgba(140,165,165,.6)"/><text y="${(h / 2 + 15).toFixed(1)}" text-anchor="middle" ${TW} font-size="10" fill="#4a4437">SPECIMEN JAR</text>`;
-    const pin = p.pinned && !fish && s.mount === 'pin' && !p.released ? `<circle r="5.5" fill="#9aa3ad" stroke="#4d555e" stroke-width="1.2"/><circle cx="-1.6" cy="-1.8" r="1.8" fill="#fff" opacity=".85"/>` : '';
+    const pin = p.pinned && !fish && s.mount === 'pin' && !p.released ? `<circle r="3" fill="#9aa3ad" stroke="#4d555e" stroke-width=".8"/>` : '';
     let label = '';
     if (lines.length) {
       let y = top + 4;
