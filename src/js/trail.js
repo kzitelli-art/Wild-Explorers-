@@ -341,7 +341,7 @@ function tick(now) {
   }
   if (D.t >= 1 && !D.dark) { D.dark = true; SFX.yawn(); bubble('z z z', 2600); F.say('It is getting dark. Time to walk back to camp.'); }
   if (D.t > .6) { cricketT -= dt; if (cricketT <= 0) { cricketT = .5 + Math.random() * 1.6; SFX.cricket(); } }
-  if (WD.water) ambient('water', Math.max(0, 1 - Math.abs(side(me)) / 430) * .13);
+  if (WD.water) { const near = Math.max(0, 1 - Math.abs(side(me)) / 280); ambient('water', near * near * .04); }   // a soft murmur, only close to the bank (Kameron: it was overpowering)
   light(D.t);
 
   const vw = patchEl.clientWidth, vh = patchEl.clientHeight;

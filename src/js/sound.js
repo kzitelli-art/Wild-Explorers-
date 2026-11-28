@@ -36,7 +36,7 @@ function noise(dur, peak = 0.3, freq = 1800, q = 0.8, type = 'bandpass', when = 
 
 export const SFX = {
   step: () => noise(0.07, 0.07, 900 + Math.random() * 500, 1.2),
-  splash: () => noise(0.16, 0.12, 2400, 0.7),
+  splash: () => noise(0.14, 0.05, 1800, 0.7),
   rustle: (vol = 1) => { for (let i = 0; i < 4; i++) noise(0.09, 0.12 * vol, 3200 + Math.random() * 2500, 0.9, 'bandpass', i * 0.055 + Math.random() * 0.02); },
   thud: () => { tone(150, 46, 0.24, 0.5); noise(0.2, 0.2, 500, 0.6, 'lowpass'); },
   pop: () => { tone(420, 880, 0.11, 0.3); tone(880, 1320, 0.1, 0.16, 'sine', 0.07); },
@@ -50,7 +50,7 @@ export const SFX = {
   squeak: () => { for (let i = 0; i < 3; i++) tone(2300 + i * 140, 1700, 0.07, 0.11, 'sawtooth', i * 0.09); },
   pin: () => { tone(1800, 1200, 0.04, 0.12, 'square'); noise(0.05, 0.12, 4200, 1.5, 'bandpass', 0.02); },
   unpin: () => { tone(900, 1500, 0.07, 0.08, 'triangle'); },
-  plip: () => { tone(620, 380, 0.1, 0.14); noise(0.12, 0.08, 2600, 0.8, 'bandpass', 0.03); },
+  plip: () => { tone(620, 380, 0.1, 0.07); noise(0.12, 0.04, 2600, 0.8, 'bandpass', 0.03); },
   bite: () => { noise(0.2, 0.2, 1600, 0.7); tone(200, 150, 0.16, 0.14, 'square', 0.02); tone(260, 200, 0.14, 0.12, 'square', 0.12); },
   reel: () => tone(160 + Math.random() * 40, 140, 0.035, 0.05, 'sawtooth'),
   creak: () => tone(95, 80, 0.18, 0.07, 'sawtooth'),
@@ -65,7 +65,7 @@ export function ambient(name, level) {
   let L = loops[name];
   if (!L) {
     const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    s.buffer = noiseBuf; s.loop = true; f.type = 'bandpass'; f.frequency.value = name === 'water' ? 1100 : 500; f.Q.value = 0.5;
+    s.buffer = noiseBuf; s.loop = true; f.type = 'bandpass'; f.frequency.value = name === 'water' ? 700 : 500; f.Q.value = 0.5;
     g.gain.value = 0; s.connect(f); f.connect(g); g.connect(master); s.start();
     L = loops[name] = { g };
   }
