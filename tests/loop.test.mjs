@@ -35,6 +35,7 @@ for (const vp of VIEWPORTS) {
     await page.waitForSelector(cardSel);
     await shot(h, '4-guide');
     await tap(h, page.locator(cardSel).first());
+    await tap(h, page.locator('#sheet.on .resbox summary'));    // research is one tap away
     await page.waitForSelector('#sheet.on .rlist');
     assert.ok(await page.locator('#sheet .fact, #sheet .tc-fact').count(), 'detail shows the lead fact');
     await shot(h, '5-detail');
