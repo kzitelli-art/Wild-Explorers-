@@ -11,7 +11,8 @@ import { $, esc, spk, show, toast } from './ui.js';
 import { WARDROBE, REGIONS, byId, artFit } from './data.js';
 import { SFX } from './sound.js';
 import { paint as paintTurns } from './stamina.js';
-import { signSheet } from './cloud.js';
+import { signBack, offerPin, pinPad, wantsPin } from './cloud.js';
+import { signIn } from './sync.js';
 
 let onPick = () => {};
 export function initWho(after) { onPick = after; }
@@ -70,11 +71,11 @@ function showTitle() {
     <p class="titletag">Find them. Catch them. Know them.</p></div>
    <div class="titleheroes" aria-hidden="true">${heroes.map((s, i) => `<span class="th th${i}">${artFit(s, i % 2 ? 96 : 120)}</span>`).join('')}</div>
    <div class="titlebtns"><button class="titleplay" id="startbtn"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="currentColor"/></svg>Play</button>
-    <button class="titlecode" id="codebtn">Sign in to get my game back</button></div></div>`;
+    <button class="titlecode" id="codebtn">I&rsquo;ve played before</button></div></div>`;
   $('startbtn').onclick = () => { SFX.chime(); document.body.classList.remove('titling');
     const list = explorers().filter(e => peek(e.id));
     if (list.length === 1) pick(list[0].id); else showWho(); };          // one explorer: straight in (the name pill on the next screen changes explorer)
-  $('codebtn').onclick = () => signSheet(false, r => { if (r.ok) { document.body.classList.remove('titling'); showWho(); } });
+  $('codebtn').onclick = () => signBack(r => { if (r.ok) { document.body.classList.remove('titling'); showWho(); } });
   show('who');
 }
 
@@ -108,6 +109,7 @@ function pick(id) {
   SFX.found();
   document.body.classList.remove('choosing');
   onPick({ ...r, place: null });              // next: pick a world
+  offerPin(S.profile.name);                   // an explorer from before secret numbers: one question, then never again
 }
 
 /* ============ MAKING AN EXPLORER ============
@@ -162,10 +164,28 @@ function newExplorer(first) {
        <div class="btnrow mkbtns namebtns"><button id="w-later" class="mkprimary"${name.trim() ? ' hidden' : ''}>Skip for now</button><button id="w-go" class="mkprimary"${name.trim() ? '' : ' hidden disabled'}>Next &rsaquo;</button><button class="ghost quiet" id="w-back">&lsaquo; Back</button></div></div>`;
       const inp = $('w-name');
       inp.oninput = () => { name = inp.value; const has = !!name.trim(); $('w-go').disabled = !has; $('w-go').hidden = !has; $('w-later').hidden = has; };
-      inp.onkeydown = e => { if (e.key === 'Enter' && name.trim()) { step = 3; paint(); } };
+      const afterName = () => { step = name.trim() && wantsPin() ? 'pin' : 3; };     // a named explorer picks a secret number, if there is a connection
+      inp.onkeydown = e => { if (e.key === 'Enter' && name.trim()) { afterName(); paint(); } };
       $('w-back').onclick = () => { name = inp.value; step = 1; q = 99; paint(); };
       $('w-later').onclick = () => { name = ''; step = 3; paint(); };
-      $('w-go').onclick = () => { step = 3; SFX.pop(); paint(); };
+      $('w-go').onclick = () => { afterName(); SFX.pop(); paint(); };
+    } else if (step === 'pin') {
+      // the last thing he chooses: a secret number. With his name it keeps the game safe, and brings it back anywhere.
+      const n = name.replace(/[<>]/g, '').trim().slice(0, 20);
+      $('who').innerHTML = `<div class="maker pinstep">${dots()}
+       <div class="mkstage small">${avatar(look, blank(), 130)}</div>
+       <h2 class="whohead">${spk('Pick your secret number. It keeps your game safe.')}Pick your secret number</h2>
+       <p class="mkwelcome">It keeps your game safe, ${esc(n)}.</p><div id="pinslot"></div>
+       <p class="mkwelcome pinmsg" id="pin-msg" role="status"></p>
+       <div class="btnrow mkbtns namebtns"><button class="ghost quiet" id="w-back">&lsaquo; Back</button><button class="ghost quiet" id="pin-skip">Skip</button></div></div>`;
+      const pad = pinPad(async pin => { pad.busy(); SFX.pop();
+        const r = await signIn(n, pin, true);
+        if (step !== 'pin' || !$('pin-msg')) return;
+        if (!r.ok && r.status) { $('pin-msg').textContent = r.why; pad.reset(); return; }     // that number is used with this name: pick another
+        step = 3; paint(); });                                                               // saved, or the website could not be reached: he is asked again another day
+      $('pinslot').appendChild(pad);
+      $('w-back').onclick = () => { step = 2; paint(); };
+      $('pin-skip').onclick = () => { step = 3; paint(); };
     } else {
       const n = name.replace(/[<>]/g, '').trim().slice(0, 20);
       const hello = n ? `Welcome, ${n}!` : 'Welcome, explorer!';

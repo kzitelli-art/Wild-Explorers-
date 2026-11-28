@@ -1,7 +1,6 @@
 /* ============ THE MAP ============
    The first screen. Four regions, each with its places. A place opens when
    he has earned the piece of kit for it, by finding animals. Never by paying. */
-import { cloudBar, bindCloudBar } from './cloud.js';
 import { REGIONS, HABITATS, byId, artFit } from './data.js';
 import { S } from './state.js';
 import { lockOf, badgeBook, rank, kit } from './progress.js';
@@ -57,7 +56,6 @@ function renderWorlds() {
   $('map').innerHTML = `
   <div class="worldhead"><h2>Pick a world</h2>
    <button class="mapme slim" id="mapme" aria-label="Change explorer: ${esc(S.profile.name || 'Explorer')}, ${rk.badges} badges">${avatar(S.profile.look, S, 40)}<span><b>${esc(S.profile.name || 'Explorer')}</b></span></button></div>
-  ${cloudBar()}
   ${tasksHtml()}
   <div class="regions worlds">${REGIONS.map(r => {
     const book = badgeBook(r.id), heroes = (r.heroes || []).map(byId).filter(Boolean);
@@ -75,7 +73,6 @@ function renderWorlds() {
     w.onclick = e => { if (!e.target.closest('.rblurb,.about')) go(); };
     w.onkeydown = e => { if (e.target !== w) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
   $('mapme').onclick = () => dispatchEvent(new Event('cc-who'));
-  bindCloudBar();
   announceNewKit();
 }
 

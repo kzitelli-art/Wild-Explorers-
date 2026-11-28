@@ -23,6 +23,8 @@ export const CODE = /^[a-z]{2,10}(-[a-z]{2,10}){3}-\d{3}$/;
 const get = () => { try { return JSON.parse(localStorage.getItem(CFG)) || {}; } catch (e) { return {}; } };
 const set = c => { try { localStorage.setItem(CFG, JSON.stringify(c)); } catch (e) {} };
 export const syncState = () => get();
+/** can this page reach the website right now? (not from a file, not offline) */
+export const canReach = () => online();
 /** a new family code: four nature words and three numbers */
 export function makeCode() {
   const r = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
@@ -76,15 +78,14 @@ export const NAME_OK = /^[\p{L}\p{N}][\p{L}\p{N} '-]{1,19}$/u, PIN_OK = /^\d{4,6
 export async function signIn(name, pin, create) {
   name = String(name || '').trim().replace(/\s+/g, ' '); pin = String(pin || '').trim();
   if (!NAME_OK.test(name)) return { ok: false, why: 'Type a name with 2 to 20 letters.' };
-  if (!PIN_OK.test(pin)) return { ok: false, why: 'The PIN is 4 numbers.' };
+  if (!PIN_OK.test(pin)) return { ok: false, why: 'The secret number is 4 numbers.' };
   if (!online()) return { ok: false, why: 'There is no connection just now. Try again in a minute.' };
   const c = { on: true, name, pin, last: null, err: '' };
   let remote;
   try { remote = await pull(c, create ? 'register' : 'pull'); }
   catch (e) {
-    const why = e.status === 409 ? 'That name is taken. If it is yours, the PIN is wrong. Otherwise pick another name, like your name and a favourite animal.'
-      : e.status === 401 ? 'That PIN is not right. Try again.'
-      : e.status === 404 ? 'There is no sign-in with that name yet. Check the spelling, or make a new one.'
+    const why = e.status === 409 ? 'Someone with that name already uses that number. Pick a different secret number.'
+      : e.status === 404 ? 'That name and number do not match a saved game. Check them and try again.'
       : e.status === 429 ? `Too many wrong tries. Wait ${(e.body && e.body.minutes) || 15} minutes.`
       : 'Could not reach the website just now. Try again in a minute.';
     return { ok: false, why, status: e.status };

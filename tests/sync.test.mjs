@@ -75,74 +75,99 @@ test('the function refuses bad codes and keeps only a short history', async () =
   assert.equal((await handle(req('GET', null, '?code=other-maple-river-ridge-482'), store)).status, 404, 'another code sees nothing');
 });
 
-test('save with a name and a PIN on the world screen; a new browser signs in from the title page and gets it all back', async () => {
-  memory.clear();
-  // the iPad he plays on: the offer is on the world screen; a name and a PIN is the whole sign-in
-  const a = await open(browser, TABLET, { url, offline: false, place: null, trail: true, init: { content: `(${seed})(${JSON.stringify(JSON.stringify(V3.data))})` } });
-  await a.page.waitForSelector('#cloudbar #cb-on');
-  await shot(a, 'cloud-offer');
-  await tap(a, a.page.locator('#cb-on'));
-  await a.page.waitForSelector('#sheet.on #si-name');
-  assert.equal(await a.page.inputValue('#si-name'), 'Zayn', 'his explorer name is offered');
-  await a.page.fill('#si-pin', '12'); await tap(a, a.page.locator('#si-ok'));
-  await a.page.waitForSelector('#si-msg.bad');                               // a PIN is four numbers
-  await a.page.fill('#si-pin', '4821');
-  await shot(a, 'cloud-signup');
-  await tap(a, a.page.locator('#si-ok'));
-  await a.page.waitForFunction(() => !document.querySelector('#sheet.on'));
-  assert.equal(await a.page.locator('#cloudbar').count(), 0, 'the offer is gone once he is saved');
-  assert.ok([...memory.keys()].some(k => k.startsWith('latest/')) && [...memory.keys()].some(k => k.startsWith('acct/')), 'saved on the site under a sign-in');
-  assert.ok(![...memory.values()].some(v => /"pin":"4821"|4821"/.test(v) && !/"saved"/.test(v)), 'the PIN is not stored as typed');
-  await tap(a, a.page.locator('.tab[data-v=me]'));
-  assert.match(await a.page.locator('#grownup').innerText(), /Saving online as Zayn/);
+const digits = async (page, pin) => { for (const d of pin) await page.locator(`.pinkeys [data-k="${d}"]`).tap(); };
 
-  // a different browser, nothing stored: the title page, Sign in, and Zayn is back
+test('a secret number keeps the game: asked once on Play, and "I have played before" brings it all back', async () => {
+  memory.clear();
+  // the iPad he plays on, from before secret numbers: pressing Play asks for one, once
+  const ctxA = await browser.newContext({ viewport: { width: TABLET.width, height: TABLET.height }, hasTouch: true, isMobile: true });
+  await ctxA.addInitScript(`(${seed})(${JSON.stringify(JSON.stringify(V3.data))})`);
+  const a = await ctxA.newPage(); const errA = []; a.on('pageerror', e => errA.push(String(e)));
+  await a.goto(url);
+  await a.waitForSelector('#startbtn'); await a.locator('#startbtn').tap();
+  await a.waitForSelector('#sheet.on .pinpad');
+  assert.match(await a.locator('#sheet').innerText(), /Pick your secret number[\s\S]*Zayn/);
+  await a.screenshot({ path: new URL('./screenshots/tablet-secret-number.png', import.meta.url).pathname });
+  await digits(a, '4821');
+  await a.waitForFunction(() => !document.querySelector('#sheet.on'), null, { timeout: 8000 }).catch(async () => { throw new Error('sheet says: ' + await a.evaluate(() => document.getElementById('sheet').innerText.slice(0, 300) + ' | cfg ' + localStorage.getItem('cc-sync'))); });
+  assert.ok([...memory.keys()].some(k => k.startsWith('latest/')) && [...memory.keys()].some(k => k.startsWith('acct/')), 'saved on the site');
+  assert.ok(![...memory.keys(), ...memory.values()].some(v => /zayn\|4821|"4821"/i.test(v)), 'neither the name-and-number nor the number is stored as typed');
+  await a.reload(); await a.waitForSelector('#startbtn'); await a.locator('#startbtn').tap();
+  await a.waitForSelector('#map .world'); await a.waitForTimeout(300);
+  assert.equal(await a.locator('#sheet.on').count(), 0, 'he is never asked again');
+  await a.locator('.tab[data-v=me]').tap();
+  assert.match(await a.locator('#grownup').innerText(), /Saving online as Zayn/);
+
+  // a different browser, nothing stored: "I've played before", his name and his number
   const ctx = await browser.newContext({ viewport: { width: TABLET.width, height: TABLET.height }, hasTouch: true, isMobile: true });
   const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(String(e)));
   await page.goto(url);
   await page.waitForSelector('.titlepage #codebtn');
+  assert.match(await page.locator('#codebtn').innerText(), /played before/);
   await page.locator('#codebtn').tap();
-  await page.fill('#si-name', '  zayn '); await page.fill('#si-pin', '0000'); await page.locator('#si-ok').tap();
-  await page.waitForFunction(() => /PIN is not right/.test(document.getElementById('si-msg').textContent));    // a wrong PIN says so
-  await page.fill('#si-name', 'Nobody Here'); await page.fill('#si-pin', '4821'); await page.locator('#si-ok').tap();
-  await page.waitForFunction(() => /no sign-in with that name/.test(document.getElementById('si-msg').textContent));
-  await page.fill('#si-name', 'ZAYN'); await page.fill('#si-pin', '4821');                                      // capitals do not matter
-  await page.locator('#si-ok').tap();
+  await page.fill('#si-name', '  zayn ');
+  await digits(page, '0000');
+  await page.waitForFunction(() => /do not match/.test(document.getElementById('pin-msg').textContent));      // a wrong number says so, and the pad clears
+  assert.equal(await page.locator('.pindots i.on').count(), 0);
+  await page.screenshot({ path: new URL('./screenshots/tablet-played-before.png', import.meta.url).pathname });
+  await page.fill('#si-name', 'ZAYN');                                                                          // capitals do not matter
+  await digits(page, '4821');
   await page.waitForSelector('#v-who.on .whocard[data-who]');
-  assert.match((await page.locator('.whocard[data-who] b').allInnerTexts()).join(' '), /Zayn/);
   const zid = await page.locator('.whocard[data-who]', { hasText: 'Zayn' }).getAttribute('data-who');
   const got = await page.evaluate(id => JSON.parse(localStorage.getItem(id === 'p1' ? 'creek-catcher-v2' : 'creek-catcher-v2.' + id)), zid);
   assert.equal(Object.keys(got.found).length, Object.keys(V3.data.found).length, 'the whole collection is here');
   assert.equal(got.placed.length, V3.data.placed.length, 'and his museum, as he arranged it');
-
-  // someone else cannot take his name with another PIN
-  const c2 = await browser.newContext({ viewport: { width: TABLET.width, height: TABLET.height }, hasTouch: true, isMobile: true });
-  const p2 = await c2.newPage();
-  await p2.goto(url); await p2.waitForSelector('#codebtn'); await p2.locator('#codebtn').tap();
-  await p2.locator('#si-swap').tap();                                        // "I am new"
-  await p2.fill('#si-name', 'Zayn'); await p2.fill('#si-pin', '9999'); await p2.locator('#si-ok').tap();
-  await p2.waitForFunction(() => /name is taken/.test(document.getElementById('si-msg').textContent));
-  // the family code still works from the same sheet
-  await p2.locator('#si-swap').tap(); await p2.locator('#usecode').tap();
-  await p2.waitForSelector('#g-in');
-  assert.deepEqual(errors, []); assert.deepEqual(a.errors, []);
-  await a.ctx.close(); await ctx.close(); await c2.close();
+  assert.deepEqual(errors, []); assert.deepEqual(errA, []);
+  await ctxA.close(); await ctx.close();
 });
 
-test('sign-in on the server: names are first come, PINs are hashed, and wrong tries lock', async () => {
+test('a new explorer picks a secret number as the last step, and is saved from the first minute', async () => {
+  memory.clear();
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(String(e)));
+  await page.goto(url);
+  await page.waitForSelector('#startbtn'); await page.locator('#startbtn').tap();
+  await page.waitForSelector('#playbtn'); await page.locator('#playbtn').tap();
+  for (let i = 0; i < 9 && !(await page.locator('#w-name').count()); i++) { await page.locator('#w-next').tap(); await page.waitForTimeout(60); }
+  await page.fill('#w-name', 'Mia'); await page.locator('#w-go').tap();
+  await page.waitForSelector('.maker.pinstep .pinpad');
+  await page.screenshot({ path: new URL('./screenshots/phone-maker-secret-number.png', import.meta.url).pathname });
+  await digits(page, '2468');
+  await page.waitForSelector('.mkgo'); await page.locator('.mkgo').tap();
+  await page.waitForSelector('#map .world'); await page.waitForTimeout(300);
+  assert.equal(await page.locator('#sheet.on').count(), 0, 'nothing more to ask');
+  assert.ok([...memory.keys()].some(k => k.startsWith('acct/')), 'her sign-in exists');
+  // another Mia somewhere else who happens to pick the same number is simply asked for another
+  const c2 = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const p2 = await c2.newPage();
+  await p2.goto(url); await p2.waitForSelector('#startbtn'); await p2.locator('#startbtn').tap();
+  await p2.waitForSelector('#playbtn'); await p2.locator('#playbtn').tap();
+  for (let i = 0; i < 9 && !(await p2.locator('#w-name').count()); i++) { await p2.locator('#w-next').tap(); await p2.waitForTimeout(60); }
+  await p2.fill('#w-name', 'mia'); await p2.locator('#w-go').tap();
+  await p2.waitForSelector('.pinpad'); await digits(p2, '2468');
+  await p2.waitForFunction(() => /different secret number/.test(document.getElementById('pin-msg').textContent));
+  await digits(p2, '1357');
+  await p2.waitForSelector('.mkgo');
+  assert.deepEqual(errors, []);
+  await ctx.close(); await c2.close();
+});
+
+test('sign-in on the server: name and number together, only hashes kept, wrong tries lock the name', async () => {
   const { handle } = await import('../deploy/netlify/functions/sync-core.mjs');
   const mem = new Map(), store = { get: async k => mem.get(k) ?? null, set: async (k, v) => { mem.set(k, v); }, list: async p => [...mem.keys()].filter(k => k.startsWith(p)), del: async k => { mem.delete(k); } };
   const post = body => handle(new Request('http://x/api/sync', { method: 'POST', body: JSON.stringify(body) }), store);
   const one = { uid: 'abcdefgh12', saved: '2026-01-01', data: { found: {}, profile: { name: 'A' } } };
-  assert.equal((await post({ action: 'pull', name: 'Mia', pin: '1234' })).status, 404, 'no such sign-in yet');
-  assert.equal((await post({ action: 'register', name: 'M', pin: '1234' })).status, 400, 'a name needs two letters');
+  assert.equal((await post({ action: 'pull', name: 'Mia', pin: '246813' })).status, 404, 'no such sign-in yet');
+  assert.equal((await post({ action: 'register', name: 'M', pin: '246813' })).status, 400, 'a name needs two letters');
   assert.equal((await post({ action: 'register', name: 'Mia', pin: '12' })).status, 400);
-  assert.equal((await post({ action: 'register', name: 'Mia', pin: '1234' })).status, 200);
-  assert.equal((await post({ action: 'register', name: ' mia ', pin: '9999' })).status, 409, 'the name is taken');
-  assert.equal((await post({ name: 'Mia', pin: '1234', explorers: [one] })).status, 200);
-  assert.equal((await post({ name: 'Mia', pin: '1111', explorers: [one] })).status, 401, 'no saving over it without the PIN');
-  assert.equal((await (await post({ action: 'pull', name: 'MIA', pin: '1234' })).json()).explorers[0].uid, 'abcdefgh12');
-  assert.ok(![...mem.values()].some(v => v.includes('"1234"')), 'the PIN is kept only as a hash');
+  assert.equal((await post({ action: 'register', name: 'Mia', pin: '246813' })).status, 200);
+  assert.equal((await post({ action: 'register', name: ' mia ', pin: '246813' })).status, 409, 'the same name and number: pick another number');
+  assert.equal((await post({ action: 'register', name: 'Mia', pin: '9999' })).status, 200, 'another Mia with another number is fine');
+  assert.equal((await post({ name: 'Mia', pin: '246813', explorers: [one] })).status, 200);
+  assert.equal((await post({ name: 'Mia', pin: '1111', explorers: [one] })).status, 404, 'no saving without the right number');
+  assert.equal((await (await post({ action: 'pull', name: 'MIA', pin: '246813' })).json()).explorers[0].uid, 'abcdefgh12');
+  assert.deepEqual((await (await post({ action: 'pull', name: 'Mia', pin: '9999' })).json()).explorers, [], 'the other Mia sees only her own');
+  assert.ok(![...mem.keys(), ...mem.values()].some(v => /mia|246813/i.test(v)), 'only hashes are kept');
   for (let i = 0; i < 8; i++) await post({ action: 'pull', name: 'Mia', pin: '0000' });
-  assert.equal((await post({ action: 'pull', name: 'Mia', pin: '1234' })).status, 429, 'eight wrong PINs lock the name for a while, even for the right one');
+  assert.equal((await post({ action: 'pull', name: 'Mia', pin: '246813' })).status, 429, 'eight wrong numbers lock the name for a while');
 });

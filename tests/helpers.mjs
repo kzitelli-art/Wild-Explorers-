@@ -54,8 +54,12 @@ export async function makeExplorer(h, name) {
   await page.waitForSelector('#w-name');
   if (name) { await page.fill('#w-name', name); await tap(h, page.locator('#w-go')); }
   else await tap(h, page.locator('#w-later'));
+  await page.waitForSelector('.mkgo, #pin-skip');
+  if (await page.locator('#pin-skip').count()) await tap(h, page.locator('#pin-skip'));          // with a connection he is offered a secret number
   await page.waitForSelector('.mkgo'); await tap(h, page.locator('.mkgo'));
 }
+/** an explorer with no secret number is asked for one when there is a connection: not now */
+export async function notNow(h) { await h.page.waitForTimeout(150); if (await h.page.locator('#pin-later').count()) await tap(h, h.page.locator('#pin-later')); }
 /** the title screen: pick the explorer (on a new device, make one), then the world picker */
 export async function play(h, name = 'Sam') {
   const { page } = h;
@@ -64,6 +68,7 @@ export async function play(h, name = 'Sam') {
   await tap(h, page.locator('#playbtn'));
   if (fresh) await makeExplorer(h, name);
   await page.waitForSelector('#v-field.on');
+  if (!h.keepPin) await notNow(h);
   await toMap(h);
 }
 export async function setName(h, name) {

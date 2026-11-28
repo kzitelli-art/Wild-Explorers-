@@ -7,8 +7,8 @@
 
    Or, instead of a code, a sign-in: a name and a PIN (Kameron, 2026-11-28).
    POST /api/sync {action:'register'|'pull', name, pin}  and  POST {name, pin, explorers}
-   A name belongs to whoever registered it first; the PIN is kept only as a
-   salted hash; eight wrong PINs lock that name for fifteen minutes.
+   The name and number together are the key; only hashes are stored; eight
+   wrong tries lock that name for fifteen minutes.
 
    The code is never stored: only a SHA-256 of it is used as the key. Every
    POST also keeps a copy in the family's history (last 20), so a mistake
@@ -20,31 +20,38 @@ const MAX = 3 * 1024 * 1024, KEEP = 20;
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const famKey = code => createHash('sha256').update('wild-explorers|' + code).digest('hex');
 
-/* ---- sign-in by name and PIN ---- */
+/* ---- sign-in by name and secret number ----
+   The name and the number together are the key (2026-11-28): two children
+   called Zayn never collide unless they also pick the same number, and then
+   the second is simply asked for a different number. Nobody is ever told a
+   name is "taken". Wrong tries are counted per name; eight lock that name
+   for fifteen minutes. Neither the name nor the number is stored, only hashes. */
 export const cleanName = n => String(n || '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
 export const NAME = /^[\p{L}\p{N}][\p{L}\p{N} '-]{1,19}$/u, PIN = /^\d{4,6}$/;
-const acctKey = name => createHash('sha256').update('wild-explorers|acct|' + cleanName(name)).digest('hex');
-const pinHash = (k, pin) => createHash('sha256').update(`wild-explorers|pin|${k}|${pin}`).digest('hex');
+const sha = s => createHash('sha256').update(s).digest('hex');
+const nameKey = name => sha('wild-explorers|name|' + cleanName(name));
+const acctKey = (name, pin) => sha(`wild-explorers|acct|${cleanName(name)}|${pin}`);
 const MAX_FAILS = 8, LOCK_MS = 15 * 60e3;
-/** -> {key} when the name and PIN are right, or {res} with the answer to send */
+/** -> {key} when there is such a sign-in (or one was made), or {res} with the answer to send */
 async function account(store, body, create) {
   const name = cleanName(body.name), pin = String(body.pin || '');
   if (!NAME.test(name)) return { res: json({ error: 'bad name' }, 400) };
   if (!PIN.test(pin)) return { res: json({ error: 'bad pin' }, 400) };
-  const k = acctKey(name), raw = await store.get(`acct/${k}`);
-  if (!raw) {
-    if (!create) return { res: json({ error: 'no account' }, 404) };
-    await store.set(`acct/${k}`, JSON.stringify({ pin: pinHash(k, pin), fails: 0, until: 0, made: new Date().toISOString() }));
+  const nk = nameKey(name), k = acctKey(name, pin), now = Date.now();
+  let g = null; try { g = JSON.parse(await store.get(`guard/${nk}`)); } catch (e) {}
+  if (g && g.until > now) return { res: json({ error: 'locked', minutes: Math.ceil((g.until - now) / 60e3) }, 429) };
+  const have = await store.get(`acct/${k}`);
+  if (create) {
+    if (have) return { res: json({ error: 'taken' }, 409) };          // same name and same number: ask for another number
+    await store.set(`acct/${k}`, JSON.stringify({ made: new Date().toISOString() }));
     return { key: k, made: true };
   }
-  const a = JSON.parse(raw), now = Date.now();
-  if (a.until > now) return { res: json({ error: 'locked', minutes: Math.ceil((a.until - now) / 60e3) }, 429) };
-  if (a.pin !== pinHash(k, pin)) {
-    a.fails = (a.fails || 0) + 1; if (a.fails >= MAX_FAILS) { a.until = now + LOCK_MS; a.fails = 0; }
-    await store.set(`acct/${k}`, JSON.stringify(a));
-    return { res: json({ error: create ? 'taken' : 'wrong pin' }, create ? 409 : 401) };
+  if (!have) {                                                        // no such name with that number: a wrong try for this name
+    g = g || { fails: 0, until: 0 }; g.fails = (g.fails || 0) + 1; if (g.fails >= MAX_FAILS) { g.until = now + LOCK_MS; g.fails = 0; }
+    await store.set(`guard/${nk}`, JSON.stringify(g));
+    return { res: json({ error: 'no match' }, 404) };
   }
-  if (a.fails) { a.fails = 0; await store.set(`acct/${k}`, JSON.stringify(a)); }
+  if (g && g.fails) await store.set(`guard/${nk}`, JSON.stringify({ fails: 0, until: 0 }));
   return { key: k };
 }
 

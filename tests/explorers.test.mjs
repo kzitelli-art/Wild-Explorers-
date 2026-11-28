@@ -23,7 +23,7 @@ test('a new device makes an explorer in three steps; nothing says Zayn; the name
   await page.waitForSelector('#v-who.on .titlepage #startbtn');
   assert.match(await page.locator('.titlename').innerText(), /Wild\s+Explorers/);
   assert.equal(await page.locator('#v-who.on button:visible').count(), 2, 'Play, and a quiet way back to a saved collection');
-  assert.match(await page.locator('#codebtn').innerText(), /Sign in/);
+  assert.match(await page.locator('#codebtn').innerText(), /played before/);
   assert.equal(await page.locator('nav').isVisible(), false, 'no tabs on the title page');
   await page.screenshot({ path: path.join(ROOT, 'tests/screenshots/tablet-title.png') });
   await page.locator('#startbtn').tap();

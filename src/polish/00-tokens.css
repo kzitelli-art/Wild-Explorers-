@@ -1,0 +1,11 @@
+/* The design system's tokens (see DESIGN.md). Use these; do not add colours or sizes. */
+:root{
+ --ground:#171310;--ground-2:#241d17;
+ --card:#fbf6e9;--card-ink:#241f19;--card-dim:#5f5748;
+ --ink:#f3ead8;--dim:#cfc4ae;--line:rgba(160,140,110,.32);
+ --go:#427a30;--go-press:#356327;--go-ink:#ffffff;
+ --gold:#f0b429;--gold-ink:#2b2010;--bad:#a8321e;--bad-on-dark:#ffb59c;
+ --t-title:800 28px/1.15 var(--read);--t-head:700 20px/1.25 var(--read);--t-body:17px/1.45 var(--read);--t-small:15px/1.4 var(--read);
+ --r-card:20px;--r-ctl:14px;--lift:0 14px 30px -14px rgba(0,0,0,.55);
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+}
