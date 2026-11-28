@@ -1,0 +1,26 @@
+/* Motion that explains (DESIGN.md rule 5): 120-240ms, ease-out, transform and opacity only. */
+@keyframes mo-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes mo-grow{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+@keyframes mo-fade{from{opacity:0}to{opacity:1}}
+@keyframes mo-back{from{opacity:0;background:transparent}to{opacity:1}}
+@keyframes mo-toast{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}
+
+#sheet.on{animation:mo-fade 160ms ease-out}
+#sheet.on #card{animation:mo-rise 200ms ease-out}
+#sheet.on #card.grow{animation:mo-grow 200ms ease-out}
+
+.view.on{animation:mo-fade 140ms ease-out}
+
+/* messages */
+#toast{transition:opacity 160ms ease-out,transform 220ms ease-out}
+#toast.on{animation:mo-toast 220ms ease-out}
+
+/* every button: a quick press */
+button:not(:disabled):active{scale:.97;transition:scale 80ms ease-out}
+
+@media (prefers-reduced-motion:reduce){
+ #sheet.on,#sheet.on #card,#sheet.on #card.grow,.view.on,#toast.on{animation:none}
+ #toast{transition:none}
+ button:not(:disabled):active{scale:1;transition:none}
+ .card-ghost{display:none}
+}

@@ -1,4 +1,5 @@
 /* Small shared pieces of interface: the sheet, toasts, tabs, read-aloud. */
+import { sheetFrom, sheetLeaves } from './motion.js';
 export const $ = id => document.getElementById(id);
 export const sheet = $('sheet'), card = $('card');
 
@@ -9,12 +10,16 @@ export function openSheet(html, { close = false } = {}) {
   if (html != null) card.innerHTML = html;
   closable = close;
   if (close) { const x = document.createElement('button'); x.className = 'sheetx'; x.setAttribute('aria-label', 'Close'); x.innerHTML = '&times;'; x.onclick = closeSheet; card.prepend(x); }
+  const fresh = !sheet.classList.contains('on');
   sheet.classList.add('on');
+  if (fresh) sheetFrom(card);
   document.body.classList.add('sheet-open');
   stopSpeaking();
 }
 export function closeSheet() {
+  if (sheet.classList.contains('on')) sheetLeaves(card);
   sheet.classList.remove('on');
+  card.classList.remove('grow');
   document.body.classList.remove('sheet-open');
   stopSpeaking();
 }

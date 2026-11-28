@@ -10,6 +10,7 @@ import { siteCfg, stampPlace } from './field.js';
 import { museum } from './museum.js';
 import { cardHtml, learned, factsOf } from './cards.js';
 import { lookCloser } from './guide.js';
+import { flyToMuseum } from './motion.js';
 import { SFX } from './sound.js';
 
 const RANK = ['Knew it on sight', 'Named it from one clue', 'Worked it out', 'Took some help', 'Got there in the end'];
@@ -100,9 +101,9 @@ function reveal(c, used, done) {
   card.querySelector('.rv-fact').replaceWith(heroFact);
   card.querySelector('.rv-card').append(tc);
   artEl.onclick = () => lookCloser(s);
-  $('letgo').onclick = () => { addSpecimen(s, c.mm, c.mul, true); toast('You put it back where you found it.'); done(); };
+  $('letgo').onclick = () => { flyToMuseum(card.querySelector('.rv-hero svg')); addSpecimen(s, c.mm, c.mul, true); toast('You put it back where you found it.'); done(); };
   const pi = $('pinit');
-  if (pi) pi.onclick = () => { addSpecimen(s, c.mm, c.mul, false); done(); };
+  if (pi) pi.onclick = () => { flyToMuseum(card.querySelector('.rv-hero svg')); addSpecimen(s, c.mm, c.mul, false); done(); };
 }
 
 export function addSpecimen(s, mm, mul, released) {
