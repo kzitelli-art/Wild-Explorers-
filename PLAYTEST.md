@@ -175,3 +175,7 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - A rare colour form says "Rare colour: ..." when caught. They are rare (1–4 in 100), so may take days.
 - Field Guide, any animal he caught: "Make it my trail buddy". Then walk a trail: does he like it following him? Does it look right turning on the iPad?
 - Museum, camera button (bottom right): a picture of the whole case. On the iPad, Share should offer Save Image and Messages. Do the typewriter labels look right?
+
+## Saving outside the browser (2026-11-28)
+- World screen: tap Save online. Photograph the family code.
+- Open the game in a different browser (or the Home Screen copy): on the title page tap "I have a family code", type it. Zayn and his museum should appear.

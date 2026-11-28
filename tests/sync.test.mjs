@@ -74,3 +74,38 @@ test('the function refuses bad codes and keeps only a short history', async () =
   assert.equal(got.explorers[0].uid, 'abcdefgh12');
   assert.equal((await handle(req('GET', null, '?code=other-maple-river-ridge-482'), store)).status, 404, 'another code sees nothing');
 });
+
+test('one tap on the world screen saves online; a new browser gets it all back from the title page', async () => {
+  memory.clear();
+  // the iPad he plays on: the offer is on the world screen, and one tap gives the family code
+  const a = await open(browser, TABLET, { url, offline: false, place: null, trail: true, init: { content: `(${seed})(${JSON.stringify(JSON.stringify(V3.data))})` } });
+  await a.page.waitForSelector('#cloudbar #cb-on');
+  await shot(a, 'cloud-offer');
+  await tap(a, a.page.locator('#cb-on'));
+  await a.page.waitForSelector('#sheet.on .famcode.big');
+  const code = (await a.page.locator('.famcode.big').innerText()).trim();
+  assert.match(code, /^[a-z]+(-[a-z]+){3}-\d{3}$/);
+  assert.ok([...memory.keys()].some(k => k.startsWith('latest/')), 'saved on the site');
+  await shot(a, 'cloud-code');
+  await tap(a, a.page.locator('#cs-ok'));
+  assert.equal(await a.page.locator('#cloudbar').count(), 0, 'the offer is gone once it is on');
+
+  // a different browser, nothing stored: the title page, "I have a family code", and Zayn is back
+  const ctx = await browser.newContext({ viewport: { width: TABLET.width, height: TABLET.height }, hasTouch: true, isMobile: true });
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(String(e)));
+  await page.goto(url);
+  await page.waitForSelector('.titlepage #codebtn');
+  await page.locator('#codebtn').tap();
+  await page.fill('#g-in', 'not a code'); await page.locator('#g-ok').tap();
+  await page.waitForSelector('#ac-msg.bad');                              // a wrong code says so and lets him try again
+  await page.fill('#g-in', code.toUpperCase().replace(/-/g, ' '));        // typed loosely: capitals and spaces
+  await page.locator('#g-ok').tap();
+  await page.waitForSelector('#v-who.on .whocard[data-who]');
+  assert.match((await page.locator('.whocard[data-who] b').allInnerTexts()).join(' '), /Zayn/);
+  const zid = await page.locator('.whocard[data-who]', { hasText: 'Zayn' }).getAttribute('data-who');
+  const got = await page.evaluate(id => JSON.parse(localStorage.getItem(id === 'p1' ? 'creek-catcher-v2' : 'creek-catcher-v2.' + id)), zid);
+  assert.equal(Object.keys(got.found).length, Object.keys(V3.data.found).length, 'the whole collection is here');
+  assert.equal(got.placed.length, V3.data.placed.length, 'and his museum, as he arranged it');
+  assert.deepEqual(errors, []); assert.deepEqual(a.errors, []);
+  await a.ctx.close(); await ctx.close();
+});

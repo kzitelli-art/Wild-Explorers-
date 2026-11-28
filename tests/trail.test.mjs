@@ -67,19 +67,23 @@ for (const vp of VIEWPORTS) test(`trail at ${vp.name}: walk to a rustling log, c
 test('the creek stops him until he has waders, then he can wade and net', async () => {
   const h = await open(browser, DESKTOP, { place: null, trail: true });
   const { page } = h; await enter(h);
-  // the Loyalhanna runs across Chestnut Ridge: walk up from the near bank at x 700, away from the causeway
-  const cy = await page.evaluate(() => window.__cc.trail.creekY(700));
-  await page.evaluate(y => { const t = window.__cc.trail; t.me.x = 700; t.me.y = y + 200; }, cy);
-  await walkTo(h, 700, cy - 20, 10);
+  // the Loyalhanna runs across Chestnut Ridge: walk up from the near bank, away from the causeway.
+  // The logs move from day to day, so take a stretch of bank with nothing to turn over near it.
+  const clearX = () => page.evaluate(() => { const t = window.__cc.trail;
+    return [700, 620, 780, 540, 860, 460, 940].find(x => t.spots.every(s => Math.hypot(s.x - x, s.y - t.creekY(x)) > 170 && Math.hypot(s.x - x, s.y - (t.creekY(x) + 120)) > 150)) || 700; });
+  const X = await clearX();
+  const cy = await page.evaluate(x => window.__cc.trail.creekY(x), X);
+  await page.evaluate(([x, y]) => { const t = window.__cc.trail; t.me.x = x; t.me.y = y + 200; }, [X, cy]);
+  await walkTo(h, X, cy - 20, 10);
   const t1 = await T(page);
   assert.ok(t1.me.y > cy + 60, `stopped at the bank (${Math.round(t1.me.y)} below ${Math.round(cy)})`);
-  await page.waitForFunction(() => /waders/.test(document.getElementById('notes').textContent));
+  await page.waitForFunction(() => /waders/.test(document.getElementById('notes').textContent), null, { timeout: 8000 }).catch(async () => { throw new Error('notes says: ' + await page.evaluate(() => document.getElementById('notes').textContent + ' | me ' + JSON.stringify(window.__cc.trail.me))); });
   await h.ctx.close();
 
   const g = await open(browser, DESKTOP, { place: null, trail: true, init: withSave(V3.data) });
   await enter(g);
-  await g.page.evaluate(y => { const t = window.__cc.trail; t.me.x = 700; t.me.y = y + 200; }, cy);
-  await walkTo(g, 700, cy, 30);
+  await g.page.evaluate(([x, y]) => { const t = window.__cc.trail; t.me.x = x; t.me.y = y + 200; }, [X, cy]);
+  await walkTo(g, X, cy, 30);
   assert.ok(Math.abs((await T(g.page)).me.y - cy) < 60, 'with waders he walks into the water');
   assert.ok(await g.page.locator('.tme.wet').count());
   await shot(g, 'trail-creek');
