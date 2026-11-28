@@ -317,16 +317,18 @@ function haul(got) {
   const missed = F.crits.filter(c => c.state === 'escaped').length;
   const after = () => { closeSheet(); backToPatch(); };
   if (!uniq.length) {
-    openSheet(`<h3>Nothing this time</h3>
+    openSheet(`<div class="hl-wrap"><h3>Nothing this time</h3>
    <div class="fact">${siteCfg().nothing || HABITATS[F.habitat].nothing || 'That is fine. You do not have to catch everything under there.'}</div>
-   <button id="ok">Back to the trail</button>`);
+   <button id="ok">Back to the trail</button></div>`);
     $('ok').onclick = after; return;
   }
   const fishing = habitat().encounter === 'fish';
-  openSheet(`<h3>${fishing ? 'At the ' : 'Under the '}${siteCfg().name}</h3>
-  <div class="haul">${uniq.map(c => `<div>${artFit(c.s, fishing ? 150 : 64 * Math.min(1.15, c.mul))}<div class="n">${c.inches ? c.inches + ' inches' : c.mm + ' mm'}</div></div>`).join('')}</div>
+  // the drawings are the hero: one catch is large, a handful share the row
+  const base = fishing ? (uniq.length === 1 ? 280 : 150) : uniq.length === 1 ? Math.round(Math.max(170, Math.min(260, innerHeight * .26))) : uniq.length <= 3 ? Math.round(Math.max(112, Math.min(190, innerHeight * .15))) : Math.round(Math.max(88, Math.min(130, innerHeight * .11)));
+  openSheet(`<div class="hl-wrap"><h3>${fishing ? 'At the ' : 'Under the '}${siteCfg().name}</h3>
+  <div class="haul hl">${uniq.map(c => `<div>${artFit(c.s, fishing ? base : Math.round(base * Math.max(.75, Math.min(1.15, c.mul) / 1.15)))}<div class="n">${c.inches ? c.inches + ' inches' : c.mm + ' mm'}</div></div>`).join('')}</div>
   <div class="missed">${fishing ? (missed ? `${missed} got away first.` : 'Caught and let go, like real anglers do.') : missed ? `${missed} got away.` : 'Nothing escaped.'}</div>
-  <button id="ok" style="margin-top:14px">Look at them</button>`);
+  <button id="ok">Look at them</button></div>`);
   $('ok').onclick = () => {
     const ask = uniq.filter(needsNaming);
     uniq.filter(c => !needsNaming(c)).forEach(swapIfBigger);

@@ -1,0 +1,87 @@
+/* The catch round as three quiet moments: haul, naming, reveal (DESIGN.md).
+   The animal is the hero; one green "go" button on the haul; equal choices elsewhere.
+   #card prefixes beat catch.css and sheets.css, which load after this file. */
+#card:has(.hl-wrap),#card:has(.nm),#card:has(.rv){padding:var(--s5) var(--s4) max(var(--s5),env(safe-area-inset-bottom));border-radius:var(--r-card)}
+@media (min-width:761px){#card:has(.hl-wrap),#card:has(.nm),#card:has(.rv){padding:var(--s6) var(--s5) var(--s5)}}
+
+/* shared controls */
+#card .hl-wrap #ok,#card .nm .opt,#card .rv .btnrow button{
+ font:700 18px/1.2 var(--read);letter-spacing:0;white-space:normal;text-align:center;
+ min-height:56px;padding:var(--s3) var(--s4);box-shadow:none;margin:0;
+ outline-offset:3px}
+/* primary: the haul's one way on */
+#card .hl-wrap #ok{display:block;width:100%;margin:var(--s5) 0 0!important;border:0;border-radius:999px;background:var(--go);color:var(--go-ink)}
+#card .hl-wrap #ok:hover,#card .hl-wrap #ok:active{background:var(--go-press);color:var(--go-ink)}
+/* equal choices: cream, dark text, 2px line */
+#card .nm .opt,#card .rv .btnrow button{background:var(--card);color:var(--card-ink);border:2px solid var(--line);border-radius:var(--r-ctl)}
+#card .rv .btnrow button{border-radius:999px}
+#card .nm .opt:hover,#card .rv .btnrow button:hover{background:var(--card);color:var(--card-ink);border-color:var(--card-dim)}
+#card .nm .opt:active,#card .rv .btnrow button:active{transform:scale(.985)}
+#card .hl-wrap #ok:focus-visible,#card .nm .opt:focus-visible,#card .rv .btnrow button:focus-visible,#card .nm .ghostclue:focus-visible,#card .rv-more summary:focus-visible{outline:3px solid var(--go)}
+
+/* ---- 1. haul: what he caught, large ---- */
+#card .hl-wrap h3{font:var(--t-head);color:var(--card-ink);margin:0}
+#card .hl-wrap .haul{gap:var(--s3) var(--s5);margin:var(--s4) 0 var(--s2);align-items:flex-end}
+#card .hl-wrap .haul>div{width:auto;min-width:0;display:flex;flex-direction:column;align-items:center}
+#card .hl-wrap .haul svg{max-width:100%;height:auto;filter:drop-shadow(3px 7px 7px rgba(60,45,30,.3))}
+#card .hl-wrap .haul .n{font:var(--t-small);color:var(--card-dim);margin-top:var(--s2);min-width:0}
+#card .hl-wrap .missed{font:var(--t-small);color:var(--card-dim);margin:0}
+#card .hl-wrap .fact{border:0;padding:0;text-align:center;font:var(--t-body);margin:var(--s4) var(--s1) 0}
+
+/* ---- 2. naming: the animal, one question, the answers ---- */
+#card .nm{display:flex;flex-direction:column;align-items:stretch}
+#card .nm .jarview{display:flex;justify-content:center;align-self:center;max-width:100%;min-width:0;min-height:0;margin:0;padding:var(--s2) 0 0;border:0;
+ background:radial-gradient(ellipse at 50% 58%,rgba(196,214,204,.55),rgba(196,214,204,0) 68%)}
+#card .nm .jarview svg{max-height:none;max-width:100%;width:auto;height:auto;filter:drop-shadow(3px 7px 7px rgba(60,45,30,.3))}
+#card .nm .q{font:var(--t-head);font-size:22px;color:var(--card-ink);margin:var(--s3) 0 var(--s4)}
+#card .nm .cluelist{margin:0 0 var(--s3)}
+#card .nm .clue{background:none;border:0;border-radius:0;padding:var(--s1) 2px var(--s3);font:var(--t-body);color:var(--card-ink);text-align:left;
+ border-bottom:1px solid var(--line);margin:0 0 var(--s2)}
+#card .nm .clue:last-child{border-bottom:0;margin-bottom:0}
+#card .nm .opts{gap:var(--s3)}
+#card .nm .opt.wrong,#card .nm .opt:disabled{background:none;color:var(--card-dim);opacity:1;border-color:var(--line);animation:none}
+#card .nm .opt.wrong{animation:shake .3s}
+#card .nm .ghostclue{align-self:center;width:auto;margin:var(--s3) 0 0;padding:var(--s2) var(--s4);min-height:44px;font:var(--t-small);font-weight:600;color:var(--card-dim);
+ background:none;border:0;text-decoration:underline;text-underline-offset:4px}
+#card .nm .ghostclue:hover{background:none;color:var(--card-ink)}
+#card .nm .say{font:var(--t-small);color:var(--card-dim);min-height:0;margin:var(--s2) 0 0}
+#card .nm .say:empty{display:none}
+#card .nm .measure{font:var(--t-small);color:var(--card-dim);margin-top:var(--s3)}
+
+/* ---- 3. reveal: animal, name, one new fact, pin or let go ---- */
+#card .rv{display:flex;flex-direction:column;align-items:stretch;text-align:center}
+#card .rv-hero .tc-art{display:grid;place-items:center;width:100%;min-height:0;padding:var(--s2) 0 0;background:radial-gradient(ellipse at 50% 58%,rgba(196,214,204,.55),rgba(196,214,204,0) 68%);border-radius:0;box-shadow:none}
+#card .rv-hero .tc-art:hover{background:radial-gradient(ellipse at 50% 58%,rgba(196,214,204,.55),rgba(196,214,204,0) 68%)}
+#card .rv-hero .tc-art svg{max-width:100%;height:auto}
+#card .rv-hero .tc-rare{top:0;right:0}
+#card .rv-hero .tc-when{left:0;bottom:2px}
+#card .rv-hero .tc-prot{right:0;bottom:2px}
+#card .rv-name{font:var(--t-title);color:var(--card-ink);margin:var(--s3) 0 0}
+#card .rv>.tc-fact{background:none;box-shadow:none;animation:none;border-radius:0;padding:0;margin:var(--s4) var(--s1) 0;text-align:center;
+ display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:var(--s2)}
+#card .rv>.tc-fact b{order:1;flex:0 0 100%;font:700 15px/1.3 var(--read);color:var(--card-dim);margin-bottom:var(--s1)}
+#card .rv>.tc-fact p{order:2;flex:0 1 auto;font:600 19px/1.45 var(--read);color:var(--card-ink)}
+#card .rv>.tc-fact .spk{order:3;position:static;margin:0;float:none}
+#card .rv .release{margin:var(--s3) 0 0;text-align:center;background:none;padding:0;font:var(--t-small);color:var(--card-dim)}
+#card .rv .btnrow{gap:var(--s3);margin-top:var(--s5)}
+#card .rv .btnrow button{flex:1 1 0;min-width:0}
+/* More about it: the whole card, one tap away */
+#card .rv-more{margin-top:var(--s2)}
+#card .rv-more summary{list-style:none;display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer;
+ font:var(--t-small);font-weight:600;color:var(--card-dim);text-decoration:underline;text-underline-offset:4px}
+#card .rv-more summary::-webkit-details-marker{display:none}
+#card .rv-more[open] summary{text-decoration:none}
+#card .rv-more[open] summary::after{content:'\00a0\00a0\25B4'}
+#card .rv-more .rank{font:var(--t-small);font-weight:600;color:var(--card-dim);margin:var(--s1) 0 var(--s2)}
+#card .rv-more .found{font:var(--t-small);color:var(--card-dim);margin:var(--s2) 0 0}
+#card .rv-more .tcard{margin:0 auto;max-width:none}
+/* the animal and the fact are already above: the card keeps the rest, and the fact dots */
+#card .rv-more .tc-fact>b,#card .rv-more .tc-fact>p,#card .rv-more .tc-fact>.spk{display:none}
+#card .rv-more .tc-fact{background:none;box-shadow:none;animation:none;padding:0 var(--s1)}
+/* Pin it and Let it go are equal outcomes: identical (catch.css and the .ghost button style tinted them differently) */
+#card .rv .btnrow #pinit,#card .rv .btnrow #letgo{background:var(--card);color:var(--card-ink);border:2px solid var(--line);opacity:1}
+#card .rv .btnrow #pinit:hover,#card .rv .btnrow #letgo:hover{background:var(--card);color:var(--card-ink);border-color:var(--card-dim)}
+#card .rv-more .tc-dots span{background:rgba(255,255,255,.4)}
+#card .rv-more .tc-dots span.on{background:var(--gold)}
+#card .rv-more .tc-dots span.cur{box-shadow:0 0 0 2px #fff}
+#card .rv-more .tc-dots em{color:#fff}

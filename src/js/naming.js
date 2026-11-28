@@ -14,6 +14,9 @@ import { SFX } from './sound.js';
 
 const RANK = ['Knew it on sight', 'Named it from one clue', 'Worked it out', 'Took some help', 'Got there in the end'];
 
+/** the hero drawing: big, but always leaving room for the choices on a short phone */
+const heroPx = (k = .27) => Math.round(Math.max(150, Math.min(300, innerHeight * k)));
+
 export function queue(list, after) { let i = 0; const next = () => { if (i >= list.length) return after(); observe(list[i++], next); }; next(); }
 
 /* naming only while it still teaches something */
@@ -33,15 +36,15 @@ function observe(c, done) {
   const opts = [s, ...pickFrom.slice(0, 3)].sort(() => Math.random() - .5);
 
   const paint = () => {
-    card.innerHTML = `
-   <div class="measure">In the jar &middot; ${c.mm} mm &middot; under the ${siteCfg().name}</div>
-   <div class="jarview">${artFit(s, 170)}</div>
+    card.innerHTML = `<div class="nm">
+   <div class="jarview">${artFit(s, heroPx())}</div>
    <div class="q">What have you got?</div>
    <div class="cluelist">${bank.slice(0, shown).map(t => `<div class="clue">${spk(t)}${t}</div>`).join('')}</div>
    <div class="opts">${opts.map((o, k) => `<button class="opt" data-k="${k}">${o.name}</button>`).join('')}</div>
    ${shown < bank.length ? `<button class="ghostclue" id="more">Give me a clue</button>`
                         : `<div class="say">That is every clue there is.</div>`}
-   <div class="say" id="say"></div>`;
+   <div class="say" id="say"></div>
+   <div class="measure">In the jar &middot; ${c.mm} mm &middot; under the ${siteCfg().name}</div></div>`;
     const more = $('more');
     if (more) more.onclick = () => { shown++; paint(); };
     card.querySelectorAll('.opt').forEach(b => b.onclick = () => {
@@ -73,15 +76,30 @@ function reveal(c, used, done) {
   const onlyRelease = s.mount === 'photo';   // salamanders and spiders are never pinned
   // the card teaches the next fact each time this animal is caught
   const nf = learned(s) - 1, fresh = (rOf(s.id).n || 0) > 1 && (rOf(s.id).n || 0) <= factsOf(s).length;
-  card.innerHTML = `<div class="rank">${RANK[Math.min(used, RANK.length - 1)]}</div>
-  ${cardHtml(s, { fact: nf, isNew: fresh, mm: c.mm, studied })}
-  <div class="found">Found by ${esc(player())} &middot; under the ${siteCfg().name}</div>
+  // one moment: the animal, its name, the one new fact, two equal choices. The rest of the card is one tap away.
+  const tpl = document.createElement('template');
+  tpl.innerHTML = cardHtml(s, { fact: nf, isNew: fresh, mm: c.mm, studied });
+  const tc = tpl.content.firstElementChild, artEl = tc.querySelector('.tc-art'), factEl = tc.querySelector('.tc-fact');
+  artEl.querySelector('svg').outerHTML = artFit(s, heroPx(.23));    // the card's own button, drawn larger
+  const heroFact = factEl.cloneNode(true); heroFact.querySelector('.tc-dots').remove();
+  card.innerHTML = `<div class="rv">
+  <div class="rv-hero"></div>
+  <h3 class="rv-name">${esc(s.name)}</h3>
+  <div class="rv-fact"></div>
   ${onlyRelease ? `<div class="release">This one goes back. ${s.releaseNote || 'A photograph is the right way to keep it.'}</div>` : ''}
   <div class="btnrow">
    ${onlyRelease ? '' : '<button class="ghost" id="pinit">Pin it in the case</button>'}
    <button id="letgo">${onlyRelease ? 'Photograph it and put it back' : 'Let it go'}</button>
-  </div>`;
-  card.querySelector('.tc-art').onclick = () => lookCloser(s);
+  </div>
+  <details class="rv-more"><summary>More about it</summary>
+   <div class="rank">${RANK[Math.min(used, RANK.length - 1)]}</div>
+   <div class="rv-card"></div>
+   <div class="found">Found by ${esc(player())} &middot; under the ${siteCfg().name}</div>
+  </details></div>`;
+  card.querySelector('.rv-hero').append(artEl);
+  card.querySelector('.rv-fact').replaceWith(heroFact);
+  card.querySelector('.rv-card').append(tc);
+  artEl.onclick = () => lookCloser(s);
   $('letgo').onclick = () => { addSpecimen(s, c.mm, c.mul, true); toast('You put it back where you found it.'); done(); };
   const pi = $('pinit');
   if (pi) pi.onclick = () => { addSpecimen(s, c.mm, c.mul, false); done(); };
