@@ -15,7 +15,7 @@ const withSave = (d, extra = '') => ({ content: `(${seed})(${JSON.stringify(JSON
 const region = id => REGIONS.find(r => r.id === id);
 const inRegion = id => SPECIES.filter(s => HABITATS[s.habitat].region === id);
 const forest = SPECIES.filter(s => HABITATS[s.habitat].region === 'chestnut-ridge');
-const stateWith = (ids, state = 'caught', extra = {}) => ({ found: Object.fromEntries(ids.map(i => [i, { state, place: 'x' }])), placed: [], research: {}, profile: { name: 'Zayn', ...extra }, meta: { version: 5 } });
+const stateWith = (ids, state = 'caught', extra = {}) => ({ found: Object.fromEntries(ids.map(i => [i, { state, place: 'x' }])), placed: [], research: {}, profile: { name: 'Zayn', worldsV: 1, ...extra }, meta: { version: 5 } });
 const rawWith = (n, state = 'caught') => stateWith(forest.slice(0, n).map(s => s.id), state);
 let browser;
 test.before(async () => { browser = await chromium.launch(); });
@@ -42,11 +42,11 @@ test('the rule: totals, found-there and openAll (pure)', () => {
   assert.equal(kit(rawWith(10)).find(k => k.opens === 'Sonoran Desert').have, true);
 });
 
-test('the v3 fixture (22 badges): home and the desert are open, the others only where it has animals', async () => {
+test('the v3 fixture is a save from before worlds had to be opened: it keeps all four', async () => {
   const { migrate } = await import('../src/js/save.js');
   const s = migrate(JSON.parse(JSON.stringify(V3.data)));
   const open = REGIONS.filter(r => !regionNeed(r, s)).map(r => r.id);
-  assert.deepEqual(open, ['chestnut-ridge', 'sonoran']);
+  assert.deepEqual(open, REGIONS.map(r => r.id), 'nobody loses a world they could already walk into');
 });
 
 for (const vp of [PHONE, TABLET]) test(`a new explorer at ${vp.name}: three locked worlds that cannot be entered`, async () => {
@@ -109,11 +109,11 @@ test('openAll opens every world', async () => {
   await h.ctx.close();
 });
 
-test('the v3 save gets no celebration and keeps what it has', async () => {
+test('the v3 save gets no celebration and keeps every world', async () => {
   const h = await open(browser, TABLET, { place: null, trail: true, init: withSave(V3.data) });
   const { page } = h;
   await page.waitForTimeout(600);
   assert.equal(await page.locator('#sheet.on').count(), 0);
-  assert.deepEqual(await page.locator('#map .region.world.locked').evaluateAll(e => e.map(x => x.dataset.r)), ['amazon', 'madagascar']);
+  assert.equal(await page.locator('#map .region.world.locked').count(), 0);
   await h.ctx.close();
 });

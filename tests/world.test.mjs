@@ -36,7 +36,8 @@ for (const vp of VIEWPORTS) test(`map at ${vp.name}: four regions, places earned
 test('his existing collection has already earned the creek', async () => {
   const h = await open(browser, TABLET, { place: null, init: withSave(V3.data) });
   const { page } = h;
-  assert.deepEqual(await page.locator('#map [data-go]').evaluateAll(els => els.map(e => e.dataset.go)), ['forest', 'creek', 'sonoran'], '22 badges: home, the creek and the desert are open; the others open at 24 and 40');
+  const places = await page.locator('#map [data-go]').evaluateAll(els => els.map(e => e.dataset.go));
+  assert.ok(['forest', 'creek', 'sonoran', 'amazon', 'madagascar'].every(p => places.includes(p)), 'an explorer from before keeps every world, and the creek is earned: ' + places);
   assert.match(await page.locator('#map .region').first().innerText(), /22 of 150 badges/);
   await shot(h, 'map-zayn');
   await h.ctx.close();

@@ -288,3 +288,16 @@ test('imported photos: only plain base64 JPEG/PNG/WebP pass; markup, SVG and ove
   const many = Object.fromEntries(Array.from({ length: PHOTO_LIMITS.count + 50 }, (_, i) => [`a${i}:wild`, good]));
   assert.ok(Object.keys(readExport({ ...V3, photos: many }).photos).length <= PHOTO_LIMITS.count, 'the count is bounded');
 });
+
+test('worlds to open: a save from before keeps every world; a new explorer starts with Chestnut Ridge', async () => {
+  const { migrate, blank } = await import('../src/js/save.js');
+  const { worldOpen } = await import('../src/js/progress.js');
+  const { REGIONS } = await import('../src/js/data.js');
+  const old = migrate(JSON.parse(JSON.stringify(V3.data)));
+  assert.equal(old.profile.allWorlds, true, 'an existing explorer is marked');
+  assert.ok(REGIONS.every(r => worldOpen(r, old)), 'and keeps all four worlds');
+  assert.equal(migrate(JSON.parse(JSON.stringify(old))).profile.allWorlds, true, 'it survives a save and reload');
+  const fresh = migrate(blank());
+  assert.ok(!fresh.profile.allWorlds, 'a new explorer is not');
+  assert.deepEqual(REGIONS.filter(r => worldOpen(r, fresh)).map(r => r.id), ['chestnut-ridge']);
+});

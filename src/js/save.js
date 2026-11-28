@@ -13,7 +13,7 @@ export function blankProfile() {
 export const BAG_MAX = 99;
 export const blankBag = () => ({ antivenom: 0, bait: 0, repel: 0 });
 export function blank() {
-  return { found: {}, placed: [], research: {}, profile: blankProfile(), bag: blankBag(), meta: { version: SAVE_VERSION, saved: null } };
+  return { found: {}, placed: [], research: {}, profile: { ...blankProfile(), worldsV: 1 }, bag: blankBag(), meta: { version: SAVE_VERSION, saved: null } };   // a new explorer opens worlds by finding animals
 }
 
 /* ---- migrations: one step per version, each takes and returns plain data ---- */
@@ -117,6 +117,10 @@ export function normalise(d) {
   out.profile.place = out.profile.places.includes(clean(p.place)) ? clean(p.place) : out.profile.places[0];
 
   out.profile.openAll = !!p.openAll;
+  // Worlds became something to open on 2026-11-28. A save from before then (no worldsV) keeps every world
+  // it could already walk into; explorers made since (worldsV in their blank profile) open them by finding animals.
+  out.profile.worldsV = 1;
+  if (p.worldsV === undefined || p.allWorlds) out.profile.allWorlds = true;
   if (typeof p.buddy === 'string' && /^[a-z0-9-]{2,60}$/.test(p.buddy) && out.found[p.buddy]) out.profile.buddy = p.buddy;   // the trail buddy, if he chose one
   const lk = p.look && typeof p.look === 'object' ? p.look : {};
   for (const k of Object.keys(out.profile.look)) if (Number.isInteger(lk[k]) && lk[k] >= 0 && lk[k] < 32) out.profile.look[k] = lk[k];

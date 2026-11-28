@@ -28,7 +28,7 @@ function need(u, st) {
 /** How many more animals before this world opens. A world is also open for an explorer who has already found
     any animal in it (any state): nobody loses a world they have been in. 0 = open. */
 export function regionNeed(r, st = S) {
-  if (st.profile && st.profile.openAll) return 0;
+  if (st.profile && (st.profile.openAll || st.profile.allWorlds)) return 0;   // allWorlds: an explorer from before worlds had to be opened keeps them all
   const n = need(r.unlock, st);
   if (!n) return 0;
   const hs = new Set(r.habitats);
