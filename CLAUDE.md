@@ -21,6 +21,9 @@ A bug-catching and natural-history game for one child, Zayn (about six), played 
 - The museum is hand-arranged and positions persist exactly. Never a grid.
 - Anything he reads is plain sans, 15px or larger, contrast above 4.5:1. Offer read-aloud.
 
+- **Scope is set (Kameron, 2026-11-28): refine, don't expand.** The framework is worlds, catching, naming, museum, Field Guide, Badges, the Backpack (gear and supplies), leaderboard and saving. New work makes these better; it does not add new systems unless he asks.
+- **Items just work.** Gear is always the best he has, used automatically; supplies appear as one obvious button where they help, at the moment they help. Nothing ever requires visiting the Backpack, and nothing needs instructions: a new item explains itself in one line when it arrives.
+
 ## Safari rules
 
 - Do not cancel gesture events, do not `position:fixed` the page, do not clip the page to a computed height. All three were tried and each trapped the player in a zoomed view.
