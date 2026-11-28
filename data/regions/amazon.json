@@ -17,6 +17,9 @@
   "https://britannica.com/animal/goliath-birdeater-spider",
   "https://www.rainforest-alliance.org/species/blue-butterfly"
  ],
+ "unlock": {
+  "total": 40
+ },
  "kit": {
   "id": "boots",
   "name": "Jungle boots",

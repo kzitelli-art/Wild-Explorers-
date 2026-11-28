@@ -185,3 +185,5 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Badges tab: under the level card, "Explorers" lists everyone saving online with badges and level. Your own row is gold and says "You". With two iPads signed in, do both explorers appear?
 - Pick a world: a gold pill with a trophy and your place (for example "2nd") sits beside the star tasks. Tap it: the same list opens in a sheet. With airplane mode on, nothing appears and nothing slows down.
 - Me > For grown-ups: "Show Zayn on the leaderboard" On/Off. Turn it off, wait a few seconds, and check he is gone from the list on the other iPad.
+- Worlds opening: on a new explorer the Sonoran Desert, Madagascar and the Amazon show dimmed with a padlock; tap one and check the sheet reads easily and the bar looks right. Does Zayn understand he has to find more animals, or does he just feel locked out?
+- Find your 10th animal (any) and go to the map: is the "Sonoran Desert is open!" sheet clear, does "Go there" walk straight onto the desert trail, and does it appear only once?

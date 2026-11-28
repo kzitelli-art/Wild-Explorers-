@@ -218,6 +218,7 @@ function checkCycles() {
 export function checkRewards() {
   if (!currentId()) return;
   checkMerits(); checkCycles(); checkDot();
+  dispatchEvent(new Event('cc-worlds-check'));
   if (readSeen() == null) { markSeen(); announced = new Set(earnedKeys()); return; }   // first run: nothing to shout about
   if (!announced) announced = new Set(readSeen());
   const fresh = earnedKeys().filter(k => !announced.has(k));

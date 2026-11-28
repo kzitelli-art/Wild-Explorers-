@@ -3,8 +3,8 @@
    he has earned the piece of kit for it, by finding animals. Never by paying. */
 import { REGIONS, HABITATS, byId, artFit } from './data.js';
 import { S } from './state.js';
-import { lockOf, badgeBook, rank, kit } from './progress.js';
-import { $, esc, spk, toast, show, openSheet } from './ui.js';
+import { lockOf, badgeBook, rank, kit, regionNeed } from './progress.js';
+import { $, esc, spk, toast, show, openSheet, closeSheet } from './ui.js';
 import { enterHabitat, TRAIL_ON } from './field.js';
 import { areasOf, areaLock } from './trail.js';
 import { todayLine } from './conditions.js';
@@ -17,10 +17,53 @@ import { BANNERS } from './banners.js';
 function announceNewKit() {
   let seen = [];
   try { seen = JSON.parse(localStorage.getItem('cc-kit-seen.' + currentId()) || '[]'); } catch (e) {}
-  const have = kit().filter(k => k.have).map(k => k.id), fresh = kit().filter(k => k.have && !seen.includes(k.id) && k.id !== 'cup');
+  const have = kit().filter(k => k.have).map(k => k.id), fresh = kit().filter(k => k.have && !k.world && !seen.includes(k.id) && k.id !== 'cup');
   if (fresh.length && seen.length) toast(`New kit: ${fresh.map(k => k.name).join(', ')}. ${fresh[0].opens} is open.`);
   try { localStorage.setItem('cc-kit-seen.' + currentId(), JSON.stringify(have)); } catch (e) {}
 }
+
+/* ---- worlds open by finding animals: the sheet for a closed one, and the one-time celebration for a new one ---- */
+const worldKit = r => (r.kit && r.kit.name) || 'a new kit';
+function lockedSheet(r) {
+  const n = regionNeed(r), total = (r.unlock && r.unlock.total) || n, have = Math.max(0, total - n), pct = total ? Math.round(100 * have / total) : 0;
+  openSheet(`<h3>${esc(r.name)}</h3>
+   <p class="wl-line">Find ${n} more animal${n === 1 ? '' : 's'} anywhere to open it.</p>
+   <div class="wl-bar" role="img" aria-label="${have} of ${total} animals found"><i style="width:${Math.max(pct, have ? 4 : 0)}%"></i></div>
+   <p class="wl-sub">${have} of ${total} found. ${esc(worldKit(r))} arrives when it opens.</p>
+   <div class="btnrow"><button id="wl-ok">Keep exploring</button></div>`, { close: true });
+  $('wl-ok').onclick = closeSheet;
+}
+const seenKey = () => 'cc-world-seen.' + currentId();
+const readWorldsSeen = () => { try { const v = JSON.parse(localStorage.getItem(seenKey())); return Array.isArray(v) ? v : null; } catch (e) { return null; } };
+const writeWorldsSeen = v => { try { localStorage.setItem(seenKey(), JSON.stringify(v)); } catch (e) {} };
+/** open worlds this explorer has not been told about yet; first run records what is already open as seen */
+function freshWorlds() {
+  if (!currentId()) return [];
+  const open = REGIONS.filter(r => !regionNeed(r)).map(r => r.id), seen = readWorldsSeen();
+  if (seen == null) { writeWorldsSeen(open); return []; }
+  return REGIONS.filter(r => open.includes(r.id) && !seen.includes(r.id));
+}
+function celebrate(r) {
+  const seen = readWorldsSeen() || []; writeWorldsSeen([...seen, r.id]);
+  const hero = (r.heroes || []).map(byId).find(Boolean);
+  openSheet(`<div class="wopen"><div class="wopen-scene">${withSky((BANNERS[r.id] || (() => ''))().replace('viewBox="0 0 400 130"', 'viewBox="0 -70 400 200" preserveAspectRatio="xMidYMid slice"'), r.id)}${hero ? `<span class="wopen-hero">${artFit(hero, 96)}</span>` : ''}</div>
+   <h3>${esc(r.name)} is open!</h3>
+   <p class="wl-line">New kit: ${esc(worldKit(r))}.</p>
+   <div class="btnrow"><button id="wo-go">Go there</button></div><button class="quiet" id="wo-later">Later</button></div>`);
+  $('wo-go').onclick = () => { closeSheet(); enterHabitat(r.habitats[0]); };
+  $('wo-later').onclick = closeSheet;
+}
+function showWorldCelebration() {
+  const f = freshWorlds();
+  if (f.length && !document.getElementById('sheet').classList.contains('on')) celebrate(f[0]);
+}
+// a catch round just ended: say so right away (a toast never covers anything), and the celebration waits for the map
+addEventListener('cc-worlds-check', () => {
+  const f = freshWorlds();
+  if (!f.length) return;
+  const mapOn = !!document.querySelector('#v-field.on #map:not([hidden]) .region.world');
+  if (mapOn) showWorldCelebration(); else toast(`${f[0].name} is open! Find it on the map.`);
+});
 
 /* the taller cards show more sky: something up there for each world */
 const cloud = (x, y, k = 1, c = '#fff', o = .85) => `<g opacity="${o}" fill="${c}"><ellipse cx="${x}" cy="${y}" rx="${26 * k}" ry="${10 * k}"/><ellipse cx="${x - 14 * k}" cy="${y + 3 * k}" rx="${16 * k}" ry="${8 * k}"/><ellipse cx="${x + 16 * k}" cy="${y + 2 * k}" rx="${18 * k}" ry="${8 * k}"/><ellipse cx="${x + 2 * k}" cy="${y - 7 * k}" rx="${14 * k}" ry="${9 * k}"/></g>`;
@@ -60,22 +103,24 @@ function renderWorlds() {
    <button class="mapme slim" id="mapme" aria-label="Change explorer: ${esc(S.profile.name || 'Explorer')}, ${rk.badges} badges">${avatar(S.profile.look, S, 40)}<span><b>${esc(S.profile.name || 'Explorer')}</b></span></button></div></div>
   <div class="regions worlds">${REGIONS.map(r => {
     const book = badgeBook(r.id), heroes = (r.heroes || []).map(byId).filter(Boolean);
-    return `<div class="region world${r.id === last || r.id === start ? ' last' : ''}" data-go="${r.habitats[0]}" data-r="${r.id}" role="button" tabindex="0" aria-label="Explore ${esc(r.name)}">
-     <div class="wscene">${withSky((BANNERS[r.id] || (() => ''))().replace('viewBox="0 0 400 130"', 'viewBox="0 -70 400 200" preserveAspectRatio="xMidYMid slice"'), r.id)}
+    const need = regionNeed(r), lock = need > 0;
+    return `<div class="region world${lock ? ' locked' : ''}${r.id === last || r.id === start ? ' last' : ''}" data-go="${r.habitats[0]}" data-r="${r.id}" role="button" tabindex="0" aria-label="${lock ? `${esc(r.name)}, closed. Find ${need} more animal${need === 1 ? '' : 's'} to open` : `Explore ${esc(r.name)}`}"${lock ? ' data-locked="1"' : ''}>
+     <div class="wscene">${lock ? '<span class="wlock" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>' : ''}${withSky((BANNERS[r.id] || (() => ''))().replace('viewBox="0 0 400 130"', 'viewBox="0 -70 400 200" preserveAspectRatio="xMidYMid slice"'), r.id)}
       ${heroes.map((s, i) => `<span class="whero h${i}">${artFit(s, i ? 74 : 112)}</span>`).join('')}
       ${r.id === last ? '<span class="wlast">You were here</span>' : r.id === start ? '<span class="wlast">Start here</span>' : ''}
       <button class="about" data-about="${r.id}" aria-label="About ${esc(r.name)}">?</button></div>
-     <div class="wfoot"><div class="wname"><b>${esc(r.name)}</b><em>${book.earned} of ${book.slots} badges</em></div></div>
+     <div class="wfoot"><div class="wname"><b>${esc(r.name)}</b>${lock ? `<em class="wneed">Find ${need} more animal${need === 1 ? '' : 's'} to open</em>` : `<em>${book.earned} of ${book.slots} badges</em>`}</div></div>
      <div class="rblurb" id="about-${r.id}" hidden>${r.geo ? globe(r.geo) : ''}<b class="rwhere">${esc(r.where)}</b><span class="wtoday">${todayLine(r.id)}</span>${(ar => ar.length > 1 ? `<span class="wareas">${ar.length} places to walk${(k => k ? ` &middot; ${k} to unlock` : '')(ar.filter(x => areaLock(r, x)).length)}</span>` : '')(areasOf(r))}<p>${spk(r.blurb)}${r.blurb}</p></div></div>`; }).join('')}</div>`;
   if (hint) $('map').prepend(hint);
   $('map').querySelectorAll('[data-about]').forEach(b => b.onclick = e => { e.stopPropagation(); const el = $('about-' + b.dataset.about); el.hidden = !el.hidden; });
-  $('map').querySelectorAll('.world').forEach(w => { const go = () => enterHabitat(w.dataset.go);
+  $('map').querySelectorAll('.world').forEach(w => { const go = () => w.classList.contains('locked') ? lockedSheet(REGIONS.find(x => x.id === w.dataset.r)) : enterHabitat(w.dataset.go);
     w.onclick = e => { if (!e.target.closest('.rblurb,.about')) go(); };
     w.onkeydown = e => { if (e.target !== w) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
   $('mapme').onclick = () => dispatchEvent(new Event('cc-who'));
   if ($('tasksbtn')) $('tasksbtn').onclick = () => openSheet(tasksHtml({ open: true }), { close: true });
   boardPill(document.querySelector('#map .whright'));
   announceNewKit();
+  showWorldCelebration();
 }
 
 export function renderMap() {

@@ -25,11 +25,21 @@ function need(u, st) {
   if (u.habitat) return Math.max(0, u.n - caughtIn(s => s.habitat === u.habitat, st));
   return Math.max(0, (u.total || 0) - totalCaught(st));
 }
+/** How many more animals before this world opens. A world is also open for an explorer who has already found
+    any animal in it (any state): nobody loses a world they have been in. 0 = open. */
+export function regionNeed(r, st = S) {
+  if (st.profile && st.profile.openAll) return 0;
+  const n = need(r.unlock, st);
+  if (!n) return 0;
+  const hs = new Set(r.habitats);
+  return SPECIES.some(s => hs.has(s.habitat) && st.found[s.id]) ? 0 : n;
+}
+export const worldOpen = (r, st = S) => regionNeed(r, st) === 0;
 export function lockOf(habitatId, st = S) {
   const h = HABITATS[habitatId], r = REGIONS.find(x => x.id === h.region);
   if (st.profile && st.profile.openAll) return null;
   for (const [owner, u] of [[r, r.unlock], [h, h.unlock]]) {
-    const n = need(u, st);
+    const n = owner === r ? regionNeed(r, st) : need(u, st);
     if (n > 0) return { n, kit: owner.kit, text: u.habitat
       ? `Find ${n} more ${HABITATS[u.habitat].name.toLowerCase()} animal${n === 1 ? '' : 's'} to earn your ${owner.kit.name.toLowerCase()}.`
       : `Find ${n} more animal${n === 1 ? '' : 's'} anywhere to earn your ${owner.kit.name.toLowerCase()}.` };
@@ -42,7 +52,7 @@ export const isOpen = (habitatId, st = S) => !lockOf(habitatId, st);
 export function kit(st = S) {
   const items = [{ id: 'cup', name: 'Catching cup', blurb: 'Where every naturalist starts.', have: true, opens: 'Forest floor', place: true, world: 'Chestnut Ridge' }];
   for (const r of REGIONS) {
-    if (r.kit) items.push({ ...r.kit, have: need(r.unlock, st) === 0 || !!(st.profile && st.profile.openAll), opens: r.name, world: true, need: need(r.unlock, st) });
+    if (r.kit) items.push({ ...r.kit, have: regionNeed(r, st) === 0, opens: r.name, world: true, need: regionNeed(r, st) });
     for (const hid of r.habitats) { const h = HABITATS[hid];
       if (h.kit) items.push({ ...h.kit, have: need(h.unlock, st) === 0 || !!(st.profile && st.profile.openAll), opens: h.name, place: true, world: r.name, need: need(h.unlock, st) }); }
   }

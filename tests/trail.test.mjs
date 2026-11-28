@@ -131,7 +131,7 @@ test('sound: off by the speaker button, remembered, and never an error', async (
 });
 
 for (const [region, vp] of [['amazon', TABLET], ['sonoran', PHONE], ['madagascar', DESKTOP]]) test(`${region}: its own trail, its own logs, and a catch round from them`, async () => {
-  const h = await open(browser, vp, { place: null, trail: true });
+  const h = await open(browser, vp, { place: null, trail: true, init: withSave({ found: {}, placed: [], research: {}, profile: { name: 'Zayn', openAll: true }, meta: { version: 5 } }) });
   const { page } = h;
   await tap(h, page.locator(`#map [data-go=${region}]`));
   await page.waitForSelector('#field.trail .tme .avatar');

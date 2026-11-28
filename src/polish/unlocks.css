@@ -1,0 +1,20 @@
+/* Worlds that open by finding animals: a closed card is the same painting, dimmed, with a small padlock. */
+.region.world.locked .wscene>svg,.region.world.locked .wscene .banner,.region.world.locked .whero{filter:grayscale(.75) brightness(.62)}
+.region.world .wlock{position:absolute;left:var(--s3);top:var(--s3);z-index:5;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:rgba(23,19,16,.7);color:#fff}
+.region.world.locked .wname em.wneed{color:#fff;font:700 var(--t-small)}
+.region.world.locked .wlast{left:auto;right:auto;top:auto}
+/* the sheet for a closed world */
+.wl-line{font:var(--t-body);color:var(--card-ink);margin:var(--s2) 0 var(--s3)}
+.wl-sub{font:var(--t-small);color:var(--card-dim);margin:var(--s2) 0 var(--s4)}
+.wl-bar{height:14px;border-radius:999px;background:var(--line);overflow:hidden}
+.wl-bar i{display:block;height:100%;border-radius:999px;background:var(--go)}
+/* the celebration */
+.wopen{text-align:center}
+.wopen-scene{position:relative;height:170px;border-radius:var(--r-card);overflow:hidden;line-height:0;margin:0 0 var(--s4)}
+.wopen-scene .banner{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.wopen-hero{position:absolute;right:8%;bottom:6px;line-height:0}
+.wopen h3{font:var(--t-title);color:var(--card-ink);margin:0 0 var(--s2)}
+.wopen .btnrow{margin-top:var(--s4)}
+.wopen #wo-go{min-height:56px;width:100%;border-radius:999px;background:var(--go);color:var(--go-ink);font:700 18px/1 var(--read)}
+.wopen .quiet{min-height:44px;margin-top:var(--s2);background:transparent;border:0;color:var(--card-dim);font:var(--t-small);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#wl-ok{min-height:56px;width:100%;border-radius:999px;background:var(--card);color:var(--card-ink);border:2px solid var(--line);font:700 18px/1 var(--read)}

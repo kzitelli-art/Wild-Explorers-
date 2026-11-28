@@ -19,8 +19,9 @@ for (const vp of VIEWPORTS) test(`map at ${vp.name}: four regions, places earned
   const h = await open(browser, vp, { place: null });
   const { page } = h;
   assert.deepEqual(await page.locator('#map .rhead b').allInnerTexts(), ['Chestnut Ridge', 'Amazon Rainforest', 'Sonoran Desert', 'Madagascar']);
-  assert.deepEqual(await page.locator('#map [data-go]').evaluateAll(els => els.map(e => e.dataset.go)), ['forest', 'amazon', 'sonoran', 'madagascar'], 'every region is open from the start; only the creek is earned');
+  assert.deepEqual(await page.locator('#map [data-go]').evaluateAll(els => els.map(e => e.dataset.go)), ['forest'], 'only home is open at the start; the other worlds open by finding animals');
   assert.match(await page.locator('#map .place.locked').first().innerText(), /Find 8 more forest floor animals to earn your waders/);
+  assert.match(await page.locator('#map .region').nth(1).innerText(), /Find 40 more animals anywhere to earn your jungle boots/);
   assert.match(await page.locator('#map .region').nth(1).innerText(), /0 of 100 badges/);
   await tap(h, page.locator('.about').first());
   assert.match(await page.locator('#about-chestnut-ridge').innerText(), /Loyalhanna Creek/);
@@ -35,7 +36,7 @@ for (const vp of VIEWPORTS) test(`map at ${vp.name}: four regions, places earned
 test('his existing collection has already earned the creek', async () => {
   const h = await open(browser, TABLET, { place: null, init: withSave(V3.data) });
   const { page } = h;
-  assert.deepEqual(await page.locator('#map [data-go]').evaluateAll(els => els.map(e => e.dataset.go)), ['forest', 'creek', 'amazon', 'sonoran', 'madagascar']);
+  assert.deepEqual(await page.locator('#map [data-go]').evaluateAll(els => els.map(e => e.dataset.go)), ['forest', 'creek', 'sonoran'], '22 badges: home, the creek and the desert are open; the others open at 24 and 40');
   assert.match(await page.locator('#map .region').first().innerText(), /22 of 150 badges/);
   await shot(h, 'map-zayn');
   await h.ctx.close();
