@@ -5,7 +5,7 @@ A bug-catching and natural-history game for one child, Zayn (about six), played 
 ## Hard rules
 
 - **Never lose a save.** Any schema change ships with a migration and a test that loads the version 3 fixture. Zayn has a real collection.
-- **Runtime stays dependency-free and offline.** No frameworks, no CDN, no analytics, no accounts. The one network call is optional online saving (Kameron, 2026-11-27): a family code synced to our own Netlify function, off until a grown-up turns it on; the game never needs it. Dev dependencies are fine.
+- **Runtime stays dependency-free and plays offline.** No frameworks, no CDN, no analytics. The only network calls go to our own Netlify function (`/api/sync`), and the game never needs them: (1) online saving, by a name and a secret number chosen when an explorer is made (Kameron, 2026-11-28; the older family code still works); (2) the explorers leaderboard, which shows first name, face, level and badge count of every signed-in explorer unless a grown-up turns it off under Me. Only hashes of sign-ins are stored. Dev dependencies are fine.
 - **The game is one self-contained `index.html`.** Deploy with `node tools/pack-deploy.mjs` (game in `site/`, the online-saves function beside it); dragging `dist` alone still works, without online saves.
 - **Every fact has a source.** Scientific names, sizes and claims are checked against an extension, museum or natural-heritage page and recorded in the species data. A child will repeat what this game says.
 - **New creature = data plus art.** If adding a species needs engine code, the engine is missing a parameter.
