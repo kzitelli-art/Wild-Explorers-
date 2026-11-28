@@ -10,6 +10,8 @@
    The name and number together are the key; only hashes are stored; eight
    wrong tries lock that name for fifteen minutes.
 
+   GET  /api/sync?board=1       -> the public leaderboard (first names, faces, badge counts)
+
    The code is never stored: only a SHA-256 of it is used as the key. Every
    POST also keeps a copy in the family's history (last 20), so a mistake
    can always be undone by hand. No other data is kept. */
@@ -76,8 +78,48 @@ function checkExplorers(list) {
   }
   return '';
 }
-async function storeSaves(store, k, explorers) {
-  const at = new Date().toISOString();
+
+/* ---- the leaderboard (Kameron, 2026-11-28) ----
+   One store key, board/all, holds every explorer who has saved online: first
+   name, face, badge count (counted here from the save, never trusted from the
+   client) and the count at the start of this ISO week. No pin, code or account
+   key ever goes in. Read-modify-write without a lock: two saves in the same
+   instant could drop one update, which the next save repairs. Fine at this scale. */
+const BOARD = 'board/all', BOARD_MAX = 500;
+export function isoWeek(d) {
+  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())), day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y = t.getUTCFullYear(), w = Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7);
+  return `${y}-W${String(w).padStart(2, '0')}`;
+}
+const LOOK_KEYS = 24;
+const cleanLook = l => { const o = {}; if (l && typeof l === 'object') for (const [k, v] of Object.entries(l).slice(0, LOOK_KEYS)) if (Number.isInteger(v) && /^[a-zA-Z]{1,16}$/.test(k)) o[k] = v; return o; };
+const countBadges = found => found && typeof found === 'object' ? Object.values(found).filter(f => f && f.state !== 'spotted').length : 0;
+async function updateBoard(store, explorers, now) {
+  let b = null; try { b = JSON.parse(await store.get(BOARD)); } catch (e) {}
+  const list = b && Array.isArray(b.entries) ? b.entries : [], at = now.toISOString(), wk = isoWeek(now);
+  const by = new Map(list.map(e => [e.uid, e]));
+  for (const x of explorers) {
+    if (x.hide === true) { by.delete(x.uid); continue; }
+    const name = String((x.data.profile && x.data.profile.name) || '').replace(/[<>]/g, '').trim().slice(0, 20);
+    if (!name) continue;
+    const badges = countBadges(x.data.found), old = by.get(x.uid);
+    let week = old && old.week && old.week.id === wk ? old.week : { id: wk, start: old ? old.badges : badges };
+    by.set(x.uid, { uid: x.uid, name, look: cleanLook(x.data.profile.look), badges, at, week: { id: week.id, start: week.start } });
+  }
+  const entries = [...by.values()].sort((a, c) => c.badges - a.badges || (a.at < c.at ? 1 : a.at > c.at ? -1 : 0)).slice(0, BOARD_MAX);   // drop the fewest badges, then the oldest
+  await store.set(BOARD, JSON.stringify({ entries }));
+}
+async function readBoard(store) {
+  let b = null; try { b = JSON.parse(await store.get(BOARD)); } catch (e) {}
+  const entries = (b && Array.isArray(b.entries) ? b.entries : []).slice()
+    .sort((a, c) => c.badges - a.badges || (a.at < c.at ? -1 : a.at > c.at ? 1 : 0)).slice(0, 100)
+    .map(e => ({ uid: e.uid, name: e.name, look: e.look, badges: e.badges, week: Math.max(0, e.badges - ((e.week && e.week.start) || 0)), at: e.at }));
+  return json({ entries, at: new Date().toISOString() });
+}
+async function storeSaves(store, k, explorers, now) {
+  const at = now.toISOString();
+  try { await updateBoard(store, explorers, now); } catch (e) {}                 // the board never stops a save
   const out = JSON.stringify({ explorers: explorers.map(({ uid, saved, data }) => ({ uid, saved: saved || null, data })), at });
   await store.set(`latest/${k}`, out);
   await store.set(`history/${k}/${at}`, out);
@@ -88,9 +130,10 @@ async function storeSaves(store, k, explorers) {
 const RAW = raw => new Response(raw, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 /** store: { get(key) -> string|null, set(key, string), list(prefix) -> [keys], del(key) } */
-export async function handle(req, store) {
+export async function handle(req, store, clock = () => new Date()) {
   const url = new URL(req.url);
   if (req.method === 'GET') {
+    if (url.searchParams.get('board')) return readBoard(store);
     const code = url.searchParams.get('code') || '';
     if (!CODE.test(code)) return json({ error: 'bad code' }, 400);
     const raw = await store.get(`latest/${famKey(code)}`);
@@ -109,11 +152,11 @@ export async function handle(req, store) {
       }
       const why = checkExplorers(body.explorers); if (why) return json({ error: why }, 400);
       const a = await account(store, body, false); if (a.res) return a.res;
-      return storeSaves(store, a.key, body.explorers);
+      return storeSaves(store, a.key, body.explorers, clock());
     }
     if (!CODE.test(body.code || '')) return json({ error: 'bad code' }, 400);
     const why = checkExplorers(body.explorers); if (why) return json({ error: why }, 400);
-    return storeSaves(store, famKey(body.code), body.explorers);
+    return storeSaves(store, famKey(body.code), body.explorers, clock());
   }
   return json({ error: 'method' }, 405);
 }

@@ -10,6 +10,7 @@ import { areasOf, areaLock } from './trail.js';
 import { todayLine } from './conditions.js';
 import { tasksHtml, todaysTasks } from './missions.js';
 import { avatar } from './me.js';
+import { boardPill } from './board.js';
 import { currentId } from './explorers.js';
 import { BANNERS } from './banners.js';
 
@@ -73,6 +74,7 @@ function renderWorlds() {
     w.onkeydown = e => { if (e.target !== w) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
   $('mapme').onclick = () => dispatchEvent(new Event('cc-who'));
   if ($('tasksbtn')) $('tasksbtn').onclick = () => openSheet(tasksHtml({ open: true }), { close: true });
+  boardPill(document.querySelector('#map .whright'));
   announceNewKit();
 }
 

@@ -37,7 +37,24 @@ const savedAt = d => (d && d.meta && d.meta.saved) || '';
 /** what this device has, ready to send */
 function localPayload() {
   return explorers().map(e => { let data = null; try { data = JSON.parse(rawSave(e.id)); } catch (err) {}
-    return data && data.found && data.profile ? { uid: uidOf(e.id), saved: savedAt(data), data } : null; }).filter(Boolean);
+    return data && data.found && data.profile ? { uid: uidOf(e.id), saved: savedAt(data), data, ...(boardHidden(e.id) ? { hide: true } : {}) } : null; }).filter(Boolean);
+}
+/* ---- the leaderboard: kept per explorer beside the save; visible unless a grown-up turned it off ---- */
+const HIDE = id => 'cc-board-hide.' + id;
+export const boardHidden = id => { try { return localStorage.getItem(HIDE(id)) === '1'; } catch (e) { return false; } };
+export function setBoardHidden(id, hide) { try { hide ? localStorage.setItem(HIDE(id), '1') : localStorage.removeItem(HIDE(id)); } catch (e) {} boardCache = null; }
+let boardCache = null;
+/** the public leaderboard, or null when it cannot be reached. Never throws. Cached for a minute. */
+export async function fetchBoard() {
+  if (boardCache && Date.now() - boardCache.t < 60000) return boardCache.entries;
+  if (!online()) return null;
+  try {
+    const res = await fetch(API + '?board=1', { cache: 'no-store' });
+    if (!res.ok) return null;
+    const j = await res.json(), entries = Array.isArray(j.entries) ? j.entries : null;
+    if (entries && entries.length) boardCache = { t: Date.now(), entries };
+    return entries;
+  } catch (e) { return null; }
 }
 /** bring in what is newer online; returns how many explorers changed here */
 function mergeIn(remote) {
@@ -62,6 +79,7 @@ async function pull(c, action = 'pull') {
 async function push(c) {
   const res = await post(c.name ? { name: c.name, pin: c.pin, explorers: localPayload() } : { code: c.code, explorers: localPayload() });
   if (!res.ok) { const e = new Error('push ' + res.status); e.status = res.status; throw e; }
+  boardCache = null;                                              // our own save may have moved the board
 }
 /** pull and merge (only when the game opens or the code is entered), then send everything back */
 export async function syncAll(withPull = true) {

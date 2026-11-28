@@ -1,0 +1,42 @@
+/* The leaderboard: a list of explorers on the ground, his own row in gold. Tokens only. */
+.lbd{margin:0 0 var(--s4)}
+.boardline{font:var(--t-small);color:var(--dim);margin:var(--s2) 0}
+.boardlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2)}
+.brow{display:grid;grid-template-columns:28px 44px minmax(0,1fr) auto;align-items:center;gap:var(--s3);min-height:60px;padding:var(--s2) var(--s3);background:var(--ground-2);border:2px solid transparent;border-radius:var(--r-ctl);color:var(--ink)}
+.brow.here{border-color:var(--gold)}
+.brow.you{background:rgba(240,180,41,.14)}
+.bplace{font:700 var(--t-head);color:var(--dim);text-align:center}
+.brow.here .bplace{color:var(--gold)}
+.bface{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--ground);overflow:hidden}
+.bface svg{display:block;width:44px;height:44px}
+.bwho{display:flex;flex-direction:column;min-width:0}
+.bwho b{font:700 var(--t-body);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bwho span{font:var(--t-small);color:var(--dim)}
+.bwho .bnote{color:var(--gold)}
+.byou{font:700 var(--t-small);font-style:normal;color:var(--gold);margin-left:var(--s2)}
+.bn{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.bn b{font:var(--t-head);color:var(--ink)}
+.bn span{font:var(--t-small);color:var(--dim)}
+.bn .bweek{color:var(--gold)}
+.bdivider{text-align:center;color:var(--dim);font:var(--t-head);line-height:1;padding:0}
+/* Pick a world: his place, beside the star tasks */
+.boardbtn{min-height:44px;padding:0 var(--s3);border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--gold);font:700 var(--t-small);white-space:nowrap;cursor:pointer}
+.boardbtn:active{background:rgba(240,180,41,.16)}
+/* Me > For grown-ups */
+.boardopt{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line)}
+.boardopt span{font:var(--t-small);color:var(--dim)}
+.boardopt button{min-height:44px;min-width:64px}
+/* with the place pill there are three things beside the title: give them their own line rather than push one off the screen */
+.worldhead:has(#boardbtn){flex-wrap:wrap;row-gap:var(--s2)}
+.worldhead:has(#boardbtn) .whright{flex:1 1 100%;flex-wrap:wrap}
+/* in the sheet (a cream card) the rows read as ink on cream */
+#sheet .lbd{text-align:left}
+#sheet .lbd .brow{background:transparent;border-color:var(--line);color:var(--card-ink)}
+#sheet .lbd .brow.here{border-color:var(--gold)}
+#sheet .lbd .brow.you{background:rgba(240,180,41,.22)}
+#sheet .lbd .bplace,#sheet .lbd .brow.here .bplace,#sheet .lbd .bwho span,#sheet .lbd .bn span{color:var(--card-dim)}
+#sheet .lbd .bwho b,#sheet .lbd .bn b,#sheet .lbd .byou{color:var(--card-ink)}
+#sheet .lbd .bwho .bnote,#sheet .lbd .bn .bweek{color:var(--card-ink);font-weight:700}
+#sheet .lbd .bface{background:var(--ground-2)}
+#sheet .lbd .bwho{text-align:left}
+#sheet .lbd .bn{text-align:right}

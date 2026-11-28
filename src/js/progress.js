@@ -51,12 +51,13 @@ export function kit(st = S) {
 
 const RANKS = [[0, 'New Explorer'], [3, 'Bug Scout'], [8, 'Trail Tracker'], [15, 'Field Naturalist'], [25, 'Senior Naturalist'],
   [40, 'Expert Naturalist'], [60, 'Master Naturalist'], [100, 'World Explorer'], [200, 'Grand Naturalist'], [400, 'Keeper of Every Badge']];
-export function rank(st = S) {
-  const n = totalCaught(st);
+/** level and title for a badge count (also used by the leaderboard) */
+export function rankOf(n) {
   let i = 0; while (i + 1 < RANKS.length && n >= RANKS[i + 1][0]) i++;
   const next = RANKS[i + 1] || null;
   return { level: i + 1, title: RANKS[i][1], badges: n, next: next && { title: next[1], need: next[0] - n, at: next[0], from: RANKS[i][0] } };
 }
+export const rank = (st = S) => rankOf(totalCaught(st));
 
 const STEPS = { hands: [1, 5, 15, 40, 100], eyes: [1, 3, 8, 15, 30], study: [1, 4, 10, 20, 40], gentle: [1, 3, 8, 15, 30], path: [2, 5, 9, 14, 20] };
 const level = (v, steps) => { let l = 0; while (l < steps.length && v >= steps[l]) l++; return { level: l, value: v, next: steps[l] || null }; };

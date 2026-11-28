@@ -6,7 +6,8 @@ import { REGIONS, artSvg, artSize } from './data.js';
 import { S, save } from './state.js';
 import { rank, skills, kit, badgeBook, badgeTier } from './progress.js';
 import { $, esc, show, toast } from './ui.js';
-import { syncState, turnOn, turnOff, syncAll } from './sync.js';
+import { syncState, turnOn, turnOff, syncAll, boardHidden, setBoardHidden } from './sync.js';
+import { currentId } from './explorers.js';
 import { detail, tally } from './guide.js';
 import { byId, artFit } from './data.js';
 
@@ -20,6 +21,8 @@ import { offerPin, signBack } from './cloud.js';
 const stars = (n, of = 5) => `<span class="stars" aria-label="${n} of ${of} stars">${'★'.repeat(n)}<i>${'★'.repeat(of - n)}</i></span>`;
 
 const ago = iso => { if (!iso) return 'not yet'; const m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
+const boardLine = () => { const on = !boardHidden(currentId()), nm = S.profile.name ? esc(S.profile.name) : 'this explorer';
+  return `<div class="boardopt"><span>Show ${nm} on the leaderboard</span><button class="ghost" id="g-board" aria-pressed="${on}">${on ? 'On' : 'Off'}</button></div>`; };
 function grownupHtml() {
   const c = syncState();
   if (!c.on) return `<p><b>Save online.</b> Keep every explorer's progress on your website, so it survives a reset and can be opened on another iPad. Photos of real finds stay on this iPad.</p>
@@ -27,10 +30,12 @@ function grownupHtml() {
     <div class="btnrow"><button class="ghost" id="g-on">Use a family code instead</button><button class="ghost" id="g-code">I have a code</button></div>`;
   if (c.name) return `<p><b>Saving online</b> as <b>${esc(c.name)}</b>. Last saved: ${ago(c.last)}${c.err ? ' &middot; could not reach the website, will try again' : ''}.</p>
     <p>On another iPad, phone or browser: open the game, tap <b>I&rsquo;ve played before</b> under Play, and use this name and your secret number.</p>
-    <div class="btnrow"><button id="g-sync">Save now</button><button class="ghost" id="g-off">Sign out</button></div>`;
+    <div class="btnrow"><button id="g-sync">Save now</button><button class="ghost" id="g-off">Sign out</button></div>
+    ${boardLine()}`;
   return `<p><b>Saving online.</b> Last saved: ${ago(c.last)}${c.err ? ' &middot; could not reach the website, will try again' : ''}.</p>
     <p>Family code, to open this collection on another iPad:</p><div class="famcode">${esc(c.code)}</div>
-    <div class="btnrow"><button id="g-sync">Save now</button><button class="ghost" id="g-off">Turn off</button></div>`;
+    <div class="btnrow"><button id="g-sync">Save now</button><button class="ghost" id="g-off">Turn off</button></div>
+    ${boardLine()}`;
 }
 function bindGrownup() {
   const redraw = () => { $('grownup').innerHTML = grownupHtml(); bindGrownup(); };
@@ -43,6 +48,8 @@ function bindGrownup() {
      <div class="btnrow"><button class="ghost" id="g-cancel">Cancel</button><button id="g-ok">Use this code</button></div>`, { close: true });
     $('g-cancel').onclick = closeSheet; $('g-ok').onclick = () => { const v = $('g-in').value; closeSheet(); on(v); };
   };
+  if ($('g-board')) $('g-board').onclick = () => { const hide = !boardHidden(currentId()); setBoardHidden(currentId(), hide); redraw(); syncAll(false);
+    toast(hide ? `${S.profile.name || 'This explorer'} is hidden from the leaderboard.` : `${S.profile.name || 'This explorer'} is on the leaderboard.`); };
   if ($('g-sync')) $('g-sync').onclick = async () => { const r = await syncAll(false); redraw(); toast(r.ok ? 'Saved online.' : 'Could not reach the website. It will try again.'); };
   if ($('g-off')) $('g-off').onclick = () => { turnOff(); redraw(); toast('Online saving is off. Everything is still on this iPad.'); };
 }

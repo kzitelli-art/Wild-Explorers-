@@ -181,3 +181,7 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Open the game in a different browser (or the Home Screen copy): on the title page tap "I have a family code", type it. Zayn and his museum should appear.
 - World screen: Save my game, name and PIN. Then in another browser: title page, Sign in. Everything should come back.
 - Always open the game the same way (Safari bookmark or the Home Screen icon). A link tapped inside another app can open a separate browser with its own empty storage.
+## The leaderboard (2026-11-28)
+- Badges tab: under the level card, "Explorers" lists everyone saving online with badges and level. Your own row is gold and says "You". With two iPads signed in, do both explorers appear?
+- Pick a world: a gold pill with a trophy and your place (for example "2nd") sits beside the star tasks. Tap it: the same list opens in a sheet. With airplane mode on, nothing appears and nothing slows down.
+- Me > For grown-ups: "Show Zayn on the leaderboard" On/Off. Turn it off, wait a few seconds, and check he is gone from the list on the other iPad.

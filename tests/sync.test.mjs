@@ -190,3 +190,138 @@ test('a sign-in from the first morning (name only, a six-number PIN) still works
   assert.equal((await post({ name: 'Zed', pin: '135790', explorers: [two] })).status, 200, 'and his iPad can save again with the same name and number');
   assert.equal((await (await post({ action: 'pull', name: 'Zed', pin: '135790' })).json()).explorers[0].saved, '2026-11-29');
 });
+
+/* ---- the leaderboard ---- */
+const memStore = mem => ({ get: async k => mem.get(k) ?? null, set: async (k, v) => { mem.set(k, v); }, list: async p => [...mem.keys()].filter(k => k.startsWith(p)), del: async k => { mem.delete(k); } });
+const boardRig = async () => {
+  const { handle } = await import('../deploy/netlify/functions/sync-core.mjs');
+  const mem = new Map(), store = memStore(mem); let t = Date.parse('2026-11-24T12:00:00Z');        // a Tuesday in 2026-W48
+  const clock = () => new Date(t);
+  const code = 'otter-maple-river-ridge-482';
+  const save = (...xs) => handle(new Request('http://x/api/sync', { method: 'POST', body: JSON.stringify({ code, explorers: xs }) }), store, clock);
+  const board = async () => (await (await handle(new Request('http://x/api/sync?board=1'), store, clock)).json());
+  const ex = (uid, name, n, extra = {}, look = { skin: 2, hair: 1, nope: 'x' }) => ({ uid, saved: 's', data: { found: { ...Object.fromEntries(Array.from({ length: n }, (_, i) => ['a' + i, { state: 'caught' }])), spot: { state: 'spotted' } }, profile: { name, look } }, ...extra });
+  return { handle, mem, store, save, board, ex, at: ms => { t = ms; }, get now() { return t; } };
+};
+
+test('leaderboard: a save adds the explorer, the server counts badges (spotted is not one), nothing secret is kept', async () => {
+  const r = await boardRig();
+  assert.deepEqual((await r.board()).entries, [], 'empty to begin with');
+  await r.save(r.ex('zayn0001', '  Zayn  ', 5), r.ex('noname01', '', 9));
+  const res = await r.handle(new Request('http://x/api/sync?board=1'), r.store);
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+  const b = (await res.json()).entries;
+  assert.equal(b.length, 1, 'an explorer with no name is skipped');
+  assert.equal(b[0].name, 'Zayn'); assert.equal(b[0].badges, 5, 'the spotted animal is not a badge');
+  assert.deepEqual(b[0].look, { skin: 2, hair: 1 }, 'only whole-number look fields');
+  assert.equal(b[0].week, 0);
+  await r.save(r.ex('zayn0001', 'Zayn', 8));                             // the same explorer again: updated, not added twice
+  const b2 = (await r.board()).entries; assert.equal(b2.length, 1); assert.equal(b2[0].badges, 8); assert.equal(b2[0].week, 3, 'three more since the week began');
+  const stored = r.mem.get('board/all');
+  assert.ok(!/pin|code|otter-maple|acct|hash|"found"|"data"/i.test(stored), 'only the public fields are stored: ' + stored);
+  assert.deepEqual(Object.keys(JSON.parse(stored).entries[0]).sort(), ['at', 'badges', 'look', 'name', 'uid', 'week']);
+});
+
+test('leaderboard: a new week starts the count again; hide removes; order and ties; the cap', async () => {
+  const r = await boardRig();
+  await r.save(r.ex('aaaaaaaa', 'Ann', 4)); r.at(r.now + 1000); await r.save(r.ex('bbbbbbbb', 'Ben', 4), r.ex('cccccccc', 'Cy', 9));
+  let e = (await r.board()).entries;
+  assert.deepEqual(e.map(x => x.name), ['Cy', 'Ann', 'Ben'], 'most badges first, then whoever got there first');
+  assert.equal(JSON.parse(r.mem.get('board/all')).entries[0].week.id, '2026-W48');
+  r.at(Date.parse('2026-12-01T12:00:00Z'));                              // next Tuesday: 2026-W49
+  await r.save(r.ex('aaaaaaaa', 'Ann', 6));
+  const ann = JSON.parse(r.mem.get('board/all')).entries.find(x => x.uid === 'aaaaaaaa');
+  assert.equal(ann.week.id, '2026-W49'); assert.equal(ann.week.start, 4, 'the week starts from the badges he had');
+  e = (await r.board()).entries; assert.equal(e.find(x => x.name === 'Ann').week, 2);
+  assert.equal(e.find(x => x.name === 'Ben').week, 0);
+  await r.save(r.ex('bbbbbbbb', 'Ben', 4, { hide: true }), r.ex('dddddddd', 'Dee', 3, { hide: true }));
+  e = (await r.board()).entries; assert.deepEqual(e.map(x => x.name), ['Cy', 'Ann'], 'hidden explorers are removed, and a new hidden one is never added');
+  assert.ok(!r.mem.get('board/all').includes('Ben'));
+  // the cap: 500 kept, the fewest badges go first
+  const many = Array.from({ length: 20 }, (_, i) => i);
+  for (let k = 0; k < 26; k++) await r.save(...many.map(i => r.ex('u' + String(k * 20 + i).padStart(7, '0'), 'N' + (k * 20 + i), 10 + ((k * 20 + i) % 50))));
+  const all = JSON.parse(r.mem.get('board/all')).entries;
+  assert.equal(all.length, 500); assert.ok(all.every(x => x.badges >= 10), 'kept');
+  assert.equal((await r.board()).entries.length, 100, 'the top hundred are served');
+  const top = (await r.board()).entries; assert.ok(top.every((x, i) => !i || top[i - 1].badges >= x.badges));
+});
+
+test('leaderboard on two devices: Zayn 1st, Mia 2nd and "You", the pill on Pick a world, and a grown-up can hide him', async () => {
+  memory.clear();
+  const zaynBadges = Object.values(V3.data.found).filter(f => f.state !== 'spotted').length;
+  assert.ok(zaynBadges > 0);
+  // device A: Zayn's collection, a secret number
+  const ctxA = await browser.newContext({ viewport: { width: TABLET.width, height: TABLET.height }, hasTouch: true, isMobile: true });
+  await ctxA.addInitScript(`(${seed})(${JSON.stringify(JSON.stringify(V3.data))})`);
+  await ctxA.addInitScript(() => { localStorage.setItem('cc-dev-unlimited', '1'); });
+  const a = await ctxA.newPage(); const errA = []; a.on('pageerror', e => errA.push(String(e)));
+  await a.goto(url);
+  await a.waitForSelector('#startbtn'); await a.locator('#startbtn').tap();
+  await a.waitForSelector('#sheet.on .pinpad'); await digits(a, '4821');
+  await a.waitForFunction(() => !document.querySelector('#sheet.on'), null, { timeout: 8000 });
+  const board = async () => (await (await fetch(url + 'api/sync?board=1')).json()).entries;
+  const until = async f => { for (let i = 0; i < 60; i++) { if (await f()) return; await new Promise(ok => setTimeout(ok, 500)); } throw new Error('never happened: ' + f); };
+  const b1 = await board();
+  assert.equal(b1.length, 1); assert.equal(b1[0].name, 'Zayn'); assert.equal(b1[0].badges, zaynBadges);
+
+  // device B: a new explorer, Mia, who has caught nothing
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await ctx.addInitScript(() => { localStorage.setItem('cc-dev-unlimited', '1'); localStorage.setItem('cc-skip-title', '1'); });
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(String(e)));
+  await page.goto(url);
+  await page.waitForSelector('#playbtn'); await page.locator('#playbtn').tap();
+  for (let i = 0; i < 9 && !(await page.locator('#w-name').count()); i++) { await page.locator('#w-next').tap(); await page.waitForTimeout(60); }
+  await page.fill('#w-name', 'Mia'); await page.locator('#w-go').tap();
+  await page.waitForSelector('.maker.pinstep .pinpad'); await digits(page, '2468');
+  await page.waitForSelector('.mkgo'); await page.locator('.mkgo').tap();
+  await page.waitForSelector('#map .world');
+  // her name is saved a few seconds after she is made (the save goes up when it settles); then Pick a world shows her place
+  await until(async () => (await board()).some(e => e.name === 'Mia'));
+  await page.locator('.tab[data-v=badges]').tap(); await page.locator('.tab[data-v=field]').tap();
+  await page.waitForSelector('#boardbtn');                                                          // the pill on Pick a world
+  assert.match(await page.locator('#boardbtn').innerText(), /2nd/);
+  const box = await page.locator('#boardbtn').boundingBox(); assert.ok(box.height >= 44, 'a finger-sized pill');
+  await page.screenshot({ path: new URL('./screenshots/phone-board-pill.png', import.meta.url).pathname });
+  await page.locator('#boardbtn').tap();
+  await page.waitForSelector('#sheet.on .brow'); await page.waitForTimeout(900);
+  await page.screenshot({ path: new URL('./screenshots/phone-board-sheet.png', import.meta.url).pathname });
+  await page.locator('.sheetx').tap();
+  await page.locator('.tab[data-v=badges]').tap();
+  await page.waitForSelector('#lbd .brow');
+  const rows = await page.locator('#lbd .brow').allInnerTexts();
+  assert.equal(rows.length, 2);
+  assert.match(rows[0], /^1\s+Zayn/); assert.match(rows[0], new RegExp(`${zaynBadges}\\s+badges`)); assert.doesNotMatch(rows[0], /You/);
+  assert.match(rows[1], /^2\s+Mia\s+You/); assert.match(rows[1], /Level 1 . New Explorer/); assert.match(rows[1], /0\s+badges/);
+  assert.equal(await page.locator('#lbd .brow.you').count(), 1);
+  assert.equal(await page.locator('#lbd .brow svg.avatar.head').count(), 2, 'their faces');
+  await page.screenshot({ path: new URL('./screenshots/phone-board.png', import.meta.url).pathname, fullPage: false });
+  const seen = await page.evaluate(() => Object.entries(localStorage).filter(([k]) => k.startsWith('cc-board-seen.')).map(([, v]) => JSON.parse(v)));
+  assert.equal(seen.length, 1); assert.equal(seen[0].place, 2);
+  assert.equal(await page.locator('#lbd .bnote').count(), 0, 'no movement the first time');
+
+  // the tablet-size view of the same board
+  await page.setViewportSize({ width: 820, height: 1180 }); await page.waitForTimeout(300);
+  await page.screenshot({ path: new URL('./screenshots/tablet-board.png', import.meta.url).pathname });
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  // A: a grown-up hides Zayn in Me
+  await a.locator('.tab[data-v=me]').tap();
+  await a.waitForSelector('#g-board');
+  assert.match(await a.locator('.boardopt').innerText(), /Show Zayn on the leaderboard/);
+  await a.locator('#g-board').tap();
+  await a.waitForFunction(() => /hidden from the leaderboard/.test(document.body.innerText));
+  await until(async () => !(await board()).some(e => e.name === 'Zayn'));
+  assert.equal(await a.evaluate(() => localStorage.getItem('cc-board-hide.p1')), '1');
+  assert.ok(!JSON.stringify(await board()).includes('Zayn'));
+
+  // B, after a reload: Zayn is gone and Mia leads, with the encouraging line absent when she rose
+  await page.reload(); await page.waitForSelector('#v-who.on .whocard[data-who]');
+  await page.locator('.whocard[data-who]', { hasText: 'Mia' }).tap();
+  await page.locator('.tab[data-v=badges]').tap();
+  await page.waitForSelector('#lbd .brow');
+  assert.equal(await page.locator('#lbd .brow').count(), 1);
+  assert.doesNotMatch(await page.locator('#lbd').innerText(), /Zayn/);
+  assert.match(await page.locator('#lbd .bnote').innerText(), /Up 1 place since last time/);
+  assert.deepEqual(errors, []); assert.deepEqual(errA, []);
+  await ctxA.close(); await ctx.close();
+});
