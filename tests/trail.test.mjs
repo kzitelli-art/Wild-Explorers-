@@ -25,7 +25,7 @@ test.after(async () => { await browser.close(); });
 for (const vp of VIEWPORTS) test(`trail at ${vp.name}: walk to a rustling log, catch, and come back to the same woods`, async () => {
   const h = await open(browser, vp, { place: null, trail: true });
   const { page } = h;
-  assert.match(await page.locator('#map .region').first().innerText(), /Chestnut Ridge[\s\S]*Explore/);
+  assert.match(await page.locator('#map .region').first().innerText(), /Chestnut Ridge[\s\S]*of 150 badges/);
   await enter(h);
   await page.waitForSelector('.thand');                         // first time: a hand shows where to touch
   const start = await T(page);

@@ -8,7 +8,7 @@ import { $, speak } from './ui.js';
 import { tally } from './guide.js';
 import { meritsHtml } from './merits.js';
 import { markMeritsSeen } from './character.js';
-import { stars as taskStars } from './missions.js';
+import { stars as taskStars, tasksHtml } from './missions.js';
 
 const stars = (n, of = 5) => `<span class="stars" aria-label="${n} of ${of} stars">${'★'.repeat(n)}<i>${'★'.repeat(of - n)}</i></span>`;
 
@@ -16,6 +16,7 @@ export function renderBadges() {
   const rk = rank(), sk = skills();
   const pct = rk.next ? Math.round(100 * (rk.badges - rk.next.from) / (rk.next.at - rk.next.from)) : 100;
   $('badgesview').innerHTML = `
+  ${tasksHtml({ open: true })}
   <div class="rankcard">
    <div class="rklevel"><b>${rk.level}</b><span>Level</span></div>
    <div class="rkinfo"><h2>${rk.title}</h2>

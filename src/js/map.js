@@ -4,11 +4,11 @@
 import { REGIONS, HABITATS, byId, artFit } from './data.js';
 import { S } from './state.js';
 import { lockOf, badgeBook, rank, kit } from './progress.js';
-import { $, esc, spk, toast, show } from './ui.js';
+import { $, esc, spk, toast, show, openSheet } from './ui.js';
 import { enterHabitat, TRAIL_ON } from './field.js';
 import { areasOf, areaLock } from './trail.js';
 import { todayLine } from './conditions.js';
-import { tasksHtml } from './missions.js';
+import { tasksHtml, todaysTasks } from './missions.js';
 import { avatar } from './me.js';
 import { currentId } from './explorers.js';
 import { BANNERS } from './banners.js';
@@ -52,27 +52,27 @@ const lastRegion = () => { try { const h = localStorage.getItem('cc-last.' + cur
 /* The world picker: four places to walk, each a painted scene with its animals.
    Tapping anywhere on a world walks straight onto its trail. */
 function renderWorlds() {
-  const rk = rank(), hint = document.getElementById('hshint'), last = lastRegion(), start = !last && rk.badges === 0 ? REGIONS[0].id : null;   // a new explorer: start at home
+  const rk = rank(), hint = document.getElementById('hshint'), last = lastRegion(), tk = todaysTasks(), start = !last && rk.badges === 0 ? REGIONS[0].id : null;   // a new explorer: start at home
   $('map').innerHTML = `
-  <div class="worldhead"><h2>Pick a world</h2>
-   <button class="mapme slim" id="mapme" aria-label="Change explorer: ${esc(S.profile.name || 'Explorer')}, ${rk.badges} badges">${avatar(S.profile.look, S, 40)}<span><b>${esc(S.profile.name || 'Explorer')}</b></span></button></div>
-  ${tasksHtml()}
+  <div class="worldhead"><h2>Pick a world</h2><div class="whright">
+   ${tk.length ? `<button class="tasksbtn" id="tasksbtn" aria-label="Today's field tasks: ${tk.filter(m => m.done).length} of ${tk.length} done">&#9733; ${tk.filter(m => m.done).length} of ${tk.length}</button>` : ''}
+   <button class="mapme slim" id="mapme" aria-label="Change explorer: ${esc(S.profile.name || 'Explorer')}, ${rk.badges} badges">${avatar(S.profile.look, S, 40)}<span><b>${esc(S.profile.name || 'Explorer')}</b></span></button></div></div>
   <div class="regions worlds">${REGIONS.map(r => {
     const book = badgeBook(r.id), heroes = (r.heroes || []).map(byId).filter(Boolean);
     return `<div class="region world${r.id === last || r.id === start ? ' last' : ''}" data-go="${r.habitats[0]}" data-r="${r.id}" role="button" tabindex="0" aria-label="Explore ${esc(r.name)}">
-     <div class="wscene">${withSky((BANNERS[r.id] || (() => ''))().replace('viewBox="0 0 400 130"', 'viewBox="0 -70 400 200"'), r.id)}
+     <div class="wscene">${withSky((BANNERS[r.id] || (() => ''))().replace('viewBox="0 0 400 130"', 'viewBox="0 -70 400 200" preserveAspectRatio="xMidYMid slice"'), r.id)}
       ${heroes.map((s, i) => `<span class="whero h${i}">${artFit(s, i ? 74 : 112)}</span>`).join('')}
       ${r.id === last ? '<span class="wlast">You were here</span>' : r.id === start ? '<span class="wlast">Start here</span>' : ''}
       <button class="about" data-about="${r.id}" aria-label="About ${esc(r.name)}">?</button></div>
-     <div class="wfoot"><div class="wname"><b>${esc(r.name)}</b><em>${book.earned} of ${book.slots} badges</em><span class="wtoday">${todayLine(r.id)}</span></div>
-<span class="wgo">Explore<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-     <div class="rblurb" id="about-${r.id}" hidden>${r.geo ? globe(r.geo) : ''}<b class="rwhere">${esc(r.where)}</b>${(ar => ar.length > 1 ? `<span class="wareas">${ar.length} places to walk${(k => k ? ` &middot; ${k} to unlock` : '')(ar.filter(x => areaLock(r, x)).length)}</span>` : '')(areasOf(r))}<p>${spk(r.blurb)}${r.blurb}</p></div></div>`; }).join('')}</div>`;
+     <div class="wfoot"><div class="wname"><b>${esc(r.name)}</b><em>${book.earned} of ${book.slots} badges</em></div></div>
+     <div class="rblurb" id="about-${r.id}" hidden>${r.geo ? globe(r.geo) : ''}<b class="rwhere">${esc(r.where)}</b><span class="wtoday">${todayLine(r.id)}</span>${(ar => ar.length > 1 ? `<span class="wareas">${ar.length} places to walk${(k => k ? ` &middot; ${k} to unlock` : '')(ar.filter(x => areaLock(r, x)).length)}</span>` : '')(areasOf(r))}<p>${spk(r.blurb)}${r.blurb}</p></div></div>`; }).join('')}</div>`;
   if (hint) $('map').prepend(hint);
   $('map').querySelectorAll('[data-about]').forEach(b => b.onclick = e => { e.stopPropagation(); const el = $('about-' + b.dataset.about); el.hidden = !el.hidden; });
   $('map').querySelectorAll('.world').forEach(w => { const go = () => enterHabitat(w.dataset.go);
     w.onclick = e => { if (!e.target.closest('.rblurb,.about')) go(); };
     w.onkeydown = e => { if (e.target !== w) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
   $('mapme').onclick = () => dispatchEvent(new Event('cc-who'));
+  if ($('tasksbtn')) $('tasksbtn').onclick = () => openSheet(tasksHtml({ open: true }), { close: true });
   announceNewKit();
 }
 
