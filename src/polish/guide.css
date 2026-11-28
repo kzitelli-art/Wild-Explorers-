@@ -108,3 +108,4 @@
 .asheet .tc-fact .spk{order:3;position:static;margin:0;float:none}
 .asheet .tc-fact .tc-dots{order:4;flex:0 0 100%}
 .merit{justify-content:center}
+.asheet .tc-fact:not(.new) > b{display:none}   /* director: a plain "Fact" label says nothing */
