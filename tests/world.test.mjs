@@ -137,6 +137,7 @@ for (const vp of [PHONE, TABLET]) test(`Me at ${vp.name}: his character, dress u
   // his mastered beetle opens its research from the Field Guide
   await tap(h, page.locator('.tab[data-v=guide]'));
   await tap(h, page.locator('.gcard[data-id=bess-beetle]'));
+  await tap(h, page.locator('#sheet.on .resbox summary'));    // research is one tap away
   await page.waitForSelector('#sheet.on .rlist');
   assert.deepEqual(h.errors, []);
   await h.ctx.close();

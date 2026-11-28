@@ -16,7 +16,6 @@ export function renderBadges() {
   const rk = rank(), sk = skills();
   const pct = rk.next ? Math.round(100 * (rk.badges - rk.next.from) / (rk.next.at - rk.next.from)) : 100;
   $('badgesview').innerHTML = `
-  ${tasksHtml({ open: true })}
   <div class="rankcard">
    <div class="rklevel"><b>${rk.level}</b><span>Level</span></div>
    <div class="rkinfo"><h2>${rk.title}</h2>
@@ -24,6 +23,7 @@ export function renderBadges() {
     <div class="menext">${rk.badges} animal badge${rk.badges === 1 ? '' : 's'} &middot; ${rk.next ? `${rk.next.need} more to become a ${rk.next.title}` : 'the highest rank there is'}</div>
     <div class="mestat pills">${(t => [`&#11088; ${taskStars()} task${taskStars() === 1 ? '' : 's'}`, `${t.m} mastered`, t.rel && `${t.rel} let go`, t.w && `${t.w} found outside`, t.p && `${t.p} in the real case`].filter(Boolean).map(x => `<span>${x}</span>`).join(''))(tally())}</div></div>
   </div>
+  ${tasksHtml({ open: false })}
   ${meritsHtml()}
   <h3 class="mehead">Skills</h3>
   <div class="skills">${sk.map(x => `<div class="skill"><b>${x.name}</b>${stars(x.level)}<span>${x.value} ${x.how}${x.next ? ` &middot; next star at ${x.next}` : ''}</span></div>`).join('')}</div>

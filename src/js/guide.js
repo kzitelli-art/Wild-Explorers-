@@ -9,7 +9,7 @@ import { photoGet, photoPut, photoDel, shrink } from './photos.js';
 import { $, card, openSheet, closeSheet, toast, spk, esc } from './ui.js';
 import { renderCase } from './museum.js';
 import { checkRewards, canBuddy } from './character.js';
-import { cardHtml, factList, factsOf, tierTag } from './cards.js';
+import { cardHtml, factList, factsOf, tierTag, learned } from './cards.js';
 
 let guideRegion = null;
 function renderTray() {
@@ -27,7 +27,7 @@ export const cycles = (st = S) => LIFECYCLES.map(c => { const stages = c.stages.
 function renderCycles(cyc) {
   $('guidegrid').innerHTML = `<div class="cycles">${cyc.map(c => `<div class="cycle${c.done ? ' done' : ''}" data-c="${c.id}">
     <div class="cyhead"><b>${esc(c.name)}</b>${c.done ? '<span class="cydone">&#9733; Complete</span>' : `<span>${c.got.filter(Boolean).length} of ${c.stages.length}</span>`}</div>
-    <div class="cyrow">${c.stages.map((s, i) => `${i ? '<span class="cyarrow" aria-hidden="true">&rarr;</span>' : ''}<div class="cystage${c.got[i] ? ' got' : ''}">${artFit(s, 78)}<i>${esc((c.words || [])[i] || '')}</i><b>${c.got[i] ? esc(s.name) : '?????'}</b></div>`).join('')}</div>
+    <div class="cyrow">${c.stages.map((s, i) => `${i ? '<span class="cyarrow" aria-hidden="true">&rarr;</span>' : ''}<div class="cystage${c.got[i] ? ' got' : ''}">${artFit(s, 200)}<i>${esc((c.words || [])[i] || '')}</i><b>${c.got[i] ? esc(s.name) : '<span aria-hidden="true">?</span><span class="sr">Not yet found</span>'}</b></div>`).join('')}</div>
     ${c.done ? `<div class="cyfact">${spk(c.fact)}${esc(c.fact)}</div>` : `<div class="cyhint">Find ${c.got.map((g, i) => g ? null : 'the ' + ((c.words || [])[i] || 'other stage')).filter(Boolean).join(' and ')}.</div>`}</div>`).join('')}</div>`;
   $('guidegrid').querySelectorAll('.cycle.done').forEach(el => el.onclick = e => { if (e.target.closest('.spk')) return; el.classList.remove('morphing'); void el.offsetWidth; el.classList.add('morphing'); SFX.chime(); });
   renderTray();
@@ -46,11 +46,14 @@ export function renderGuide(region) {
     const n = RESEARCH.filter(x => x.ok(r, s)).length;
     const mast = mastered(s);
     const cls = mast ? 'mastered' : st === 'hidden' ? 'hidden-state' : st;
-    const sub = mast ? 'Mastered' : { hidden: 'Not yet seen', spotted: 'Seen — it got away', caught: 'Caught', studied: 'Studied' }[st];
-    return `<div class="gcard ${cls}${s.rare ? ' rare' : ''}" data-id="${s.id}">${st !== 'hidden' ? tierTag(s, 'raretag') : ''}${
-      (f && (f.wild || f.physical)) ? `<div class="wildtag">${f.physical ? '&#10003;' : '&#9873;'}</div>` : ''}${artFit(s, 88)}
-   <div class="gn">${st === 'hidden' ? '?????' : s.name}</div>${st === 'caught' || st === 'studied' ? '' : `<div class="gs">${sub}</div>`}
-   <div class="dots">${RESEARCH.map((_, k) => `<span class="dot ${k < n ? 'on' : ''}"></span>`).join('')}</div></div>`; }).join('');
+    const sub = { spotted: 'Seen' }[st] || '';
+    const tg = st !== 'hidden' ? tierTag(s, 'raretag') : '';
+    const star = /t-legendary/.test(tg) ? '<i class="rstar" role="img" aria-label="Legendary">&#9733;&#9733;</i>' : /t-rare/.test(tg) ? '<i class="rstar" role="img" aria-label="Rare">&#9733;</i>' : '';
+    const hid = st === 'hidden';
+    return `<div class="gcard ${cls}${s.rare ? ' rare' : ''}" data-id="${s.id}"${hid ? ' role="img" aria-label="Not yet found"' : ''}>${star}${
+      (f && (f.wild || f.physical)) ? `<div class="wildtag" role="img" aria-label="${f.physical ? 'In the real case' : 'Found outside'}">${f.physical ? '&#10003;' : '&#9873;'}</div>` : ''}${artFit(s, 240)}
+   ${hid ? '' : `<div class="gn">${esc(s.name)}${mast ? '<span class="sr"> Mastered</span>' : ''}</div>`}${sub ? `<div class="gs">${sub}</div>` : ''}
+   ${hid ? '' : `<div class="dots" aria-hidden="true">${RESEARCH.map((_, k) => `<span class="dot ${k < n ? 'on' : ''}"></span>`).join('')}</div>`}</div>`; }).join('');
   document.querySelectorAll('.gcard').forEach(el => el.onclick = () => {
     const s = byId(el.dataset.id); if (S.found[s.id]) detail(s); });
   renderTray();
@@ -144,10 +147,11 @@ export async function detail(s) {
   const r = rOf(s.id), st = S.found[s.id].state, studied = st === 'studied', mast = mastered(s);
   const q = s.quick || {};
   const who = s.confuse && (s.confuse.who ? (byId(s.confuse.who) || {}).name : s.confuse.name);
-  openSheet(`${st === 'spotted'
+  const nL = learned(s), nR = RESEARCH.filter(x => x.ok(r, s)).length;
+  openSheet(`<div class="asheet">${st === 'spotted'
     ? `<button class="bigart zoomable" id="zoomart" aria-label="Look closer">${artFit(s, 230)}<span class="zoomhint">Look closer</span></button>
        <h3>${s.name}</h3><div class="fact">You have seen it, but it reached cover before you got a proper look.</div>`
-    : `${cardHtml(s, { fact: 0, studied })}
+    : `${cardHtml(s, { fact: nL - 1, studied })}
      ${canBuddy(s) ? `<button class="buddybtn" id="buddy">${buddyLabel(s)}</button>` : ''}
      ${factsOf(s).length > 1 ? '<div class="morehead">More facts</div>' : ''}${factList(s, S, { dupFirst: true, fold: true })}
      ${s.safetyNote ? `<div class="mixup">${spk(s.safetyNote)}<b>${s.safety === 'observe' ? 'Look, do not touch' : 'Handle with care'}</b>${s.safetyNote}</div>` : ''}
@@ -160,11 +164,13 @@ export async function detail(s) {
      </details>`}
   <details class="fieldbox" id="fieldbox"><summary>${esc(possessive())} field record</summary>
   <div class="fieldrec" id="fieldrec"><span class="measure">loading…</span></div></details>
-  <div class="morehead resh">Research <i>${RESEARCH.filter(x => x.ok(r, s)).length}/${RESEARCH.length}</i></div>
+  <details class="resbox"><summary>Research <i>${nR}/${RESEARCH.length}</i></summary>
   <div class="rlist">${RESEARCH.map(x => { const ok = x.ok(r, s);
     return `<div class="rline ${ok ? 'done' : ''}"><span class="rbox">${ok ? '&#10003;' : ''}</span><span>${x.t(s)}</span></div>`; }).join('')}</div>
-  <div class="measure">Caught ${r.n} &middot; best ${r.best || 0} mm &middot; ${(r.sites || []).length} kind${(r.sites || []).length === 1 ? '' : 's'} of cover</div>
-  <button id="ok" class="cardok">Close</button>`, { close: true });
+  <div class="measure">Caught ${r.n} &middot; best ${r.best || 0} mm &middot; ${(r.sites || []).length} kind${(r.sites || []).length === 1 ? '' : 's'} of cover</div></details>
+  <button id="ok" class="cardok">Close</button></div>`, { close: true });
+  // the first fact is not repeated in the list: the one at the top is the newest
+  if (st !== 'spotted') { const li = card.querySelectorAll('.tc-list li'); li.forEach(x => x.classList.remove('dup')); if (li[nL - 1]) li[nL - 1].classList.add('dup'); }
   $('ok').onclick = closeSheet;
   if ($('buddy')) $('buddy').onclick = () => {
     const on = S.profile.buddy === s.id;

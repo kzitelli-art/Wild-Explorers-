@@ -48,5 +48,5 @@ export function meritsHtml(st = S) {
   const got = earnedMerits(st).map(m => m.id);
   return `<h3 class="mehead">Merit badges <em>${got.length} of ${MERITS.length}</em></h3>
    <div class="merits">${MERITS.map(m => { const g = got.includes(m.id);
-     return `<button class="merit${g ? ' got' : ''}" data-merit="${m.id}" data-say="${esc(m.name + '. ' + (g ? 'Earned. ' : '') + m.how)}">${patchSvg(m, 64, g)}<b>${esc(m.name)}</b><i>${g ? 'Earned' : esc(m.how)}</i></button>`; }).join('')}</div>`;
+     return `<button class="merit${g ? ' got' : ''}" data-merit="${m.id}" data-say="${esc(m.name + '. ' + (g ? 'Earned. ' : '') + m.how)}">${patchSvg(m, 64, g)}<b>${esc(m.name)}</b>${g ? '<span class="sr">Earned</span>' : `<i>${esc(m.how)}</i>`}</button>`; }).join('')}</div>`;
 }

@@ -1,0 +1,110 @@
+/* Field Guide, animal sheet, life cycles, Badges: structure and size (DESIGN.md: the animal is the hero) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- Field Guide grid: 2 columns on a phone, 4-5 on the iPad ---- */
+.guidegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+@media (min-width:600px){.guidegrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}}
+@media (min-width:1000px){.guidegrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.gcard{min-height:0;padding:var(--s4) var(--s2) var(--s3);gap:var(--s2);border-radius:var(--r-card);background:var(--ground-2);box-shadow:none;border:0;justify-content:flex-start}
+.gcard svg.art,.gcard img{width:auto;height:auto;max-width:100%;max-height:140px;flex:none;margin:auto 0}
+@media (min-width:600px){.gcard svg.art,.gcard img{max-height:150px}}
+.gcard.studied,.gcard.caught{box-shadow:none}
+.gcard.mastered{box-shadow:inset 0 0 0 2px var(--gold)}
+.gcard .gn{font:600 var(--t-small);color:var(--ink);letter-spacing:0;margin-top:auto}
+.gcard .gs{font:var(--t-small);color:var(--dim);margin-top:calc(var(--s1) * -1)}
+.gcard .dots{gap:3px;opacity:.7}
+.gcard .dot{width:5px;height:5px}
+.gcard.hidden-state{min-height:150px;background:rgba(255,255,255,.03);justify-content:center}
+.gcard.hidden-state svg.art{margin:0}
+.gcard .rstar{position:absolute;top:var(--s2);right:var(--s3);font-style:normal;font-size:15px;line-height:1;color:var(--gold);letter-spacing:1px}
+.gcard .wildtag{top:var(--s2);left:var(--s3);color:var(--dim)}
+
+/* ---- animal sheet ---- */
+.asheet .tcard{background:none;box-shadow:none;padding:0;margin:0 auto;max-width:none;border-radius:0;overflow:visible;display:flex;flex-direction:column;align-items:stretch;text-align:center}
+.asheet .tcard::after{display:none}
+.asheet .tc-art{order:1;display:grid;place-items:center;width:100%;min-height:0;padding:var(--s2) 0 0;border-radius:0;box-shadow:none;background:radial-gradient(ellipse at 50% 58%,rgba(196,214,204,.55),rgba(196,214,204,0) 68%)}
+.asheet .tc-art:hover{background:radial-gradient(ellipse at 50% 58%,rgba(196,214,204,.55),rgba(196,214,204,0) 68%)}
+.asheet .tc-art svg.art,.asheet .tc-art img{width:auto;height:auto;max-width:100%;max-height:min(42vh,300px)}
+.asheet .tc-rare{top:0;right:0}
+.asheet .tc-when{left:0;bottom:2px}
+.asheet .tc-prot{right:0;bottom:2px}
+.asheet .tc-top{order:2;flex-direction:column;align-items:center;gap:var(--s1);padding:var(--s3) 0 0;color:var(--card-ink);text-shadow:none}
+.asheet .tc-top b{font:var(--t-title)}
+.asheet .tc-top span{font:var(--t-small);color:var(--card-dim);opacity:1}
+.asheet .tc-sci{order:3;font:italic var(--t-small);font-family:var(--read);color:var(--card-dim);text-shadow:none;padding:var(--s1) 0 0}
+.asheet .tc-fact{order:4;background:none;box-shadow:none;animation:none;border-radius:0;padding:0;margin:var(--s4) var(--s1) 0;text-align:center}
+.asheet .tc-fact b{color:var(--card-dim)}
+.asheet .tc-fact p{font:600 19px/1.45 var(--read);color:var(--card-ink)}
+.asheet .tc-dots{justify-content:center}
+.asheet .tc-chips{order:5;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2);margin:var(--s4) 0 0}
+.asheet .tc-chip{background:none;border:1px solid var(--line);border-radius:999px;padding:var(--s2) var(--s3);font:var(--t-small);font-weight:600;color:var(--card-dim)}
+.asheet .tc-chip svg{width:18px;height:18px;color:var(--card-dim)}
+.asheet .tc-chip .tc-bar{display:none}
+.asheet .tc-chip.wide{grid-column:auto}
+.asheet .tc-chip.wide span{flex:0 1 auto}
+.asheet .buddybtn{display:block;width:100%;min-height:56px;margin:var(--s5) 0 var(--s2);border-radius:999px;background:var(--card);color:var(--card-ink);border:2px solid var(--line);font:700 18px/1.2 var(--read)}
+.asheet .buddybtn:hover,.asheet .buddybtn:active{background:var(--card);border-color:var(--card-dim)}
+.asheet .morehead{font:var(--t-small);font-weight:700;color:var(--card-dim);margin:var(--s5) 0 var(--s1);text-align:left}
+.asheet .mixup{margin-top:var(--s3);border-radius:var(--r-ctl);text-align:left}
+.asheet .readmore summary,.asheet .fieldbox summary,.asheet .resbox summary{min-height:44px;box-sizing:border-box;display:flex;align-items:center;cursor:pointer;list-style:none;font:var(--t-small);font-weight:700;color:var(--card-dim)}
+.asheet .resbox{text-align:left;margin:var(--s1) 0}
+.asheet .resbox summary::-webkit-details-marker{display:none}
+.asheet .resbox summary::before{content:'\25B8\00a0\00a0';white-space:pre}
+.asheet .resbox[open] summary::before{content:'\25BE\00a0\00a0'}
+.asheet .resbox summary i{font-style:normal;margin-left:var(--s1)}
+.asheet .readmore,.asheet .fieldbox,.asheet .resbox{border-top:1px solid var(--line)}
+.asheet .cardok{display:block;margin:var(--s4) auto 0;background:none;border:0;box-shadow:none;color:var(--card-dim);text-decoration:underline;text-underline-offset:4px;min-height:44px;font:var(--t-small);font-weight:600}
+
+/* ---- life cycles: calm rows ---- */
+.cycles{grid-template-columns:1fr;gap:var(--s4)}
+@media (min-width:900px){.cycles{grid-template-columns:1fr 1fr}}
+.cycle{border-radius:var(--r-card);padding:var(--s4);background:var(--ground-2)}
+.cycle.done{background:var(--ground-2);box-shadow:inset 0 0 0 2px var(--gold)}
+.cyhead b{font:var(--t-head);color:var(--ink)}
+.cyhead span{font:var(--t-small);color:var(--dim)}
+.cyhead .cydone{color:var(--gold)}
+.cyrow{align-items:flex-end;gap:var(--s2)}
+.cyarrow{font-size:24px;color:var(--dim);padding-bottom:var(--s6)}
+.cystage{flex:1 1 0;min-width:0}
+.cystage svg,.cystage img{max-width:100%;height:auto;max-height:150px;width:auto}
+.cystage i{font:var(--t-small);font-style:normal;color:var(--dim)}
+.cystage b{font:600 var(--t-small);color:var(--ink)}
+.cyfact,.cyhint{font:var(--t-small);color:var(--dim);margin-top:var(--s3)}
+.cyfact{color:var(--ink);font-size:17px}
+.cyfact{align-items:center}
+
+/* ---- Badges: rank first ---- */
+.rankcard{background:var(--ground-2);border-radius:var(--r-card);padding:var(--s5) var(--s4);margin-bottom:var(--s5);gap:var(--s4)}
+.rklevel{width:96px;height:96px;background:var(--gold);color:var(--gold-ink)}
+.rklevel b{font-size:44px}
+.rklevel span{font:600 var(--t-small);text-transform:none;letter-spacing:0;margin-top:-10px}
+.rkinfo{flex:1;min-width:0}
+.rankcard h2{font:var(--t-title);color:var(--ink);margin:0 0 var(--s2)}
+.rankcard .bar{height:12px;border-radius:999px}
+.rankcard .menext{font:var(--t-body);color:var(--ink);margin-top:var(--s2)}
+.rankcard .mestat{font:var(--t-small);margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);opacity:.85}
+.rankcard .mestat span{background:none;padding:0;border:0;color:var(--dim);font:var(--t-small)}
+.rankcard .mestat span:not(:last-child)::after{content:'\00a0\00b7'}
+#badgesview details.tasks{background:none;box-shadow:none;border:1px solid var(--line);color:var(--ink);margin:0 0 var(--s5);padding:0 var(--s4)}
+#badgesview details.tasks .tkhead b,#badgesview details.tasks .tktext,#badgesview details.tasks .tkn{color:var(--ink)}
+#badgesview details.tasks .tkstars{background:none;color:var(--gold);padding:0}
+#badgesview .mehead{font:var(--t-head);color:var(--ink);margin:var(--s5) 0 var(--s3)}
+#badgesview .mehead em{font:var(--t-small);font-style:normal;color:var(--dim);margin-left:var(--s2)}
+.merits{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+@media (min-width:600px){.merits{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.merit{background:none;border:1px dashed var(--line);border-radius:var(--r-card);padding:var(--s4) var(--s2);gap:var(--s2);justify-content:flex-start}
+.merit:hover{background:none}
+.merit b{font:600 var(--t-small);color:var(--dim)}
+.merit i{font:var(--t-small);font-style:normal;color:var(--dim)}
+.merit.got{background:var(--ground-2);border:0;box-shadow:inset 0 0 0 1px var(--gold)}
+.merit.got b{color:var(--ink)}
+.merit .patch.faint{opacity:.7}
+.skills{gap:var(--s2)}
+.skill{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:var(--s3) 0}
+.menote{color:var(--dim)}
+.asheet .tc-fact{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:var(--s2)}
+.asheet .tc-fact b{order:1;flex:0 0 100%;margin-bottom:var(--s1)}
+.asheet .tc-fact p{order:2;flex:0 1 auto}
+.asheet .tc-fact .spk{order:3;position:static;margin:0;float:none}
+.asheet .tc-fact .tc-dots{order:4;flex:0 0 100%}
+.merit{justify-content:center}
