@@ -11,6 +11,7 @@ import { currentId } from './explorers.js';
 import { $, esc, spk, speak } from './ui.js';
 import { SFX } from './sound.js';
 import { MERITS } from './data.js';
+import { addSupply, introduce } from './backpack.js';
 
 const C = WARDROBE.colors;
 export const SLOTS = ['hatStyle', 'hairStyle', 'glasses', 'hold', 'pack', 'pet'];
@@ -175,8 +176,19 @@ function checkDot() {
   document.querySelector('.tab[data-v=me]')?.classList.toggle('new', unseen().length > 0);            // new clothes
   document.querySelector('.tab[data-v=badges]')?.classList.toggle('new', unseenMerits().length > 0);  // new merit badges
 }
+/* each merit badge pays one anti-venom, once ever: the badges already earned when this arrived pay nothing */
+const paidKey = () => 'cc-merit-paid.' + currentId();
+function payMerits() {
+  let paid = null; try { paid = JSON.parse(localStorage.getItem(paidKey())); } catch (e) {}
+  const now = meritKeys(); let n = 0;
+  if (Array.isArray(paid)) { const fresh = now.filter(k => !paid.includes(k)); n = fresh.length; if (n) for (let i = 0; i < n; i++) addSupply('antivenom'); else return 0; }
+  try { localStorage.setItem(paidKey(), JSON.stringify(now)); } catch (e) { return 0; }
+  if (n) introduce('antivenom');
+  return n;
+}
 let mAnnounced = null;
 function checkMerits() {
+  const paid = payMerits();
   let seen = null; try { seen = JSON.parse(localStorage.getItem(mSeenKey())); } catch (e) {}
   if (seen == null) { markMeritsSeen(); mAnnounced = new Set(meritKeys()); return; }       // first run: nothing to shout about
   if (!mAnnounced) mAnnounced = new Set(seen);
@@ -184,7 +196,7 @@ function checkMerits() {
   if (!fresh.length) return;
   fresh.forEach(k => mAnnounced.add(k));
   const m = MERITS.find(x => 'merit:' + x.id === fresh[0]);
-  import('./merits.js').then(({ patchSvg }) => showReward(patchSvg(m, 62), `New badge! ${esc(m.name)}`, `${fresh.length > 1 ? `and ${fresh.length - 1} more. ` : ''}See it in Badges.`));
+  import('./merits.js').then(({ patchSvg }) => showReward(patchSvg(m, 62), `New badge! ${esc(m.name)}`, `${fresh.length > 1 ? `and ${fresh.length - 1} more. ` : ''}${paid ? `+${paid} anti-venom. ` : ''}See it in Badges.`));
 }
 /* one notice at a time: if two things are earned together, the second waits its turn */
 const rewardQueue = [];

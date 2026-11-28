@@ -9,7 +9,8 @@
 import { SITES, byId, HABITATS } from '../data.js';
 import { critArt } from '../render.js';
 import { makeCrit } from '../field.js';
-import { weightToday, vigour } from '../rarity.js';
+import { weightToday, vigour, tierOf } from '../rarity.js';
+import { supplyCount, useSupply } from '../backpack.js';
 import { TUNING } from '../config.js';
 import { timeOfDay } from '../trail.js';
 import { todayFactor } from '../conditions.js';
@@ -23,6 +24,9 @@ export const BAITS = [
   { id: 'fly', name: 'Fly', icon: '🪶' },
   { id: 'spinner', name: 'Spinner', icon: '✨' },
 ];
+/** the fifth bait: only offered while he carries some; one cast with it doubles the chance of the spot's rare and legendary fish */
+export const SPECIAL = { id: 'special', name: 'Special bait', icon: '🌟' };
+const baits = () => supplyCount('bait') > 0 ? [...BAITS, SPECIAL] : BAITS;
 export const FISHING = {
   wait: [2.2, 6],        // seconds from the bobber landing to the bite
   nibbles: [1, 3],       // small taps on the bobber before the bite
@@ -45,7 +49,7 @@ let root = null, svg = null, bar = null, meter = null, st = null, leaveText = ''
 /** what takes the bait at this spot: pool weight times how much it likes this bait */
 export function pickFish(pool, baitId, rnd = Math.random, site = '', day, time) {
   const list = Object.entries(pool).map(([id, w]) => [byId(id), w]).filter(([s]) => s && s.fish)
-    .map(([s, w]) => [s, weightToday(site, s.id, w, day, time) * todayFactor(s, (HABITATS[s.habitat] || {}).region) * ((s.fish.bait || {})[baitId] || 1)]);   // the spot, the day, the tier, the bait
+    .map(([s, w]) => [s, weightToday(site, s.id, w, day, time) * todayFactor(s, (HABITATS[s.habitat] || {}).region) * ((s.fish.bait || {})[baitId] || 1) * (baitId === 'special' && ['rare', 'legendary'].includes(tierOf(s)) ? 2 : 1)]);   // the spot, the day, the tier, the bait
   let t = list.reduce((a, [, w]) => a + w, 0) * rnd();
   for (const [s, w] of list) if ((t -= w) <= 0) return s;
   return list.length ? list[list.length - 1][0] : null;
@@ -90,17 +94,24 @@ function ripple(x, y, big) {
   c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('rx', 6); c.setAttribute('ry', 2); c.setAttribute('class', 'fripple' + (big ? ' big' : ''));
   svg.querySelector('.ripples').appendChild(c); setTimeout(() => c.remove(), 1300);
 }
+function paintBar() {
+  if (bait === 'special' && supplyCount('bait') < 1) bait = 'worm';                  // it ran out: back to the normal four
+  bar.innerHTML = baits().map(b => `<button data-b="${b.id}"${b.id === 'special' ? ' class="special"' : ''}><span class="bi">${b.icon}</span>${b.id === 'special' ? `${b.name} (${supplyCount('bait')})` : b.name}</button>`).join('');
+  setBait(bait);
+}
 function setBait(id) {
   bait = id;
   bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.b === id));
 }
 function toAim(F, line) {
+  paintBar();
   Object.assign(st, { phase: 'aim', bob: null, shadow: null, fish: null, tension: 0, got: 0 });
   bar.classList.remove('off');
   F.say(line || 'Pick a bait. Then tap the water to cast.');
 }
 function cast(F, x, y) {
   const why = blocked(); if (why) { SFX.nope(); F.say(why); return; }
+  if (bait === 'special' && !useSupply('bait')) { paintBar(); F.say('That was the last of your special bait.'); }
   useTurn();
   const tip = rodTip();
   st.fish = pickFish(SITES[F.site.type].pool, bait, Math.random, F.site.type, undefined, timeOfDay());
@@ -156,12 +167,12 @@ export const fish = {
     </svg>
     <div class="fishmeter" hidden><div class="fm-row"><span>Fish</span><div class="fm-track"><div class="fm-in"></div></div></div>
       <div class="fm-row"><span>Line</span><div class="fm-track"><div class="fm-line"></div></div></div></div>
-    <div class="baitbar">${BAITS.map(b => `<button data-b="${b.id}"><span class="bi">${b.icon}</span>${b.name}</button>`).join('')}</div>`;
+    <div class="baitbar"></div>`;
     F.stage.appendChild(root);
     svg = root.querySelector('svg'); bar = root.querySelector('.baitbar'); meter = root.querySelector('.fishmeter');
-    bar.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => {
-      e.stopPropagation(); if (st.phase === 'aim') { setBait(b.dataset.b); SFX.curl(); } }));
-    setBait(bait);
+    bar.addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (!b) return;
+      e.stopPropagation(); if (st.phase === 'aim') { setBait(b.dataset.b); SFX.curl(); } });
+    paintBar();
     const lv = $('leave'); leaveText = lv.textContent; lv.textContent = 'Done fishing';
     F.phase = 'run';
     toAim(F, F.hasRare ? 'Something big lives in this hole. Pick a bait, then tap the water.' : undefined);

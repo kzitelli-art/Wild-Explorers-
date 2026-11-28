@@ -119,15 +119,19 @@ for (const vp of [PHONE, TABLET]) test(`Badges at ${vp.name}: rank, merit badges
   await h.ctx.close();
 });
 
-for (const vp of [PHONE, TABLET]) test(`Me at ${vp.name}: his character, dress up and field kit, nothing else`, async () => {
+for (const vp of [PHONE, TABLET]) test(`Me at ${vp.name}: his character and dress up, nothing else`, async () => {
   const h = await open(browser, vp, { place: null, init: withSave(V3.data) });
   const { page } = h;
   await tap(h, page.locator('.tab[data-v=me]'));
   await page.waitForSelector('#me .mecard');
   assert.match(await page.locator('.merank').innerText(), /Level 4 · Field Naturalist/);
   assert.equal(await page.locator('#me .merit, #me .badges, #me .skill').count(), 0, 'badges live on Badges and in the Field Guide, not here');
-  assert.ok(await page.locator('#me .kit.have').count() >= 2, 'his earned kit');
-  assert.match(await page.locator('#me .kitlist').innerText(), /Waders[\s\S]*Opens Creek/);
+  assert.equal(await page.locator('#me .kit, #me .kitlist').count(), 0, 'the field kit lives in the Backpack now');
+  await tap(h, page.locator('.tab[data-v=backpack]'));
+  assert.ok(await page.locator('#backpackview .bgitem.got').count() >= 2, 'his earned kit is in the Backpack');
+  assert.match(await page.locator('#bggear').innerText(), /Waders/);
+  await tap(h, page.locator('#mebtn'));
+  await page.waitForSelector('#me .mecard');
   await shot(h, 'me');
   await tap(h, page.locator('#dress'));
   await page.locator('.dcol[data-col=vest][data-i="1"]').evaluate(e => e.click());

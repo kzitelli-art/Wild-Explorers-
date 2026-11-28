@@ -1,0 +1,69 @@
+/* ===== The top bar (Explore, Field Guide, Museum, Backpack, Badges, then his face) and the Backpack screen ===== */
+/* Specific selectors on purpose: this file loads before nav.css and museum.css. */
+
+/* his face: a round 44px button at the right end of the bar, before the sound button */
+body nav #mebtn{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0 0 0 auto;border-radius:50%;overflow:hidden;
+  background:var(--card);border:0;display:grid;place-items:center;position:relative;color:var(--card-ink)}
+body nav #mebtn:hover{background:var(--card)}
+body nav #mebtn .faceart{display:block;width:44px;height:44px;border-radius:50%;overflow:hidden;pointer-events:none}
+body nav #mebtn svg.avatar{display:block;width:44px;height:44px}
+body nav #mebtn.on{background:var(--card);color:var(--card-ink);box-shadow:0 0 0 3px var(--gold)}
+body nav #mebtn.new::after{right:0;top:0}
+body nav .energy ~ #mebtn,body nav .tally ~ #mebtn{margin-left:0}
+body nav #mebtn ~ .mute{margin-left:6px}
+@media (max-width:760px){
+  /* five words and his face on the top row; the sound button drops to the row below, beside the turns pill, so "Backpack" fits whole */
+  body nav{grid-template-columns:repeat(5,minmax(min-content,1fr)) 44px}
+  body nav .tab:not(.face) span{letter-spacing:-.03em}
+  body nav #mebtn{grid-row:1;grid-column:6;align-self:center;justify-self:center;margin:0}
+  body nav .mute{grid-row:2;grid-column:6;justify-self:center;margin:0}
+  body nav .energy,body nav .tally{grid-column:1 / 6}
+}
+
+/* Backpack screen */
+#backpackview{padding:0 0 32px}
+.bghead{font:var(--t-head);color:var(--ink);margin:var(--s5) 0 var(--s3);display:flex;align-items:baseline;gap:var(--s3)}
+.bghead:first-child{margin-top:var(--s4)}
+.bghead em{font:var(--t-small);font-style:normal;color:var(--dim)}
+.bggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+@media (min-width:600px){.bggrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){.bggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bgitem,.bgsupply{min-width:0;overflow-wrap:anywhere;white-space:normal;display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s2);padding:var(--s4) var(--s3);min-height:44px;
+  background:var(--ground-2);border:1px solid var(--line);border-radius:var(--r-card);color:var(--ink);font:var(--t-small);box-sizing:border-box;cursor:pointer}
+.bgitem b,.bgsupply b{font:var(--t-body);font-weight:700;color:var(--ink)}
+.bgitem span,.bgsupply span{font:var(--t-small);color:var(--dim);white-space:normal;max-width:100%}
+.bgitem .bgicon,.bgsupply .bgicon{color:var(--gold);flex:none}
+.bgitem.locked b{color:var(--dim);font-weight:600}
+.bgicon.dark{color:var(--ground)}
+.bgicon.dark path{fill:var(--ground);fill-opacity:1;stroke:var(--dim);stroke-opacity:.5}
+.bgsupplies{display:grid;grid-template-columns:1fr;gap:var(--s3)}
+@media (min-width:600px){.bgsupplies{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bgsupply{position:relative}
+.bgsupply .bgcount,.bgsheet .bgcount{font:var(--t-title);font-style:normal;color:var(--gold)}
+.bgsupply .bgcount{order:-1;position:absolute;right:var(--s4);top:var(--s3)}
+.bgsupply[aria-label$=": 0"] .bgicon{opacity:.55}
+/* the sheet when an item is tapped */
+.bgsheet{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center}
+.bgsheet .bgicon{color:var(--card-ink)}
+.bgsheet .bgicon.dark{color:var(--card-dim)}
+.bgsheet .bgicon.dark path{fill:var(--card-dim);fill-opacity:.35;stroke:var(--card-dim);stroke-opacity:1}
+.bgsheet h3{font:var(--t-head);margin:0}
+.bgsheet p{font:var(--t-body);margin:0;color:var(--card-ink)}
+.bgsheet .bgnote{font:var(--t-small);color:var(--card-dim)}
+/* bug repellent, in the close-up: one calm button at the bottom left */
+.repelbtn{position:absolute;left:var(--s3);bottom:var(--s3);z-index:60;min-height:48px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4);
+  border:0;border-radius:999px;background:var(--card);color:var(--card-ink);font:700 15px/1.2 var(--read);box-shadow:var(--lift);cursor:pointer}
+/* the fifth bait must still fit on a phone */
+.baitbar button{min-width:60px}
+@media (max-width:480px){.baitbar{gap:4px;padding:6px;max-width:calc(100% - 16px)}.baitbar button{min-width:0;flex:1 1 0;padding:6px 4px;font-size:15px;line-height:1.1}}
+/* items just work in the moment: one big button with a picture and its count, right where it helps */
+.repelbtn{left:50%;transform:translateX(-50%);bottom:var(--s4);min-height:64px;padding:0 var(--s5);gap:var(--s3);font:700 18px/1.2 var(--read);white-space:nowrap;border:3px solid var(--gold)}
+.repelbtn .bgicon{color:var(--go);flex:none}
+.repelbtn em{font-style:normal;color:var(--go)}
+.baitbar button.special{outline:3px solid var(--gold);outline-offset:-3px;font-weight:700}
+/* the first time something turns up: its picture and one line */
+#bgnotice{position:fixed;left:50%;top:76px;transform:translate(-50%,-12px);z-index:320;display:flex;align-items:center;gap:var(--s3);max-width:calc(100% - 32px);padding:var(--s3) var(--s4);
+  background:var(--card);color:var(--card-ink);border-radius:var(--r-card);box-shadow:var(--lift);font:var(--t-body);opacity:0;pointer-events:none;transition:opacity .2s ease-out,transform .2s ease-out}
+#bgnotice.on{opacity:1;transform:translate(-50%,0)}
+#bgnotice .bgicon{color:var(--go);flex:none}
+@media (max-width:380px){ body nav .tab:not(.face) span{letter-spacing:-.05em} }

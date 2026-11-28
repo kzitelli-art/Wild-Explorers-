@@ -9,8 +9,11 @@ export const SAVE_VERSION = 5;
 export function blankProfile() {
   return { name: DEFAULTS.player, places: [...DEFAULTS.places], place: DEFAULTS.places[0], openAll: false, look: { skin: 2, hair: 0, vest: 0, hat: 0, hatStyle: 0, hairStyle: 0, glasses: 0, hold: 0, pack: 0, pet: 0 } };
 }
+/** supplies he carries, used up as he plays: capped at 99 each */
+export const BAG_MAX = 99;
+export const blankBag = () => ({ antivenom: 0, bait: 0, repel: 0 });
 export function blank() {
-  return { found: {}, placed: [], research: {}, profile: blankProfile(), meta: { version: SAVE_VERSION, saved: null } };
+  return { found: {}, placed: [], research: {}, profile: blankProfile(), bag: blankBag(), meta: { version: SAVE_VERSION, saved: null } };
 }
 
 /* ---- migrations: one step per version, each takes and returns plain data ---- */
@@ -117,6 +120,9 @@ export function normalise(d) {
   if (typeof p.buddy === 'string' && /^[a-z0-9-]{2,60}$/.test(p.buddy) && out.found[p.buddy]) out.profile.buddy = p.buddy;   // the trail buddy, if he chose one
   const lk = p.look && typeof p.look === 'object' ? p.look : {};
   for (const k of Object.keys(out.profile.look)) if (Number.isInteger(lk[k]) && lk[k] >= 0 && lk[k] < 32) out.profile.look[k] = lk[k];
+
+  const bg = d.bag && typeof d.bag === 'object' ? d.bag : {};      // older saves have none: an empty bag
+  for (const k of Object.keys(out.bag)) out.bag[k] = Number.isFinite(+bg[k]) ? Math.min(BAG_MAX, Math.max(0, Math.floor(+bg[k]))) : 0;
 
   out.meta = { version: SAVE_VERSION, saved: d.meta && d.meta.saved || null };
   return out;

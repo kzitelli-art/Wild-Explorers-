@@ -47,6 +47,17 @@ test('migrate: a version 3 save loads with nothing lost', () => {
   assert.ok(mastered(byId('bess-beetle'), s), 'the mastered bess beetle is still mastered');
 });
 
+test('the bag: old saves get an empty one, a damaged one is repaired, each supply stops at 99', () => {
+  assert.deepEqual(migrate(V3.data).bag, { antivenom: 0, bait: 0, repel: 0 }, 'the version 3 fixture loads with an empty bag');
+  assert.deepEqual(blank().bag, { antivenom: 0, bait: 0, repel: 0 });
+  assert.deepEqual(normalise({ bag: { antivenom: 5, bait: 120, repel: -3 }, meta: { version: SAVE_VERSION } }).bag, { antivenom: 5, bait: 99, repel: 0 });
+  assert.deepEqual(normalise({ bag: { antivenom: 'x', bait: 2.9, extra: 7 }, meta: { version: SAVE_VERSION } }).bag, { antivenom: 0, bait: 2, repel: 0 });
+  assert.deepEqual(normalise({ bag: 'junk', meta: { version: SAVE_VERSION } }).bag, { antivenom: 0, bait: 0, repel: 0 });
+  const kept = migrate({ ...clone(V3.data), meta: { version: 5 }, bag: { antivenom: 2, bait: 1, repel: 4 } });
+  assert.deepEqual(kept.bag, { antivenom: 2, bait: 1, repel: 4 }, 'a bag in the save is kept');
+  assert.deepEqual(normalise(kept), kept);
+});
+
 test('migrate: corrected lengths re-scale recorded sizes once', () => {
   const s = migrate({ placed: [{ id: 'harvestman', mm: 45, mul: 1 }, { id: 'bess', mm: 40, mul: 1.1 }], research: { harvestman: { n: 2, best: 54 } }, meta: { version: 3 } });
   assert.equal(s.placed[0].mm, 6); assert.equal(s.placed[1].mm, 40); assert.equal(s.research.harvestman.best, 7);

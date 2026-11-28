@@ -12,6 +12,7 @@ import { pickSpawn } from './spawn.js';
 import { vigour } from './rarity.js';
 import { todayFactor } from './conditions.js';
 import { countCatches } from './missions.js';
+import { giveRandom, supplyName, introduce, checkGear } from './backpack.js';
 import { kit } from './progress.js';
 import { blocked, useTurn } from './stamina.js';
 import { COARSE, perf, perfReset, dbg, prewarm } from './render.js';
@@ -260,14 +261,16 @@ function finish() {
   if (F.site) F.site.el.classList.add('spent');
   const got = F.crits.filter(c => c.state === 'caught');
   const fresh = new Set(got.filter(c => !S.found[c.s.id] || S.found[c.s.id].state === 'spotted').map(c => c.s.id));
-  for (const m of countCatches(got.map(c => ({ s: c.s, isNew: fresh.has(c.s.id) })), { time: timeOfDay() }))
-    setTimeout(() => { SFX.chime(); toast(`Task done! ${m.text}. You earned a star.`); }, 900);
+  for (const m of countCatches(got.map(c => ({ s: c.s, isNew: fresh.has(c.s.id) })), { time: timeOfDay() })) {
+    const kind = giveRandom(), prize = supplyName(kind); if (kind) introduce(kind);                         // a finished task is a star and one random supply
+    setTimeout(() => { SFX.chime(); toast(`Task done! ${m.text}. You earned a star${prize ? ' and 1 ' + prize : ''}.`); }, 900);
+  }
   adjustPace(got.length, F.crits.length);
   got.forEach(c => { const r = rOf(c.s.id); r.n++; F.visit.add(c.s.id);
     if (c.s.morph && S.found[c.s.id]) { const f = S.found[c.s.id]; f.morphs = [...new Set([...(f.morphs || []), c.s.morph.id])]; }
     if (!r.sites.includes(F.site.type)) r.sites.push(F.site.type);
     if (c.mm > r.best) r.best = c.mm; });
-  save(); renderGuide(); tally();
+  save(); renderGuide(); tally(); checkGear();
   setTimeout(() => { F.running = false; requestAnimationFrame(() => haul(got)); }, got.length ? 420 : 120);
 }
 

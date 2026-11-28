@@ -187,3 +187,7 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Me > For grown-ups: "Show Zayn on the leaderboard" On/Off. Turn it off, wait a few seconds, and check he is gone from the list on the other iPad.
 - Worlds opening: on a new explorer the Sonoran Desert, Madagascar and the Amazon show dimmed with a padlock; tap one and check the sheet reads easily and the bar looks right. Does Zayn understand he has to find more animals, or does he just feel locked out?
 - Find your 10th animal (any) and go to the map: is the "Sonoran Desert is open!" sheet clear, does "Go there" walk straight onto the desert trail, and does it appear only once?
+## The Backpack (2026-11-28)
+- Top bar: Explore, Field Guide, Museum, Backpack, Badges, and Zayn's face at the right. Tap the face: is it obvious that it opens Me? On the phone, is "Backpack" readable and is the sound button easy to find under the face?
+- Open the game on a new day: a small card with a picture says what the free gift is and what it does. Does he understand what to do with a bug repellent without being told? When something stings, is the big repellent button easy to see and tap in the few seconds of the round?
+- Fishing: with special bait, is the fifth bait obvious, and does he understand that it is used up per cast? Get three snakes (even just seen): does the "Snake hook!" pop appear when a venomous one is caught, and does he enjoy it?

@@ -11,7 +11,10 @@ import { museum } from './museum.js';
 import { initTabs, initSpeech, whenShown, whenTappedAgain, toast, show } from './ui.js';
 import { initDebug, RASTER, RENDERER } from './render.js';
 import { F, initField, toMap, enterHabitat } from './field.js';
-import { renderMe } from './me.js';
+import { renderMe, paintFace } from './me.js';
+import { renderBackpack, dailyGift, checkGear } from './backpack.js';
+import { pickFish } from './encounters/fish.js';
+import { SITES } from './data.js';
 import * as progress from './progress.js';
 import { initMuseum, renderCase } from './museum.js';
 import { renderGuide, tally } from './guide.js';
@@ -25,6 +28,7 @@ whenShown('museum', () => { resetTouch(); renderCase(); });
 whenShown('guide', () => renderGuide());
 whenShown('me', renderMe);
 whenShown('badges', renderBadges);
+whenShown('backpack', renderBackpack);
 whenTappedAgain('field', () => { if (document.getElementById('map').hidden) toMap(); });
 whenShown('field', () => { if (!document.getElementById('map').hidden) toMap(); });
 initField(); initTrail(); initMuseum(); initBackup(); initShell(); initSound(document.getElementById('mute'));
@@ -32,8 +36,9 @@ initField(); initTrail(); initMuseum(); initBackup(); initShell(); initSound(doc
 let boot = { fresh: true };
 const enter = r => {
   boot = r || boot; if (window.__cc) window.__cc.boot = boot;
-  museum.sel = null; show('field'); toMap(); renderCase(); renderGuide(); tally();
+  museum.sel = null; paintFace(); show('field'); toMap(); renderCase(); renderGuide(); tally();
   if (r && r.place && !(QS0.get('start') === 'map')) enterHabitat(r.place);      // straight back to where he was
+  if (!boot.locked) { dailyGift(); checkGear(); }                                 // the first time each day: one random supply
   if (boot.locked) toast('This collection was saved by a newer version of the game. Nothing will be changed.');
 };
 initWho(enter);
@@ -51,4 +56,4 @@ addEventListener('cc-saved', syncSaved);
 initSync(n => { if (isChoosing()) { if (currentId()) { const r = loadStored(); boot = r; } showWho(); toast(n === 1 ? 'One explorer was updated from online.' : `${n} explorers were updated from online.`); } });
 
 // for tests and for poking at from the console; the game itself never reads this
-window.__cc = { BUILD, TUNING, S, F, RASTER, RENDERER, boot, buildExport, progress, enterHabitat, trail, TRAIL_TUNE };
+window.__cc = { BUILD, TUNING, S, F, RASTER, RENDERER, boot, buildExport, progress, enterHabitat, trail, TRAIL_TUNE, pickFish, SITES };

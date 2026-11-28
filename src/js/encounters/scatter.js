@@ -6,10 +6,13 @@ import { critArt } from '../render.js';
 import { rOf } from '../research.js';
 import { makeCrit, rollSize, SHADOW } from '../field.js';
 import { SFX } from '../sound.js';
+import { hasHook, isSnake, offerRepellent, dropRepellent } from '../backpack.js';
 
 let cupEl = null, shadowEl = null, dirty = true, pending = null, freezeT = null, stungOnce = false;
 /** animals that sting, bite or pinch warn before they defend themselves (their record has a safety field) */
 const defends = s => !s.protected && (s.safety === 'care' || s.safety === 'observe');     // a protected animal is only photographed, never grabbed
+/** the snake hook: a snake that would nip or bite is moved with the hook, so it never bites and never knocks the cup */
+const hooked = s => defends(s) && isSnake(s) && hasHook();
 const nextWarn = () => TUNING.warnEvery[0] + Math.random() * (TUNING.warnEvery[1] - TUNING.warnEvery[0]);
 const cup = { x: -999, y: -999, ready: true };
 
@@ -46,14 +49,14 @@ function pounce(F, tx, ty) {
     let hit = null, best = 1e9;
     F.crits.forEach(c => { if (c.state !== 'live') return;
       const d = Math.hypot(c.x - tx, c.y - ty); if (d < F.GRAB + c.s.move.size * F.SCALE && d < best) { best = d; hit = c; } });
-    if (hit && hit.warn > 0) {                  // grabbed while it was warning: it defends itself
+    if (hit && hit.warn > 0 && !hooked(hit.s)) {                  // grabbed while it was warning: it defends itself
       cup.ready = false; dirty = true;
       F.stage.classList.remove('stung'); void F.stage.offsetWidth; F.stage.classList.add('stung');
       SFX.nope();
       if (hit.s.safety === 'observe') {                     // a dangerous one: bitten or stung
         const how = bitten();
         F.pop(tx, ty, how === 'saved' ? 'Ouch! Anti-venom!' : 'Bitten!', true);
-        F.say(how === 'saved' ? 'It got you! You used one anti-venom, so you are OK. Wait for it to calm down.'
+        F.say(how === 'saved' ? 'Your anti-venom kept you safe. Wait for it to calm down.'
           : 'It got you, and you have no anti-venom. Time to rest. You can catch again in a few minutes.');
         if (how === 'resting') { setTimeout(() => F.finish(), 900); return; }
       } else F.pop(tx, ty, 'It nipped the cup! Wait', true);
@@ -72,7 +75,7 @@ function pounce(F, tx, ty) {
       hit.state = 'caught'; hit.el.classList.add('gone'); SFX.pop();
       if (hit.s.sound && SFX[hit.s.sound]) setTimeout(SFX[hit.s.sound], 260);
       const r = rOf(hit.s.id), rec = r.n > 0 && hit.mm > (r.best || 0);
-      F.pop(tx, ty, hit.s.morph ? `Rare colour: ${hit.s.morph.name}!` : hit.s.tier === 'legendary' ? 'Legendary!' : hit.s.rare ? `${hit.mm} mm — got it!` : rec ? `${hit.mm} mm — a record` : `${hit.mm} mm`, rec || hit.s.rare);
+      F.pop(tx, ty, hooked(hit.s) ? 'Snake hook!' : hit.s.morph ? `Rare colour: ${hit.s.morph.name}!` : hit.s.tier === 'legendary' ? 'Legendary!' : hit.s.rare ? `${hit.mm} mm — got it!` : rec ? `${hit.mm} mm — a record` : `${hit.mm} mm`, rec || hit.s.rare);
     } else {
       F.misses++;
       F.crits.forEach(c => { if (c.state !== 'live') return;
@@ -98,8 +101,10 @@ export const scatter = {
       const mul = rollSize();
       const c = makeCrit(s, W / 2 + Math.cos(ang) * sp, H / 2 + Math.sin(ang) * sp * .8, ang, critArt(s, big * mul, false), big * mul, mul);
       c.burstT = 0; c.running = true; c.curled = false;
-      if (defends(s)) { c.warn = 0; c.warnIn = .4 + Math.random() * 1.2; }
+      if (defends(s) && !hooked(s)) { c.warn = 0; c.warnIn = .4 + Math.random() * 1.2; }
     });
+    // bug repellent, if he has some: a button, never automatic. It calms the stingers and biters (not snakes) for this round.
+    offerRepellent(F, F.crits.filter(c => c.warnIn != null && !isSnake(c.s)), c => { c.warnIn = null; c.warn = 0; c.el.classList.remove('warn'); });
     cup.ready = true; dirty = true;
     F.say(F.beginner ? 'Look! Tap an animal to catch it. The slow ones are easiest.' : F.hasRare ? 'Wait — something under there is bigger than the rest.' : 'Freeze — look before you grab.');
     clearTimeout(freezeT);
@@ -145,5 +150,5 @@ export const scatter = {
     }
   },
   resize(F) { if (cupEl) { dropCup(); drawCup(F); } },
-  end() { clearTimeout(freezeT); dropCup(); cup.x = cup.y = -999; },
+  end() { clearTimeout(freezeT); dropRepellent(); dropCup(); cup.x = cup.y = -999; },
 };

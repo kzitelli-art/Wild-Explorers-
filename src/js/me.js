@@ -54,11 +54,14 @@ function bindGrownup() {
   if ($('g-off')) $('g-off').onclick = () => { turnOff(); redraw(); toast('Online saving is off. Everything is still on this iPad.'); };
 }
 
-const kitOpens = k => k.place ? `Opens ${esc(k.opens)}, a place in ${esc(k.world)}` : `Opens a whole new world: ${esc(k.opens)}`;
-const kitRow = k => `<div class="kit${k.have ? ' have' : ''}"><b>${esc(k.name)}</b><span>${k.have ? `${kitOpens(k)}.` : `Find ${k.need} more to earn it. ${kitOpens(k)}.`}</span></div>`;
+/** the explorer's face on the round button at the end of the top bar: it opens Me */
+export function paintFace() {
+  const el = $('faceart'); if (el) el.innerHTML = avatar(S.profile.look, S, 44, { head: true });
+}
 
 export function renderMe() {
-  const rk = rank(), ks = kit(), look = S.profile.look, bud = buddyOf();
+  paintFace();
+  const rk = rank(), look = S.profile.look, bud = buddyOf();
   $('me').innerHTML = `
   <div class="mecard">
    <div class="mefig">${avatar(look, S, 220, { pet: true })}${bud ? `<button class="mebuddy" id="mebuddy" aria-label="Trail buddy: ${esc(bud.name)}">${artFit(bud, 64)}<i>Trail buddy</i></button>` : ''}</div>
@@ -69,9 +72,6 @@ export function renderMe() {
     <button class="ghost meswitch" id="meswitch">Change explorer</button>
    </div>
   </div>
-  <h3 class="mehead">Field kit</h3>
-  <div class="kitlist">${ks.filter(k => k.have).map(kitRow).join('')}</div>
-  ${ks.some(k => !k.have) ? `<details class="kitmore"><summary>More to earn <em>${ks.filter(k => !k.have).length}</em></summary><div class="kitrest">${ks.filter(k => !k.have).map(kitRow).join('')}</div></details>` : ''}
   <h3 class="mehead">For grown-ups</h3>
   <div class="grownup" id="grownup">${grownupHtml()}</div>`;
   bindGrownup();

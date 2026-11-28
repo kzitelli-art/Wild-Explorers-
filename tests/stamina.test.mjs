@@ -7,7 +7,8 @@ import { chromium, VIEWPORTS, open, tap, shot } from './helpers.mjs';
 const [, TABLET] = VIEWPORTS;
 const seed = raw => { if (!localStorage.getItem('creek-catcher-v2')) localStorage.setItem('creek-catcher-v2', raw); };
 const save = { found: {}, placed: [], research: {}, profile: { name: 'Zayn', openAll: true }, meta: { version: 5 } };
-const withSave = { content: `(${seed})(${JSON.stringify(JSON.stringify(save))})` };
+const given = () => { const d = new Date(); localStorage.setItem('cc-gift.p1', `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`); };    // today's random gift would change the vial count
+const withSave = { content: `(${seed})(${JSON.stringify(JSON.stringify(save))});(${given})()` };
 let browser;
 test.before(async () => { browser = await chromium.launch(); });
 test.after(async () => { await browser.close(); });

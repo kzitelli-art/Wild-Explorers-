@@ -9,6 +9,7 @@
    so no save changes shape. */
 import { TUNING } from './config.js';
 import { currentId } from './explorers.js';
+import { S, save } from './state.js';
 
 const HOUR = 3600e3;
 const key = k => `cc-${k}.${currentId()}`;
@@ -39,13 +40,16 @@ function vials() {
   if (v.day !== day()) { v.n = Math.min(TUNING.antivenomMax, Math.max(v.n, TUNING.antivenomDaily)); v.day = day(); write('venom', v); }
   return v;
 }
-export const antivenom = () => vials().n;
+const stock = () => Math.max(0, (S.bag && S.bag.antivenom) | 0);      // earned anti-venom, kept in the save (see backpack.js)
+/** free vials today plus what he carries */
+export const antivenom = () => vials().n + stock();
 /** minutes left resting after a bite with no anti-venom (0 if fine) */
 export function restingMin() { if (unlimited()) return 0; const l = vials().lock - Date.now(); return l > 0 ? Math.ceil(l / 60e3) : 0; }
 /** it bit him: use a vial if he has one ('saved'), otherwise rest ('resting') */
 export function bitten() {
   const v = vials();
-  if (v.n > 0) { v.n--; write('venom', v); paint(); return 'saved'; }
+  if (v.n > 0) { v.n--; write('venom', v); paint(); return 'saved'; }              // the free daily vials first
+  if (stock() > 0) { S.bag.antivenom--; save(); paint(); return 'saved'; }          // then the ones he has earned
   v.lock = Date.now() + TUNING.venomRestMin * 60e3; write('venom', v); paint(); return 'resting';
 }
 /** why he cannot catch right now, in words he can read, or '' if he can */
