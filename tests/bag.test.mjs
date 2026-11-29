@@ -157,6 +157,8 @@ test('without the hook the same snake bites; carried anti-venom is used after th
   for (let k = 0; k < 8 && await page.locator('#sheet.on').count(); k++) { const b = page.locator('#letgo, #sheet .opt:not(:disabled), #sheet #ok').first(); if (await b.count()) await tap(h, b); await page.waitForTimeout(150); }
   if (await page.locator('#v-museum.on').count()) await tap(h, page.locator('.tab[data-v=field]'));
   if (!(await page.locator('#field .site:not(.spent):not(.flipped)').count())) await tap(h, page.locator('#movealong'));
+  // a real snake seen in that first round would make three and earn the hook (correctly); keep him at two for this test
+  await page.evaluate(keep => { const S = window.__cc.S; for (const id of Object.keys(S.found)) if (!keep.includes(id) && /snake/i.test(id)) delete S.found[id]; }, SNAKES.slice(0, 2));
   await bite();
   assert.equal((await readSave(page)).bag.antivenom, 1, 'then one he carries');
   assert.match(await page.locator('#energy .en-vial').innerText(), /1/);
