@@ -7,7 +7,7 @@
    What bites comes from the spot's pool and each fish's taste in bait
    (species data: fish.bait, fish.fight, lengthIn). */
 import { SITES, byId, HABITATS } from '../data.js';
-import { gearFx } from '../gear.js';
+import { gearFx, bobberSvg } from '../gear.js';
 import { critArt } from '../render.js';
 import { makeCrit } from '../field.js';
 import { weightToday, vigour, tierOf } from '../rarity.js';
@@ -68,6 +68,10 @@ function draw() {
   const tip = rodTip(), b = rodBase(), bob = st.bob;
   const shake = st.phase === 'reel' && st.tension > .75 ? (Math.random() - .5) * 5 : 0;
   svg.querySelector('.rod').setAttribute('d', `M${b.x} ${b.y} Q${b.x + (tip.x - b.x) * .4} ${tip.y + (b.y - tip.y) * .35} ${tip.x + shake} ${tip.y}`);
+  { const q = t => ({ x: (1 - t) ** 2 * b.x + 2 * t * (1 - t) * (b.x + (tip.x - b.x) * .4) + t * t * tip.x, y: (1 - t) ** 2 * b.y + 2 * t * (1 - t) * (tip.y + (b.y - tip.y) * .35) + t * t * tip.y });
+    const g0 = q(0), g1 = q(.26), rl = q(.34);
+    svg.querySelector('.rodgrip').setAttribute('d', `M${g0.x} ${g0.y} L${g1.x} ${g1.y}`);
+    svg.querySelector('.reel').setAttribute('transform', `translate(${(rl.x + 17).toFixed(1)} ${rl.y.toFixed(1)})`); }
   const line = svg.querySelector('.fline');
   if (bob) {
     const sag = st.phase === 'reel' ? 6 * (1 - st.tension) : 40;
@@ -163,8 +167,10 @@ export const fish = {
       <g class="ripples"></g>
       <g class="shadow" style="display:none"><ellipse rx="34" ry="10" fill="rgba(10,25,25,.55)"/><path d="M-30 0 L-48 -10 L-48 10Z" fill="rgba(10,25,25,.55)"/></g>
       <path class="fline" fill="none" stroke="rgba(250,250,240,.9)" stroke-width="2"/>
-      <g class="bob" style="display:none"><ellipse cx="0" cy="6" rx="13" ry="4" fill="rgba(0,0,0,.25)"/><circle r="10" fill="#f4f1ea" stroke="#2b2620" stroke-width="2"/><path d="M-10 0 A10 10 0 0 1 10 0Z" fill="#e2412f" stroke="#2b2620" stroke-width="2"/><rect x="-1.5" y="-17" width="3" height="8" fill="#2b2620"/></g>
+      <g class="bob" style="display:none">${bobberSvg(gearFx().rod)}</g>
       <path class="rod" fill="none" stroke="#5b3d22" stroke-width="7" stroke-linecap="round"/>
+      <path class="rodgrip" fill="none" stroke-width="12" stroke-linecap="round"/>
+      <g class="reel"><circle class="reelbody" r="13"/><circle class="reelhub" r="4"/><path class="reelhandle" d="M0 0 L12 -12" stroke-width="3" stroke-linecap="round"/></g>
     </svg>
     <div class="fishmeter" hidden><div class="fm-row"><span>Fish</span><div class="fm-track"><div class="fm-in"></div></div></div>
       <div class="fm-row"><span>Line</span><div class="fm-track"><div class="fm-line"></div></div></div></div>

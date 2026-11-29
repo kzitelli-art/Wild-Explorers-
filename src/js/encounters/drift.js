@@ -7,7 +7,7 @@
 import { COARSE, critArt } from '../render.js';
 import { rOf } from '../research.js';
 import { makeCrit, rollSize } from '../field.js';
-import { gearFx } from '../gear.js';
+import { gearFx, netSvg as netSvgDraw } from '../gear.js';
 import { SFX } from '../sound.js';
 
 const TUNE = { current: 78, settleMs: 220, netTouch: 112, netMouse: 92, follow: 70, lookMs: 1300, gapS: 0.85 };
@@ -46,14 +46,8 @@ function drawStream(F, W, H) {
   F.stage.appendChild(flowEl);
 }
 
-function netSvg(w, cls) {
-  const h = w * .62;
-  return `<svg class="${cls}" width="${w + 8}" height="${h + 8}" viewBox="-4 -4 ${w + 8} ${h + 8}">
-   <path d="M0 6 Q${w / 2} ${h * 1.9} ${w} 6" fill="rgba(240,235,215,.16)" stroke="rgba(245,235,210,.5)" stroke-width="1.2"/>
-   ${[.2, .35, .5, .65, .8].map(k => `<path d="M${w * k} 7 L${w * (.5 + (k - .5) * .5)} ${h * .9}" stroke="rgba(245,235,210,.3)" stroke-width="1"/>`).join('')}
-   <path d="M${w * .08} ${h * .34} Q${w / 2} ${h * .8} ${w * .92} ${h * .34}" fill="none" stroke="rgba(245,235,210,.3)" stroke-width="1"/>
-   <path class="rim" d="M0 6 Q${w / 2} -4 ${w} 6" fill="none" stroke="rgba(245,235,210,.95)" stroke-width="4" stroke-linecap="round"/></svg>`;
-}
+const netLv = () => gearFx().netLv;
+const netSvg = (w, cls) => netSvgDraw(w, cls, netLv());
 function buildNet(F) {
   net.w = (COARSE ? TUNE.netTouch : TUNE.netMouse) * Math.max(.75, F.SCALE) * gearFx().net;
   netEl = document.createElement('div'); netEl.className = 'net'; netEl.innerHTML = netSvg(net.w, 'netsvg'); netEl.style.display = 'none';

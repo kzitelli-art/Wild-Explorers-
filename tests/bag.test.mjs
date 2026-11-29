@@ -1,4 +1,4 @@
-// The Backpack: gear and supplies, how supplies arrive (daily gift, finished tasks, merit badges),
+// The Backpack: gear and supplies, how supplies arrive (found on the trail, finished tasks, merit badges),
 // and what they do (snake hook, bug repellent, special bait, anti-venom).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -35,7 +35,7 @@ for (const vp of [PHONE, TABLET]) test(`backpack at ${vp.name}: earned gear in p
   assert.ok(await hook.evaluate(e => e.classList.contains('locked')), 'two snakes seen (one only spotted) is not enough for the snake hook');
   assert.match(await hook.innerText(), /Find 1 more snake/);
   assert.deepEqual(await page.locator('.bgsupply').evaluateAll(els => els.map(e => [e.querySelector('b').textContent, e.querySelector('.bgcount').textContent])),
-    [['Anti-venom', '3'], ['Special bait', '0'], ['Bug repellent', '12']]);
+    [['Anti-venom', '3 / 5'], ['Special bait', '0 / 5'], ['Bug repellent', '12 / 5']]);
   // tap one: a small sheet with its picture and how to get more
   await tap(h, page.locator('[data-supply=repel]'));
   await page.waitForSelector('#sheet.on .bgsheet');
@@ -62,26 +62,8 @@ test('his real collection: the kit he earned is in the Backpack, the supplies st
   await page.waitForSelector('#backpackview .bgitem');
   assert.match(await page.locator('#bggear .bgitem.got').first().innerText(), /Catching cup|Field gloves|Pro gloves/);
   assert.ok(await page.locator('#bggear .bgitem.got').count() >= 2);
-  assert.deepEqual(await page.locator('.bgcount').allInnerTexts(), ['0', '0', '0']);
+  assert.deepEqual(await page.locator('.bgcount').allInnerTexts(), ['0 / 5', '0 / 5', '0 / 5']);
   assert.deepEqual((await readSave(page)).bag, { antivenom: 0, bait: 0, repel: 0 });
-  await h.ctx.close();
-});
-
-test('the daily gift: one supply, the first time each day, once per explorer', async () => {
-  const h = await open(browser, TABLET, { place: null, init: init(base(), { gift: true }) });
-  const { page } = h;
-  assert.ok((await page.evaluate(() => window.__toasts)).some(t => /^Today's gift: 1 (anti-venom|special bait|bug repellent)$/.test(t)), 'a small toast says what it is');
-  let b = (await readSave(page)).bag;
-  assert.equal(sum(b), 1, 'one supply');
-  assert.match(await page.evaluate(() => localStorage.getItem('cc-gift.p1')), /^\d{4}-\d+-\d+$/);
-  // open the game again (Change explorer, then Play) the same day: nothing more
-  await again(h);
-  assert.equal(sum((await readSave(page)).bag), 1, 'the same day again: no second gift');
-  // a new day: another one
-  await page.evaluate(() => localStorage.setItem('cc-gift.p1', '2001-1-1'));
-  await again(h);
-  assert.equal(sum((await readSave(page)).bag), 2);
-  assert.deepEqual(h.errors, []);
   await h.ctx.close();
 });
 
@@ -109,9 +91,9 @@ test('merit badges pay one anti-venom each, once, and the badges he already has 
   const i = init(V3.data); i.content += `;(${pre})()`;
   const h = await open(browser, TABLET, { place: null, init: i });
   const { page } = h;
-  assert.equal((await readSave(page)).bag.antivenom, 10, 'ten badges, ten vials');
+  assert.equal((await readSave(page)).bag.antivenom, 5, 'ten badges, but he carries only five');
   await again(h);
-  assert.equal((await readSave(page)).bag.antivenom, 10, 'paid once');
+  assert.equal((await readSave(page)).bag.antivenom, 5, 'paid once');
   await h.ctx.close();
   // a save with no record of payment at all (every older save) is not paid retroactively
   const h2 = await open(browser, TABLET, { place: null, init: init(V3.data) });

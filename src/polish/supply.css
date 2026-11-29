@@ -1,0 +1,48 @@
+/* Supplies found on the trail, the carry limit, and tools that look different at each level. */
+
+/* a sparkle on the cover that hides a supply when he is close: small, quiet, never a label */
+.tspot.glint .tsh{display:block;position:absolute;left:50%;top:-6px;width:0;height:0;pointer-events:none;z-index:3}
+.tspot.glint .tsh::before,.tspot.glint .tsh::after{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;background:var(--gold);
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:supglint 1.5s ease-in-out infinite;opacity:0}
+.tspot.glint .tsh::after{left:12px;top:-22px;width:12px;height:12px;animation-delay:.6s}
+@keyframes supglint{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(25deg)}}
+
+/* the find moment: the picture rises out of the cover, one line, then he is back on the trail */
+.supplyfind{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:var(--s3);
+  padding:var(--s4) var(--s5);background:var(--card);color:var(--card-ink);border-radius:var(--r-card);box-shadow:var(--lift);max-width:min(86%,360px);text-align:center;cursor:pointer;animation:supin .24s ease-out}
+.supplyfind.off{opacity:0;transition:opacity .25s}
+.supplyfind .sfpic{display:block;animation:suprise .7s cubic-bezier(.3,1.4,.5,1) both}
+.supplyfind .bgicon{color:var(--card-ink)}
+.supplyfind .sfline{font:var(--t-head)}
+.supplyfind.full .sfpic{opacity:.6}
+@keyframes supin{from{opacity:0;transform:translate(-50%,-30%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes suprise{from{transform:translateY(46px) scale(.5);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.supplyfind,.supplyfind .sfpic,.tspot.glint .tsh::before,.tspot.glint .tsh::after{animation:none}.tspot.glint .tsh::before{opacity:.9}}
+
+/* Backpack counts: "3 / 5", and quietly gold-on-full */
+.bgsupply[aria-label$=": 0"] .bgicon{opacity:1}
+.bgsupply[aria-label*=": 0 of"] .bgicon{opacity:.55}
+.bgsupply .bgcount.full{color:var(--gold)}
+
+/* tools: three different drawings, one per level */
+.cup.lv1 .rim,.cup.lv2 .rim{stroke:rgba(245,235,210,.75);stroke-width:2.5}
+.cup.lv1.cooling .rim,.cup.lv2.cooling .rim{stroke:rgba(245,235,210,.25)}
+.cup.cooling .tintrim,.cup.cooling .tintrim2,.cup.cooling .handle{opacity:.6}
+.net:not(.set):not(.ghost) .rimcol{opacity:.45}
+.fishing .rodgrip{stroke:#3b2a18}
+.fishing .reelbody{fill:#4a4a4a;stroke:#2b2620;stroke-width:2.5}
+.fishing .reelhub{fill:#d8d2c2}
+.fishing .reelhandle{stroke:#d8d2c2}
+.fishing.lv0 .rodgrip,.fishing.lv0 .reel{display:none}
+.fishing.lv0 .rod{stroke-width:5}
+.fishing.lv1 .rod{stroke:#5b3d22;stroke-width:7}
+.fishing.lv1 .reelbody{fill:#6a6a6a}
+.fishing.lv2 .rod{stroke:#2b2620;stroke-width:7}
+.fishing.lv2 .rodgrip{stroke:var(--gold)}
+.fishing.lv2 .reelbody{fill:var(--gold);stroke:#2b2620}
+.fishing.lv2 .reelhub{fill:#2b2620}
+.fishing.lv2 .reelhandle{stroke:#2b2620}
+.bgicon .tint{stroke:var(--go)}
+.bgicon .tint.t2{stroke:var(--gold)}
+.bgitem .bgicon .tint,.bgsheet .bgicon .tint{stroke:var(--go)}
+.bgitem .bgicon .tint.t2,.bgsheet .bgicon .tint.t2{stroke:var(--gold)}

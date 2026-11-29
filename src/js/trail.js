@@ -8,7 +8,9 @@
    Nothing here is shown as a number or a meter. The day is the light.
    Each day's layout comes from a seed, so tomorrow's woods are different. */
 import { HABITATS, SITES, REGIONS, byId, art, artFit } from './data.js';
-import { blocked, restingMin } from './stamina.js';
+import { blocked, restingMin, useTurn } from './stamina.js';
+import { gainSupply, supplyName, introduce, iconSvg } from './backpack.js';
+import { currentId } from './explorers.js';
 import { S } from './state.js';
 import { F, flip, stageScenery, streamLine } from './field.js';
 import { coverArt } from './covers.js';
@@ -17,6 +19,7 @@ import { avatar, petSvg, wornPet, buddyOf } from './character.js';
 import { kit, isOpen, lockOf, badgeBook } from './progress.js';
 import { conditions, SEASON_WORD } from './conditions.js';
 import { SFX, ambient, hush } from './sound.js';
+import { gearLevel, bobberSvg } from './gear.js';
 import { $, openSheet, closeSheet, spk, esc } from './ui.js';
 
 export const TRAIL_TUNE = { walk: 185, wade: 112, reach: 60, hear: 540, reveal: 190,
@@ -60,7 +63,8 @@ const under = (t, p) => Math.hypot(p.x - t.x, p.y - (t.y - t.r * .55)) < t.r * .
 /* ---------- laying out a day ---------- */
 function layout() {
   const d = new Date();
-  rng = mulberry(hash(`${T.region}${WD.area === 'home' ? '' : '/' + WD.area}-${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${dayNo()}`));
+  T.seed = `${T.region}${WD.area === 'home' ? '' : '/' + WD.area}-${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${dayNo()}`;
+  rng = mulberry(hash(T.seed));
   const taken = [{ ...CAMP, r: 230 }];
   T.signs = WD.links.map(l => { const p = signAt(l); taken.push({ ...p, r: 110 }); return { ...l, ...p }; });
   const free = (p, r) => taken.every(q => dist(p, q) > r + q.r);
@@ -107,6 +111,37 @@ function layout() {
   for (let i = 0; i < 46; i++) { const p = { x: R(40, W - 40), y: R(40, H - 40) }; if (!inCreek(p.x, p.y, 20) && !inPond(p.x, p.y, 30)) T.decor.push({ ...p, kind: Math.floor(R(0, 4)), s: R(.7, 1.3) }); }
   const doneHere = (T.done || (T.done = {}))[WD.area] || (T.done[WD.area] = new Set());
   T.spots.forEach((s, i) => { s.i = i; s.rec = { type: s.type, el: null, done: doneHere.has(i) }; s.rustleAt = R(.6, 3.5); });
+  hideSupply();
+}
+
+/* ---------- the day's hidden supply: one land spot per area hides one instead of animals ---------- */
+/** which supply this day and area hides: bug repellent 40%, special bait 30% (only where the region has fishing, else repellent), anti-venom 30% */
+export function supplyOfDay(seed, hasFishing) {
+  const r = mulberry(hash(seed + '/supply'))(), roll = mulberry(hash(seed + '/which'))();
+  return { pick: r, id: roll < .4 ? 'repel' : roll < .7 ? (hasFishing ? 'bait' : 'repel') : 'antivenom' };
+}
+const regionFishes = () => { const r = REGIONS.find(x => x.id === T.region); return !!r && r.habitats.some(h => HABITATS[h] && HABITATS[h].encounter === 'fish'); };
+const foundKey = () => 'cc-supply-found.' + (currentId() || '');
+const foundToday = () => { try { return (JSON.parse(localStorage.getItem(foundKey())) || []).includes(T.seed); } catch (e) { return false; } };
+function hideSupply() {
+  T.spots.forEach(s => { delete s.supply; });
+  const cand = T.spots.filter(s => s.habitat === WD.land && !s.fishing); if (!cand.length || foundToday()) return;
+  const { pick, id } = supplyOfDay(T.seed, regionFishes());
+  cand[Math.floor(pick * cand.length)].supply = id;
+}
+/** the short moment after turning over the hiding spot: the picture rises out of the cover, one line, then back on the trail */
+function findSupply(s) {
+  const id = s.supply, added = gainSupply(id), name = supplyName(id);
+  try { const k = foundKey(), a = JSON.parse(localStorage.getItem(k)) || []; localStorage.setItem(k, JSON.stringify([...a.slice(-20), T.seed])); } catch (e) {}
+  s.rec.done = true; s.el.classList.remove('glint'); s.el.classList.add('flipped', 'spent');
+  T.found = { id, added: added > 0 };
+  document.querySelectorAll('.supplyfind').forEach(n => n.remove());
+  const el = document.createElement('div'); el.className = 'supplyfind' + (added ? '' : ' full'); el.setAttribute('role', 'status'); el.dataset.supply = id;
+  el.innerHTML = `<span class="sfpic">${iconSvg(id, 96)}</span><b class="sfline">${added ? `You found ${esc(name)}!` : `Your pack is full of ${esc(name)}`}</b>`;
+  patchEl.appendChild(el); SFX[added ? 'found' : 'nope'](); hop();
+  const gone = () => { el.classList.add('off'); setTimeout(() => el.remove(), 300); };
+  el.addEventListener('click', gone); setTimeout(gone, 3400);
+  introduce(id);
 }
 
 /* ---------- drawing it ---------- */
@@ -327,6 +362,7 @@ function tick(now) {
     if (s.rec.done) continue;
     const d = dist(me, s);
     s.el.classList.toggle('near', d < 130);
+    if (s.supply) { s.el.classList.toggle('glint', d < 160); continue; }       // it sparkles instead of rustling
     s.rustleAt -= dt;
     if (s.rustleAt <= 0) { s.rustleAt = d < 260 ? 1.4 + Math.random() * 1.6 : 3 + Math.random() * 4;
       if (d < TRAIL_TUNE.hear && D.t < 1.05) { s.fishing ? (d < 300 && SFX.plip()) : SFX.rustle(Math.max(.15, 1 - d / TRAIL_TUNE.hear)); s.el.classList.remove('rustle'); void s.el.offsetWidth; s.el.classList.add('rustle'); if (s.habitat === 'forest') leaves(s.x, s.y - 10, 3); } }
@@ -376,13 +412,13 @@ function tick(now) {
 /* standing on the boulder: just the rod and the bobber out in the deep pool */
 const rockRodSvg = () => `<svg width="150" height="96" viewBox="0 0 150 96"><ellipse cx="112" cy="36" rx="16" ry="6" fill="none" stroke="rgba(235,245,245,.7)" stroke-width="1.6" class="tring" style="transform-origin:112px 36px"/>
   <path d="M40 70 L100 8" stroke="#5b3d22" stroke-width="4" stroke-linecap="round"/><path d="M100 8 Q112 18 112 34" fill="none" stroke="rgba(250,250,240,.9)" stroke-width="1.3"/>
-  <circle cx="112" cy="35" r="6" fill="#f4f1ea" stroke="#2b2620" stroke-width="1.6"/><path d="M106 35 A6 6 0 0 1 118 35Z" fill="#e2412f" stroke="#2b2620" stroke-width="1.6"/></svg>`;
+  <g transform="translate(112 36) scale(.6)">${bobberSvg(gearLevel('rod'))}</g></svg>`;
 const holeSvg = () => `<svg width="150" height="96" viewBox="0 0 150 96"><ellipse cx="96" cy="58" rx="52" ry="26" fill="#2f6b78" opacity=".55"/>
   <ellipse cx="104" cy="58" rx="16" ry="6" fill="none" stroke="rgba(235,245,245,.7)" stroke-width="1.6" class="tring"/>
   <rect x="10" y="40" width="72" height="30" rx="3" fill="#8a6239" stroke="#3b2a18" stroke-width="2.5"/>
   <path d="M10 50 H82 M10 60 H82" stroke="#5e4126" stroke-width="2"/><rect x="14" y="66" width="6" height="16" fill="#5e4126"/><rect x="72" y="66" width="6" height="16" fill="#5e4126"/>
-  <path d="M30 44 L92 6" stroke="#5b3d22" stroke-width="4" stroke-linecap="round"/><path d="M92 6 Q104 30 104 54" fill="none" stroke="rgba(250,250,240,.9)" stroke-width="1.3"/>
-  <circle cx="104" cy="55" r="6" fill="#f4f1ea" stroke="#2b2620" stroke-width="1.6"/><path d="M98 55 A6 6 0 0 1 110 55Z" fill="#e2412f" stroke="#2b2620" stroke-width="1.6"/></svg>`;
+  <path d="M30 44 L92 6" stroke="${gearLevel('rod') === 2 ? '#2b2620' : '#5b3d22'}" stroke-width="${3 + gearLevel('rod')}" stroke-linecap="round"/><path d="M92 6 Q104 30 104 54" fill="none" stroke="rgba(250,250,240,.9)" stroke-width="1.3"/>
+  <g transform="translate(104 56) scale(.6)">${bobberSvg(gearLevel('rod'))}</g></svg>`;
 
 /* ---------- touching a log ---------- */
 function open(s) {
@@ -392,11 +428,12 @@ function open(s) {
   if (why) { SFX.nope(); F.say(why); return; }
   if (s.fishing && !isOpen(s.habitat)) { const lock = lockOf(s.habitat); SFX.nope(); F.say('A good fishing hole. You need a fishing rod. ' + (lock ? lock.text : '')); return; }
   hush(); SFX.thud(); leaves(s.x, s.y, 6);
-  s.el.classList.remove('fresh', 'near', 'rustle');
+  s.el.classList.remove('fresh', 'near', 'rustle', 'glint');
   T.day.t = Math.min(1.2, T.day.t + TRAIL_TUNE.dayPerFlip);
   try { localStorage.setItem('cc-trail-taught', '1'); } catch (e) {}
   patchEl.querySelectorAll('.thand').forEach(n => n.remove());
   if (doneHere) doneHere.add(s.i);
+  if (s.supply) { useTurn(); setTimeout(() => findSupply(s), 260); return; }       // a turn like any other, but no catch round
   F.habitat = s.habitat; stageScenery();
   setTimeout(() => flip(s.rec), 260);            // long enough to see the log rock
 }

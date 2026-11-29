@@ -6,7 +6,7 @@ import { critArt } from '../render.js';
 import { rOf } from '../research.js';
 import { makeCrit, rollSize, SHADOW } from '../field.js';
 import { SFX } from '../sound.js';
-import { gearFx } from '../gear.js';
+import { gearFx, cupSvg } from '../gear.js';
 import { hasHook, isSnake, offerRepellent, dropRepellent } from '../backpack.js';
 
 let cupEl = null, shadowEl = null, dirty = true, pending = null, freezeT = null, stungOnce = false;
@@ -20,12 +20,7 @@ const cup = { x: -999, y: -999, ready: true };
 function buildCup(F) {
   const R = F.CUPR, D = R * 2 + 26;
   cupEl = document.createElement('div'); cupEl.className = 'cup lv' + gearFx().hands;
-  cupEl.innerHTML = `<svg width="${D}" height="${D}" viewBox="0 0 ${D} ${D}">
-  <ellipse class="rim" cx="${D / 2}" cy="${D / 2}" rx="${R}" ry="${R}"
-   fill="rgba(255,255,255,.08)" stroke="rgba(245,235,210,.75)" stroke-width="2.5"/>
-  <ellipse cx="${D / 2}" cy="${D / 2}" rx="${R * .72}" ry="${R * .72}" fill="none"
-   stroke="rgba(245,235,210,.25)" stroke-width="1"/>
-  <circle cx="${D / 2}" cy="${D / 2}" r="2" fill="rgba(245,235,210,.7)"/></svg>`;
+  cupEl.innerHTML = cupSvg(D, R, gearFx().hands);
   F.stage.appendChild(cupEl);
   shadowEl = document.createElement('div'); shadowEl.className = 'shadow';
   shadowEl.style.width = shadowEl.style.height = (R * 2 + 2) + 'px';

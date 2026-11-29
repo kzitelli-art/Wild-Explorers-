@@ -12,7 +12,7 @@ import { initTabs, initSpeech, whenShown, whenTappedAgain, toast, show } from '.
 import { initDebug, RASTER, RENDERER } from './render.js';
 import { F, initField, toMap, enterHabitat } from './field.js';
 import { renderMe, paintFace } from './me.js';
-import { renderBackpack, dailyGift, checkGear } from './backpack.js';
+import { renderBackpack, checkGear } from './backpack.js';
 import { pickFish } from './encounters/fish.js';
 import { SITES } from './data.js';
 import * as progress from './progress.js';
@@ -38,7 +38,7 @@ const enter = r => {
   boot = r || boot; if (window.__cc) window.__cc.boot = boot;
   museum.sel = null; paintFace(); show('field'); toMap(); renderCase(); renderGuide(); tally();
   if (r && r.place && !(QS0.get('start') === 'map')) enterHabitat(r.place);      // straight back to where he was
-  if (!boot.locked) { dailyGift(); checkGear(); }                                 // the first time each day: one random supply
+  if (!boot.locked) checkGear();
   if (boot.locked) toast('This collection was saved by a newer version of the game. Nothing will be changed.');
 };
 initWho(enter);
