@@ -8,7 +8,10 @@
   {"name": "Pith helmet", "earn": {"badges": 25}, "how": "Find 25 different animals."},
   {"name": "Headlamp", "earn": {"region": "sonoran", "n": 1}, "how": "Find an animal in the Sonoran Desert."},
   {"name": "Leaf crown", "earn": {"region": "amazon", "n": 1}, "how": "Find an animal in the Amazon."},
-  {"name": "Horn helmet", "earn": {"species": ["eastern-hercules-beetle", "hercules-beetle"]}, "how": "Catch a Hercules beetle."}
+  {"name": "Horn helmet", "earn": {"species": ["eastern-hercules-beetle", "hercules-beetle"]}, "how": "Catch a Hercules beetle."},
+  {"name": "Desert hat", "earn": {"region": "sonoran", "n": 5}, "how": "Find 5 animals in the Sonoran Desert."},
+  {"name": "Rainforest hat with net", "earn": {"region": "amazon", "n": 5}, "how": "Find 5 animals in the Amazon."},
+  {"name": "Baobab cap", "earn": {"region": "madagascar", "n": 5}, "how": "Find 5 animals in Madagascar."}
  ],
  "hairStyle": [
   {"name": "Short"}, {"name": "Curly"}, {"name": "Long"}, {"name": "Ponytail"}, {"name": "Buzz"}, {"name": "Bun"}, {"name": "Braids"}
@@ -29,13 +32,15 @@
  "pack": [
   {"name": "No bag"},
   {"name": "Satchel"},
-  {"name": "Explorer pack", "earn": {"badges": 15}, "how": "Find 15 different animals."}
+  {"name": "Explorer pack", "earn": {"badges": 15}, "how": "Find 15 different animals."},
+  {"name": "Canopy pack", "earn": {"region": "amazon", "n": 10}, "how": "Find 10 animals in the Amazon."}
  ],
  "pet": [
   {"name": "No pet"},
   {"name": "Trail pup", "earn": {"badges": 8}, "how": "Find 8 different animals."},
   {"name": "Tree frog", "earn": {"habitat": "creek", "n": 5}, "how": "Net 5 different animals in the creek."},
-  {"name": "Box turtle", "earn": {"regions": 4}, "how": "Find an animal in all four places on the map."}
+  {"name": "Box turtle", "earn": {"regions": 4}, "how": "Find an animal in all four places on the map."},
+  {"name": "Lemur plush", "earn": {"region": "madagascar", "n": 10}, "how": "Find 10 animals in Madagascar."}
  ],
  "colors": {
   "skin": ["#f6d7b8", "#e8b98c", "#c98e5e", "#9a6238", "#6b4226", "#d9a77a"],

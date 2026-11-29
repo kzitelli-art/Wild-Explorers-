@@ -71,9 +71,17 @@ export async function play(h, name = 'Sam') {
   if (!h.keepPin) await notNow(h);
   await toMap(h);
 }
+/** his face in the top bar opens the quick outfit sheet; Me is one tap on from there */
+export async function toMe(h) {
+  const { page } = h;
+  await tap(h, page.locator('#mebtn'));
+  await page.waitForSelector('#sheet.on #q-me');
+  await tap(h, page.locator('#q-me'));
+  await page.waitForSelector('#v-me.on #me .mecard');
+}
 export async function setName(h, name) {
   const { page } = h;
-  await tap(h, page.locator('.tab[data-v=me]'));
+  await toMe(h);
   await tap(h, page.locator('#namebtn'));
   await page.fill('#n-name', name);
   await tap(h, page.locator('#n-ok'));

@@ -1,0 +1,54 @@
+/* ===== The explorer's look: gear drawn on him, the quick outfit sheet, Wear it ===== */
+
+/* on the trail: waders, the net and the rod show only when the moment needs them */
+.tme .avatar .g-wet,.tme .avatar .g-water,.tme .avatar .g-net,.tme .avatar .g-rod{display:none}
+.tme.wet .avatar .g-wet,.tme.wet .avatar .g-water,.tme.wet .avatar .g-net{display:inline}
+.tme.wet .avatar .g-hold{display:none}
+.tme.atfish .avatar .g-rod{display:inline}
+.tme.atfish .avatar .g-hold,.tme.atfish .avatar .g-net{display:none}
+
+/* the quick outfit sheet: him, big, then one row of pictures per thing he can swap */
+.quick{display:flex;flex-direction:column;align-items:stretch}
+.quick .qprev{align-self:center;display:grid;place-items:center;width:200px;height:196px;margin:0 auto var(--s2);border-radius:var(--r-card);
+ background:radial-gradient(circle at 50% 40%,#e9f0dc,#cfdcbc)}
+.quick .qprev .withpet{display:flex;align-items:flex-end}
+.quick .qprev svg.avatar{height:180px;width:auto;display:block}
+.qrow{margin:var(--s3) 0 0}
+.qlab{font:700 17px/1.25 var(--read);color:var(--card-ink);margin:0 0 var(--s1)}
+.qopts{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.qopt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;box-sizing:border-box;
+ width:calc(25% - 6px);min-width:76px;min-height:104px;padding:var(--s1) var(--s1) var(--s2);margin:0;
+ background:rgba(36,31,25,.06);border:2px solid transparent;border-radius:var(--r-ctl);color:var(--card-ink);cursor:pointer}
+.qopt:hover{background:rgba(36,31,25,.1);color:var(--card-ink)}
+.qopt.on{border-color:var(--gold);background:rgba(240,180,41,.18)}
+.qopt i{font:15px/1.2 var(--read);font-style:normal;text-align:center;color:var(--card-ink)}
+.qopt svg.avatar{width:auto;height:64px;display:block}
+.qopt svg.avatar:not(.head){height:78px}
+.qopt .qnone{display:grid;place-items:center;height:56px;font:var(--t-small);color:var(--card-dim)}
+.qopt.fresh::after{content:'\2605';position:absolute;top:2px;right:6px;color:var(--gold);font-size:18px;line-height:1}
+@media (max-width:480px){.qopt{width:calc(33.3% - 6px);min-width:0}}
+.qend{display:flex;flex-direction:column;align-items:center;gap:var(--s1);margin-top:var(--s5)}
+.qdone{width:100%;max-width:360px;min-height:56px;border:0;border-radius:999px;background:var(--go);color:var(--go-ink);font:700 18px/1 var(--read)}
+.qdone:hover{background:var(--go-press);color:var(--go-ink)}
+.qlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--s5)}
+.qquiet{min-height:44px;padding:0 var(--s1);border:0;background:none;color:var(--card-dim);font:600 16px/1.2 var(--read);text-decoration:underline;text-underline-offset:3px;border-radius:0}
+.qquiet:hover{background:none;color:var(--card-ink)}
+
+/* Wear it: a new thing to put on, a card at the top that waits for him */
+#wearit{position:fixed;left:50%;top:16px;z-index:330;display:flex;flex-direction:column;align-items:stretch;gap:var(--s2);width:min(340px,calc(100vw - 32px));box-sizing:border-box;
+ padding:var(--s4);border-radius:var(--r-card);background:var(--card);color:var(--card-ink);box-shadow:var(--lift),0 0 0 3px var(--gold);
+ pointer-events:none;opacity:0;transform:translate(-50%,-30px);transition:opacity .2s ease-out,transform .24s ease-out}
+#wearit.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#wearit .rwpic{display:grid;place-items:center;height:136px;border-radius:var(--r-ctl);background:radial-gradient(circle at 50% 40%,#e9f0dc,#cfdcbc)}
+#wearit .rwpic svg.avatar{height:128px;width:auto}
+#wearit .rwpic svg.avatar.head{height:104px}
+#wearit .rwtext{text-align:center}
+#wearit b{display:block;font:var(--t-head);color:var(--card-ink)}
+#wearit span{display:block;font:var(--t-small);color:var(--card-dim)}
+#wearit .rwbtns{display:flex;flex-direction:column;align-items:center;gap:var(--s1)}
+#wearit .rwgo{width:100%;min-height:56px;border:0;border-radius:999px;background:var(--go);color:var(--go-ink);font:700 18px/1 var(--read)}
+#wearit .rwgo:hover{background:var(--go-press)}
+#wearit .rwlater{min-height:44px;border:0;background:none;color:var(--card-dim);font:600 16px/1.2 var(--read);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){#wearit{transition:opacity .2s}}
+.qopt b,.qopt span,.qopt i{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.15}
+.qopt{min-height:104px;padding-left:4px;padding-right:4px}

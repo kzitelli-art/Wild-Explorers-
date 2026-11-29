@@ -50,6 +50,11 @@ test('no screen is wider than a phone', async () => {
     await tap(h, page.locator(`.tab[data-v=${v}]`)); await page.waitForTimeout(250);
     const [doc, win] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
     assert.ok(doc <= win, `${v}: the page is ${doc}px wide on a ${win}px screen`);
+    if (v === 'me') {                          // the face opened the quick outfit sheet: Me itself is one tap on
+      await tap(h, page.locator('#q-me')); await page.waitForSelector('#v-me.on .mecard');
+      const [d2, w2] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      assert.ok(d2 <= w2, `me: the page is ${d2}px wide on a ${w2}px screen`);
+    }
   }
   await h.ctx.close();
 });
@@ -76,6 +81,8 @@ test('phone tabs never overlap, even while resting', async () => {
   assert.ok(await page.locator('#mebtn svg.avatar').count(), 'it shows his face');
   assert.equal(await page.locator('nav .tab[data-v=me]:not(.face)').count(), 0, 'Me is no longer a word in the tab row');
   await tap(h, page.locator('#mebtn'));
+  await page.waitForSelector('#sheet.on .quick .qprev svg.avatar');      // the face opens the quick outfit sheet; Me is one tap on
+  await tap(h, page.locator('#q-me'));
   await page.waitForSelector('#v-me.on #me .mecard');
   assert.equal(await page.locator('#mebtn.on').count(), 1, 'the face shows it is open');
   await shot(h, 'nav-resting');

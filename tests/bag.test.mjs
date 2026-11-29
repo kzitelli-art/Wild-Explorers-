@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, VIEWPORTS, ROOT, open, tap, play, readSave, flipAndCatch, shot } from './helpers.mjs';
+import { chromium, VIEWPORTS, ROOT, open, tap, play, readSave, flipAndCatch, shot, toMe } from './helpers.mjs';
 
 const [PHONE, TABLET] = VIEWPORTS;
 const V3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/v3-export.json'), 'utf8'));
@@ -17,7 +17,7 @@ const base = extra => ({ found: {}, placed: [], research: {}, profile: { name: '
 const found = ids => Object.fromEntries(ids.map(id => [id, { state: 'caught', place: 'x' }]));
 const sum = b => b.antivenom + b.bait + b.repel;
 /** back to the title screen and in again, which is what opening the game again does for this */
-const again = async h => { await tap(h, h.page.locator('#mebtn')); await tap(h, h.page.locator('#meswitch')); await play(h, 'Sam'); await h.page.waitForTimeout(500); };
+const again = async h => { await toMe(h); await tap(h, h.page.locator('#meswitch')); await play(h, 'Sam'); await h.page.waitForTimeout(500); };
 let browser;
 test.before(async () => { browser = await chromium.launch(); });
 test.after(async () => { await browser.close(); });

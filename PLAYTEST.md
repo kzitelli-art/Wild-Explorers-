@@ -197,3 +197,5 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Title page: do New player and Existing player read clearly to Zayn, and does he pick the right one? Try making an explorer called "zayn" on another browser: it should say the name is taken and let you change it to "Zayn W" right above the pad.
 - Walk up to a cover that sparkles and turn it over: does Zayn understand the picture and "You found ..." line, and does he go looking for more sparkles on the next day?
 - Compare the cup, net and fishing rod at the three levels on the iPad: can he tell them apart at a glance, and does the cup handle stay out of the way of tapping?
+- New explorer drawing: tap his face in the top bar. Does Zayn understand that tapping a hat picture puts it on him straight away, and does he find "Me & grown-ups" when you need it? Check the small face in the top bar still reads as him on the iPad.
+- Wear it: when a new hat or pet is earned mid-catch, does the card at the top get in the way of naming or pinning? Does he tap Wear it, and walk into the creek to see the waders and net appear?

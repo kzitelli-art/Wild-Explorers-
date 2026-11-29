@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, VIEWPORTS, ROOT, open, tap, go, newExplorer, setName, toMap, playRound, readSave, shot, URL0, pinFirst } from './helpers.mjs';
+import { chromium, VIEWPORTS, ROOT, open, tap, go, newExplorer, setName, toMap, playRound, readSave, shot, URL0, pinFirst, toMe } from './helpers.mjs';
 import { serve } from '../tools/serve.mjs';
 
 const [PHONE, TABLET, DESKTOP] = VIEWPORTS;
@@ -84,7 +84,7 @@ test("Zayn's collection stays his; a second explorer starts empty; switching kee
   const { page } = h;
   assert.match(await page.locator('.mapme').innerText(), /Zayn[\s\S]*22 badges/, 'one explorer goes straight in');
   const before = await page.evaluate(() => localStorage.getItem('creek-catcher-v2'));
-  await tap(h, page.locator('.tab[data-v=me]'));
+  await toMe(h);
   await tap(h, page.locator('#meswitch'));
   await page.waitForSelector('#v-who.on #playbtn[data-who=p1]');
   assert.match(await page.locator('#playbtn').innerText(), /Zayn\s+22 badges/);
@@ -120,7 +120,7 @@ test('a backup file can join as a new explorer, photos and all', async () => {
   await page.waitForSelector('#sheet.on .recphoto');
   await tap(h, page.locator('#sheet #ok'));
   // Leo is still there, with his own empty museum and no photo
-  await tap(h, page.locator('.tab[data-v=me]')); await tap(h, page.locator('#meswitch'));
+  await toMe(h); await tap(h, page.locator('#meswitch'));
   await page.waitForSelector('#playbtn');
   const names = (await page.locator('.whocard[data-who] b').allInnerTexts()).join(' ');
   assert.match(names, /Zayn/); assert.match(names, /Leo/);

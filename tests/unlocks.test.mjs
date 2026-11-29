@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, VIEWPORTS, ROOT, open, tap } from './helpers.mjs';
+import { chromium, VIEWPORTS, ROOT, open, tap, toMe } from './helpers.mjs';
 import { REGIONS, SPECIES, HABITATS } from '../src/js/data.js';
 import { regionNeed, lockOf, kit } from '../src/js/progress.js';
 
@@ -76,7 +76,7 @@ test('ten badges open the desert, with one celebration', async () => {
   assert.match(await page.locator('#card').innerText(), /Night torch/);
   await tap(h, page.locator('#wo-later'));
   assert.equal(await page.locator('#map .region.world.locked').count(), 2);
-  await tap(h, page.locator('.tab[data-v=me]'));
+  await toMe(h);
   await tap(h, page.locator('.tab[data-v=field]'));
   await page.waitForSelector('#map .region.world');
   await page.waitForTimeout(500);

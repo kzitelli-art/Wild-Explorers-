@@ -52,6 +52,8 @@ const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.c
 const dayNo = () => { try { return +localStorage.getItem('cc-day') || 0; } catch (e) { return 0; } };
 const R = (a, b) => a + rng() * (b - a);
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+/* he changed what he is wearing (the quick outfit sheet, or Wear it): redraw him where he stands */
+addEventListener('cc-look', () => { const b = meEl && meEl.isConnected && meEl.querySelector('.tbody'); if (b) b.innerHTML = avatar(S.profile.look, S, 82, { trail: true }); });
 /* a pond in the middle of an area (the desert spring): he walks round it */
 const POND = { x: W * .52, y: H * .5, rx: 250, ry: 150 };
 const inPond = (x, y, pad = 0) => !!WD.pond && ((x - POND.x) / (POND.rx + pad)) ** 2 + ((y - POND.y) / (POND.ry + pad)) ** 2 < 1;
@@ -278,7 +280,7 @@ function build() {
     if (!up) ent('ttrunk', t.x, t.y, '<i></i>', t.y);
     t.el = ent('ttree' + (up ? ' up' : ''), t.x, t.y - t.r * .55, treeSvg(t), t.y + 2);
     if (T.spots.some(s => under(t, s)) || T.beams.some(b => under(t, b))) t.el.classList.add('thin'); });
-  meEl = ent('tme', T.me.x, T.me.y, `<span class="tsh"></span><span class="tbody">${avatar(S.profile.look, S, 82)}</span><span class="tbubble"></span>`, T.me.y);
+  meEl = ent('tme', T.me.x, T.me.y, `<span class="tsh"></span><span class="tbody">${avatar(S.profile.look, S, 82, { trail: true })}</span><span class="tbubble"></span>`, T.me.y);
   meEl.style.left = meEl.style.top = '0';
   T.pet = { x: T.me.x - 40, y: T.me.y + 4 };
   const pk = wornPet(S.profile.look);
@@ -390,6 +392,7 @@ function tick(now) {
   meEl.style.transform = `translate3d(${me.x.toFixed(1)}px,${me.y.toFixed(1)}px,0)`;
   meEl.style.zIndex = Math.round(me.y);
   meEl.classList.toggle('walk', walking); meEl.classList.toggle('wet', wet); meEl.classList.toggle('left', me.face < 0);
+  meEl.classList.toggle('atfish', !wet && T.spots.some(s => s.fishing && dist(s, me) < 150));   // by a fishing spot his rod is in his hand
   if (petEl) {                                       // the companion trots along a little behind
     const P = T.pet, gx = me.x - 42 * me.face, gy = me.y + 6, k = Math.min(1, dt * 3.2);
     const pm = Math.hypot(gx - P.x, gy - P.y); P.x += (gx - P.x) * k; P.y += (gy - P.y) * k;

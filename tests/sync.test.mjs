@@ -5,12 +5,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { chromium, VIEWPORTS, open, tap, makeExplorer, readSave, shot } from './helpers.mjs';
+import { chromium, VIEWPORTS, open, tap, makeExplorer, readSave, shot, toMe } from './helpers.mjs';
 import { serve, memory } from '../tools/serve.mjs';
 
 const [, TABLET] = VIEWPORTS;
 const V3 = JSON.parse(fs.readFileSync(new URL('./fixtures/v3-export.json', import.meta.url)));
 const seed = raw => { if (!localStorage.getItem('creek-catcher-v2')) localStorage.setItem('creek-catcher-v2', raw); };
+const meOf = async pg => { await pg.locator('#mebtn').tap(); await pg.locator('#q-me').tap(); await pg.waitForSelector('#v-me.on #me .mecard'); };
 let browser, srv, url;
 test.before(async () => { browser = await chromium.launch(); srv = await serve(0); url = `http://127.0.0.1:${srv.address().port}/`; });
 test.after(async () => { await browser.close(); srv.close(); srv.closeAllConnections && srv.closeAllConnections(); });
@@ -18,7 +19,7 @@ test.after(async () => { await browser.close(); srv.close(); srv.closeAllConnect
 test('turn on online saves on one iPad, enter the code on another: everyone comes over', async () => {
   // iPad A: Zayn's collection
   const a = await open(browser, TABLET, { url, offline: false, place: null, init: { content: `(${seed})(${JSON.stringify(JSON.stringify(V3.data))})` } });
-  await tap(a, a.page.locator('.tab[data-v=me]'));
+  await toMe(a);
   await a.page.waitForSelector('#g-on');
   await tap(a, a.page.locator('#g-on'));
   await a.page.waitForSelector('.famcode');
@@ -37,7 +38,7 @@ test('turn on online saves on one iPad, enter the code on another: everyone come
   await page.waitForSelector('#v-who.on #playbtn'); await tap(b, page.locator('#playbtn'));
   await makeExplorer(b, 'Leo');
   await page.waitForSelector('#v-field.on #map');
-  await tap(b, page.locator('.tab[data-v=me]'));
+  await toMe(b);
   await tap(b, page.locator('#g-code'));
   await page.fill('#g-in', code);
   await tap(b, page.locator('#g-ok'));
@@ -124,7 +125,7 @@ test('a secret number keeps the game: asked once on Play, and Existing player br
   await a.reload(); await a.waitForSelector('#startbtn'); await a.locator('#startbtn').tap();
   await a.waitForSelector('#map .world'); await a.waitForTimeout(300);
   assert.equal(await a.locator('#sheet.on').count(), 0, 'he is never asked again');
-  await a.locator('.tab[data-v=me]').tap();
+  await meOf(a);
   assert.match(await a.locator('#grownup').innerText(), /Zayn saves online as Zayn/);
 
   // a different browser, nothing stored: Existing player, his name, Next, then four dots and no tick
@@ -305,7 +306,7 @@ test('one iPad, two children: Zayn and Khai each save to their own account, neve
   await a.waitForFunction(() => !document.querySelector('#sheet.on'), null, { timeout: 8000 });
   const zUid = await uidIn(a, 'p1');
   // Khai makes his own explorer and picks a different number
-  await a.locator('.tab[data-v=me]').tap(); await a.locator('#meswitch').tap();
+  await meOf(a); await a.locator('#meswitch').tap();
   await a.waitForSelector('#v-who.on #whonew');
   await makeToPin(a, 'Khai');
   await digits(a, '1357');
@@ -319,7 +320,7 @@ test('one iPad, two children: Zayn and Khai each save to their own account, neve
   const zaynBefore = memory.get(`latest/${acctKey('zayn', '4821')}`);
   await a.evaluate(() => { const S = window.__cc.S; S.found.slug = { state: 'caught', place: 'x', wild: null, physical: null }; });
   await a.evaluate(k => { localStorage.setItem(k, JSON.stringify({ ...window.__cc.S, meta: { ...window.__cc.S.meta, saved: new Date(Date.now() + 1000).toISOString() } })); }, keyOf(kId));
-  await a.locator('.tab[data-v=me]').tap();
+  await meOf(a);
   assert.match(await a.locator('#grownup').innerText(), /Khai saves online as Khai[\s\S]*Also on this iPad: Zayn saves online as Zayn/);
   await a.evaluate(() => { const t = document.getElementById('toast'); if (t) t.classList.remove('on'); }); await a.waitForTimeout(400);
   await a.screenshot({ path: new URL('./screenshots/tablet-me-two-explorers.png', import.meta.url).pathname });
@@ -332,7 +333,7 @@ test('one iPad, two children: Zayn and Khai each save to their own account, neve
   // switch to Zayn: his save goes to his account only
   await a.locator('#meswitch').tap();
   await a.locator('.whocard[data-who="p1"]').tap(); await a.waitForSelector('#map .world');
-  await a.locator('.tab[data-v=me]').tap();
+  await meOf(a);
   assert.match(await a.locator('#grownup').innerText(), /Zayn saves online as Zayn[\s\S]*Khai saves online as Khai/);
   const khaiRaw = memory.get(`latest/${acctKey('khai', '1357')}`);
   await a.locator('#g-sync').tap();
@@ -365,7 +366,7 @@ test('"I\'ve played before" on an iPad where Khai is signed in: Zayn arrives, Kh
   const kId = await page.evaluate(() => JSON.parse(localStorage.getItem('creek-catcher-explorers')).current), kUid = await uidIn(page, kId);
   for (let i = 0; i < 20 && !uidsIn('Khai', '1357'); i++) await page.waitForTimeout(250);
   const khaiCred = await credIn(page, kId);
-  await page.locator('.tab[data-v=me]').tap(); await page.locator('#meswitch').tap();
+  await meOf(page); await page.locator('#meswitch').tap();
   await page.waitForSelector('#v-who.on #codebtn');
   assert.match(await page.locator('#codebtn').innerText(), /Not here\? Sign in/);
   await page.screenshot({ path: new URL('./screenshots/tablet-who-sign-in.png', import.meta.url).pathname });
@@ -565,7 +566,7 @@ test('leaderboard on two devices: Zayn 1st, Mia 2nd and "You", the pill on Pick 
   await page.setViewportSize({ width: 390, height: 844 });
 
   // A: a grown-up hides Zayn in Me
-  await a.locator('.tab[data-v=me]').tap();
+  await meOf(a);
   await a.waitForSelector('#g-board');
   assert.match(await a.locator('.boardopt').innerText(), /Show Zayn on the leaderboard/);
   await a.locator('#g-board').tap();

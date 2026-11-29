@@ -78,6 +78,9 @@ export function paintFace() {
   const el = $('faceart'); if (el) el.innerHTML = avatar(S.profile.look, S, 44, { head: true });
 }
 
+/* he changed what he is wearing somewhere else (the quick outfit sheet, Wear it): his face and Me follow */
+addEventListener('cc-look', () => { paintFace(); if (document.getElementById('v-me')?.classList.contains('on')) renderMe(); });
+
 export function renderMe() {
   paintFace();
   const rk = rank(), look = S.profile.look, bud = buddyOf();

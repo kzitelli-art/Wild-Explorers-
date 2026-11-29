@@ -12,6 +12,7 @@ import { initTabs, initSpeech, whenShown, whenTappedAgain, toast, show } from '.
 import { initDebug, RASTER, RENDERER } from './render.js';
 import { F, initField, toMap, enterHabitat } from './field.js';
 import { renderMe, paintFace } from './me.js';
+import { quickOutfit } from './character.js';
 import { renderBackpack, checkGear } from './backpack.js';
 import { pickFish } from './encounters/fish.js';
 import { SITES } from './data.js';
@@ -24,6 +25,8 @@ import { initSound } from './sound.js';
 import { initTrail, T as trail, TRAIL_TUNE } from './trail.js';
 
 initTabs(); initSpeech(); initDebug(); initStamina();
+// his face in the top bar opens the quick outfit sheet; Me (and the grown-ups' part) is one tap on from there
+document.getElementById('mebtn').onclick = () => quickOutfit();
 whenShown('museum', () => { resetTouch(); renderCase(); });
 whenShown('guide', () => renderGuide());
 whenShown('me', renderMe);

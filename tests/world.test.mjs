@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, VIEWPORTS, ROOT, open, tap, go, playRound, nameAll, readSave, shot } from './helpers.mjs';
+import { chromium, VIEWPORTS, ROOT, open, tap, go, playRound, nameAll, readSave, shot, toMe } from './helpers.mjs';
 
 const [PHONE, TABLET, DESKTOP] = VIEWPORTS;
 const V3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/v3-export.json'), 'utf8'));
@@ -123,7 +123,7 @@ for (const vp of [PHONE, TABLET]) test(`Badges at ${vp.name}: rank, merit badges
 for (const vp of [PHONE, TABLET]) test(`Me at ${vp.name}: his character and dress up, nothing else`, async () => {
   const h = await open(browser, vp, { place: null, init: withSave(V3.data) });
   const { page } = h;
-  await tap(h, page.locator('.tab[data-v=me]'));
+  await toMe(h);
   await page.waitForSelector('#me .mecard');
   assert.match(await page.locator('.merank').innerText(), /Level 4 · Field Naturalist/);
   assert.equal(await page.locator('#me .merit, #me .badges, #me .skill').count(), 0, 'badges live on Badges and in the Field Guide, not here');
@@ -131,8 +131,7 @@ for (const vp of [PHONE, TABLET]) test(`Me at ${vp.name}: his character and dres
   await tap(h, page.locator('.tab[data-v=backpack]'));
   assert.ok(await page.locator('#backpackview .bgitem.got').count() >= 2, 'his earned kit is in the Backpack');
   assert.match(await page.locator('#bggear').innerText(), /Waders/);
-  await tap(h, page.locator('#mebtn'));
-  await page.waitForSelector('#me .mecard');
+  await toMe(h);
   await shot(h, 'me');
   await tap(h, page.locator('#dress'));
   await page.locator('.dcol[data-col=vest][data-i="1"]').evaluate(e => e.click());

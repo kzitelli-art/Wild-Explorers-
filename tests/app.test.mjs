@@ -216,13 +216,13 @@ test('a button still works while another finger rests on the screen', async () =
   const { page } = h;
   await page.evaluate(() => {
     const mk = (id, el) => { const r = el.getBoundingClientRect(); return new Touch({ identifier: id, target: el, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }); };
-    const thumb = mk(1, document.body), tab = document.querySelector('.tab[data-v=me]'), finger = mk(2, tab);
+    const thumb = mk(1, document.body), tab = document.querySelector('.tab[data-v=badges]'), finger = mk(2, tab);
     const fire = (el, type, touches, changed) => el.dispatchEvent(new TouchEvent(type, { bubbles: true, touches, changedTouches: changed, targetTouches: touches }));
     fire(document.body, 'touchstart', [thumb], [thumb]);
     fire(tab, 'touchstart', [thumb, finger], [finger]);
     fire(tab, 'touchend', [thumb], [finger]);        // Safari sends no click here; the game must
   });
-  await page.waitForSelector('#v-me.on .mecard');
+  await page.waitForSelector('#v-badges.on');
   // and an error can never leave a sheet stuck open
   await tap(h, page.locator('.tab[data-v=museum]'));
   await tap(h, page.locator('#backup'));
