@@ -5,7 +5,7 @@
    same way they do for his own rank card. It is fetched in the background and
    drawn when it arrives, so it can never slow play; with no connection it is one
    calm line. Which explorers show is a grown-up's choice (Me > For grown-ups). */
-import { fetchBoard, syncState, canReach, boardHidden } from './sync.js';
+import { fetchBoard, savesOnline, canReach, boardHidden } from './sync.js';
 import { rankOf } from './progress.js';
 import { avatar } from './character.js';
 import { blank } from './save.js';
@@ -17,7 +17,7 @@ export const ordinal = n => n + ([, 'st', 'nd', 'rd'][(n % 100 >= 11 && n % 100 
 /** ties share a place: 22, 22, 9 -> 1, 1, 3 */
 export function placesOf(entries) { let p = 0; return entries.map((e, i) => (i && e.badges === entries[i - 1].badges ? p : (p = i + 1))); }
 export const placeFor = (entries, uid) => { const i = (entries || []).findIndex(e => e.uid === uid); return i < 0 ? 0 : placesOf(entries)[i]; };
-const signedIn = () => { const c = syncState(); return !!(c.on && (c.name || c.code)); };
+const signedIn = () => savesOnline(currentId());           // the explorer playing now
 const mine = () => { try { return { uids: explorers().map(e => uidOf(e.id)).filter(Boolean), me: uidOf(currentId()), id: currentId() }; } catch (e) { return { uids: [], me: null, id: null }; } };
 
 function row(e, place, myUids, meUid, note) {

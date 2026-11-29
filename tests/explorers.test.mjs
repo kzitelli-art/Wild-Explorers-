@@ -19,20 +19,29 @@ test('a new device makes an explorer in three steps; nothing says Zayn; the name
   const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(String(e)));
   await ctx.route(/^https?:\/\//, r => r.abort());
   await page.goto(URL0 + '?trail=0');
-  // the title page comes first: the name of the game and one Play, nothing else to decide
+  // the title page comes first: the name of the game and two equal doors, New player and Existing player (Kameron, 2026-11-29)
   await page.waitForSelector('#v-who.on .titlepage #startbtn');
   assert.match(await page.locator('.titlename').innerText(), /Wild\s+Explorers/);
-  assert.equal(await page.locator('#v-who.on button:visible').count(), 2, 'Play, and a quiet way back to a saved collection');
-  assert.match(await page.locator('#codebtn').innerText(), /played before/);
+  assert.equal(await page.locator('#v-who.on button:visible').count(), 2, 'New player and Existing player, nothing else');
+  assert.match(await page.locator('#newbtn').innerText(), /New player/);
+  assert.match(await page.locator('#startbtn').innerText(), /Existing player/);
+  const nb = await page.locator('#newbtn').boundingBox(), eb = await page.locator('#startbtn').boundingBox();
+  assert.ok(Math.abs(nb.width - eb.width) < 2 && Math.abs(nb.height - eb.height) < 2, 'the same size');
+  assert.ok(Math.abs(nb.y - eb.y) < 2, 'side by side on a tablet');
   assert.equal(await page.locator('nav').isVisible(), false, 'no tabs on the title page');
   await page.screenshot({ path: path.join(ROOT, 'tests/screenshots/tablet-title.png') });
+  await page.setViewportSize({ width: 390, height: 844 });
+  const nb2 = await page.locator('#newbtn').boundingBox(), eb2 = await page.locator('#startbtn').boundingBox();
+  assert.ok(eb2.y > nb2.y + nb2.height - 2 && Math.abs(nb2.width - eb2.width) < 2, 'stacked, the same size, on a phone');
+  await page.screenshot({ path: path.join(ROOT, 'tests/screenshots/phone-title.png') });
+  await page.setViewportSize({ width: 820, height: 1180 });
+  // Existing player with nobody here: the sign-in sheet (name, then number); closing it goes back to the title
   await page.locator('#startbtn').tap();
-  await page.waitForSelector('#v-who.on #playbtn');
+  await page.waitForSelector('#sheet.on #si-name');
+  await page.locator('.sheetx').tap();
+  await page.locator('#newbtn').tap();
   assert.ok(!/Zayn/.test(await page.locator('body').innerText()), 'no name is assumed');
-  assert.equal(await page.locator('.whocard').count(), 1, 'one card: make your explorer');
-  await page.screenshot({ path: path.join(ROOT, 'tests/screenshots/tablet-home-new.png') });
   const h = { page, ctx, vp: { ...TABLET }, errors };
-  await tap(h, page.locator('#playbtn'));
   // step 1: choose a look with big buttons
   await page.waitForSelector('.maker .mkdots');
   // one question on the screen at a time: skin first, then hair

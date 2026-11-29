@@ -11,8 +11,8 @@ import { $, esc, spk, show, toast } from './ui.js';
 import { WARDROBE, REGIONS, byId, artFit } from './data.js';
 import { SFX } from './sound.js';
 import { paint as paintTurns } from './stamina.js';
-import { signBack, offerPin, pinPad, wantsPin } from './cloud.js';
-import { signIn } from './sync.js';
+import { signBack, offerPin, pinPad, wantsPin, renameBox, showRename, nameToClaim } from './cloud.js';
+import { claimName, attachSignIn } from './sync.js';
 
 let onPick = () => {};
 export function initWho(after) { onPick = after; }
@@ -70,12 +70,15 @@ function showTitle() {
    <div class="titletop"><h1 class="titlename"><span>Wild</span><span>Explorers</span></h1>
     <p class="titletag">Find them. Catch them. Know them.</p></div>
    <div class="titleheroes" aria-hidden="true">${heroes.map((s, i) => `<span class="th th${i}">${artFit(s, i % 2 ? 96 : 120)}</span>`).join('')}</div>
-   <div class="titlebtns"><button class="titleplay" id="startbtn"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="currentColor"/></svg>Play</button>
-    <button class="titlecode" id="codebtn">I&rsquo;ve played before</button></div></div>`;
-  $('startbtn').onclick = () => { SFX.chime(); document.body.classList.remove('titling');
+   <div class="titlebtns"><button class="titlebig titlenew" id="newbtn"><span class="tbplus" aria-hidden="true">+</span>New player</button>
+    <button class="titlebig titleold" id="startbtn"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="currentColor"/></svg>Existing player</button></div></div>`;
+  // two equal doors (Kameron, 2026-11-29): one big Play kept sending him back to the same place
+  $('newbtn').onclick = () => { SFX.chime(); document.body.classList.remove('titling'); newExplorer(!explorers().some(e => peek(e.id))); };
+  $('startbtn').onclick = () => { SFX.chime();
     const list = explorers().filter(e => peek(e.id));
+    if (!list.length) return signBack(r => { if (r.ok) { document.body.classList.remove('titling'); showWho(); } });     // nobody here yet: his name and number
+    document.body.classList.remove('titling');
     if (list.length === 1) pick(list[0].id); else showWho(); };          // one explorer: straight in (the name pill on the next screen changes explorer)
-  $('codebtn').onclick = () => signBack(r => { if (r.ok) { document.body.classList.remove('titling'); showWho(); } });
   show('who');
 }
 
@@ -96,9 +99,11 @@ export function showWho() {
       <b>${esc(st.profile.name || 'Explorer')}</b><i>${badges(st)}</i></button>`).join('')
     : `<button class="whocard main" id="playbtn" data-who=""><span class="whofig">${avatar(starter, blank(), 150)}</span><b>Make your explorer</b><i>Tap to begin</i></button>`}
     ${ordered.length ? `<button class="whocard whoadd" id="whonew"><span class="whoplus" aria-hidden="true">+</span><b>New explorer</b><i>Make a character</i></button>` : ''}
-   </div></div>`;
+   </div>
+   <button class="linkbtn whosign" id="codebtn">Not here? Sign in</button></div>`;
   $('who').querySelectorAll('[data-who]').forEach(b => b.onclick = () => b.dataset.who ? pick(b.dataset.who) : newExplorer(true));
   if ($('whonew')) $('whonew').onclick = () => newExplorer(false);
+  $('codebtn').onclick = () => signBack(r => { if (r.ok) showWho(); });
   show('who');
 }
 
@@ -125,7 +130,7 @@ function newExplorer(first) {
   const r = n => Math.floor(Math.random() * n);
   const surprise = () => ({ skin: r(6), hairStyle: r(7), hair: r(6), hatStyle: r(4), hat: r(6), vest: r(6), glasses: r(4) ? 0 : 1 });
   const look = { ...blank().profile.look, ...surprise() };
-  let name = '', step = 1, q = 0;                       // step 1 is the look, asked one question (q) at a time
+  let name = '', step = 1, q = 0, cred = null;           // cred: the name he claimed with his secret number, given to him when he is made                       // step 1 is the look, asked one question (q) at a time
   const C = WARDROBE.colors;
   const head = L => avatar(L, blank(), 84, { head: true });
   const heads = (slot, n, mk, label) => Array.from({ length: n }, (_, i) => `<button class="mkhead${(look[slot] || 0) === i ? ' on' : ''}" data-slot="${slot}" data-i="${i}" aria-label="${label(i)}">${head(mk(i))}</button>`).join('');
@@ -164,7 +169,7 @@ function newExplorer(first) {
        <div class="btnrow mkbtns namebtns"><button id="w-later" class="mkprimary"${name.trim() ? ' hidden' : ''}>Skip for now</button><button id="w-go" class="mkprimary"${name.trim() ? '' : ' hidden disabled'}>Next &rsaquo;</button><button class="ghost quiet" id="w-back">&lsaquo; Back</button></div></div>`;
       const inp = $('w-name');
       inp.oninput = () => { name = inp.value; const has = !!name.trim(); $('w-go').disabled = !has; $('w-go').hidden = !has; $('w-later').hidden = has; };
-      const afterName = () => { step = name.trim() && wantsPin() ? 'pin' : 3; };     // a named explorer picks a secret number, if there is a connection
+      const afterName = () => { step = name.trim() && wantsPin(null) ? 'pin' : 3; };     // a named explorer picks a secret number, if there is a connection
       inp.onkeydown = e => { if (e.key === 'Enter' && name.trim()) { afterName(); paint(); } };
       $('w-back').onclick = () => { name = inp.value; step = 1; q = 99; paint(); };
       $('w-later').onclick = () => { name = ''; step = 3; paint(); };
@@ -175,14 +180,17 @@ function newExplorer(first) {
       $('who').innerHTML = `<div class="maker pinstep">${dots()}
        <div class="mkstage small">${avatar(look, blank(), 130)}</div>
        <h2 class="whohead">${spk('Pick your secret number. It keeps your game safe.')}Pick your secret number</h2>
-       <p class="mkwelcome">It keeps your game safe, ${esc(n)}.</p><div id="pinslot"></div>
-       <p class="mkwelcome pinmsg" id="pin-msg" role="status"></p>
+       <p class="mkwelcome">It keeps your game safe, ${esc(n)}.</p>
+       <p class="mkwelcome pinmsg" id="pin-msg" role="status"></p>${renameBox(n)}<div id="pinslot"></div>
        <div class="btnrow mkbtns namebtns"><button class="ghost quiet" id="w-back">&lsaquo; Back</button><button class="ghost quiet" id="pin-skip">Skip</button></div></div>`;
       const pad = pinPad(async pin => { pad.busy(); SFX.pop();
-        const r = await signIn(n, pin, true);
+        const want = nameToClaim(n);
+        $('pin-msg').textContent = 'Checking…';
+        const r = await claimName(want, pin);
         if (step !== 'pin' || !$('pin-msg')) return;
-        if (!r.ok && r.status) { $('pin-msg').textContent = r.why; pad.reset(); return; }     // that number is used with this name: pick another
-        step = 3; paint(); });                                                               // saved, or the website could not be reached: he is asked again another day
+        if (!r.ok) { $('pin-msg').textContent = r.why; if (r.status === 409) showRename(want); pad.reset(); return; }     // taken: change the name right here; no connection: try again or Skip
+        cred = r.cred; name = r.name;
+        step = 3; paint(); });
       $('pinslot').appendChild(pad);
       $('w-back').onclick = () => { step = 2; paint(); };
       $('pin-skip').onclick = () => { step = 3; paint(); };
@@ -200,6 +208,7 @@ function newExplorer(first) {
         const st = blank(); st.profile.name = n; st.profile.look = { ...look };
         const id = addExplorer(st);
         choose(id); replaceState(st); save();
+        if (cred && cred.name === n) attachSignIn(id, cred);        // his sign-in is his alone
         document.body.classList.remove('choosing');
         if (n) toast(`Welcome, ${n}.`);
         onPick({ fresh: true, place: null });

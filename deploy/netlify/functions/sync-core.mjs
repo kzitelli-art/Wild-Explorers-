@@ -7,8 +7,9 @@
 
    Or, instead of a code, a sign-in: a name and a PIN (Kameron, 2026-11-28).
    POST /api/sync {action:'register'|'pull', name, pin}  and  POST {name, pin, explorers}
-   The name and number together are the key; only hashes are stored; eight
-   wrong tries lock that name for fifteen minutes.
+   One account per explorer; a name belongs to the first account that claims
+   it (409 'taken'). Wrong number -> 401, unknown name -> 404. Only hashes are
+   stored; eight wrong tries lock that name for fifteen minutes.
 
    GET  /api/sync?board=1       -> the public leaderboard (first names, faces, badge counts)
 
@@ -23,50 +24,82 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), { status
 const famKey = code => createHash('sha256').update('wild-explorers|' + code).digest('hex');
 
 /* ---- sign-in by name and secret number ----
-   The name and the number together are the key (2026-11-28): two children
-   called Zayn never collide unless they also pick the same number, and then
-   the second is simply asked for a different number. Nobody is ever told a
-   name is "taken". Wrong tries are counted per name; eight lock that name
-   for fifteen minutes. Neither the name nor the number is stored, only hashes. */
+   One account per explorer (Kameron, 2026-11-29): each child on a shared iPad
+   signs in and saves on his own. A name belongs to the first account that
+   claims it ("Once you have the name Zayn, it's taken"), compared after
+   cleanName: case, outer spaces and repeated inner spaces do not count.
+   The claim is a marker, name/<nameKey> = {k: <account key>, digits, at};
+   digits is how long the number is, so the sign-in pad can show that many dots.
+   The account itself is still keyed by name and number together (acct/<k>),
+   so the number is never stored and a wrong number finds nothing.
+   Wrong tries are counted per name; eight lock that name for fifteen minutes.
+   Neither the name nor the number is stored, only hashes. */
 export const cleanName = n => String(n || '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
 export const NAME = /^[\p{L}\p{N}][\p{L}\p{N} '-]{1,19}$/u, PIN = /^\d{4,6}$/;
 const sha = s => createHash('sha256').update(s).digest('hex');
 const nameKey = name => sha('wild-explorers|name|' + cleanName(name));
 const acctKey = (name, pin) => sha(`wild-explorers|acct|${cleanName(name)}|${pin}`);
 const MAX_FAILS = 8, LOCK_MS = 15 * 60e3;
+const readJson = async (store, key) => { try { return JSON.parse(await store.get(key)); } catch (e) { return null; } };
 /** -> {key} when there is such a sign-in (or one was made), or {res} with the answer to send */
 async function account(store, body, create) {
   const name = cleanName(body.name), pin = String(body.pin || '');
   if (!NAME.test(name)) return { res: json({ error: 'bad name' }, 400) };
   if (!PIN.test(pin)) return { res: json({ error: 'bad pin' }, 400) };
   const nk = nameKey(name), k = acctKey(name, pin), now = Date.now();
-  let g = null; try { g = JSON.parse(await store.get(`guard/${nk}`)); } catch (e) {}
+  let g = await readJson(store, `guard/${nk}`);
   if (g && g.until > now) return { res: json({ error: 'locked', minutes: Math.ceil((g.until - now) / 60e3) }, 429) };
+  const claim = await readJson(store, `name/${nk}`);
+  // A sign-in made on the morning of 2026-11-28 was kept under the name alone, with the number as a hash.
+  const ok = sha('wild-explorers|acct|' + name), legacy = await readJson(store, `acct/${ok}`);
+  const legacyOk = !!(legacy && legacy.pin);
   const have = await store.get(`acct/${k}`);
+  const stake = () => store.set(`name/${nk}`, JSON.stringify({ k, digits: pin.length, at: new Date(now).toISOString() }));
   if (create) {
-    if (have) return { res: json({ error: 'taken' }, 409) };          // same name and same number: ask for another number
-    await store.set(`acct/${k}`, JSON.stringify({ made: new Date().toISOString() }));
+    // taken: someone claimed the name, or a first-morning account has it, or an account from before claims has this very name and number
+    if (claim || legacyOk || have) return { res: json({ error: 'taken' }, 409) };
+    await store.set(`acct/${k}`, JSON.stringify({ made: new Date(now).toISOString() }));   // the account first: a lost marker is re-made on the next sign-in
+    await stake();
     return { key: k, made: true };
   }
-  if (!have) {
-    // A sign-in made on the morning of 2026-11-28 was kept under the name alone, with the number as a hash.
-    // If this is one of those and the number is right, move it to the new key (its saves too) and carry on.
-    const ok = sha('wild-explorers|acct|' + name), old = await store.get(`acct/${ok}`);
-    let o = null; try { o = JSON.parse(old); } catch (e) {}
-    if (o && o.pin && o.pin === sha(`wild-explorers|pin|${ok}|${pin}`)) {
-      await store.set(`acct/${k}`, JSON.stringify({ made: o.made || new Date().toISOString(), from: 'name-only' }));
-      const saves = await store.get(`latest/${ok}`); if (saves && !(await store.get(`latest/${k}`))) await store.set(`latest/${k}`, saves);
-      if (g && g.fails) await store.set(`guard/${nk}`, JSON.stringify({ fails: 0, until: 0 }));
-      return { key: k };
-    }
+  if (!have && legacyOk && legacy.pin === sha(`wild-explorers|pin|${ok}|${pin}`)) {
+    // one of those, with the right number: move it to the new key (its saves too), claim the name, and carry on
+    await store.set(`acct/${k}`, JSON.stringify({ made: legacy.made || new Date(now).toISOString(), from: 'name-only' }));
+    const saves = await store.get(`latest/${ok}`); if (saves && !(await store.get(`latest/${k}`))) await store.set(`latest/${k}`, saves);
+    if (!claim) await stake();
+    if (g && g.fails) await store.set(`guard/${nk}`, JSON.stringify({ fails: 0, until: 0 }));
+    return { key: k };
   }
-  if (!have) {                                                        // no such name with that number: a wrong try for this name
+  if (!have) {                                                        // a wrong try for this name
     g = g || { fails: 0, until: 0 }; g.fails = (g.fails || 0) + 1; if (g.fails >= MAX_FAILS) { g.until = now + LOCK_MS; g.fails = 0; }
     await store.set(`guard/${nk}`, JSON.stringify(g));
-    return { res: json({ error: 'no match' }, 404) };
+    // now that names are unique it is fine to say the name exists. (An account from before claims, under a name
+    // nobody has claimed yet, still answers "no account" to a wrong number: there is no way to look it up by name.)
+    return { res: claim || legacyOk ? json({ error: 'wrong pin' }, 401) : json({ error: 'no account' }, 404) };
   }
   if (g && g.fails) await store.set(`guard/${nk}`, JSON.stringify({ fails: 0, until: 0 }));
+  // An account made before claims existed claims its name now, the first time it signs in or saves.
+  // If the name was claimed meanwhile by a DIFFERENT account (two children shared a name and picked different
+  // numbers on 2026-11-28), this one keeps working - nobody is locked out of their saves - but it cannot claim.
+  if (!claim) await stake();
   return { key: k };
+}
+
+/** "I've played before", before the pad: how many numbers this name's secret number has.
+    Says only whether the name exists and that count; never counts as a wrong try (the
+    function's per-IP rate limit in sync.mts covers it like every other call). */
+async function digits(store, body) {
+  const name = cleanName(body.name);
+  if (!NAME.test(name)) return json({ error: 'bad name' }, 400);
+  const claim = await readJson(store, `name/${nameKey(name)}`);
+  if (claim) return json({ digits: claim.digits === 6 ? 6 : 4 });
+  // A first-morning name-only account not moved yet: its length is not recorded anywhere, and the only one
+  // there is (Zayn's) has six numbers, the length the pad asked for that morning.
+  const legacy = await readJson(store, `acct/${sha('wild-explorers|acct|' + name)}`);
+  if (legacy && legacy.pin) return json({ digits: 6 });
+  // Accounts made with the four-number pad before names were claimed are not findable by name until they
+  // next sign in or save (which claims the name); until then they answer as unknown here.
+  return json({ error: 'no account' }, 404);
 }
 
 /** well-formed explorers, or a reason they are not */
@@ -145,6 +178,7 @@ export async function handle(req, store, clock = () => new Date()) {
     let body; try { body = JSON.parse(text); } catch (e) { return json({ error: 'not json' }, 400); }
     if (!body || typeof body !== 'object') return json({ error: 'no body' }, 400);
     if (body.name !== undefined) {                                  // signed in with a name and a PIN
+      if (body.action === 'digits') return digits(store, body);
       if (body.action === 'register' || body.action === 'pull') {
         const a = await account(store, body, body.action === 'register'); if (a.res) return a.res;
         const raw = await store.get(`latest/${a.key}`);

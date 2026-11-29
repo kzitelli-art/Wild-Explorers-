@@ -1,0 +1,32 @@
+/* sign-ins per explorer (2026-11-29): two equal doors on the title page, a pad with no tick,
+   the name box when a name is taken, and the grown-ups' line about the other explorers */
+.titlebtns{flex-direction:row;justify-content:center;align-items:stretch;gap:var(--s4);width:min(640px,100%)}
+.titlebig{position:relative;z-index:2;flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:84px;padding:0 var(--s5);border:0;border-radius:999px;background:var(--gold);color:var(--gold-ink);font:800 28px/1.1 var(--read);box-shadow:0 8px 0 #b17d0c,0 22px 34px -10px rgba(0,0,0,.5)}
+.titlebig:hover{background:var(--gold);color:var(--gold-ink)}
+.titlebig:active{transform:translateY(5px);box-shadow:0 3px 0 #b17d0c,0 10px 18px -8px rgba(0,0,0,.5)}
+.titlebig .tbplus{font:800 34px/1 var(--read)}
+@media (max-width:520px){ .titlebtns{flex-direction:column;gap:var(--s3);width:min(340px,100%)} .titlebig{min-height:68px;flex:none;width:100%;font-size:26px} }
+body.titling nav{display:none!important}          /* the phone bar (nav.css) was showing over the title page */
+
+#who .home .whosign{margin:var(--s4) auto 0;position:relative;z-index:2;color:var(--ink)!important;background:rgba(20,50,30,.7)!important;border-radius:999px;text-decoration:none;font:var(--t-small);font-weight:700;padding:0 var(--s4)}
+#who .home .whosign:hover{background:rgba(20,50,30,.85)!important}
+
+/* the pad: as many dots as the number has; a wrong number shakes them */
+.pindots.shake{animation:pinshake .42s ease-in-out}
+@keyframes pinshake{0%,100%{translate:0 0}20%{translate:-10px 0}40%{translate:9px 0}60%{translate:-6px 0}80%{translate:4px 0}}
+@media (prefers-reduced-motion:reduce){ .pindots.shake{animation:none} }
+.pinkeys span{display:block}
+
+/* the name box above the pad when a name is taken */
+.pinrename{display:flex;flex-direction:column;gap:var(--s1);width:min(320px,100%);margin:var(--s2) auto 0;color:var(--card-ink)}
+.pinrename[hidden]{display:none}
+.pinrename .whoname-t{font:var(--t-small);font-weight:700;color:var(--card-ink)}
+.pinrename input{font:600 22px/1.2 var(--read);padding:10px 14px;border-radius:var(--r-ctl);border:2px solid var(--gold);background:#fff;color:var(--card-ink);min-height:48px;box-sizing:border-box;width:100%}
+.maker .pinrename,.maker .pinrename .whoname-t{color:var(--ink)}
+
+/* "I've played before": the name, then Next */
+.sinext{display:block;margin:var(--s3) auto 0;min-height:56px;min-width:200px;border:0;border-radius:var(--r-ctl);background:var(--go);color:var(--go-ink);font:var(--t-head)}
+.sinext:hover{background:var(--go-press);color:var(--go-ink)}
+.sinext:disabled{opacity:.6}
+
+.gothers{font:var(--t-small);color:inherit;opacity:.9;margin-top:var(--s3)}
