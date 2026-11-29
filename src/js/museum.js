@@ -80,7 +80,7 @@ export function renderCase() {
   updateTools();
   if (refit === museum.tab) { const t = refit; requestAnimationFrame(() => requestAnimationFrame(() => { if (refit !== t || museum.tab !== t) return; refit = null;
     const W2 = foam.clientWidth, H2 = foam.clientHeight; if (W2 < 40 || H2 < 40) return;
-    loadViews()[t] = fitView(S.placed.filter(p => caseOf(p.id) === t && p.x != null), W2, H2); applyView(); })); }
+    settleFit(t, W2, H2, false); })); }
 }
 function updateTools() {
   const t = $('mtools'), sel = museum.sel;
@@ -138,22 +138,28 @@ function viewOf(tab, W, H) {
   return vs[tab];
 }
 let refit = null;
-/** the pieces' real outline (with their labels) in board units, or null if they are not drawn yet */
+/** the pieces' real outline in board units, or null if they are not drawn yet. Pinned labels keep about the
+    same size on screen at any zoom, so they are measured apart, as how far (in screen px) they reach past it. */
 function measured(n) {
   const els = [...board.querySelectorAll('.spec')]; if (!els.length || els.length !== n) return null;
   const br = board.getBoundingClientRect(), k = br.width / (board.offsetWidth || 1) || 1;
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-  els.forEach(e => [e, ...e.querySelectorAll('.label,.plaque,.cardmount,.jarmount')].forEach(n => { const r = n.getBoundingClientRect(); if (!r.width) return;
-    x0 = Math.min(x0, (r.left - br.left) / k); x1 = Math.max(x1, (r.right - br.left) / k); y0 = Math.min(y0, (r.top - br.top) / k); y1 = Math.max(y1, (r.bottom - br.top) / k); }));
-  return x1 > x0 ? { x0, y0, x1, y1 } : null;
+  const box = sel => { const out = []; els.forEach(e => [...(sel ? e.querySelectorAll(sel) : [e])].forEach(n => { const r = n.getBoundingClientRect(); if (r.width) out.push(r); })); return out; };
+  [...box(''), ...box('.plaque,.cardmount,.jarmount')].forEach(r => {
+    x0 = Math.min(x0, (r.left - br.left) / k); x1 = Math.max(x1, (r.right - br.left) / k); y0 = Math.min(y0, (r.top - br.top) / k); y1 = Math.max(y1, (r.bottom - br.top) / k); });
+  if (!(x1 > x0)) return null;
+  const o = { l: 0, r: 0, t: 0, b: 0 };
+  box('.label').forEach(r => { const L = r.left - br.left, R = r.right - br.left, T = r.top - br.top, B = r.bottom - br.top;
+    o.l = Math.max(o.l, x0 * k - L); o.r = Math.max(o.r, R - x1 * k); o.t = Math.max(o.t, y0 * k - T); o.b = Math.max(o.b, B - y1 * k); });
+  return { x0, y0, x1, y1, o };
 }
 function fitView(list, W, H) {
   if (!list.length) return { z: 1, px: 0, py: 0 };
   const m = measured(list.length);
   if (m) {                                                   // frame the real outline: as big as the case allows, never past 100%
-    const mg = 14, bot = 64, aw = W - 2 * mg, ah = H - mg - bot, bwid = m.x1 - m.x0, bhei = m.y1 - m.y0;   // bot: the zoom bar sits over the case's foot
+    const mg = 14, bot = 64, o = m.o, aw = W - 2 * mg - o.l - o.r, ah = H - mg - bot - o.t - o.b, bwid = m.x1 - m.x0, bhei = m.y1 - m.y0;   // bot: the zoom bar sits over the case's foot
     const z = Math.max(zmin(), Math.min(1, aw / bwid, ah / bhei));
-    return { z, px: mg + (aw - bwid * z) / 2 - m.x0 * z, py: mg + (ah - bhei * z) / 2 - m.y0 * z };
+    return { z, px: mg + o.l + (aw - bwid * z) / 2 - m.x0 * z, py: mg + o.t + (ah - bhei * z) / 2 - m.y0 * z };
   }
   const wall = museum.tab === 'fish', mx = wall ? 140 : 110, top = wall ? 100 : 70, bot = wall ? 100 : 170;   // room for the paper labels under pinned pieces
   const x0 = Math.min(...list.map(p => p.x)) - mx, x1 = Math.max(...list.map(p => p.x)) + mx, y0 = Math.min(...list.map(p => p.y)) - top, y1 = Math.max(...list.map(p => p.y)) + bot;
@@ -180,7 +186,12 @@ function zoomAt(f, fx, fy) {
 }
 export function showAll() {
   const W = foam.clientWidth, H = foam.clientHeight, vs = loadViews();
-  refit = null; vs[museum.tab] = fitView(S.placed.filter(p => caseOf(p.id) === museum.tab && p.x != null), W, H); applyView(true);
+  refit = null; settleFit(museum.tab, W, H, true);
+}
+/** fit, then fit again: the labels' size follows the zoom, so a second or third look settles it (and Show all always lands on the same view) */
+function settleFit(t, W, H, keep) {
+  const list = S.placed.filter(p => caseOf(p.id) === t && p.x != null), vs = loadViews();
+  for (let i = 0; i < 4; i++) { const z0 = vs[t] && vs[t].z; vs[t] = fitView(list, W, H); applyView(keep && i === 3); if (z0 && Math.abs(vs[t].z - z0) < .002) { if (keep) applyView(true); break; } }
 }
 function initBoard() {
   const zb = document.createElement('div'); zb.className = 'zoombar';
