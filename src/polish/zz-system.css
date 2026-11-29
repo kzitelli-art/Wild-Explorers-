@@ -192,3 +192,8 @@ nav .energy,nav .tally{background:var(--ground-2);color:var(--ink)}
 .whoadd .whoplus{border-color:var(--card-dim);color:var(--card-dim)}
 .place{background:var(--card);color:var(--card-ink)}
 .rankcard .mestat.pills span{background:var(--ground)}
+/* the secret-number tick: unmistakably ready once enough numbers are in (Kameron, 2026-11-29: it looked switched off) */
+#sheet .pinkeys button.pinok:not(:disabled),.maker .pinkeys button.pinok:not(:disabled){background:var(--go);color:#fff;box-shadow:0 0 0 4px rgba(66,122,48,.25);animation:pinready 1.2s ease-in-out infinite}
+#sheet .pinkeys button.pinok:disabled{background:rgba(120,120,120,.18);color:rgba(90,90,90,.55)}
+@keyframes pinready{50%{box-shadow:0 0 0 9px rgba(66,122,48,.08)}}
+@media (prefers-reduced-motion:reduce){ #sheet .pinkeys button.pinok{animation:none} }
