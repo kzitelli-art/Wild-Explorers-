@@ -42,6 +42,11 @@ const acctKey = (name, pin) => sha(`wild-explorers|acct|${cleanName(name)}|${pin
 const MAX_FAILS = 8, LOCK_MS = 15 * 60e3;
 const readJson = async (store, key) => { try { return JSON.parse(await store.get(key)); } catch (e) { return null; } };
 /** -> {key} when there is such a sign-in (or one was made), or {res} with the answer to send */
+/** a name already used by an explorer that saved online before names were claimed: it is on the leaderboard */
+async function onBoard(store, name) {
+  let b = null; try { b = JSON.parse(await store.get('board/all')); } catch (e) {}
+  return !!(b && Array.isArray(b.entries) && b.entries.some(e => cleanName(e.name) === name));
+}
 async function account(store, body, create) {
   const name = cleanName(body.name), pin = String(body.pin || '');
   if (!NAME.test(name)) return { res: json({ error: 'bad name' }, 400) };
@@ -57,7 +62,7 @@ async function account(store, body, create) {
   const stake = () => store.set(`name/${nk}`, JSON.stringify({ k, digits: pin.length, at: new Date(now).toISOString() }));
   if (create) {
     // taken: someone claimed the name, or a first-morning account has it, or an account from before claims has this very name and number
-    if (claim || legacyOk || have) return { res: json({ error: 'taken' }, 409) };
+    if (claim || legacyOk || have || await onBoard(store, name)) return { res: json({ error: 'taken' }, 409) };   // on the board = an older account has it
     await store.set(`acct/${k}`, JSON.stringify({ made: new Date(now).toISOString() }));   // the account first: a lost marker is re-made on the next sign-in
     await stake();
     return { key: k, made: true };
@@ -97,8 +102,9 @@ async function digits(store, body) {
   // there is (Zayn's) has six numbers, the length the pad asked for that morning.
   const legacy = await readJson(store, `acct/${sha('wild-explorers|acct|' + name)}`);
   if (legacy && legacy.pin) return json({ digits: 6 });
-  // Accounts made with the four-number pad before names were claimed are not findable by name until they
-  // next sign in or save (which claims the name); until then they answer as unknown here.
+  // An account made with the four-number pad before names were claimed: its name is on the leaderboard,
+  // and every account from that time has four numbers. (It claims the name properly at its next sign-in.)
+  if (await onBoard(store, name)) return json({ digits: 4 });
   return json({ error: 'no account' }, 404);
 }
 

@@ -585,3 +585,17 @@ test('leaderboard on two devices: Zayn 1st, Mia 2nd and "You", the pill on Pick 
   assert.deepEqual(errors, []); assert.deepEqual(errA, []);
   await ctxA.close(); await ctx.close();
 });
+
+test('an account from before name claims is protected by its place on the leaderboard', async () => {
+  const { handle } = await import('../deploy/netlify/functions/sync-core.mjs');
+  const { createHash } = await import('node:crypto');
+  const sha = s => createHash('sha256').update(s).digest('hex');
+  const mem = new Map(), store = { get: async k => mem.get(k) ?? null, set: async (k, v) => { mem.set(k, v); }, list: async p => [...mem.keys()].filter(k => k.startsWith(p)), del: async k => { mem.delete(k); } };
+  const post = body => handle(new Request('http://x/api/sync', { method: 'POST', body: JSON.stringify(body) }), store);
+  // Khai saved with a four-number pad before claims: an account keyed by name and number, and a leaderboard row, but no claim marker
+  mem.set(`acct/${sha('wild-explorers|acct|khai|2468')}`, JSON.stringify({ made: '2026-11-28T20:00:00Z' }));
+  mem.set('board/all', JSON.stringify({ entries: [{ uid: 'khaiuid0001', name: 'Khai', badges: 3, at: '2026-11-28T20:00:00Z' }] }));
+  assert.deepEqual(await (await post({ action: 'digits', name: 'KHAI' })).json(), { digits: 4 }, 'another device can find Khai');
+  assert.equal((await post({ action: 'register', name: 'khai', pin: '1111' })).status, 409, 'nobody else can take the name');
+  assert.equal((await post({ action: 'pull', name: 'Khai', pin: '2468' })).status, 200, 'Khai still signs in');
+});
