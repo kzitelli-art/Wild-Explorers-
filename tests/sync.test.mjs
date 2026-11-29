@@ -507,6 +507,49 @@ test('leaderboard: a new week starts the count again; hide removes; order and ti
   const top = (await r.board()).entries; assert.ok(top.every((x, i) => !i || top[i - 1].badges >= x.badges));
 });
 
+test('leaderboard: one row per name, the most badges; the other explorer\'s save is kept', async () => {
+  const r = await boardRig();
+  await r.save(r.ex('zaynhome1', 'Zayn', 42), r.ex('khaikhai1', 'Khai', 50));
+  await r.save(r.ex('zayntab01', 'ZAYN', 79));
+  let e = (await r.board()).entries;
+  assert.deepEqual(e.map(x => x.name), ['ZAYN', 'Khai'], 'one Zayn, the one with more badges');
+  assert.ok(!r.mem.get('board/all').includes('zaynhome1'), 'the stored board holds one row too');
+  await r.save(r.ex('zaynhome1', 'Zayn', 43));                           // the other device saves again: still one row
+  e = (await r.board()).entries; assert.deepEqual(e.map(x => x.name + x.badges), ['ZAYN79', 'Khai50']);
+  const latest = [...r.mem.keys()].filter(k => k.startsWith('latest/'));
+  assert.ok(latest.some(k => r.mem.get(k).includes('zaynhome1')), 'his save is never thrown away');
+});
+
+test('one-time tidy: removes test accounts, test family codes and their history; keeps every real save', async () => {
+  const { handle, tidy, _resetTidy } = await import('../deploy/netlify/functions/sync-core.mjs');
+  const mem = new Map(), store = memStore(mem), post = b => handle(new Request('http://x/api/sync', { method: 'POST', body: JSON.stringify(b) }), store);
+  const ex = (uid, name, n) => ({ uid, saved: 's', data: { found: Object.fromEntries(Array.from({ length: n }, (_, i) => ['a' + i, { state: 'caught' }])), profile: { name } } });
+  _resetTidy(); mem.set('tidy/2026-11-29', '{}'); await tidy(store);     // made: no tidy yet while the data goes in
+  await post({ code: 'otter-maple-river-ridge-482', explorers: [ex('selftest0001', 'Ann', 3)] });
+  await post({ code: 'fern-acorn-cedar-moss-111', explorers: [ex('realkid001', 'Mia', 7)] });
+  await post({ code: 'fern-acorn-cedar-moss-222', explorers: [ex('selftest0002', 'Selftest 2', 1), ex('realkid002', 'Bo', 2)] });   // mixed: kept
+  await post({ action: 'register', name: 'Selftest 4821', pin: '1234' });
+  await post({ name: 'Selftest 4821', pin: '1234', explorers: [ex('selftest0003', 'Selftest 4821', 2)] });
+  await post({ action: 'register', name: 'Zayn', pin: '2580' });
+  await post({ name: 'Zayn', pin: '2580', explorers: [ex('zaynzayn01', 'Zayn', 79)] });
+  const before = mem.size;
+  mem.delete('tidy/2026-11-29'); _resetTidy();
+  await handle(new Request('http://x/api/sync?board=1'), store);
+  const keys = [...mem.keys()], text = keys.map(k => mem.get(k)).join('');
+  assert.ok(!/selftest000[13]|"Ann"/i.test(text), 'the test explorers are gone');
+  assert.ok(text.includes('realkid001') && text.includes('realkid002') && text.includes('zaynzayn01'), 'real saves stay, mixed ones too');
+  const b = JSON.parse(mem.get('board/all')).entries.map(e => e.name);
+  assert.ok(!b.some(n => /^selftest/i.test(n) || n === 'Ann')); assert.ok(b.includes('Zayn') && b.includes('Mia'));
+  assert.ok(mem.size < before && mem.get('tidy/2026-11-29'), 'smaller, and marked done');
+  // the test name is free again; Zayn's is not
+  assert.equal((await post({ action: 'register', name: 'Selftest 4821', pin: '9999' })).status, 200);
+  assert.equal((await post({ action: 'register', name: 'zayn', pin: '1111' })).status, 409);
+  // and it does not run twice
+  await post({ code: 'otter-maple-river-ridge-482', explorers: [ex('selftest0001', 'Ann', 3)] });
+  _resetTidy(); await handle(new Request('http://x/api/sync?board=1'), store);
+  assert.ok([...mem.values()].join('').includes('selftest0001'), 'marked done: nothing more is removed');
+});
+
 test('leaderboard on two devices: Zayn 1st, Mia 2nd and "You", the pill on Pick a world, and a grown-up can hide him', async () => {
   memory.clear();
   const zaynBadges = Object.values(V3.data.found).filter(f => f.state !== 'spotted').length;

@@ -134,6 +134,10 @@ export function isoWeek(d) {
 const LOOK_KEYS = 24;
 const cleanLook = l => { const o = {}; if (l && typeof l === 'object') for (const [k, v] of Object.entries(l).slice(0, LOOK_KEYS)) if (Number.isInteger(v) && /^[a-zA-Z]{1,16}$/.test(k)) o[k] = v; return o; };
 const countBadges = found => found && typeof found === 'object' ? Object.values(found).filter(f => f && f.state !== 'spotted').length : 0;
+/** names are unique, so the board is too: one row per name, the one with the most badges (the list comes sorted).
+    Two rows could share a name from before names were claimed, e.g. one child's Safari tab and Home Screen app
+    (separate storage, so two explorers). Only the row goes; every save stays. (Kameron, 2026-11-29: "only one Zayn") */
+const onePerName = list => { const seen = new Set(); return list.filter(e => { const n = cleanName(e.name); if (seen.has(n)) return false; seen.add(n); return true; }); };
 async function updateBoard(store, explorers, now) {
   let b = null; try { b = JSON.parse(await store.get(BOARD)); } catch (e) {}
   const list = b && Array.isArray(b.entries) ? b.entries : [], at = now.toISOString(), wk = isoWeek(now);
@@ -146,13 +150,13 @@ async function updateBoard(store, explorers, now) {
     let week = old && old.week && old.week.id === wk ? old.week : { id: wk, start: old ? old.badges : badges };
     by.set(x.uid, { uid: x.uid, name, look: cleanLook(x.data.profile.look), badges, at, week: { id: week.id, start: week.start } });
   }
-  const entries = [...by.values()].sort((a, c) => c.badges - a.badges || (a.at < c.at ? 1 : a.at > c.at ? -1 : 0)).slice(0, BOARD_MAX);   // drop the fewest badges, then the oldest
+  const entries = onePerName([...by.values()].sort((a, c) => c.badges - a.badges || (a.at < c.at ? 1 : a.at > c.at ? -1 : 0))).slice(0, BOARD_MAX);   // drop the fewest badges, then the oldest
   await store.set(BOARD, JSON.stringify({ entries }));
 }
 async function readBoard(store) {
   let b = null; try { b = JSON.parse(await store.get(BOARD)); } catch (e) {}
-  const entries = (b && Array.isArray(b.entries) ? b.entries : []).slice()
-    .sort((a, c) => c.badges - a.badges || (a.at < c.at ? -1 : a.at > c.at ? 1 : 0)).slice(0, 100)
+  const entries = onePerName((b && Array.isArray(b.entries) ? b.entries : []).slice()
+    .sort((a, c) => c.badges - a.badges || (a.at < c.at ? -1 : a.at > c.at ? 1 : 0))).slice(0, 100)
     .map(e => ({ uid: e.uid, name: e.name, look: e.look, badges: e.badges, week: Math.max(0, e.badges - ((e.week && e.week.start) || 0)), at: e.at }));
   return json({ entries, at: new Date().toISOString() });
 }
@@ -166,11 +170,45 @@ async function storeSaves(store, k, explorers, now) {
   for (const key of old.slice(0, Math.max(0, old.length - KEEP))) await store.del(key);
   return json({ ok: true, at });
 }
+/* ---- one-time tidy (2026-11-29) ----
+   Removes the checks run against the live site while sign-ins were built: accounts
+   and family saves whose every explorer is a test one (uid "selftest…" or name
+   "Selftest …"), the two test family codes, their history, name claims and board
+   rows. Never touches a save with any real explorer in it. Runs once: a marker
+   records it, and each warm function instance checks the marker only once. */
+const TIDY = 'tidy/2026-11-29', TEST_CODES = ['otter-maple-river-ridge-482', 'other-maple-river-ridge-482'];
+const isTest = x => !!x && (/^selftest/i.test(x.uid || '') || /^selftest\b/i.test(String((x.data && x.data.profile && x.data.profile.name) || x.name || '').trim()));
+let tidied = false;
+export async function tidy(store) {
+  if (tidied) return; tidied = true;
+  if (await store.get(TIDY)) return;
+  const gone = [];
+  const drop = async k => {
+    for (const key of [`latest/${k}`, `acct/${k}`, ...(await store.list(`history/${k}/`))]) { await store.del(key); }
+    gone.push(k.slice(0, 8));
+  };
+  for (const code of TEST_CODES) { const k = famKey(code); if (await store.get(`latest/${k}`)) await drop(k); }
+  for (const key of await store.list('latest/')) {
+    const k = key.slice('latest/'.length), d = await readJson(store, key);
+    const ex = d && Array.isArray(d.explorers) ? d.explorers : null;
+    if (!ex || !ex.length || !ex.every(isTest)) continue;
+    for (const x of ex) {                                              // its name claims, only if this account holds them
+      const nm = x.data && x.data.profile && x.data.profile.name, mk = nm && `name/${nameKey(nm)}`;
+      const m = mk && await readJson(store, mk); if (m && m.k === k) { await store.del(mk); await store.del(`guard/${nameKey(nm)}`); }
+    }
+    await drop(k);
+  }
+  let b = null; try { b = JSON.parse(await store.get(BOARD)); } catch (e) {}
+  if (b && Array.isArray(b.entries)) await store.set(BOARD, JSON.stringify({ entries: onePerName(b.entries.filter(e => !isTest(e)).sort((a, c) => c.badges - a.badges)) }));
+  await store.set(TIDY, JSON.stringify({ at: new Date().toISOString(), removed: gone.length }));
+}
+export const _resetTidy = () => { tidied = false; };
 const RAW = raw => new Response(raw, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 /** store: { get(key) -> string|null, set(key, string), list(prefix) -> [keys], del(key) } */
 export async function handle(req, store, clock = () => new Date()) {
   const url = new URL(req.url);
+  try { await tidy(store); } catch (e) {}                              // never stops a request
   if (req.method === 'GET') {
     if (url.searchParams.get('board')) return readBoard(store);
     const code = url.searchParams.get('code') || '';
