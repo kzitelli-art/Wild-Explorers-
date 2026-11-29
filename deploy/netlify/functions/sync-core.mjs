@@ -137,13 +137,15 @@ const countBadges = found => found && typeof found === 'object' ? Object.values(
 /** names are unique, so the board is too: one row per name, the one with the most badges (the list comes sorted).
     Two rows could share a name from before names were claimed, e.g. one child's Safari tab and Home Screen app
     (separate storage, so two explorers). Only the row goes; every save stays. (Kameron, 2026-11-29: "only one Zayn") */
+/** explorers Kameron removed from online saves (2026-11-29: "Also delete Kam"): never on the board, never stored again */
+const GONE = new Set(['e2bzke7kur']);
 const onePerName = list => { const seen = new Set(); return list.filter(e => { const n = cleanName(e.name); if (seen.has(n)) return false; seen.add(n); return true; }); };
 async function updateBoard(store, explorers, now) {
   let b = null; try { b = JSON.parse(await store.get(BOARD)); } catch (e) {}
   const list = b && Array.isArray(b.entries) ? b.entries : [], at = now.toISOString(), wk = isoWeek(now);
   const by = new Map(list.map(e => [e.uid, e]));
   for (const x of explorers) {
-    if (x.hide === true) { by.delete(x.uid); continue; }
+    if (x.hide === true || GONE.has(x.uid)) { by.delete(x.uid); continue; }
     const name = String((x.data.profile && x.data.profile.name) || '').replace(/[<>]/g, '').trim().slice(0, 20);
     if (!name) continue;
     const badges = countBadges(x.data.found), old = by.get(x.uid);
@@ -155,13 +157,14 @@ async function updateBoard(store, explorers, now) {
 }
 async function readBoard(store) {
   let b = null; try { b = JSON.parse(await store.get(BOARD)); } catch (e) {}
-  const entries = onePerName((b && Array.isArray(b.entries) ? b.entries : []).slice()
+  const entries = onePerName((b && Array.isArray(b.entries) ? b.entries : []).filter(e => !GONE.has(e.uid))
     .sort((a, c) => c.badges - a.badges || (a.at < c.at ? -1 : a.at > c.at ? 1 : 0))).slice(0, 100)
     .map(e => ({ uid: e.uid, name: e.name, look: e.look, badges: e.badges, week: Math.max(0, e.badges - ((e.week && e.week.start) || 0)), at: e.at }));
   return json({ entries, at: new Date().toISOString() });
 }
 async function storeSaves(store, k, explorers, now) {
   const at = now.toISOString();
+  explorers = explorers.filter(x => !GONE.has(x.uid));
   try { await updateBoard(store, explorers, now); } catch (e) {}                 // the board never stops a save
   const out = JSON.stringify({ explorers: explorers.map(({ uid, saved, data }) => ({ uid, saved: saved || null, data })), at });
   await store.set(`latest/${k}`, out);
@@ -191,7 +194,10 @@ export async function tidy(store) {
   for (const key of await store.list('latest/')) {
     const k = key.slice('latest/'.length), d = await readJson(store, key);
     const ex = d && Array.isArray(d.explorers) ? d.explorers : null;
-    if (!ex || !ex.length || !ex.every(isTest)) continue;
+    if (ex && ex.some(x => GONE.has(x.uid)) && !ex.every(x => GONE.has(x.uid) || isTest(x))) {   // a removed explorer beside real ones: take out just that one
+      await store.set(key, JSON.stringify({ ...d, explorers: ex.filter(x => !GONE.has(x.uid)) })); continue;
+    }
+    if (!ex || !ex.length || !ex.every(x => isTest(x) || GONE.has(x.uid))) continue;
     for (const x of ex) {                                              // its name claims, only if this account holds them
       const nm = x.data && x.data.profile && x.data.profile.name, mk = nm && `name/${nameKey(nm)}`;
       const m = mk && await readJson(store, mk); if (m && m.k === k) { await store.del(mk); await store.del(`guard/${nameKey(nm)}`); }
@@ -199,7 +205,7 @@ export async function tidy(store) {
     await drop(k);
   }
   let b = null; try { b = JSON.parse(await store.get(BOARD)); } catch (e) {}
-  if (b && Array.isArray(b.entries)) await store.set(BOARD, JSON.stringify({ entries: onePerName(b.entries.filter(e => !isTest(e)).sort((a, c) => c.badges - a.badges)) }));
+  if (b && Array.isArray(b.entries)) await store.set(BOARD, JSON.stringify({ entries: onePerName(b.entries.filter(e => !isTest(e) && !GONE.has(e.uid)).sort((a, c) => c.badges - a.badges)) }));
   await store.set(TIDY, JSON.stringify({ at: new Date().toISOString(), removed: gone.length }));
 }
 export const _resetTidy = () => { tidied = false; };

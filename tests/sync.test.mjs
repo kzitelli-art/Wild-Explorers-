@@ -527,6 +527,8 @@ test('one-time tidy: removes test accounts, test family codes and their history;
   _resetTidy(); mem.set('tidy/2026-11-29', '{}'); await tidy(store);     // made: no tidy yet while the data goes in
   await post({ code: 'otter-maple-river-ridge-482', explorers: [ex('selftest0001', 'Ann', 3)] });
   await post({ code: 'fern-acorn-cedar-moss-111', explorers: [ex('realkid001', 'Mia', 7)] });
+  mem.set('latest/kamfamily', JSON.stringify({ explorers: [ex('zaynfam001', 'ZAYN', 79), ex('e2bzke7kur', 'Kam', 5)] }));   // Kam, saved before he was removed
+  mem.set('board/all', JSON.stringify({ entries: [...JSON.parse(mem.get('board/all')).entries, { uid: 'e2bzke7kur', name: 'Kam', badges: 5, at: 'x' }] }));
   await post({ code: 'fern-acorn-cedar-moss-222', explorers: [ex('selftest0002', 'Selftest 2', 1), ex('realkid002', 'Bo', 2)] });   // mixed: kept
   await post({ action: 'register', name: 'Selftest 4821', pin: '1234' });
   await post({ name: 'Selftest 4821', pin: '1234', explorers: [ex('selftest0003', 'Selftest 4821', 2)] });
@@ -539,7 +541,10 @@ test('one-time tidy: removes test accounts, test family codes and their history;
   assert.ok(!/selftest000[13]|"Ann"/i.test(text), 'the test explorers are gone');
   assert.ok(text.includes('realkid001') && text.includes('realkid002') && text.includes('zaynzayn01'), 'real saves stay, mixed ones too');
   const b = JSON.parse(mem.get('board/all')).entries.map(e => e.name);
-  assert.ok(!b.some(n => /^selftest/i.test(n) || n === 'Ann')); assert.ok(b.includes('Zayn') && b.includes('Mia'));
+  assert.ok(!b.some(n => /^selftest/i.test(n) || n === 'Ann' || n === 'Kam')); assert.ok(b.includes('Zayn') && b.includes('Mia'));
+  assert.deepEqual(JSON.parse(mem.get('latest/kamfamily')).explorers.map(x => x.uid), ['zaynfam001'], 'Kam is taken out, ZAYN beside him stays');
+  await post({ code: 'fern-acorn-cedar-moss-111', explorers: [ex('realkid001', 'Mia', 8), ex('e2bzke7kur', 'Kam', 6)] });
+  assert.ok(!JSON.stringify([...mem.entries()].filter(([k]) => !k.startsWith('history/'))).includes('e2bzke7kur'), 'and he is not stored or shown again');
   assert.ok(mem.size < before && mem.get('tidy/2026-11-29'), 'smaller, and marked done');
   // the test name is free again; Zayn's is not
   assert.equal((await post({ action: 'register', name: 'Selftest 4821', pin: '9999' })).status, 200);
