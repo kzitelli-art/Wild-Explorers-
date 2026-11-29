@@ -10,6 +10,9 @@ const [PHONE, TABLET, DESKTOP] = VIEWPORTS;
 const V3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/v3-export.json'), 'utf8'));
 const seed = raw => { if (!localStorage.getItem('creek-catcher-v2')) localStorage.setItem('creek-catcher-v2', raw); };
 const withSave = d => ({ content: `(${seed})(${JSON.stringify(JSON.stringify(d))})` });
+/** after moving him by hand the camera glides to follow; wait until it has settled before aiming a tap */
+const settle = async page => { let last = null; for (let i = 0; i < 40; i++) { const c = await page.evaluate(() => ({ ...window.__cc.trail.cam }));
+  if (last && Math.hypot(c.x - last.x, c.y - last.y) < 0.5) return; last = c; await page.waitForTimeout(80); } };
 const T = page => page.evaluate(() => { const t = window.__cc.trail; return { me: { ...t.me }, day: t.day.t, cam: { ...t.cam }, spots: t.spots.map(s => ({ x: s.x, y: s.y, habitat: s.habitat, done: s.rec.done })), beams: t.beams.map(b => ({ x: b.x, y: b.y, found: b.found, used: b.used })) }; });
 const enter = async h => { await tap(h, h.page.locator('#map [data-go=forest]')); await h.page.waitForSelector('#field.trail .tme .avatar'); };
 /** put a finger on a world point (scrolling is the game's job, so only points on screen) */
@@ -70,7 +73,11 @@ test('the creek stops him until he has waders, then he can wade and net', async 
   // the Loyalhanna runs across Chestnut Ridge: walk up from the near bank, away from the causeway.
   // The logs move from day to day, so take a stretch of bank with nothing to turn over near it.
   const clearX = () => page.evaluate(() => { const t = window.__cc.trail;
-    return [700, 620, 780, 540, 860, 460, 940].find(x => t.spots.every(s => Math.hypot(s.x - x, s.y - t.creekY(x)) > 170 && Math.hypot(s.x - x, s.y - (t.creekY(x) + 120)) > 150)) || 700; });
+    // some days the bank is lined with fishing holes and net spots: take the stretch with the most room
+    const dry = [.86, .52].map(f => f * t.W);                        // the causeway and the boulder are dry ways over: not there
+    const xs = []; for (let x = 250; x < t.W - 150; x += 20) if (dry.every(d => Math.abs(x - d) > 130)) xs.push(x);
+    const room = x => Math.min(...t.spots.map(s => Math.min(...[0, 60, 120, 200].map(d => Math.hypot(s.x - x, s.y - (t.creekY(x) + d))))));
+    return xs.reduce((best, x) => room(x) > room(best) ? x : best, xs[0]); });
   const X = await clearX();
   const cy = await page.evaluate(x => window.__cc.trail.creekY(x), X);
   await page.evaluate(([x, y]) => { const t = window.__cc.trail; t.me.x = x; t.me.y = y + 200; }, [X, cy]);
@@ -164,7 +171,7 @@ test('he walks around a tree in his way instead of getting stuck on it', async (
     if (tr) { T.me.x = tr.x - 90; T.me.y = tr.y; }
     return tr && { x: tr.x, y: tr.y }; });
   assert.ok(t, 'found a tree to walk around');
-  await page.waitForTimeout(300);
+  await settle(page);
   const box = await page.locator('#field').boundingBox(), cam = await page.evaluate(() => window.__cc.trail.cam);
   await page.mouse.click(box.x + t.x + 90 - cam.x, box.y + t.y - cam.y);
   const path = await page.evaluate(() => (window.__cc.trail.path || []).length);
