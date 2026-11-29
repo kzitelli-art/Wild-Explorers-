@@ -68,10 +68,13 @@ function mergeIn(remote) {
   }
   return changed;
 }
-const post = body => fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+/** every call gives up after 12 s, so a bad connection shows a message instead of hanging forever */
+const timed = (url, opts = {}) => { const ac = typeof AbortController === 'function' ? new AbortController() : null; const tm = ac && setTimeout(() => ac.abort(), 12000);
+  return fetch(url, ac ? { ...opts, signal: ac.signal } : opts).finally(() => clearTimeout(tm)); };
+const post = body => timed(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 /** c is the stored config: signed in with a name and PIN, or (older) a family code */
 async function pull(c, action = 'pull') {
-  const res = c.name ? await post({ action, name: c.name, pin: c.pin }) : await fetch(`${API}?code=${encodeURIComponent(c.code)}`, { cache: 'no-store' });
+  const res = c.name ? await post({ action, name: c.name, pin: c.pin }) : await timed(`${API}?code=${encodeURIComponent(c.code)}`, { cache: 'no-store' });
   if (res.status === 404 && !c.name) return null;
   if (!res.ok) { const e = new Error('pull ' + res.status); e.status = res.status; try { e.body = await res.json(); } catch (x) {} throw e; }
   return res.json();
@@ -97,7 +100,7 @@ export async function signIn(name, pin, create) {
   name = String(name || '').trim().replace(/\s+/g, ' '); pin = String(pin || '').trim();
   if (!NAME_OK.test(name)) return { ok: false, why: 'Type a name with 2 to 20 letters.' };
   if (!PIN_OK.test(pin)) return { ok: false, why: 'The secret number is 4 to 6 numbers.' };
-  if (!online()) return { ok: false, why: 'There is no connection just now. Try again in a minute.' };
+  if (!online()) return { ok: false, why: 'This iPad is offline. Check the Wi-Fi, then try again.' };
   const c = { on: true, name, pin, last: null, err: '' };
   let remote;
   try { remote = await pull(c, create ? 'register' : 'pull'); }
@@ -105,7 +108,7 @@ export async function signIn(name, pin, create) {
     const why = e.status === 409 ? 'Someone with that name already uses that number. Pick a different secret number.'
       : e.status === 404 ? 'That name and number do not match a saved game. Check them and try again.'
       : e.status === 429 ? `Too many wrong tries. Wait ${(e.body && e.body.minutes) || 15} minutes.`
-      : 'Could not reach the website just now. Try again in a minute.';
+      : 'This iPad could not reach the game\'s website. Check the Wi-Fi (open another website to test), then try again.';
     return { ok: false, why, status: e.status };
   }
   set(c);

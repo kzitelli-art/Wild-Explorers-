@@ -59,12 +59,13 @@ export function offerPin(name, after, force = false) {
 export function signBack(after) {
   openSheet(`<h3 class="pintitle">Welcome back</h3>
    <form class="recform signform" onsubmit="return false"><label class="whoname"><span class="whoname-t">Your name</span><input type="text" id="si-name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Your name"></label></form>
-   <p class="cloudp">And your secret number, then the tick</p><div id="pinslot"></div>
-   <p class="cloudp" id="pin-msg" role="status"></p>`, { close: true });
+   <p class="cloudp">And your secret number, then the tick</p>
+   <p class="cloudp" id="pin-msg" role="status"></p><div id="pinslot"></div>`, { close: true });
   const pad = pinPad(async pin => {
     const name = $('si-name').value;
     if (!name.trim()) { $('pin-msg').textContent = 'Type your name first.'; $('pin-msg').classList.add('bad'); pad.reset(); $('si-name').focus(); return; }
-    pad.busy(); const r = await signIn(name, pin, false);
+    pad.busy(); $('pin-msg').classList.remove('bad'); $('pin-msg').textContent = 'Checking…';
+    const r = await signIn(name, pin, false);
     if (!$('pin-msg')) return;
     if (!r.ok) { $('pin-msg').textContent = r.why; $('pin-msg').classList.add('bad'); pad.reset(); return; }
     closeSheet(); toast(r.changed ? 'Welcome back! Your game is here.' : `Signed in as ${r.name}.`); if (after) after(r); }, { anyLength: true });
