@@ -6,7 +6,8 @@ import { ROOT } from '../tools/collect.mjs';
 import { collect } from '../tools/collect.mjs';
 import { validate } from '../tools/validate.mjs';
 import { migrate, normalise, blank, readExport, photoKey, sizeFix, SAVE_VERSION } from '../src/js/save.js';
-import { SPECIES, byId, LEGACY_IDS, SITES } from '../src/js/data.js';
+import { SPECIES, byId, LEGACY_IDS, SITES, HABITATS } from '../src/js/data.js';
+import { caseKind, groupKind } from '../src/js/cases.js';
 import { weightOf, mastered, RESEARCH } from '../src/js/research.js';
 import { pickSpawn, buildPool } from '../src/js/spawn.js';
 import { tierOf, TIERS, TIER_ORDER, luck, vigour } from '../src/js/rarity.js';
@@ -300,4 +301,27 @@ test('worlds to open: a save from before keeps every world; a new explorer start
   const fresh = migrate(blank());
   assert.ok(!fresh.profile.allWorlds, 'a new explorer is not');
   assert.deepEqual(REGIONS.filter(r => worldOpen(r, fresh)).map(r => r.id), ['chestnut-ridge']);
+});
+
+test('cases: every animal lands in exactly one case, and the odd groups land where they should', () => {
+  const GROUPS = ['insects', 'crawlers', 'reptiles', 'amphibians'], seen = {};
+  for (const s of SPECIES) {
+    const h = HABITATS[s.habitat], k = caseKind(s, h);
+    if (h.encounter === 'fish') { assert.equal(k, 'fish', s.id + ' stays on the Fish wall'); continue; }
+    assert.ok(GROUPS.includes(groupKind(s.quick.Group)), `${s.id}: group "${s.quick.Group}" fell through`);
+    assert.ok(k === 'rare' ? s.rare : GROUPS.includes(k), `${s.id} -> ${k}`);
+    assert.equal(k === 'rare', !!s.rare, s.id + ': every rare animal, and only they, are in the rare case');
+    seen[k] = (seen[k] || 0) + 1;
+  }
+  for (const k of ['rare', ...GROUPS]) assert.ok(seen[k] > 5, k + ' has animals');
+  const g = (id) => groupKind(byId(id).quick.Group);
+  assert.equal(g('pill-bug'), 'crawlers');
+  assert.equal(g('redback-salamander'), 'amphibians');
+  assert.equal(g('amazon-tree-boa'), 'reptiles');
+  assert.equal(g('bess-beetle'), 'insects');
+  const rareBeetle = SPECIES.find(s => s.rare && /beetle/i.test(s.quick.Group) && HABITATS[s.habitat].encounter !== 'fish');
+  assert.ok(rareBeetle, 'there is a rare beetle'); assert.equal(caseKind(rareBeetle, HABITATS[rareBeetle.habitat]), 'rare');
+  for (const [grp, want] of [['Insect (froghopper)', 'insects'], ['Hexapod, not an insect', 'crawlers'], ['Reptile (worm lizard)', 'reptiles'], ['Velvet worm (onychophoran)', 'crawlers'],
+    ['Amphibian (caecilian)', 'amphibians'], ['Beetle, young', 'insects'], ['Dragonfly, young', 'insects'], ['Crab', 'crawlers'], ['Arachnid, not a spider', 'crawlers'], ['Mollusk', 'crawlers']])
+    assert.equal(groupKind(grp), want, grp);
 });

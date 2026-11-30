@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, VIEWPORTS, ROOT, open, tap, go, newExplorer, setName, toMap, playRound, readSave, shot, URL0, pinFirst, toMe } from './helpers.mjs';
+import { chromium, VIEWPORTS, ROOT, open, tap, go, newExplorer, setName, toMap, playRound, readSave, shot, URL0, pinFirst, toMe, allSpecs } from './helpers.mjs';
 import { serve } from '../tools/serve.mjs';
 
 const [PHONE, TABLET, DESKTOP] = VIEWPORTS;
@@ -101,7 +101,7 @@ test("Zayn's collection stays his; a second explorer starts empty; switching kee
   await page.waitForSelector('#v-field.on #map .region');                 // then he picks a world
   assert.match(await page.locator('.mapme').innerText(), /Zayn[\s\S]*22 badges/);
   await tap(h, page.locator('.tab[data-v=museum]')); await page.waitForSelector('#foam .spec');
-  assert.equal(await page.locator('#foam .spec').count(), V3.data.placed.length);
+  assert.equal((await allSpecs(h)).length, V3.data.placed.length);
   assert.deepEqual(h.errors, []);
   await h.ctx.close(); srv.close(); srv.closeAllConnections && srv.closeAllConnections();
 });

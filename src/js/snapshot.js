@@ -7,6 +7,7 @@ import { byId, art, artFit, inForm, REGIONS } from './data.js';
 import { S, player } from './state.js';
 import { esc } from './ui.js';
 import { mastered } from './research.js';
+import { CASE_KINDS } from './cases.js';
 
 const dims = svg => [+(svg.match(/width="([\d.]+)"/) || [])[1] || 60, +(svg.match(/height="([\d.]+)"/) || [])[1] || 60];
 const SANS = `font-family="-apple-system,'Helvetica Neue',Arial,sans-serif"`;
@@ -40,8 +41,8 @@ export function caseSvg(caseId, caseOf) {
   const minY = Math.min(...items.map(i => i.p.y - i.r)), maxY = Math.max(...items.map(i => i.p.y + i.r));
   const M = 40, TOP = 96, W = Math.max(520, Math.round(maxX - minX + M * 2)), H = Math.round(maxY - minY + M * 2 + TOP + 30);
   const ox = M - minX + (W - (maxX - minX + M * 2)) / 2, oy = M + TOP - minY;
-  const region = (REGIONS.find(r => r.id === caseId) || {}).name || 'Fish';
-  const title = `${who || 'My'}${who ? "'s" : ''} ${fish ? 'fish wall' : region + ' case'}`;
+  const [wid, kid] = String(caseId).split('/'), region = (REGIONS.find(r => r.id === wid) || {}).name || 'Fish', kind = CASE_KINDS.find(k => k.id === kid);
+  const title = `${who || 'My'}${who ? "'s" : ''} ${fish ? 'fish wall' : region + ' ' + (kind ? kind.title : 'case')}`;
   const when = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
   const font = SANS;
   const body = items.map(({ p, s, svg, w, h, lines, lw, lh, top }) => {

@@ -8,30 +8,44 @@ import { $, toast, esc } from './ui.js';
 import { currentId } from './explorers.js';
 import { SFX } from './sound.js';
 import { snapCase } from './snapshot.js';
+import { CASE_KINDS, caseKind } from './cases.js';
 
 const foam = $('foam');
 export const museum = { sel: null, tab: null };
 
-/* One case per region, and a wall of trophy plaques for fish. Which case an
-   animal sits in comes from its habitat, so nothing new is stored, and every
-   position he chose stays exactly where he put it. */
-export const caseOf = id => { const s = byId(id), h = s && HABITATS[s.habitat]; return !h ? null : h.encounter === 'fish' ? 'fish' : h.region; };
-const CASES = () => [...REGIONS.map(r => ({ id: r.id, name: r.name })), { id: 'fish', name: 'Fish' }];
+/* Five cases in each world (rare, insects, spiders & crawlers, reptiles, amphibians) and a wall of
+   trophy plaques for fish. Which case an animal sits in is worked out from its data, so nothing new
+   is stored and every position he chose stays exactly where he put it. A case id is "<world>/<kind>". */
+export const caseOf = id => { const s = byId(id), h = s && HABITATS[s.habitat], k = caseKind(s, h); return !k ? null : k === 'fish' ? 'fish' : (h.region || '') + '/' + k; };
+export const worldOf = tab => !tab ? null : tab === 'fish' ? 'fish' : tab.split('/')[0];
+const WORLDS = () => [...REGIONS.map(r => ({ id: r.id, name: r.name })), { id: 'fish', name: 'Fish' }];
 const inches = mm => { const v = Math.round(mm / 25.4 * 2) / 2; return (v % 1 ? Math.floor(v) + '½' : v) + ' in'; };
+/** the case a world opens on: the one holding the animal placed most recently there (or the first case) */
+const openCase = w => { if (w === 'fish') return 'fish'; const last = [...S.placed].reverse().find(p => worldOf(caseOf(p.id)) === w); return last ? caseOf(last.id) : w + '/' + CASE_KINDS[1].id; };
 function tabs() {
   const el = $('casetabs'); if (!el) return;
-  const n = id => S.placed.filter(p => caseOf(p.id) === id).length;
-  /* short names (first word) and the count only on the open case, so all five fit on a phone without sideways scrolling */
-  el.innerHTML = CASES().map(c => `<button class="ctab${c.id === museum.tab ? ' on' : ''}${c.id === 'fish' ? ' fishtab' : ''}" data-c="${c.id}" role="tab" aria-selected="${c.id === museum.tab}" aria-label="${esc(c.name)}, ${n(c.id)} mounted"><span class="cn">${esc(c.name.split(' ')[0])}</span>${c.id === museum.tab ? `<b>${n(c.id)}</b>` : ''}</button>`).join('');
-  const on = el.querySelector('.ctab.on');                       // keep the open case's tab in view on a phone
+  const world = worldOf(museum.tab), n = id => S.placed.filter(p => byId(p.id) && worldOf(caseOf(p.id)) === id).length;
+  /* short names (first word) and the count only on the open world, so all five fit on a phone without sideways scrolling */
+  el.innerHTML = WORLDS().map(c => `<button class="ctab${c.id === world ? ' on' : ''}${c.id === 'fish' ? ' fishtab' : ''}" data-c="${c.id}" role="tab" aria-selected="${c.id === world}" aria-label="${esc(c.name)}, ${n(c.id)} mounted"><span class="cn">${esc(c.name.split(' ')[0])}</span>${c.id === world ? `<b>${n(c.id)}</b>` : ''}</button>`).join('');
+  const on = el.querySelector('.ctab.on');                       // keep the open world's tab in view on a phone
   if (on && (on.offsetLeft < el.scrollLeft || on.offsetLeft + on.offsetWidth > el.scrollLeft + el.clientWidth)) el.scrollLeft = on.offsetLeft - 12;
-  el.querySelectorAll('.ctab').forEach(b => b.onclick = () => { museum.tab = b.dataset.c; museum.sel = null; resetTouch(); renderCase(); });
+  el.querySelectorAll('.ctab').forEach(b => b.onclick = () => { if (b.dataset.c === world) return; museum.tab = openCase(b.dataset.c); museum.sel = null; resetTouch(); renderCase(); });
+  /* the second row: this world's five cases, each with its count; an empty one is dimmed but still opens */
+  const row = $('casechips'); if (!row) return;
+  row.hidden = world === 'fish';
+  if (world === 'fish') { row.innerHTML = ''; return; }
+  const k = id => S.placed.filter(p => byId(p.id) && caseOf(p.id) === world + '/' + id).length;
+  row.innerHTML = CASE_KINDS.map(c => { const cnt = k(c.id), id = world + '/' + c.id;
+    return `<button class="cchip${id === museum.tab ? ' on' : ''}${cnt ? '' : ' none'}${c.id === 'rare' ? ' rarechip' : ''}" data-k="${c.id}" role="tab" aria-selected="${id === museum.tab}" aria-label="${esc(c.name)}, ${cnt} mounted">${c.id === 'rare' ? '<span class="rstar" aria-hidden="true">&#9733;</span>' : ''}<span class="cn">${esc(c.name)}</span><b>${cnt}</b></button>`; }).join('');
+  const co = row.querySelector('.cchip.on');
+  if (co && (co.offsetLeft < row.scrollLeft || co.offsetLeft + co.offsetWidth > row.scrollLeft + row.clientWidth)) row.scrollLeft = Math.max(0, co.offsetLeft - 12);
+  row.querySelectorAll('.cchip').forEach(b => b.onclick = () => { museum.tab = world + '/' + b.dataset.k; museum.sel = null; resetTouch(); renderCase(); });
 }
 
 export function renderCase() {
   if (museum.sel && caseOf(museum.sel.id)) museum.tab = caseOf(museum.sel.id);
-  if (!museum.tab) { const last = [...S.placed].reverse().find(p => caseOf(p.id)); museum.tab = last ? caseOf(last.id) : REGIONS[0].id; }
-  tabs(); $('mcase').classList.toggle('fishwall', museum.tab === 'fish');
+  if (!museum.tab || (museum.tab !== 'fish' && !museum.tab.includes('/'))) { const last = [...S.placed].reverse().find(p => caseOf(p.id)); museum.tab = last ? caseOf(last.id) : REGIONS[0].id + '/' + CASE_KINDS[1].id; }
+  tabs(); $('mcase').classList.toggle('fishwall', museum.tab === 'fish'); $('mcase').classList.toggle('rarecase', /\/rare$/.test(museum.tab));
   const shown = S.placed.filter(p => byId(p.id) && caseOf(p.id) === museum.tab);   // a species this build does not know stays in the save, unseen
   // Positions are on the case's board, not the window: a small screen never moves anything.
   // Only a piece with no position yet is placed: in an empty spot in the part he is looking at.

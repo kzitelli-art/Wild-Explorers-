@@ -199,3 +199,7 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Compare the cup, net and fishing rod at the three levels on the iPad: can he tell them apart at a glance, and does the cup handle stay out of the way of tapping?
 - New explorer drawing: tap his face in the top bar. Does Zayn understand that tapping a hat picture puts it on him straight away, and does he find "Me & grown-ups" when you need it? Check the small face in the top bar still reads as him on the iPad.
 - Wear it: when a new hat or pet is earned mid-catch, does the card at the top get in the way of naming or pinning? Does he tap Wear it, and walk into the creek to see the waders and net appear?
+## Five cases per world (2026-11-30)
+- Museum: under the world tabs there is now a row of case chips (Rare with a gold star, Insects, Spiders & crawlers, Reptiles, Amphibians) each with a count. On the iPad does Zayn find his animals, and does he understand the star case is the special one? On a phone, does the row slide sideways under your thumb without the page moving?
+- Every animal should be exactly where he left it, just in its own case. Open each case of a world with placed animals and check nothing jumped; place a new animal and check it lands in a free spot in its own case.
+- Tap the camera in a case: the picture's title should read like "Zayn's Chestnut Ridge insects case".

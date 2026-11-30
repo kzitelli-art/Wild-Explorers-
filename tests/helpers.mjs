@@ -183,3 +183,15 @@ export async function pinFirst(h) {
     await tap(h, page.locator('#foam .spec').first()); await page.waitForTimeout(150);
   }
 }
+
+/** every mounted piece in the museum, as [id, left, top]: visits each world's cases (and the fish wall) in turn */
+export async function allSpecs(h) {
+  const { page } = h, out = [], grab = async () => out.push(...await page.evaluate(() => [...document.querySelectorAll('#foam .spec')].map(e => [e.dataset.id, parseFloat(e.style.left), parseFloat(e.style.top)])));
+  for (const w of await page.locator('.ctab').evaluateAll(n => n.map(x => x.dataset.c))) {
+    await tap(h, page.locator(`.ctab[data-c="${w}"]`));
+    const ks = await page.locator('.cchip').evaluateAll(n => n.map(x => x.dataset.k));
+    if (!ks.length) await grab();
+    for (const k of ks) { await tap(h, page.locator(`.cchip[data-k="${k}"]`)); await grab(); }
+  }
+  return out;
+}

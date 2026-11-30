@@ -39,3 +39,19 @@ nav .mute{width:44px;height:44px;margin-left:2px}
   nav .tab span{font-size:15px;line-height:1.1;text-align:center;white-space:nowrap}
   nav .mute{flex:0 0 44px;width:44px;height:44px;margin:0}
 }
+
+/* the second row: this world's five cases. Scrolls sideways inside itself when it must; the page never does. */
+.casechips{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:0 0 10px;margin:0 -4px;padding-inline:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.casechips::-webkit-scrollbar{display:none}
+.casechips[hidden]{display:none}
+.cchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:var(--t-small);font-weight:600;white-space:nowrap;cursor:pointer}
+.cchip b{font:700 15px/1 var(--read);min-width:22px;text-align:center;padding:3px 6px;border-radius:999px;background:var(--ground-2);color:var(--ink)}
+.cchip .rstar{color:var(--gold);font-size:17px;line-height:1;margin-right:-2px}
+.cchip.on{background:var(--card);color:var(--card-ink);border-color:var(--card)}
+.cchip.on b{background:var(--ground);color:var(--ink)}
+.cchip.none:not(.on){opacity:.62}
+.cchip.rarechip:not(.on){border-color:rgba(240,180,41,.55)}
+.cchip.rarechip.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.cchip.rarechip.on .rstar{color:#b07a00}
+/* the rare case: a thin gold edge on the glass, so it feels like the special one */
+.case.rarecase{box-shadow:inset 0 0 0 2px var(--gold),0 0 18px rgba(240,180,41,.22)}

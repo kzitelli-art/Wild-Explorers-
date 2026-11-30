@@ -4,8 +4,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, VIEWPORTS, ROOT, open, tap, go, readSave, shot } from './helpers.mjs';
+import { chromium, VIEWPORTS, ROOT, open, tap, go, readSave, shot, allSpecs } from './helpers.mjs';
 import { serve } from '../tools/serve.mjs';
+import { LEGACY_IDS } from '../src/js/data.js';
 
 const [PHONE, TABLET, DESKTOP] = VIEWPORTS;
 const V3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/v3-export.json'), 'utf8'));
@@ -27,14 +28,16 @@ test('a version 3 save already on the device is upgraded in place, with a copy k
 
   await tap(h, page.locator('.tab[data-v=museum]'));
   await page.waitForSelector('#foam .spec');
-  assert.equal(await page.locator('#foam .spec').count(), V3.data.placed.length);
-  // exact positions: the case is hand-arranged
-  const pos = await page.evaluate(() => [...document.querySelectorAll('#foam .spec')].map(e => [e.dataset.id, parseFloat(e.style.left), parseFloat(e.style.top)]));
-  const W = await page.evaluate(() => document.getElementById('foam').clientWidth), H = await page.evaluate(() => document.getElementById('foam').clientHeight);
-  V3.data.placed.forEach((p, i) => {
-    assert.equal(pos[i][1], Math.max(34, Math.min(W - 34, p.x))); assert.equal(pos[i][2], Math.max(34, Math.min(H - 34, p.y)));
-  });
   assert.match(await page.locator('#foam .spec.pinned .label').first().innerText(), /[A-Z]{3,}/);
+  const pos = await allSpecs(h);                                      // every case of every world
+  assert.equal(pos.length, V3.data.placed.length);
+  // exact positions: the case is hand-arranged
+  const W = await page.evaluate(() => document.getElementById('foam').clientWidth), H = await page.evaluate(() => document.getElementById('foam').clientHeight);
+  V3.data.placed.forEach(p => {
+    const q = pos.find(r => r[0] === (LEGACY_IDS[p.id] || p.id)) || pos.find(r => r[0] === p.id);
+    assert.ok(q, p.id + ' is in some case');
+    assert.equal(q[1], Math.max(34, Math.min(W - 34, p.x))); assert.equal(q[2], Math.max(34, Math.min(H - 34, p.y)));
+  });
   assert.match(await page.locator('#tally').innerText(), /22 badges/);
   await shot(h, 'v3-museum');
   await tap(h, page.locator('.tab[data-v=guide]'));
