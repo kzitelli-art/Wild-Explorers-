@@ -180,10 +180,8 @@ const foot = g => !g.have ? `${bar(g.done, g.total)}<small class="bgnum">${Math.
   : g.tool ? `${stars(g)}${g.level < 2 ? bar(g.done, g.total) : ''}` : '';
 const gearCard = g => `<button class="bgitem${g.have ? ' got' : ' locked'}${g.tool ? ' ladder' : ''}" data-gear="${esc(g.id)}" aria-label="${esc(g.name)}${g.have ? '' : `, not yet earned, ${Math.min(g.done, g.total)} of ${g.total}`}">${iconSvg(g.have && g.icon || g.id, 64, { dark: !g.have })}<b>${esc(g.name)}</b><span class="bgfoot">${foot(g)}</span></button>`;
 const slots = id => { const n = supplyCount(id); return `<i class="bgslots${n >= SUPPLY_LIMIT ? ' full' : ''}" role="img" aria-label="${n >= SUPPLY_LIMIT ? 'full' : n + ' of ' + SUPPLY_LIMIT}">${Array.from({ length: SUPPLY_LIMIT }, (_, i) => `<s class="${i < n ? 'on' : ''}"></s>`).join('')}</i>`; };
-/** where supplies turn up, in pictures: a sparkle under a cover on the trail, a finished task's star, and (anti-venom only) a merit badge */
-const HINT = { antivenom: ['stone', 'star', 'medal'], bait: ['stone', 'star'], repel: ['stone', 'star'] };
-const hint = id => `<i class="bghint" role="img" aria-label="Turns up under a trail cover${id === 'antivenom' ? ', as a task or merit badge prize' : ' and as a task prize'}">${HINT[id].map(h => iconSvg(h, 24)).join('')}</i>`;
-const supplyCard = x => `<button class="bgsupply" data-supply="${x.id}" aria-label="${esc(x.name)}: ${supplyCount(x.id)} of ${SUPPLY_LIMIT}${supplyCount(x.id) >= SUPPLY_LIMIT ? ', full' : ''}">${iconSvg(x.id, 64)}<b>${esc(x.name)}</b><span class="bgfoot">${slots(x.id)}${hint(x.id)}</span></button>`;
+/* (where supplies turn up is said in the sheet, out loud: picture hints on the card were puzzles to a six-year-old) */
+const supplyCard = x => `<button class="bgsupply" data-supply="${x.id}" aria-label="${esc(x.name)}: ${supplyCount(x.id)} of ${SUPPLY_LIMIT}${supplyCount(x.id) >= SUPPLY_LIMIT ? ', full' : ''}">${iconSvg(x.id, 64)}<b>${esc(x.name)}</b><span class="bgfoot">${slots(x.id)}</span></button>`;
 
 export function renderBackpack() {
   const g = gear(), groups = [...REGIONS.map(r => ({ id: r.id, name: r.name, colors: r.colors })), { id: '', name: 'Anywhere' }]
