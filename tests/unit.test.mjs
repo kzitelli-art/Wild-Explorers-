@@ -307,7 +307,7 @@ test('cases: every animal lands in exactly one case, and the odd groups land whe
   const GROUPS = ['insects', 'crawlers', 'reptiles', 'amphibians'], seen = {};
   for (const s of SPECIES) {
     const h = HABITATS[s.habitat], k = caseKind(s, h);
-    if (h.encounter === 'fish') { assert.equal(k, 'fish', s.id + ' stays on the Fish wall'); continue; }
+    if (h.encounter === 'fish' || s.fish || /\bfish\b/i.test(s.quick.Group)) { assert.equal(k, 'fish', s.id + ' hangs on the Fish wall: a fish is never a crawler'); continue; }
     assert.ok(GROUPS.includes(groupKind(s.quick.Group)), `${s.id}: group "${s.quick.Group}" fell through`);
     assert.ok(k === 'rare' ? s.rare : GROUPS.includes(k), `${s.id} -> ${k}`);
     assert.equal(k === 'rare', !!s.rare, s.id + ': every rare animal, and only they, are in the rare case');
@@ -324,4 +324,5 @@ test('cases: every animal lands in exactly one case, and the odd groups land whe
   for (const [grp, want] of [['Insect (froghopper)', 'insects'], ['Hexapod, not an insect', 'crawlers'], ['Reptile (worm lizard)', 'reptiles'], ['Velvet worm (onychophoran)', 'crawlers'],
     ['Amphibian (caecilian)', 'amphibians'], ['Beetle, young', 'insects'], ['Dragonfly, young', 'insects'], ['Crab', 'crawlers'], ['Arachnid, not a spider', 'crawlers'], ['Mollusk', 'crawlers']])
     assert.equal(groupKind(grp), want, grp);
+  for (const id of ['cardinal-tetra', 'cory-catfish', 'amazon-puffer']) if (byId(id)) assert.equal(caseKind(byId(id), HABITATS[byId(id).habitat]), 'fish', id);
 });
