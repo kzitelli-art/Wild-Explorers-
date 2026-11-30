@@ -203,3 +203,7 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Museum: under the world tabs there is now a row of case chips (Rare with a gold star, Insects, Spiders & crawlers, Reptiles, Amphibians) each with a count. On the iPad does Zayn find his animals, and does he understand the star case is the special one? On a phone, does the row slide sideways under your thumb without the page moving?
 - Every animal should be exactly where he left it, just in its own case. Open each case of a world with placed animals and check nothing jumped; place a new animal and check it lands in a free spot in its own case.
 - Tap the camera in a case: the picture's title should read like "Zayn's Chestnut Ridge insects case".
+## The Backpack as pictures (2026-11-30)
+- Open the Backpack on the iPad: without reading, can Zayn tell which gear is his (cream card, gold edge) and which is still to earn (dark outline with a bar)? Does he understand the bar and "5 / 8" as "nearly there"?
+- Field gloves and Pro gloves should look like gloves (Pro has a gold cuff), Waders like wading boots. Do the gloves card and the cup he sees in the field feel like the same thing to him?
+- Supplies: five round slots fill as he carries more. Does he get what the little stone-with-sparkle, star and ribbon pictures under them mean? Tap a card: does the speaker button read the line aloud clearly?

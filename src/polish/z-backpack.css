@@ -1,0 +1,59 @@
+/* The Backpack: gear grouped by world, earned gear as prizes, locked gear as silhouettes with a bar, supplies as five slots.
+   Pictures and progress carry it; the words live in the sheet one tap away. Tokens only. */
+#backpackview{padding:0 0 var(--s6);max-width:760px;margin:0 auto}
+.bgworld{margin-top:var(--s5)}
+.bgworld:first-child{margin-top:var(--s4)}
+.bghead{font:var(--t-head);color:var(--ink);margin:0 0 var(--s3);display:flex;align-items:center;gap:var(--s2)}
+.bgdot{display:block;width:16px;height:16px;border-radius:50%;flex:none;border:2px solid var(--ink);box-sizing:border-box}
+.bggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+@media (min-width:600px){.bggrid{gap:var(--s4)}}
+.bgitem,.bgsupply{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:var(--s2);
+  padding:var(--s4) var(--s2) var(--s3);min-height:176px;box-sizing:border-box;border-radius:var(--r-card);font:var(--t-small);cursor:pointer;overflow-wrap:anywhere;white-space:normal}
+.bgitem b,.bgsupply b{font:700 var(--t-small);font-size:15px;line-height:1.2}
+.bgfoot{display:flex;flex-direction:column;align-items:center;gap:var(--s1);width:100%;margin-top:auto;min-height:36px;justify-content:flex-end}
+/* earned: a prize, cream with a gold edge */
+.bgitem.got{background:var(--card);border:3px solid var(--gold);color:var(--card-ink)}
+.bgsupply{background:var(--card);border:3px solid var(--card);color:var(--card-ink)}
+.bgitem.got b,.bgsupply b{color:var(--card-ink)}
+.bgitem.got .bgicon,.bgsupply .bgicon{color:var(--card-ink);flex:none}
+.bgitem .bgicon .tint,.bgsupply .bgicon .tint{stroke:var(--go)}
+.bgitem .bgicon .tint.t2{stroke:var(--gold)}
+.bgicon .tintedge{stroke:var(--gold-ink)}
+.bgstars{display:inline-flex;gap:var(--s1);font-style:normal}
+.bgstars s{display:block;text-decoration:none;line-height:0}
+.bgstars svg{fill:none;stroke:var(--card-dim)}
+.bgstars s.on svg{fill:var(--gold);stroke:var(--gold-ink)}
+.bgbar{display:block;width:80%;max-width:120px;height:8px;border-radius:999px;background:rgba(95,87,72,.28);overflow:hidden;font-style:normal}
+.bgbar u{display:block;height:100%;background:var(--go);border-radius:999px;text-decoration:none}
+/* locked: a dark silhouette on the ground, dimmed name, a bar and a small number */
+.bgitem.locked{background:var(--ground-2);border:2px dashed var(--line);color:var(--ink)}
+.bgitem.locked b{color:var(--dim);font-weight:600}
+.bgitem.locked .bgbar{background:rgba(207,196,174,.22)}
+.bgitem.locked .bgbar u{background:var(--gold)}
+.bgnum{font:13px/1.2 var(--read);color:var(--dim)}
+.bgicon.dark{color:var(--ground)}
+.bgitem .bgicon.dark path{fill:var(--ground);fill-opacity:1;stroke:var(--dim);stroke-opacity:.55}
+/* supplies: five slots, a filled one is one carried */
+.bgslots{display:inline-flex;gap:var(--s1);font-style:normal;align-items:center;margin-top:var(--s1)}
+.bgslots s{display:block;width:16px;height:16px;border-radius:50%;box-sizing:border-box;border:2px solid var(--card-dim);text-decoration:none}
+.bgslots s.on{background:var(--gold);border-color:var(--gold-ink)}
+.bgsupply .bgfoot{gap:var(--s2);min-height:60px}
+.bghint{display:inline-flex;gap:var(--s2);align-items:center;font-style:normal;color:var(--card-dim)}
+.bghint .bgicon{color:var(--card-dim)}
+.bgsupply[aria-label*=": 0 of"] > .bgicon{opacity:.55}
+@media (max-width:420px){.bgslots s{width:14px;height:14px}.bghint{gap:var(--s1)}}
+/* the sheet */
+.bgsheet{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;position:relative}
+.bgacts{display:flex;gap:var(--s3);align-items:center;justify-content:center;margin-top:var(--s2)}
+.bgsheet .spk{float:none;margin:0;width:56px;height:56px;border-radius:50%}
+.bgsheet .spk svg{width:24px;height:24px}
+.bgsheet .bgicon{color:var(--card-ink)}
+.bgsheet .bgicon.dark{color:var(--card-dim)}
+.bgsheet .bgicon.dark path{fill:var(--card-dim);fill-opacity:.35;stroke:var(--card-dim);stroke-opacity:1}
+.bgsheet .bgicon .tint{stroke:var(--go)}.bgsheet .bgicon .tint.t2{stroke:var(--gold)}
+.bgsheet h3{font:var(--t-head);margin:0}
+.bgsheet p{font:var(--t-body);margin:0;color:var(--card-ink)}
+.bgsheet .bgnote{color:var(--card-ink)}
+.bgsheet .bgfact{font:var(--t-small);color:var(--card-dim)}
+.bgsheet .bgslots{margin:0}
+.bgsheet .bgslots s{width:20px;height:20px}

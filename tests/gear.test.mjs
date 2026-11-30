@@ -61,9 +61,15 @@ test('Backpack: ONE item per tool with its level name, pips and the next step', 
   const net = page.locator('[data-gear=waders]');
   assert.equal(await page.locator('[data-gear=waders]').count(), 1);
   assert.match(await net.innerText(), /Wide net/);
-  assert.match(await net.innerText(), /Find 4 more creek animals for the long-handled net/);
-  assert.equal(await net.locator('.bgpips s.on').count(), 1);
-  assert.equal(await net.locator('.bgpips s').count(), 2);
+  assert.doesNotMatch(await net.innerText(), /Find 4 more/, 'the sentence is in the sheet, not on the card');
+  assert.equal(await net.locator('.bgstars s.on').count(), 1);
+  assert.equal(await net.locator('.bgstars s').count(), 2);
+  assert.equal(await net.locator('.bgbar').count(), 1, 'a bar toward the next level');
+  await tap(h, net);
+  await page.waitForSelector('#sheet.on .bgsheet');
+  assert.match(await page.locator('#sheet .bgsheet').innerText(), /Find 4 more creek animals for the long-handled net/);
+  assert.equal(await page.locator('#sheet .bgsheet .spk').count(), 1);
+  await tap(h, page.locator('.sheetx').first());
   assert.match(await page.locator('[data-gear=cup]').innerText(), /Field gloves/);
   assert.equal(await page.locator('#bggear .bgitem').evaluateAll(els => els.filter(e => /wide net/i.test(e.innerText)).length), 1, 'no second set of items');
   assert.deepEqual(h.errors, []);

@@ -20,36 +20,7 @@ body nav #mebtn ~ .mute{margin-left:6px}
   body nav .energy,body nav .tally{grid-column:1 / 6}
 }
 
-/* Backpack screen */
-#backpackview{padding:0 0 32px}
-.bghead{font:var(--t-head);color:var(--ink);margin:var(--s5) 0 var(--s3);display:flex;align-items:baseline;gap:var(--s3)}
-.bghead:first-child{margin-top:var(--s4)}
-.bghead em{font:var(--t-small);font-style:normal;color:var(--dim)}
-.bggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
-@media (min-width:600px){.bggrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:900px){.bggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.bgitem,.bgsupply{min-width:0;overflow-wrap:anywhere;white-space:normal;display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s2);padding:var(--s4) var(--s3);min-height:44px;
-  background:var(--ground-2);border:1px solid var(--line);border-radius:var(--r-card);color:var(--ink);font:var(--t-small);box-sizing:border-box;cursor:pointer}
-.bgitem b,.bgsupply b{font:var(--t-body);font-weight:700;color:var(--ink)}
-.bgitem span,.bgsupply span{font:var(--t-small);color:var(--dim);white-space:normal;max-width:100%}
-.bgitem .bgicon,.bgsupply .bgicon{color:var(--gold);flex:none}
-.bgitem.locked b{color:var(--dim);font-weight:600}
-.bgicon.dark{color:var(--ground)}
-.bgicon.dark path{fill:var(--ground);fill-opacity:1;stroke:var(--dim);stroke-opacity:.5}
-.bgsupplies{display:grid;grid-template-columns:1fr;gap:var(--s3)}
-@media (min-width:600px){.bgsupplies{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.bgsupply{position:relative}
-.bgsupply .bgcount,.bgsheet .bgcount{font:var(--t-title);font-style:normal;color:var(--gold)}
-.bgsupply .bgcount{order:-1;position:absolute;right:var(--s4);top:var(--s3)}
-.bgsupply[aria-label$=": 0"] .bgicon{opacity:.55}
-/* the sheet when an item is tapped */
-.bgsheet{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center}
-.bgsheet .bgicon{color:var(--card-ink)}
-.bgsheet .bgicon.dark{color:var(--card-dim)}
-.bgsheet .bgicon.dark path{fill:var(--card-dim);fill-opacity:.35;stroke:var(--card-dim);stroke-opacity:1}
-.bgsheet h3{font:var(--t-head);margin:0}
-.bgsheet p{font:var(--t-body);margin:0;color:var(--card-ink)}
-.bgsheet .bgnote{font:var(--t-small);color:var(--card-dim)}
+/* Backpack screen: see z-backpack.css */
 /* bug repellent, in the close-up: one calm button at the bottom left */
 .repelbtn{position:absolute;left:var(--s3);bottom:var(--s3);z-index:60;min-height:48px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4);
   border:0;border-radius:999px;background:var(--card);color:var(--card-ink);font:700 15px/1.2 var(--read);box-shadow:var(--lift);cursor:pointer}

@@ -87,7 +87,7 @@ for (const [name, n] of [['at five', 5], ['holding twelve from before', 12]]) te
   await shot(h, `supply-full-${n}`);
   await tap(h, h.page.locator('.tab[data-v=backpack]'));
   await h.page.waitForSelector('.bgsupply');
-  assert.deepEqual(await h.page.locator('.bgsupply .bgcount').allInnerTexts(), [`${n} / 5`, `${n} / 5`, `${n} / 5`]);
+  assert.deepEqual(await h.page.locator('.bgsupply').evaluateAll(els => els.map(e => e.querySelectorAll(".bgslots s.on").length)), [Math.min(n, 5), Math.min(n, 5), Math.min(n, 5)], "slots show at most five");
   await shot(h, `supply-backpack-${n}`);
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
@@ -99,7 +99,7 @@ test('a save holding 12 keeps 12 when the game loads, and a count of 3 shows 3 /
   assert.deepEqual((await readSave(h.page)).bag, { antivenom: 12, bait: 3, repel: 0 });
   await tap(h, h.page.locator('.tab[data-v=backpack]'));
   await h.page.waitForSelector('.bgsupply');
-  assert.deepEqual(await h.page.locator('.bgsupply .bgcount').allInnerTexts(), ['12 / 5', '3 / 5', '0 / 5']);
+  assert.deepEqual(await h.page.locator('.bgsupply').evaluateAll(els => els.map(e => e.querySelectorAll('.bgslots s.on').length)), [5, 3, 0], 'twelve carried still shows a full row of five');
   await shot(h, 'supply-backpack-counts');
   await h.ctx.close();
 });

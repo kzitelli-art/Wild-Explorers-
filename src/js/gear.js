@@ -6,10 +6,10 @@ import { S } from './state.js';
 
 export const LADDERS = {
   hands: { kitId: 'cup', encounter: 'scatter', steps: [10, 30], noun: 'animal', via: 'with the cup',
-    names: ['Catching cup', 'Field gloves', 'Pro gloves'], icons: ['cup', 'cup1', 'cup2'],
+    names: ['Catching cup', 'Field gloves', 'Pro gloves'], icons: ['cup', 'glove1', 'glove2'],
     lines: ['', 'you grab a little wider', 'you grab wider and the cup is ready sooner'] },
   net: { kitId: 'waders', encounter: 'drift', steps: [8, 20], noun: 'creek animal', via: '',
-    names: ['Waders', 'Wide net', 'Long-handled net'], icons: ['net0', 'net1', 'net2'],
+    names: ['Waders', 'Wide net', 'Long-handled net'], icons: ['waders', 'net1', 'net2'],
     lines: ['', 'your net is a little wider', 'your net is wider still'] },
   rod: { kitId: 'rod', encounter: 'fish', steps: [5, 15], noun: 'fish', via: '',
     names: ['Fishing rod', 'Strong rod', 'Pro rod'], icons: ['rod', 'rod1', 'rod2'],
@@ -32,7 +32,7 @@ export function gearLevel(tool, st = S) {
 export function gearStatus(tool, st = S) {
   const L = LADDERS[tool], n = foundWith(tool, st), level = gearLevel(tool, st), next = L.steps[level];
   const left = next == null ? 0 : next - n;
-  return { tool, level, name: L.names[level], icon: L.icons[level], line: L.lines[level],
+  return { tool, level, n, step: next == null ? 0 : next, name: L.names[level], icon: L.icons[level], line: L.lines[level],
     nextName: next == null ? '' : L.names[level + 1], left,
     nextLine: next == null ? '' : `Find ${left} more ${L.noun}${left === 1 ? '' : 's'}${L.via ? ' ' + L.via : ''} for the ${L.names[level + 1].toLowerCase()}.` };
 }

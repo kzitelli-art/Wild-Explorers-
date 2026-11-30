@@ -33,25 +33,49 @@ for (const vp of [PHONE, TABLET]) test(`backpack at ${vp.name}: earned gear in p
   assert.equal(await page.locator('#bggear .bgitem').evaluateAll(els => els.filter(e => !e.querySelector('svg')).length), 0, 'every item has its picture');
   const hook = page.locator('[data-gear=hook]');
   assert.ok(await hook.evaluate(e => e.classList.contains('locked')), 'two snakes seen (one only spotted) is not enough for the snake hook');
-  assert.match(await hook.innerText(), /Find 1 more snake/);
-  assert.deepEqual(await page.locator('.bgsupply').evaluateAll(els => els.map(e => [e.querySelector('b').textContent, e.querySelector('.bgcount').textContent])),
-    [['Anti-venom', '3 / 5'], ['Special bait', '0 / 5'], ['Bug repellent', '12 / 5']]);
+  assert.match(await hook.innerText(), /2 \/ 3/, 'the bar says how far: two of three snakes');
+  assert.doesNotMatch(await page.locator('#bggear').innerText(), /Find \d+ more/, 'no sentences on the cards');
+  assert.deepEqual(await page.locator('.bgsupply').evaluateAll(els => els.map(e => [e.querySelector('b').textContent, e.querySelectorAll('.bgslots s').length, e.querySelectorAll('.bgslots s.on').length])),
+    [['Anti-venom', 5, 3], ['Special bait', 5, 0], ['Bug repellent', 5, 5]]);
   // tap one: a small sheet with its picture and how to get more
   await tap(h, page.locator('[data-supply=repel]'));
   await page.waitForSelector('#sheet.on .bgsheet');
   assert.ok(await page.locator('#sheet.on .bgsheet svg').count());
   assert.match(await page.locator('#sheet .bgsheet').innerText(), /Bug repellent[\s\S]*How to get more/);
+  assert.equal(await page.locator('#sheet .bgsheet .spk').count(), 1, 'a read-aloud button');
   await tap(h, page.locator('.sheetx').first());
   await page.waitForSelector('#sheet:not(.on)', { state: 'attached' });
   await tap(h, page.locator('#bggear .bgitem.locked').first());
   assert.match(await page.locator('#sheet .bgsheet').innerText(), /How to get it/);
+  assert.equal(await page.locator('#sheet .bgsheet .spk').count(), 1, 'a read-aloud button on gear too');
   await tap(h, page.locator('.sheetx').first());
-  const small = await page.evaluate(() => [...document.querySelectorAll('#backpackview *')].filter(e => e.children.length === 0 && e.textContent.trim().length > 3 && parseFloat(getComputedStyle(e).fontSize) < 15).map(e => e.className + ':' + e.textContent.slice(0, 20)));
+  const small = await page.evaluate(() => [...document.querySelectorAll('#backpackview *')].filter(e => e.children.length === 0 && e.textContent.trim().length > 3 && !e.matches('.bgnum') && parseFloat(getComputedStyle(e).fontSize) < 15).map(e => e.className + ':' + e.textContent.slice(0, 20)));
   assert.deepEqual(small, [], 'everything he reads is 15px or larger');
   const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(over <= 1, 'no sideways scroll');
   await shot(h, 'backpack');
   assert.deepEqual(h.errors, []);
+  await h.ctx.close();
+});
+
+test('backpack groups gear by world; earned and locked look different; tapping a card opens a sheet to read aloud', async () => {
+  const h = await open(browser, TABLET, { place: null, init: init(V3.data) });
+  const { page } = h;
+  await tap(h, page.locator('.tab[data-v=backpack]'));
+  await page.waitForSelector('#backpackview .bgitem');
+  const worlds = await page.locator('.bgworld[data-world] .bghead').allInnerTexts();
+  assert.deepEqual(worlds.map(t => t.trim()), ['Chestnut Ridge', 'Amazon Rainforest', 'Sonoran Desert', 'Madagascar', 'Anywhere']);
+  assert.equal(await page.locator('[data-world=chestnut-ridge] .bgitem').count(), 3, 'cup, waders and rod live in the first world');
+  assert.equal(await page.locator('[data-world=amazon] .bgitem').count(), 3);
+  assert.ok(await page.locator('.bgitem.got').count() >= 1 && await page.locator('.bgitem.locked').count() >= 1, 'both earned and locked are on show');
+  const looks = await page.evaluate(() => ['.bgitem.got', '.bgitem.locked'].map(q => { const e = document.querySelector(q), c = getComputedStyle(e); return c.backgroundColor + c.borderTopStyle; }));
+  assert.notEqual(looks[0], looks[1], 'earned and locked do not look alike');
+  assert.ok(await page.locator('.bgitem.locked .bgbar').count() >= 1 && await page.locator('.bgitem.locked .bgnum').count() >= 1, 'locked gear shows a bar and a number');
+  assert.equal(await page.locator('.bgitem').evaluateAll(els => els.filter(e => /Find \d+ more/.test(e.innerText)).length), 0);
+  assert.equal(await page.locator('.bgitem, .bgsupply').evaluateAll(els => els.filter(e => e.getBoundingClientRect().height < 44).length), 0, 'tap targets');
+  await tap(h, page.locator('.bgitem.locked').first());
+  await page.waitForSelector('#sheet.on .bgsheet .spk');
+  assert.match(await page.locator('#sheet .bgsheet .spk').getAttribute('data-say'), /How to get it/, 'the button reads the same words');
   await h.ctx.close();
 });
 
@@ -62,7 +86,7 @@ test('his real collection: the kit he earned is in the Backpack, the supplies st
   await page.waitForSelector('#backpackview .bgitem');
   assert.match(await page.locator('#bggear .bgitem.got').first().innerText(), /Catching cup|Field gloves|Pro gloves/);
   assert.ok(await page.locator('#bggear .bgitem.got').count() >= 2);
-  assert.deepEqual(await page.locator('.bgcount').allInnerTexts(), ['0 / 5', '0 / 5', '0 / 5']);
+  assert.deepEqual(await page.locator('.bgsupply').evaluateAll(els => els.map(e => e.querySelectorAll('.bgslots s.on').length)), [0, 0, 0]);
   assert.deepEqual((await readSave(page)).bag, { antivenom: 0, bait: 0, repel: 0 });
   await h.ctx.close();
 });

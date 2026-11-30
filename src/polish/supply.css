@@ -19,10 +19,6 @@
 @keyframes suprise{from{transform:translateY(46px) scale(.5);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.supplyfind,.supplyfind .sfpic,.tspot.glint .tsh::before,.tspot.glint .tsh::after{animation:none}.tspot.glint .tsh::before{opacity:.9}}
 
-/* Backpack counts: "3 / 5", and quietly gold-on-full */
-.bgsupply[aria-label$=": 0"] .bgicon{opacity:1}
-.bgsupply[aria-label*=": 0 of"] .bgicon{opacity:.55}
-.bgsupply .bgcount.full{color:var(--gold)}
 
 /* tools: three different drawings, one per level */
 .cup.lv1 .rim,.cup.lv2 .rim{stroke:rgba(245,235,210,.75);stroke-width:2.5}
