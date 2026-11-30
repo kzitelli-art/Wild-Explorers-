@@ -17,7 +17,7 @@ const T = page => page.evaluate(() => { const t = window.__cc.trail; return { me
 const enter = async h => { await tap(h, h.page.locator('#map [data-go=forest]')); await h.page.waitForSelector('#field.trail .tme .avatar'); };
 /** put a finger on a world point (scrolling is the game's job, so only points on screen) */
 const press = async (h, wx, wy, ms = 0) => { const { page } = h; const t = await T(page), b = await page.locator('#field').boundingBox();
-  const x = b.x + Math.max(8, Math.min(b.width - 8, wx - t.cam.x)), y = b.y + Math.max(8, Math.min(b.height - 8, wy - t.cam.y));
+  const x = b.x + Math.max(8, Math.min(b.width - 8, wx - t.cam.x)), y = b.y + Math.max(8, Math.min(b.height - 96, wy - t.cam.y));   // not under the bar at the trail's foot
   await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(ms || 60); await page.mouse.up(); };
 const walkTo = async (h, wx, wy, reach = 30) => { for (let i = 0; i < 60; i++) { const t = await T(h.page); if (Math.hypot(t.me.x - wx, t.me.y - wy) < reach) return true;
     if (await h.page.locator('#closeup:not([hidden])').count() || await h.page.locator('#sheet.on').count()) return false; await press(h, wx, wy, 450); } return false; };
