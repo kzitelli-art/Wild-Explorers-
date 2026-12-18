@@ -334,7 +334,7 @@ const fireSvg = `<svg class="tfire" width="46" height="50" viewBox="0 0 46 50"><
 /* A big ground (Bartram's Garden has ~6000 shapes) is slow to scroll as live SVG on an iPad. Once drawn, it is
    painted into a few canvas strips, and the SVG keeps only what moves or lights up: the river's flow, the tide's
    edge, city windows at dusk, the ghost of the cider-mill wheel. Light grounds (the first four worlds) stay as they are. */
-const FLAT_OVER = 2500, LIVE = '.flowline,.tlap,.tcity,.tghost';
+const FLAT_OVER = 2500, LIVE = '.flowline,.tlap,.tcity,.tghost,.tlight';
 function flattenGround(wl) {
   const svg = wl.querySelector('.tground');
   if (!svg || svg.getElementsByTagName('*').length < FLAT_OVER) return;
