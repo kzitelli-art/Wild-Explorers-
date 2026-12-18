@@ -320,12 +320,43 @@ const cabinSvg = () => `<svg width="190" height="150" viewBox="0 0 190 150"><ell
 const tentSvg = () => `<svg width="150" height="120" viewBox="0 0 150 120"><ellipse cx="72" cy="104" rx="66" ry="12" fill="rgba(0,0,0,.3)"/><path d="M10 100 L72 14 L134 100Z" fill="${WD.tent}"/><path d="M72 14 L134 100 L96 100Z" fill="rgba(0,0,0,.18)"/><path d="M58 100 L72 52 L86 100Z" fill="#3a2a1c"/><path d="M72 14 L72 4" stroke="#5a4630" stroke-width="3"/><path d="M72 5 L88 10 L72 15Z" fill="#e0b23c"/></svg>`;
 const fireSvg = `<svg class="tfire" width="46" height="50" viewBox="0 0 46 50"><ellipse cx="23" cy="42" rx="20" ry="6" fill="rgba(0,0,0,.3)"/><path d="M6 40 L40 36 M8 34 L38 42" stroke="#4a3626" stroke-width="6" stroke-linecap="round"/><path class="flame" d="M23 8 Q34 22 29 32 Q23 38 17 32 Q12 22 23 8Z" fill="#f0902a"/><path class="flame" d="M23 18 Q29 26 26 32 Q23 35 20 32 Q17 26 23 18Z" fill="#ffd86a"/></svg>`;
 
+/* A big ground (Bartram's Garden has ~6000 shapes) is slow to scroll as live SVG on an iPad. Once drawn, it is
+   painted into a few canvas strips, and the SVG keeps only what moves or lights up: the river's flow, the tide's
+   edge, city windows at dusk, the ghost of the cider-mill wheel. Light grounds (the first four worlds) stay as they are. */
+const FLAT_OVER = 2500, LIVE = '.flowline,.tlap,.tcity,.tghost';
+function flattenGround(wl) {
+  const svg = wl.querySelector('.tground');
+  if (!svg || svg.getElementsByTagName('*').length < FLAT_OVER) return;
+  const markup = new XMLSerializer().serializeToString(svg), gen = (flattenGround.gen = (flattenGround.gen || 0) + 1);
+  const url = URL.createObjectURL(new Blob([markup], { type: 'image/svg+xml;charset=utf-8' })), im = new Image();
+  im.onload = () => {
+    URL.revokeObjectURL(url);
+    if (gen !== flattenGround.gen || !svg.isConnected) return;               // the trail was rebuilt meanwhile
+    const k = Math.min(1.5, window.devicePixelRatio || 1), strip = 700, frag = document.createDocumentFragment();
+    try {
+      for (let y = 0; y < H; y += strip) {                                    // strips keep each canvas well under Safari's size limit
+        const h = Math.min(strip, H - y), cv = document.createElement('canvas');
+        cv.className = 'tgroundbit'; cv.width = Math.ceil(W * k); cv.height = Math.ceil(h * k); cv.style.cssText = `position:absolute;left:0;top:${y}px;width:${W}px;height:${h}px`;
+        const cx = cv.getContext('2d'); cx.scale(k, k); cx.drawImage(im, 0, -y, W, H); frag.appendChild(cv);
+      }
+    } catch (e) { return; }                                                   // could not paint it: keep the live SVG
+    wl.insertBefore(frag, svg);
+    const keep = new Set();
+    svg.querySelectorAll(LIVE).forEach(el => { for (let n = el; n && n !== svg; n = n.parentNode) keep.add(n); el.querySelectorAll('*').forEach(c => keep.add(c)); });
+    [...svg.children].forEach(function prune(n) { if (!keep.has(n)) n.remove(); else [...n.children].forEach(prune); });
+    T.flat = true;
+  };
+  im.onerror = () => URL.revokeObjectURL(url);
+  im.src = url;
+}
+
 function build() {
   patchEl = $('field');
-  [...patchEl.querySelectorAll('.tworld,.tflies,.site')].forEach(n => n.remove());
+  [...patchEl.querySelectorAll('.tworld,.tflies,.site')].forEach(n => n.remove()); T.flat = false;
   world = document.createElement('div'); world.className = 'tworld'; world.style.width = W + 'px'; world.style.height = H + 'px';
   const ent = (cls, x, y, html, z) => { const el = document.createElement('div'); el.className = 'tent ' + cls; el.style.cssText = `left:${x}px;top:${y}px;z-index:${Math.round(z == null ? y : z)}`; el.innerHTML = html; world.appendChild(el); return el; };
   world.innerHTML = groundSvg();
+  flattenGround(world);
   T.beams.forEach(b => { b.el = ent('tbeam', b.x, b.y, '<i></i><b></b>', 2); });
   if (WD.camp) { const ck = CAMP_KINDS[WD.camp];
     ent('tcamp', CAMP.x, CAMP.y, ck ? ck.svg() : WD.camp === 'cabin' ? cabinSvg() : tentSvg(), CAMP.y);
