@@ -218,5 +218,6 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - The river is tall-thin like the park: does the trail scroll smoothly up and down on the iPad, with no stutter when he walks past the meadow or the farm (the ground is bigger than other worlds)?
 - Walk him into the river: he should stop at the water and hear "The river is too deep". Try at a low tide and a high tide (morning vs afternoon): at low tide there is brown mud he can walk out on; at high tide the water comes up to the stones.
 - Walk out along the dock, onto the Cider Mill rocks and out on the 56th St pier: can he reach each one and start fishing?
+- Down in the south-east by the marsh, the net spots sit right on the river's edge. Before the tide boots, touching one should say what opens it.
 - He walks round the house, the stables, the boathouse, the hives and the pond, not through them. If he ever gets stuck on one, note where.
 - At dusk the house windows and the city across the river light up. Does Zayn notice?

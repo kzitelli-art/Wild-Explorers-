@@ -211,13 +211,13 @@ const R = (page, y) => page.evaluate(y => { const r = window.__cc.trail.riv; ret
 test("Bartram's Garden: the house, garden, meadow and river are where the park has them, and nothing hides in a wall or the water", { skip: !BARTRAM }, async () => {
   const h = await openBartram(DESKTOP, .5); const { page } = h;
   const t = await page.evaluate(() => { const T = window.__cc.trail; return { W: T.W, H: T.H, camp: { ...T.CAMP }, lm: T.landmarks, looks: T.trees.map(x => x.look).filter(Boolean),
-    spots: T.spots.map(s => ({ x: s.x, y: s.y, fishing: !!s.fishing, label: s.label, wall: T.wallAt(s.x, s.y), wet: T.inRiver(s.x, s.y), bank: T.riv.bank(s.y) })) }; });
+    spots: T.spots.map(s => ({ x: s.x, y: s.y, fishing: !!s.fishing, edge: !!s.wade, label: s.label, wall: T.wallAt(s.x, s.y), wet: T.inRiver(s.x, s.y), bank: T.riv.bank(s.y) })) }; });
   assert.ok(t.H > t.W, 'a tall world: the park runs north to south');
   for (const k of ['meadow', 'garden', 'hives', 'building:stables', 'building:boathouse', 'pond', 'boardwalk', 'farm', 'marsh', 'skyline']) assert.ok(t.lm.includes(k), `${k} is drawn`);
   assert.ok(t.looks.includes('ginkgo'), 'the old ginkgo'); assert.ok(t.looks.includes('blossom'), 'the orchard');
   assert.equal(await page.locator('.tcamp').count(), 1); assert.equal(await page.locator('.tcampfire').count(), 0, 'the stone house, not a campfire');
   assert.equal(await page.locator('.tlm[data-kind=stables]').count(), 1);
-  for (const s of t.spots.filter(s => !s.fishing)) { assert.ok(!s.wall && !s.wet, `a log at ${Math.round(s.x)},${Math.round(s.y)} is not in a wall or the river`); assert.ok(s.x < s.bank - 40, 'and is on land'); }
+  for (const s of t.spots.filter(s => !s.fishing && !s.edge)) { assert.ok(!s.wall && !s.wet, `a log at ${Math.round(s.x)},${Math.round(s.y)} is not in a wall or the river`); assert.ok(s.x < s.bank - 40, 'and is on land'); }
   assert.deepEqual(t.spots.filter(s => s.fishing).map(s => s.label), ['The dock', 'Cider mill rocks', '56th St pier']);
   for (const s of t.spots.filter(s => s.fishing)) assert.ok(!s.wet && s.x > s.bank, `${s.label} is out over the river and dry to stand on`);
   await shot(h, 'trail-bartrams');
@@ -261,14 +261,16 @@ test("Bartram's Garden: the river stops him, the mudflat holds him at low tide, 
   }
 });
 
-test("Bartram's Garden: the tidal wetland has its own marsh and the river on its east side", { skip: !BARTRAM }, async () => {
+test("Bartram's Garden: the tidal wetland in the south-east: net spots on the river's edge", { skip: !BARTRAM }, async () => {
   const h = await openBartram(TABLET, 1); const { page } = h;
-  await page.evaluate(() => { const t = window.__cc.trail, g = t.signs.find(s => s.to === 'wetland'); t.me.x = g.x; t.me.y = g.y - 30; });
-  await page.waitForFunction(() => window.__cc.trail.area === 'wetland');
-  const t = await page.evaluate(() => { const T = window.__cc.trail; return { lm: T.landmarks, river: !!T.riv, habs: [...new Set(T.spots.map(s => s.habitat))], high: T.riv.water(T.H / 2) - T.riv.bank(T.H / 2) }; });
-  assert.ok(t.lm.includes('marsh') && t.river, 'marsh and river');
-  assert.deepEqual(t.habs, ['bartrams-wetland']);
-  assert.ok(t.high < 2, 'high tide: the water is up to the grass');
+  const t = await page.evaluate(() => { const T = window.__cc.trail, water = T.spots.filter(s => s.habitat === 'bartrams-wetland');
+    return { lm: T.landmarks, high: T.riv.water(T.H / 2) - T.riv.bank(T.H / 2), H: T.H, signs: T.signs.length,
+      water: water.map(s => ({ y: s.y, edge: T.riv.bank(s.y) - s.x, wet: T.inRiver(s.x, s.y), wall: T.wallAt(s.x, s.y) })) }; });
+  assert.ok(t.lm.includes('marsh'), 'the marsh is drawn');
+  assert.ok(t.high < 2, 'high tide: the water is up to the stones');
+  assert.equal(t.signs, 0, 'one trail for the whole park');
+  assert.ok(t.water.length >= 3, `net spots along the edge (${t.water.length})`);
+  for (const w of t.water) { assert.ok(w.y > t.H * .7, 'in the south, by the wetland'); assert.ok(w.edge > 0 && w.edge < 60 && !w.wet && !w.wall, 'at the edge, on dry ground'); }
   await shot(h, 'trail-bartrams-wetland');
   assert.deepEqual(h.errors, []);
   await h.ctx.close();

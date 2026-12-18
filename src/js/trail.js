@@ -58,7 +58,7 @@ addEventListener('cc-look', () => { const b = meEl && meEl.isConnected && meEl.q
 /* a pond in the middle of an area (the desert spring): he walks round it */
 const POND = { x: W * .52, y: H * .5, rx: 250, ry: 150 };
 const inPond = (x, y, pad = 0) => !!WD.pond && ((x - POND.x) / (POND.rx + pad)) ** 2 + ((y - POND.y) / (POND.ry + pad)) ** 2 < 1;
-const inCreek = (x, y, pad = 0) => !!WD.water && Math.abs(side({ x, y })) < CREEK_HALF + pad && !(pad <= 0 && (onCauseway({ x, y }) || onBoulder({ x, y })));
+const inCreek = (x, y, pad = 0) => !!WD.water && !RIV && Math.abs(side({ x, y })) < CREEK_HALF + pad && !(pad <= 0 && (onCauseway({ x, y }) || onBoulder({ x, y })));
 const hasWaders = () => !WD.water || isOpen(WD.water);
 /** is this point hidden by that tree's canopy? */
 const under = (t, p) => Math.hypot(p.x - t.x, p.y - (t.y - t.r * .55)) < t.r * .95 && p.y < t.y + 2;
@@ -123,25 +123,31 @@ function layout() {
   const fk = Object.keys(HABITATS[WD.land].sites), ck = WD.water ? Object.keys(HABITATS[WD.water].sites) : [];
   const nLand = WD.spots != null ? WD.spots : WD.water ? TRAIL_TUNE.landSpots : TRAIL_TUNE.landSpotsDry;
   const ftypes = [...shuffle(fk), ...shuffle(fk), ...shuffle(fk)].slice(0, nLand);
+  if (WD.water && RIV) {                                          // on a river: net spots along the edge, where the data says (the tidal wetland)
+    const [y0, y1] = (WD.river.nets || [0, 1]).map(v => v * H), types = shuffle(ck);
+    for (let i = 0, k = 0; i < TRAIL_TUNE.waterSpots && k < 60; k++) { const y = y0 + (i + .5) / TRAIL_TUNE.waterSpots * (y1 - y0) + R(-40, 40), p = { x: RIV.bank(y) - 34, y };
+      if (y < 120 || y > H - 90 || wallAt(p.x, p.y, 20) || !free(p, 60) || lmTrees.some(t => dist(t, p) < 50)) continue;
+      taken.push({ ...p, r: 70 }); T.spots.push({ ...p, type: types[i % types.length], habitat: WD.water, wade: true }); i++; }
+  }
   ftypes.forEach((type, i) => {
     if (WD.wash && SITES[type].cover === 'sand') {                   // sandy-wash spots sit in the wash
       for (let k = 0; k < 40; k++) { const x = R(200, W - 200), p = { x, y: creekY(x) + R(-40, 40) };
         if (free(p, 95) && dist(p, CAMP) > 300) { taken.push({ ...p, r: 95 }); T.spots.push({ ...p, type, habitat: WD.land }); return; } }
     }
-    const far = WD.water && i >= nLand - 2;                         // two wait on the far bank, for when he has waders
-    const p = put(95, q => !inCreek(q.x, q.y, 90) && (!WD.water || (far ? side(q) > 0 : side(q) < 0)) && !(PATHS.length && nearPath(q, 50)));
+    const far = WD.water && !RIV && i >= nLand - 2;                         // two wait on the far bank, for when he has waders
+    const p = put(95, q => !inCreek(q.x, q.y, 90) && (!WD.water || RIV || (far ? side(q) > 0 : side(q) < 0)) && !(PATHS.length && nearPath(q, 50)));
     if (p) T.spots.push({ ...p, type, habitat: WD.land });
   });
-  if (WD.water) shuffle(ck).slice(0, TRAIL_TUNE.waterSpots).forEach((type, i) => {
+  if (WD.water && !RIV) shuffle(ck).slice(0, TRAIL_TUNE.waterSpots).forEach((type, i) => {
     const t = (170 + i * ((across() ? W : H) - 340) / (TRAIL_TUNE.waterSpots - 1)) / (across() ? W : H) + R(-.03, .03), c = along(t);
     const p = across() ? { x: c.x, y: c.y + R(-26, 26) } : { x: c.x + R(-26, 26), y: c.y };
     taken.push({ ...p, r: 70 }); T.spots.push({ ...p, type, habitat: WD.water });
   });
-  if (WD.fish && WD.water && WD.holes) {                          // the real fishing spots, where they are on the creek
+  if (WD.fish && WD.water && WD.holes && !RIV) {                          // the real fishing spots, where they are on the creek
     WD.holes.forEach(h => { const x = h.at * W, b = h.on === 'boulder' && boulderAt();
       const p = b ? { x: b.x, y: b.y - 6 } : { x: x + (h.dx || 0), y: creekY(x) + CREEK_HALF + 40 };
       taken.push({ ...p, r: 80 }); T.spots.push({ ...p, type: h.site, habitat: WD.fish, fishing: true, label: h.label, rock: !!b }); });
-  } else if (WD.fish && WD.water) {                               // elsewhere: one fishing hole a day on the near bank
+  } else if (WD.fish && WD.water && !RIV) {                               // elsewhere: one fishing hole a day on the near bank
     const fk2 = shuffle(Object.keys(HABITATS[WD.fish].sites));
     for (let i = 0; i < 40; i++) { const y = R(260, H - 260), p = { x: creekX(y) - CREEK_HALF - 58, y };
       if (dist(p, CAMP) > 420 && free(p, 70)) { taken.push({ ...p, r: 80 }); T.spots.push({ ...p, type: fk2[0], habitat: WD.fish, fishing: true }); break; } }
@@ -245,7 +251,7 @@ function groundSvg() {
   const kinds = DECOR[WD.decor] || DECOR.woods;
   const decor = T.decor.map(d => G(d.x, d.y, d.s, kinds[d.kind % kinds.length]())).join('');
   const [wBank, wDeep, wShallow] = WD.waterColors || ['#3b3528', '#3f7f8c', '#5aa3ad'];
-  const water = WD.water ? `<path d="${creek}" fill="none" stroke="${wBank}" stroke-width="${CREEK_HALF * 2 + 26}" opacity=".5"/>
+  const water = WD.water && !RIV ? `<path d="${creek}" fill="none" stroke="${wBank}" stroke-width="${CREEK_HALF * 2 + 26}" opacity=".5"/>
    <path d="${creek}" fill="none" stroke="${wDeep}" stroke-width="${CREEK_HALF * 2}"/><path d="${creek}" fill="none" stroke="${wShallow}" stroke-width="${CREEK_HALF * 1.3}" opacity=".8"/>
    <path d="${creek}" class="flowline" style="stroke-width:3"/><path d="${creek}" class="flowline" style="stroke-width:2;animation-delay:-.7s" transform="translate(34 0)"/><path d="${creek}" class="flowline" style="stroke-width:2;animation-delay:-.3s" transform="translate(-36 0)"/>` : '';
   const lm = layer => LM.filter(L => L.K.layer === layer).map(L => L.K.draw(L)).join('');
@@ -325,7 +331,7 @@ function build() {
   LM.filter(L => L.K.layer === 'stand').forEach(L => { L.el = ent('tlm', L.x, L.y, L.K.draw(L), L.y); L.el.dataset.kind = L.look || L.kind; });
   T.spots.forEach(s => { const cfg = SITES[s.type], w = cfg.wide ? 150 : 104, h = Math.round(w * (cfg.wide ? .38 : .56));
     s.el = s.rec.el = s.fishing ? ent('tspot fresh tfish', s.x, s.y, `${s.rock ? rockRodSvg() : holeSvg()}${s.label ? `<span class="tsign">${esc(s.label)}</span>` : ''}<span class="thint"></span>`, s.y - 8)
-      : ent('tspot' + (s.rec.done ? ' spent' : ' fresh') + (s.habitat === 'creek' ? ' wet' : ''), s.x, s.y, `<span class="tsh"></span>${coverArt(cfg, w, h)}<span class="thint"></span>`, s.y - 8);
+      : ent('tspot' + (s.rec.done ? ' spent' : ' fresh') + (s.habitat === 'creek' || s.wade ? ' wet' : ''), s.x, s.y, `<span class="tsh"></span>${coverArt(cfg, w, h)}<span class="thint"></span>`, s.y - 8);
     s.el.dataset.type = s.type; });
   const region = REGIONS.find(r => r.id === T.region);
   T.signs.forEach(g => { const to = areaOf(region, g.to), lock = areaLock(region, to); g.lock = lock;
@@ -438,7 +444,7 @@ function tick(now) {
   }
   if (D.t >= 1 && !D.dark) { D.dark = true; SFX.yawn(); bubble('z z z', 2600); F.say('It is getting dark. Time to walk back to camp.'); }
   if (D.t > .6) { cricketT -= dt; if (cricketT <= 0) { cricketT = .5 + Math.random() * 1.6; SFX.cricket(); } }
-  if (WD.water) { const near = Math.max(0, 1 - Math.abs(side(me)) / 280); ambient('water', near * near * .04); }
+  if (WD.water && !RIV) { const near = Math.max(0, 1 - Math.abs(side(me)) / 280); ambient('water', near * near * .04); }
   else if (RIV) { const near = Math.max(0, 1 - Math.abs(RIV.water(me.y) - me.x) / 320); ambient('water', near * near * .04); }   // a soft murmur, only close to the bank (Kameron: it was overpowering)
   light(D.t);
 
@@ -489,6 +495,7 @@ function open(s) {
   const doneHere = T.done && T.done[WD.area];
   const why = s.fishing ? (restingMin() ? blocked() : '') : blocked();
   if (why) { SFX.nope(); F.say(why); return; }
+  if (s.wade && !isOpen(s.habitat)) { const lock = lockOf(s.habitat); SFX.nope(); F.say('The muddy edge of the river. ' + (lock ? lock.text : '')); return; }
   if (s.fishing && !isOpen(s.habitat)) { const lock = lockOf(s.habitat); SFX.nope(); F.say('A good fishing hole. You need a fishing rod. ' + (lock ? lock.text : '')); return; }
   hush(); SFX.thud(); leaves(s.x, s.y, 6);
   s.el.classList.remove('fresh', 'near', 'rustle', 'glint');
