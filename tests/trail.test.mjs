@@ -21,6 +21,9 @@ const press = async (h, wx, wy, ms = 0) => { const { page } = h; const t = await
   await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(ms || 60); await page.mouse.up(); };
 const walkTo = async (h, wx, wy, reach = 30) => { for (let i = 0; i < 60; i++) { const t = await T(h.page); if (Math.hypot(t.me.x - wx, t.me.y - wy) < reach) return true;
     if (await h.page.locator('#closeup:not([hidden])').count() || await h.page.locator('#sheet.on').count()) return false; await press(h, wx, wy, 450); } return false; };
+/** after he is moved the camera glides to him; tap only once it has stopped */
+const camSettle = async page => { let last = null; for (let i = 0; i < 60; i++) { const c = await page.evaluate(() => ({ ...window.__cc.trail.cam }));
+  if (last && Math.hypot(c.x - last.x, c.y - last.y) < 0.5) return; last = c; await page.waitForTimeout(80); } };
 let browser;
 test.before(async () => { browser = await chromium.launch(); });
 test.after(async () => { await browser.close(); });
@@ -148,8 +151,8 @@ for (const [region, vp] of [['amazon', TABLET], ['sonoran', PHONE], ['madagascar
   assert.deepEqual(t.hab, habs, 'every spot here belongs to this place');
   assert.equal(t.n, region === 'amazon' ? 9 : 11, 'logs to turn over: fewer where a river takes up room');
   // walk to the nearest log and touch it
-  const s = await page.evaluate(() => { const T = window.__cc.trail; const s = [...T.spots].filter(x => x.habitat === T.region || x.habitat === document.querySelector('#field').dataset.region).sort((a, b) => Math.hypot(a.x - T.me.x, a.y - T.me.y) - Math.hypot(b.x - T.me.x, b.y - T.me.y))[0]; T.me.x = s.x - 40; T.me.y = s.y + 50; return { x: s.x, y: s.y }; });
-  await page.waitForTimeout(400);
+  const s = await page.evaluate(() => { const T = window.__cc.trail; const s = [...T.spots].filter(x => !x.supply && !x.fishing && (x.habitat === T.region || x.habitat === document.querySelector('#field').dataset.region)).sort((a, b) => Math.hypot(a.x - T.me.x, a.y - T.me.y) - Math.hypot(b.x - T.me.x, b.y - T.me.y))[0]; T.me.x = s.x - 40; T.me.y = s.y + 50; return { x: s.x, y: s.y }; });
+  await camSettle(page);
   const box = await page.locator('#field').boundingBox(), cam = await page.evaluate(() => window.__cc.trail.cam);
   await page.mouse.click(box.x + s.x - cam.x, box.y + s.y - cam.y);
   await page.waitForSelector('#closeup:not([hidden]) .crit');

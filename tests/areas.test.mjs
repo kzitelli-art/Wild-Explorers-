@@ -12,6 +12,9 @@ const seed = raw => { if (!localStorage.getItem('creek-catcher-v2')) localStorag
 const withSave = d => ({ content: `(${seed})(${JSON.stringify(JSON.stringify(d))})` });
 const T = page => page.evaluate(() => { const t = window.__cc.trail; return { area: t.area, me: { ...t.me }, signs: t.signs.map(g => ({ to: g.to, edge: g.edge, x: g.x, y: g.y, lock: !!g.lock })), habs: [...new Set(t.spots.map(s => s.habitat))] }; });
 const stepOnto = (page, edge) => page.evaluate(e => { const t = window.__cc.trail, g = t.signs.find(s => s.edge === e); t.me.x = g.x; t.me.y = g.y + (e === 'north' ? 30 : e === 'south' ? -30 : 0); }, edge);
+/** after he is moved the camera glides to him; tap only once it has stopped */
+const camSettle = async page => { let last = null; for (let i = 0; i < 60; i++) { const c = await page.evaluate(() => ({ ...window.__cc.trail.cam }));
+  if (last && Math.hypot(c.x - last.x, c.y - last.y) < 0.5) return; last = c; await page.waitForTimeout(80); } };
 let browser;
 test.before(async () => { browser = await chromium.launch(); });
 test.after(async () => { await browser.close(); });
@@ -33,8 +36,8 @@ test('Chestnut Ridge: signposts to the ridge-top and the meadow, and back', asyn
   assert.ok(Math.abs(ridge.me.x - ridge.signs[0].x) < 120 && ridge.me.y > ridge.signs[0].y - 140, 'he arrives by the sign that leads back');
   await shot(h, 'area-ridge');
   // turn something over up here
-  const s = await page.evaluate(() => { const T = window.__cc.trail; const s = [...T.spots].sort((a, b) => Math.hypot(a.x - T.me.x, a.y - T.me.y) - Math.hypot(b.x - T.me.x, b.y - T.me.y))[0]; T.me.x = s.x - 40; T.me.y = s.y + 50; return { x: s.x, y: s.y }; });
-  await page.waitForTimeout(400);
+  const s = await page.evaluate(() => { const T = window.__cc.trail; const s = [...T.spots].filter(x => !x.supply && !x.fishing).sort((a, b) => Math.hypot(a.x - T.me.x, a.y - T.me.y) - Math.hypot(b.x - T.me.x, b.y - T.me.y))[0]; T.me.x = s.x - 40; T.me.y = s.y + 50; return { x: s.x, y: s.y }; });
+  await camSettle(page);
   const box = await page.locator('#field').boundingBox(), cam = await page.evaluate(() => window.__cc.trail.cam);
   await page.mouse.click(box.x + s.x - cam.x, box.y + s.y - cam.y);
   await page.waitForSelector('#closeup:not([hidden]) .crit');
