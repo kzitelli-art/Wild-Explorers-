@@ -1,4 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="70" viewBox="0 0 28 70">
-<defs><radialGradient id="tessellated-darter-b" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#a9b98a"/><stop offset="1" stop-color="#4f6a3a"/></radialGradient></defs>
-<ellipse cx="14" cy="35" rx="8.4" ry="28" fill="url(#tessellated-darter-b)" stroke="#34502a" stroke-width="1"/>
+<defs><linearGradient id="tessellated-darter-tail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc08c"/><stop offset="1" stop-color="#7a6a3c"/></linearGradient><clipPath id="tessellated-darter-bc"><path d="M18 5 C21.41 5 22.96 11.4 24.2 24.2 C24.324 37 22.34 56.2 20.6 69 L15.4 69 C13.66 56.2 11.675999999999998 37 11.8 24.2 C13.04 11.4 14.59 5 18 5Z"/></clipPath><linearGradient id="tessellated-darter-bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a7a4a"/><stop offset="0.35" stop-color="#c4b27a"/><stop offset="0.65" stop-color="#dccf9c"/><stop offset="1" stop-color="#8e7e50"/></linearGradient><radialGradient id="tessellated-darter-eyl" cx="0.4" cy="0.35" r="0.78"><stop offset="0" stop-color="#f4f0d0"/><stop offset="0.55" stop-color="#c8a850"/><stop offset="1" stop-color="#3a2a10"/></radialGradient><radialGradient id="tessellated-darter-eyr" cx="0.4" cy="0.35" r="0.78"><stop offset="0" stop-color="#f4f0d0"/><stop offset="0.55" stop-color="#c8a850"/><stop offset="1" stop-color="#3a2a10"/></radialGradient></defs>
+<g transform="translate(-1.4 -3.08) scale(0.86)">
+<path d="M16 67 C14.4 73 12 76 13.2 83 Q18 85 22.8 83 C24 76 21.6 73 20 67Z" fill="url(#tessellated-darter-tail)" stroke="#3a3018" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M18 68 L13.32 79.92 M18 68 L14.88 80.48 M18 68 L16.44 81.04 M18 68 L18 81.6 M18 68 L19.56 81.04 M18 68 L21.12 80.48 M18 68 L22.68 79.92 " stroke="#3a3018" stroke-width="0.5" stroke-opacity="0.55" fill="none"/>
+<path d="M12.8 24.2 Q4.800000000000001 26.76 3.8000000000000007 34.44 Q8.8 33.16 12.8 30.6Z" fill="#d8c890" fill-opacity="0.85" stroke="#3a3018" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M23.2 24.2 Q31.2 26.76 32.2 34.44 Q27.2 33.16 23.2 30.6Z" fill="#d8c890" fill-opacity="0.85" stroke="#3a3018" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M18 5 C21.41 5 22.96 11.4 24.2 24.2 C24.324 37 22.34 56.2 20.6 69 L15.4 69 C13.66 56.2 11.675999999999998 37 11.8 24.2 C13.04 11.4 14.59 5 18 5Z" fill="url(#tessellated-darter-bd)"/>
+<g clip-path="url(#tessellated-darter-bc)"><path d="M11.8 21.2 L24.2 27.2 M24.2 21.2 L11.8 27.2" stroke="#4a3a18" stroke-width="1.5" stroke-opacity="0.8" stroke-linecap="round"/><path d="M11.8 30.159999999999997 L24.2 36.16 M24.2 30.159999999999997 L11.8 36.16" stroke="#4a3a18" stroke-width="1.5" stroke-opacity="0.8" stroke-linecap="round"/><path d="M11.8 39.12 L24.2 45.12 M24.2 39.12 L11.8 45.12" stroke="#4a3a18" stroke-width="1.5" stroke-opacity="0.8" stroke-linecap="round"/><path d="M11.8 48.08 L24.2 54.08 M24.2 48.08 L11.8 54.08" stroke="#4a3a18" stroke-width="1.5" stroke-opacity="0.8" stroke-linecap="round"/><path d="M11.8 57.04 L24.2 63.04 M24.2 57.04 L11.8 63.04" stroke="#4a3a18" stroke-width="1.5" stroke-opacity="0.8" stroke-linecap="round"/><path d="M22.12 40.34 l0.5 0.3 M20.79 59.31 l0.5 0.3 M20.79 22.32 l0.5 0.3 M15.54 22.15 l0.5 0.3 M17.43 25.13 l0.5 0.3 M12.96 38.78 l0.5 0.3 M13.33 46.83 l0.5 0.3 M17.19 25.62 l0.5 0.3 M15.5 47.97 l0.5 0.3 M12.13 40.69 l0.5 0.3 M23.73 47.92 l0.5 0.3 M23.04 40.62 l0.5 0.3 M23.21 29.27 l0.5 0.3 M22.75 39 l0.5 0.3 M19.2 27.23 l0.5 0.3 M15.76 48.62 l0.5 0.3 M18.99 18.61 l0.5 0.3 M22.36 38.08 l0.5 0.3 M20.45 49.72 l0.5 0.3 M13.54 35.58 l0.5 0.3 M17.73 50.24 l0.5 0.3 M19.5 18.2 l0.5 0.3 M19.85 62.5 l0.5 0.3 M20.72 37.05 l0.5 0.3 " stroke="#fff4c8" stroke-width="0.6" fill="none" stroke-opacity="0.6"/></g>
+<path d="M18 5 C21.41 5 22.96 11.4 24.2 24.2 C24.324 37 22.34 56.2 20.6 69 L15.4 69 C13.66 56.2 11.675999999999998 37 11.8 24.2 C13.04 11.4 14.59 5 18 5Z" fill="none" stroke="#3a3018" stroke-width="1"/>
+<path d="M13.04 20.36 Q18 24.2 22.96 20.36" fill="none" stroke="#3a3018" stroke-width="0.8" stroke-opacity="0.8"/>
+<path d="M18 25.48 L18 34.44" stroke="#d8c890" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M18 25.48 L18 34.44" stroke="#3a3018" stroke-width="0.6" stroke-opacity="0.7"/>
+<path d="M18 39.56 L18 51.08" stroke="#d8c890" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M18 39.56 L18 51.08" stroke="#3a3018" stroke-width="0.6" stroke-opacity="0.7"/>
+<path d="M14.280000000000001 25.48 Q13.04 37 14.9 49.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-opacity="0.4" stroke-linecap="round"/>
+<circle cx="14.28" cy="13.96" r="2.8" fill="url(#tessellated-darter-eyl)" stroke="#3a3018" stroke-width="0.6"/>
+<circle cx="14.48" cy="13.96" r="1.4" fill="#0a0806"/>
+<circle cx="13.44" cy="13.12" r="0.62" fill="#fff"/>
+<circle cx="21.72" cy="13.96" r="2.8" fill="url(#tessellated-darter-eyr)" stroke="#3a3018" stroke-width="0.6"/>
+<circle cx="21.92" cy="13.96" r="1.4" fill="#0a0806"/>
+<circle cx="20.88" cy="13.12" r="0.62" fill="#fff"/>
+<path d="M16 6.2 Q18 4.6 20 6.2" stroke="#3a3018" stroke-width="0.8" fill="none"/>
+</g>
 </svg>
