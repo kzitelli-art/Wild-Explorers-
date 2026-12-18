@@ -45,4 +45,9 @@ export const BANNERS = {
     [292, 301, 310, 319, 328].map(x => `<rect x="${x}" y="104" width="6" height="5" fill="#f6f3ea"/><rect x="${x - 1}" y="102.5" width="8" height="2.2" fill="#dcd6c4"/>`).join('') +
     `<path d="M150 118 Q250 108 400 120 L400 130 L130 130Z" fill="#8ea24a"/><path d="M0 120 Q60 114 128 124 L132 130 L0 130Z" fill="#7f9a46"/>` +
     [[226, 108, '#a77bc0'], [240, 112, '#e8c43a'], [254, 106, '#a77bc0'], [266, 112, '#f4f0e8'], [280, 108, '#e8883a'], [214, 114, '#e8c43a'], [300, 120, '#a77bc0'], [350, 122, '#f4f0e8'], [30, 124, '#e8c43a'], [80, 126, '#f4f0e8']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="${c}"/>`).join('')),
+  /* John Heinz Refuge (placeholder: the trail builder replaces this): reeds and marsh water under a wide sky */
+  heinz: () => wrap(sky('bhz', '#cfe4ee', '#f1ecd2') +
+    `<path d="M0 84 Q120 78 240 86 T400 82 L400 130 L0 130Z" fill="#8fae6a"/><path d="M0 100 Q110 92 220 102 T400 98 L400 130 L0 130Z" fill="#6f9a5a"/>` +
+    `<path d="M0 112 Q100 104 200 114 T400 108 L400 130 L0 130Z" fill="#7fb4c4"/>` +
+    [30, 58, 96, 150, 300, 340, 372].map((x, i) => `<path d="M${x} 112 L${x} ${82 - (i % 3) * 4}" stroke="#7a6a3a" stroke-width="3"/><rect x="${x - 3}" y="${78 - (i % 3) * 4}" width="6" height="14" rx="3" fill="#6a4a2c"/>`).join('')),
 };

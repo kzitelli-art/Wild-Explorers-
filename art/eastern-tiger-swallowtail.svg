@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="88" viewBox="0 0 98 88">
+<defs><radialGradient id="eastern-tiger-swallowtail-b" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#a9b98a"/><stop offset="1" stop-color="#4f6a3a"/></radialGradient></defs>
+<ellipse cx="49" cy="44" rx="29.4" ry="35.2" fill="url(#eastern-tiger-swallowtail-b)" stroke="#34502a" stroke-width="1"/>
+</svg>

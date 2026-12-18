@@ -1,0 +1,304 @@
+[
+ {
+  "id": "american-gizzard-shad",
+  "name": "American Gizzard Shad",
+  "sci": "Dorosoma cepedianum",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 330,
+  "active": "both",
+  "rare": false,
+  "water": null,
+  "lengthIn": [
+   7,
+   20
+  ],
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (herring family)",
+   "Eats": "Tiny plants and animals strained from the water and mud",
+   "Job": "Filter feeder",
+   "Young": "Sticky eggs hatch in two or three days"
+  },
+  "chips": {
+   "eats": "Tiny floaters",
+   "job": "Filter feeder"
+  },
+  "bits": [
+   "It is named for its gizzard.",
+   "Its stomach is like a bird's gizzard.",
+   "It has a long thread on its back fin.",
+   "It has a tiny mouth and a big eye.",
+   "It can grow to about 20 inches.",
+   "It travels in big schools."
+  ],
+  "fact": "A silvery fish named for its gizzard, a muscly stomach that grinds up what it strains from the water.",
+  "more": [
+   "It grows fast, up to about 7 inches in its first year, and reaches about 20 inches at most.",
+   "Its back is silvery blue-green, and its sides shine with blue, green, brassy or reddish colours.",
+   "The last ray of its short back fin is a long trailing thread.",
+   "Young ones have a big purplish-blue spot near the top of the gill cover. It fades as they grow.",
+   "It has more than 400 tiny gill rakers that catch small plants and animals. It lives in schools in slow water over muddy bottoms."
+  ],
+  "clues": [
+   "It grinds its food in a gizzard-like stomach.",
+   "The last ray of its back fin is a long thread.",
+   "It strains tiny food from the water and mud.",
+   "A silver fish with a small mouth and a forked tail."
+  ],
+  "legs": 0,
+  "fish": {
+   "fight": 0.9,
+   "bait": {
+    "worm": 0.5,
+    "minnow": 0.3,
+    "fly": 0.9,
+    "spinner": 0.7
+   }
+  },
+  "releaseNote": "It goes back in the water so it can grow and be caught again.",
+  "sources": [
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/all-about-fish/pa_fishes_book.pdf",
+   "https://www.inaturalist.org/observations?place_id=119370&taxon_id=99544"
+  ],
+  "notes": "Pennsylvania Fishes (PA Fish and Boat reference book PDF, read, page 54): named for its gizzardlike muscular stomach, filter feeder straining plankton and plant food from bottom mud, short dorsal fin with a long trailing filament as the last ray, back silvery blue-green to gray, sides silvery with blue, green, brassy or reddish tints, no lateral line, deeply forked tail, small mouth, large eye, big purplish-blue spot near the upper gill edge of young and small adults that fades, more than 400 gill rakers, school fish of lakes and slow backwaters, can live in brackish water, grows to as much as seven inches in the first year, maximum about 20 inches. lengthIn [7, 20] is first-year size to maximum (game balance for the low end); mm 330 is a middle value. Bait values are game balance, not facts. iNaturalist at the refuge: 8 observations."
+ },
+ {
+  "id": "brown-bullhead",
+  "name": "Brown Bullhead",
+  "sci": "Ameiurus nebulosus",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 350,
+  "active": "night",
+  "rare": false,
+  "water": null,
+  "lengthIn": [
+   12,
+   18
+  ],
+  "move": {
+   "dash": 55,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (catfish family)",
+   "Eats": "Worms, insects, snails, crayfish and small fish",
+   "Job": "Bottom feeder",
+   "Young": "Both parents guard the nest and the babies"
+  },
+  "chips": {
+   "eats": "Almost anything",
+   "job": "Bottom feeder"
+  },
+  "bits": [
+   "It has eight whiskers called barbels.",
+   "It has no scales.",
+   "It hunts at night.",
+   "Both parents guard the nest.",
+   "Newborn ones are pitch black like tadpoles.",
+   "It can breathe air for a while."
+  ],
+  "fact": "A brown catfish with eight whiskers. Mom and dad both guard the nest, and the tiny black babies look like tadpoles.",
+  "more": [
+   "Most are 12 to 15 inches long. An 18-inch one is a trophy.",
+   "Its back is yellow-brown or olive-brown with brown or black mottling. Its belly is grayish or yellowish white.",
+   "Its tail is square or a little rounded, not forked.",
+   "It is most active at night. Its whiskers help it find food in the dark.",
+   "Newborn bullheads are pitch black and can be mistaken for tadpoles.",
+   "It can live out of water for hours if it is kept wet. It lives in slow, muddy water."
+  ],
+  "clues": [
+   "Both parents guard the nest.",
+   "The babies are pitch black and look like tadpoles.",
+   "It can live out of the water for hours if it stays wet.",
+   "A brown catfish with a square tail."
+  ],
+  "legs": 0,
+  "safety": "care",
+  "safetyNote": "Its fins have sharp spines, so a grown-up should take the hook out.",
+  "fish": {
+   "fight": 1,
+   "bait": {
+    "worm": 2,
+    "minnow": 0.7,
+    "fly": 0.2,
+    "spinner": 0.3
+   }
+  },
+  "releaseNote": "It goes back in the water so it can grow and be caught again.",
+  "sources": [
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/all-about-fish/pa_fishes_book.pdf",
+   "https://www.inaturalist.org/observations?place_id=119370&taxon_id=58654"
+  ],
+  "notes": "Pennsylvania Fishes (PA Fish and Boat reference book PDF, read, pages 85-86): all catfish scaleless with eight barbels, brown bullhead average 12 to 15 in and an 18-in, 3-pound fish is a trophy, back and sides yellow-brown or olive-brown with brown or black mottling, belly grayish or yellowish white, square-tipped or slightly rounded tail, strong pectoral spines, slow muddy water, both parents guard nest and young, hatched young pitch-black and may be mistaken for tadpoles, mostly active at night, omnivorous bottom feeder (insects, worms, minnows, crayfish, snails, clams), can live hours out of water if kept moist. Page 81 says catfish spines can inflict a mild to beelike sting (hence the care note). Bait values are game balance. iNaturalist at the refuge: 5 observations."
+ },
+ {
+  "id": "white-catfish",
+  "name": "White Catfish",
+  "sci": "Ameiurus catus",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 400,
+  "active": "both",
+  "rare": true,
+  "water": null,
+  "lengthIn": [
+   12,
+   24
+  ],
+  "move": {
+   "dash": 55,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (catfish family)",
+   "Eats": "Insect larvae, crustaceans, fish and some plants",
+   "Job": "Bottom feeder",
+   "Young": "The father digs the nest and guards the eggs for a while"
+  },
+  "chips": {
+   "eats": "Bugs, small fish",
+   "job": "Bottom feeder"
+  },
+  "bits": [
+   "It has eight whiskers.",
+   "Its chin whiskers are whitish.",
+   "It has a very broad head.",
+   "It can live in salty water.",
+   "It grows to about 24 inches.",
+   "The father digs the nest."
+  ],
+  "fact": "A blue-gray catfish with whitish chin whiskers. It is the catfish that copes best with salty water.",
+  "more": [
+   "It grows to about 24 inches at most.",
+   "Its back is light blue-gray to dark slate, getting lighter and silvery or yellow-white on the belly. The chin whiskers are whitish.",
+   "Its head is very broad. Young ones are slim, and old ones are heavy and robust.",
+   "It lives in slow, muddy channels and backwaters, in lakes, and in brackish water where rivers meet the sea.",
+   "The father digs a nest hole, and he guards the eggs and young for a short time."
+  ],
+  "clues": [
+   "It can live in salty water, more than any other catfish.",
+   "Its chin whiskers are whitish.",
+   "The father digs the nest hole.",
+   "A blue-gray catfish with a very broad head."
+  ],
+  "legs": 0,
+  "confuse": {
+   "who": "channel-catfish",
+   "how": "The white catfish tail is only somewhat forked, with lobes that are not as pointed as a channel catfish's. Its chin whiskers are whitish."
+  },
+  "safety": "care",
+  "safetyNote": "Its fins have sharp spines, so a grown-up should take the hook out.",
+  "fish": {
+   "fight": 1.2,
+   "bait": {
+    "worm": 2,
+    "minnow": 1.2,
+    "fly": 0.2,
+    "spinner": 0.4
+   }
+  },
+  "releaseNote": "It goes back in the water so it can grow and be caught again.",
+  "sources": [
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/all-about-fish/pa_fishes_book.pdf",
+   "https://www.inaturalist.org/observations?place_id=119370&taxon_id=93844"
+  ],
+  "notes": "Pennsylvania Fishes (PA Fish and Boat reference book PDF, read, pages 83-84): original home Atlantic Coast watersheds from the lower Hudson south; in PA the Susquehanna and Delaware; back light blue-gray to dark slate-gray, belly silvery or yellow-white, chin barbels whitish, tail somewhat forked with lobes not as sharply pointed as the channel catfish, very broad head, young slender and old heavy bodied, maximum about 24 in, most salt-tolerant catfish, lives in brackish tidewater, male digs or finds a burrow nest and briefly guards eggs and young, eats midge larvae, insects, crustaceans, fish, some plants. Pectoral spines sting mildly (page 81). Low end of lengthIn is game balance; no typical length is given. Rare: only 2 iNaturalist observations at the refuge."
+ },
+ {
+  "id": "redbreast-sunfish",
+  "name": "Redbreast Sunfish",
+  "sci": "Lepomis auritus",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 110,
+  "active": "both",
+  "rare": true,
+  "water": null,
+  "lengthIn": [
+   4,
+   12
+  ],
+  "move": {
+   "dash": 60,
+   "startle": 1.2,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (sunfish family)",
+   "Eats": "Water insects, snails, crayfish and small fish",
+   "Job": "Bug eater",
+   "Young": "Hatch in a nest the father guards"
+  },
+  "chips": {
+   "eats": "Water insects",
+   "job": "Bug eater"
+  },
+  "bits": [
+   "Its belly is orange or red.",
+   "Its gill flap is long and black.",
+   "Its name means eared.",
+   "The father fans a nest in gravel.",
+   "It eats insects, even dragonflies.",
+   "It can grow to a foot long."
+  ],
+  "fact": "A sunfish with a bright orange-red belly and a long black ear flap. The father fans out a nest and guards the eggs.",
+  "more": [
+   "Most are about 4 inches long, and the biggest ever found was about 12 inches.",
+   "Its back is blue-green to olive. The belly and breast are yellow, orange or deep red-orange.",
+   "Its gill flap is very long, with a long black spot. Its tail is slightly forked.",
+   "The father fans a nest about 12 inches wide in gravel or sand and guards the eggs.",
+   "It eats water insects and bugs that fall in, including mayflies and dragonflies, and also crayfish and small fish."
+  ],
+  "clues": [
+   "Its name means eared, for the long black gill flap.",
+   "The father fans a nest in gravel.",
+   "It eats insects that fall on the water, even dragonflies.",
+   "A sunfish with an orange-red belly."
+  ],
+  "legs": 0,
+  "confuse": {
+   "who": "bluegill",
+   "how": "A redbreast looks like a bluegill. The redbreast has a very long black gill flap, a slightly forked tail and an orange-red belly."
+  },
+  "fish": {
+   "fight": 0.8,
+   "bait": {
+    "worm": 2,
+    "minnow": 0.5,
+    "fly": 1.1,
+    "spinner": 0.5
+   }
+  },
+  "releaseNote": "It goes back in the water so it can grow and be caught again.",
+  "sources": [
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/all-about-fish/pa_fishes_book.pdf",
+   "https://en.wikipedia.org/wiki/Redbreast_sunfish",
+   "https://www.inaturalist.org/observations?place_id=119370&taxon_id=85365"
+  ],
+  "notes": "Pennsylvania Fishes (PA Fish and Boat reference book PDF, read, pages 133-134): native to Atlantic Coast watersheds including the Delaware, the name auritus means eared for the long dark gill flap, back blue-green to olive, belly yellow to orange, breast may be deep red-orange, very long gill flap with an elongated black spot, tail slightly forked, resembles bluegills, males fan a 12-inch gravel or sand nest and guard it, eats aquatic and fallen insects including mayflies and dragonflies, crayfish and small fish. SIZE IS WIKIPEDIA-ONLY (page read): average about 11 cm (4 in), record 30.5 cm (12 in); the PA book and the PA Fish and Boat species page give no length. Bait values are game balance. Rare: only 1 iNaturalist observation at the refuge."
+ }
+]

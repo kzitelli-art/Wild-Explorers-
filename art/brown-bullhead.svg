@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="62" viewBox="0 0 150 62">
+<defs><radialGradient id="brown-bullhead-b" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#a9b98a"/><stop offset="1" stop-color="#4f6a3a"/></radialGradient></defs>
+<ellipse cx="75" cy="31" rx="45" ry="24.8" fill="url(#brown-bullhead-b)" stroke="#34502a" stroke-width="1"/>
+</svg>

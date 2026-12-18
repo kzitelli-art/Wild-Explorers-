@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="106" viewBox="0 0 150 106">
+<defs><radialGradient id="redbreast-sunfish-b" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#a9b98a"/><stop offset="1" stop-color="#4f6a3a"/></radialGradient></defs>
+<ellipse cx="75" cy="53" rx="45" ry="42.4" fill="url(#redbreast-sunfish-b)" stroke="#34502a" stroke-width="1"/>
+</svg>

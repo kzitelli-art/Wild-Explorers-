@@ -1,0 +1,158 @@
+{
+ "id": "heinz",
+ "region": "heinz",
+ "name": "Woods & Meadow",
+ "encounter": "scatter",
+ "blurb": "Turn over logs, boards and leaf piles in the woods, on the dike and by the pond.",
+ "backdrop": {
+  "bg": [
+   "#86a652",
+   "#648a3c",
+   "#3f5f2a"
+  ],
+  "close": [
+   "#8fb05a",
+   "#6f9040",
+   "#4a6a2c"
+  ],
+  "litter": [
+   "#6f9a3a",
+   "#86b048",
+   "#5c8a30",
+   "#9ab85a",
+   "#6a5a34"
+  ],
+  "kind": "grass"
+ },
+ "hello": "The refuge woods and meadows are full of small animals. Try the logs and the boards.",
+ "nothing": "That is fine. Refuge animals hide fast, and you do not have to catch everything.",
+ "sites": {
+  "heinz-warbler-log": {
+   "name": "Warbler Woods log",
+   "verb": "Roll it over",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "log",
+   "pool": {
+    "eastern-garter-snake": 4,
+    "dekays-brownsnake": 3,
+    "american-toad": 3,
+    "wood-frog": 1,
+    "bess-beetle": 3,
+    "eyed-click-beetle": 1,
+    "slug": 2,
+    "grove-snail": 2,
+    "wetland-giant-wolf-spider": 2,
+    "spring-peeper": 2,
+    "woolly-bear": 2,
+    "millipede": 2,
+    "earthworm": 2,
+    "northern-racer": 1,
+    "eastern-ratsnake": 1,
+    "bold-jumping-spider": 1
+   },
+   "wide": true
+  },
+  "heinz-dike-board": {
+   "name": "Wetland Loop board",
+   "verb": "Lift it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "bark",
+   "pool": {
+    "eastern-garter-snake": 3,
+    "dekays-brownsnake": 3,
+    "american-toad": 2,
+    "northern-racer": 1,
+    "eastern-ratsnake": 1,
+    "wetland-giant-wolf-spider": 3,
+    "nursery-web-spider": 1,
+    "bold-jumping-spider": 2,
+    "sowbug": 2,
+    "pill-bug": 2,
+    "earthworm": 2,
+    "harvestman": 1,
+    "eastern-boxelder-bug": 2,
+    "asian-lady-beetle": 2
+   }
+  },
+  "heinz-frog-pond": {
+   "name": "Frog Pond edge",
+   "verb": "Look in the reeds",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "root",
+   "pool": {
+    "spring-peeper": 4,
+    "green-frog": 3,
+    "american-bullfrog": 2,
+    "gray-treefrog": 2,
+    "american-toad": 2,
+    "northern-water-snake": 1,
+    "eastern-garter-snake": 2,
+    "nursery-web-spider": 2,
+    "wetland-giant-wolf-spider": 1,
+    "fishing-spider": 1,
+    "grove-snail": 2
+   }
+  },
+  "heinz-meadow-leaves": {
+   "name": "meadow leaf litter",
+   "verb": "Sweep it aside",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "leaves",
+   "pool": {
+    "spring-peeper": 2,
+    "american-toad": 3,
+    "dekays-brownsnake": 2,
+    "eastern-garter-snake": 2,
+    "grove-snail": 3,
+    "slug": 2,
+    "sowbug": 2,
+    "pill-bug": 2,
+    "woolly-bear": 3,
+    "asian-lady-beetle": 2,
+    "eastern-boxelder-bug": 3,
+    "spotted-lanternfly": 3,
+    "bold-jumping-spider": 1,
+    "nursery-web-spider": 1,
+    "earthworm": 2
+   }
+  },
+  "heinz-milkweed": {
+   "name": "milkweed patch",
+   "verb": "Look under the leaves",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "milkweed",
+   "pool": {
+    "monarch": 3,
+    "red-admiral": 3,
+    "pearl-crescent": 3,
+    "eastern-tiger-swallowtail": 2,
+    "black-swallowtail": 2,
+    "large-milkweed-bug": 3,
+    "red-milkweed-beetle": 3,
+    "common-eastern-bumble-bee": 3,
+    "brown-belted-bumble-bee": 2,
+    "eastern-carpenter-bee": 2,
+    "chinese-mantis": 2,
+    "differential-grasshopper": 2,
+    "black-and-yellow-garden-spider": 1,
+    "spotted-lanternfly": 2,
+    "nursery-web-spider": 1
+   }
+  }
+ }
+}

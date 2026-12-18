@@ -1,0 +1,104 @@
+{
+ "id": "heinz-marsh",
+ "region": "heinz",
+ "name": "Tidal Marsh",
+ "encounter": "drift",
+ "blurb": "Watch the marsh edge from the boardwalk and net what drifts by. Every animal goes back.",
+ "backdrop": {
+  "bg": [
+   "#6f8a74",
+   "#4a6a5a",
+   "#2a463c"
+  ],
+  "litter": [
+   "#6b7a68",
+   "#8a8a72",
+   "#4a5a50",
+   "#9a9478",
+   "#3f4a44"
+  ],
+  "kind": "water"
+ },
+ "unlock": {
+  "habitat": "heinz",
+  "n": 8
+ },
+ "kit": {
+  "id": "marshboots",
+  "name": "Marsh boots",
+  "blurb": "Tall boots for the muddy edge of a marsh."
+ },
+ "nothing": "That is fine. Watch the lines in the water. They show where the current will carry things.",
+ "tip": "Hold the net where the water will carry it.",
+ "sites": {
+  "heinz-marsh-boardwalk": {
+   "name": "boardwalk edge",
+   "verb": "Watch the surface",
+   "n": [
+    4,
+    6
+   ],
+   "cover": "ripple",
+   "pool": {
+    "common-whitetail": 4,
+    "blue-dasher": 3,
+    "eastern-pondhawk": 2,
+    "common-green-darner": 2,
+    "black-saddlebags": 1,
+    "pond-slider": 4,
+    "painted-turtle": 4,
+    "common-snapping-turtle": 2,
+    "false-map-turtle": 1,
+    "red-bellied-cooter": 1,
+    "eastern-musk-turtle": 1,
+    "green-frog": 3,
+    "american-bullfrog": 2,
+    "northern-water-snake": 1,
+    "eastern-mosquitofish": 2
+   }
+  },
+  "heinz-marsh-mudflat": {
+   "name": "tidal mudflat",
+   "verb": "Look in the mud",
+   "n": [
+    4,
+    6
+   ],
+   "cover": "sand",
+   "pool": {
+    "asian-clam": 3,
+    "acute-bladder-snail": 3,
+    "eastern-floater": 2,
+    "banded-killifish": 3,
+    "mummichog": 3,
+    "eastern-mosquitofish": 2,
+    "tessellated-darter": 1,
+    "fishing-spider": 1,
+    "green-frog": 2,
+    "eastern-musk-turtle": 1
+   }
+  },
+  "heinz-marsh-cattails": {
+   "name": "cattail edge",
+   "verb": "Shake the cattails",
+   "n": [
+    4,
+    6
+   ],
+   "cover": "root",
+   "pool": {
+    "fragile-forktail": 4,
+    "eastern-forktail": 3,
+    "eastern-amberwing": 3,
+    "autumn-meadowhawk": 3,
+    "eastern-pondhawk": 2,
+    "green-frog": 3,
+    "american-bullfrog": 2,
+    "pond-slider": 2,
+    "painted-turtle": 2,
+    "banded-killifish": 2,
+    "eastern-mosquitofish": 2
+   }
+  }
+ }
+}

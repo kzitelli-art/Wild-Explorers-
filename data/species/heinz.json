@@ -1,0 +1,364 @@
+[
+ {
+  "id": "spring-peeper",
+  "name": "Spring Peeper",
+  "sci": "Pseudacris crucifer",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 25,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Amphibian (frog)",
+   "Eats": "Ants, beetles, flies and spiders",
+   "Job": "Hunter",
+   "Young": "Tadpoles that hatch in ponds without fish"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is only 20 to 25 mm long.",
+   "It has a dark cross on its back.",
+   "Only the boys sing.",
+   "Its song is a high whistle, peep, peep.",
+   "It hides for the winter under logs and in tree holes.",
+   "It likes ponds with no fish."
+  ],
+  "fact": "A tiny brown frog with a dark cross on its back. The boys sing a high piping whistle that sounds like peep, peep.",
+  "more": [
+   "It is only about 20 to 25 millimetres long when it is grown up.",
+   "It can be brown, gray or olive, and sometimes yellow or reddish. Its belly is cream or white.",
+   "It has dark bands on its legs.",
+   "It eats small insects like ants, beetles and flies, and spiders.",
+   "A mother lays 800 to 1000 eggs in a shallow pond. The tadpoles eat algae.",
+   "It lives in marshy woods and low wet land near ponds and swamps."
+  ],
+  "clues": [
+   "Only the boys sing, a high piping whistle.",
+   "It hides under logs and in tree holes for winter.",
+   "It lays its eggs in ponds that have no fish.",
+   "A tiny brown frog with a dark cross on its back."
+  ],
+  "legs": 4,
+  "releaseNote": "Frogs are wild animals, so it goes straight back where it was found.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Pseudacris_crucifer/",
+   "https://www.inaturalist.org/observations?place_id=119370&taxon_id=24268"
+  ],
+  "notes": "Animal Diversity Web (page read): size 20 to 25 mm at maturity, brown/gray/olive and sometimes yellow or reddish, cream or white belly, dark cross on the back and dark leg bands, diet (ants, beetles, flies, spiders; larvae graze algae), only males sing a high piping whistle, 800 to 1000 eggs in shallow ponds, ponds without fish, hibernates under logs and in treeholes, marshy woods and lowlands near ponds and swamps. The page has no sentence about freezing, so none is written. Active set to both: no page read states the hour. iNaturalist at the refuge place (id 119370): about 20 observations."
+ },
+ {
+  "id": "nursery-web-spider",
+  "name": "Nursery Web Spider",
+  "sci": "Pisaurina mira",
+  "rank": "species",
+  "mount": "jar",
+  "checked": "page-read",
+  "mm": 14,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 80,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Arachnid (spider)",
+   "Eats": "Gnats, mosquitoes and other small insects",
+   "Job": "Hunter",
+   "Young": "Spiderlings that live in a nursery web the mother guards"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "The mother carries her egg sac in her fangs.",
+   "Then she makes a nursery web for her babies.",
+   "It does not catch food in a web.",
+   "It walks over plants hunting little insects.",
+   "It is yellowish brown.",
+   "It looks like a wolf spider."
+  ],
+  "fact": "A yellow-brown hunting spider. The mother carries her egg sac in her fangs, then lashes leaves together to make a nursery web for her babies.",
+  "more": [
+   "The girls are 12 to 15 millimetres long. The boys are 9 to 15.",
+   "It is yellowish brown. Many have a light to dark brown band down the middle of the back, and a narrow white border around the belly.",
+   "It does not wait in a web. It wanders over plants looking for small insects like gnats and mosquitoes.",
+   "Sometimes it catches bigger insects, and even tadpoles.",
+   "It lives in fields, meadows and woods, in tall grass and bushes."
+  ],
+  "clues": [
+   "The mother carries her egg sac in her fangs.",
+   "She ties leaves together to make a nursery for her babies.",
+   "It hunts by walking over plants, not by waiting in a web.",
+   "A big yellow-brown spider that looks like a wolf spider."
+  ],
+  "legs": 8,
+  "confuse": {
+   "name": "Wolf spider",
+   "how": "They look alike and are often mixed up. A nursery web mother carries her egg sac in her fangs, but a wolf spider mother carries hers on her back."
+  },
+  "safety": "care",
+  "safetyNote": "Look, do not hold. A photograph is best.",
+  "releaseNote": "A quick hunter. It goes straight back to the plants.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Pisaurina_mira/",
+   "https://en.wikipedia.org/wiki/Tigrosa_helluo",
+   "https://www.inaturalist.org/observations?place_id=119370&taxon_id=84109"
+  ],
+  "notes": "Animal Diversity Web (page read): sizes (males 9-15 mm, females 12-15 mm), yellowish brown with a light-to-dark brown band down the back and a narrow white border round the abdomen, hunts on vegetation for gnats and mosquitoes, sometimes larger insects and tadpoles, female carries the egg sac under her body with her fangs, nursery web of lashed leaves, fields, meadows and woods, mistaken for wolf spiders. The wolf-spider half of the confuse line (carries the sac on her back) is from Wikipedia Tigrosa helluo (page read). Safety line is the game's usual care wording for spiders; no page read gives a bite fact. Active both: no page read states the hour. iNaturalist at the refuge: 18 observations."
+ },
+ {
+  "id": "wetland-giant-wolf-spider",
+  "name": "Wetland Giant Wolf Spider",
+  "sci": "Tigrosa helluo",
+  "rank": "species",
+  "mount": "jar",
+  "checked": "page-read",
+  "mm": 17,
+  "active": "night",
+  "water": null,
+  "move": {
+   "dash": 85,
+   "startle": 1,
+   "jitter": 0.5,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Arachnid (spider)",
+   "Eats": "Crickets, beetles and other insects",
+   "Job": "Hunter",
+   "Young": "Spiderlings that ride on the mother's back"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is about 17 mm long.",
+   "It has a yellow stripe on its brown head end.",
+   "The mother carries her eggs on her back.",
+   "She carries the babies on her back too.",
+   "It hunts at night.",
+   "It hides under stones and boards."
+  ],
+  "fact": "A big brown wolf spider with a yellow stripe. The mother carries her eggs on her back, and then her babies too.",
+  "more": [
+   "It is about 17 millimetres long on average.",
+   "The front half of its body is brown with a yellow stripe that starts between the eyes.",
+   "The mother carries her egg sac on her back until the eggs hatch. She keeps the babies on her back until they can hunt.",
+   "It hunts at night. It eats insects such as crickets and beetles.",
+   "A mother's nest is often under stones or boards in fields and woods."
+  ],
+  "clues": [
+   "The mother carries her eggs on her back.",
+   "Her babies ride on her back too.",
+   "It hunts at night and rests under stones and boards.",
+   "A big brown spider with a yellow stripe."
+  ],
+  "legs": 8,
+  "confuse": {
+   "name": "Nursery web spider",
+   "how": "It looks a lot like a nursery web spider. A wolf spider mother carries her egg sac on her back, but a nursery web mother carries hers in her fangs."
+  },
+  "safety": "care",
+  "safetyNote": "Look, do not hold. It is not aggressive, but a photograph is best.",
+  "releaseNote": "It goes straight back under its stone or board.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tigrosa_helluo",
+   "https://animaldiversity.org/accounts/Pisaurina_mira/",
+   "https://www.inaturalist.org/observations?place_id=119370&taxon_id=455063"
+  ],
+  "notes": "WIKIPEDIA-ONLY (page read): size average 17 mm, brown carapace with a yellow stripe from the front eyes, eggs and hatchlings carried on the mother's back, nocturnal hunter eating crickets, fly grubs, cockroaches, mealworms and beetles, nests under stones or boards in fields and woods, not aggressive and bite not medically significant (the game still says look, do not hold). Animal Diversity Web has no account text for this species (page read, taxonomy only). Nursery web comparison from Animal Diversity Web (page read). iNaturalist at the refuge: 6 observations."
+ },
+ {
+  "id": "eastern-tiger-swallowtail",
+  "name": "Eastern Tiger Swallowtail",
+  "sci": "Papilio glaucus",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 60,
+  "active": "day",
+  "water": null,
+  "move": {
+   "dash": 85,
+   "startle": 1,
+   "jitter": 1,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Insect (butterfly)",
+   "Eats": "Caterpillars eat tree leaves like cherry, tulip tree and birch",
+   "Job": "Leaf eater when young",
+   "Young": "Caterpillars that eat tree leaves"
+  },
+  "chips": {
+   "eats": "Tree leaves (young)",
+   "job": "Butterfly"
+  },
+  "bits": [
+   "The boys are yellow with black tiger stripes.",
+   "Some girls are yellow, and some are all black.",
+   "Its front wing is 4 to 7.6 cm long.",
+   "Its caterpillars eat the leaves of trees.",
+   "Cherry and tulip tree are food plants.",
+   "It lives across the eastern United States."
+  ],
+  "fact": "A big yellow butterfly with black tiger stripes. Some of the girls are all black.",
+  "more": [
+   "The front wing is 4 to 7.6 centimetres long.",
+   "The boys are yellow with black tiger stripes. Some girls look the same, and some are completely black.",
+   "The caterpillars eat the leaves of many trees, like poplar, birch, cherry, tulip tree, ash and willow.",
+   "It lives from southern Canada to the southern United States, east of the Rocky Mountains."
+  ],
+  "clues": [
+   "Some of the girls are all black.",
+   "Its caterpillars eat leaves from trees like cherry and birch.",
+   "It has black stripes like a tiger.",
+   "A big yellow butterfly with black stripes."
+  ],
+  "legs": 6,
+  "releaseNote": "It is a fast flyer. A photograph is kinder than trying to hold it.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Papilio_glaucus/",
+   "https://www.inaturalist.org/observations?place_id=119370&taxon_id=60551"
+  ],
+  "notes": "Animal Diversity Web (page read): forewing 4 to 7.6 cm, males yellow with black tiger stripes, females either like the male or completely black, larvae eat the leaves of many woody plants (poplars, birch, cherry, tulip tree, ash, basswood and others), range from Alaska and Canada to the southern United States east of the Rockies. mm is an estimate of wing length. Day: general knowledge, no page read states it (same as the monarch record). The page has no caterpillar-look or nectar sentence, so none is written. iNaturalist at the refuge: 53 observations."
+ },
+ {
+  "id": "red-admiral",
+  "name": "Red Admiral",
+  "sci": "Vanessa atalanta",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 60,
+  "active": "day",
+  "water": null,
+  "move": {
+   "dash": 85,
+   "startle": 1,
+   "jitter": 1.1,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Insect (butterfly)",
+   "Eats": "Tree sap, fermenting fruit and flower nectar",
+   "Job": "Pollinator",
+   "Young": "Caterpillars that eat nettles"
+  },
+  "chips": {
+   "eats": "Sap, nectar",
+   "job": "Pollinator"
+  },
+  "bits": [
+   "It is black with a red-orange band.",
+   "It has white spots near the wing tips.",
+   "Its wings are 1.75 to 3 inches across.",
+   "It likes tree sap and ripe fruit.",
+   "It also drinks nectar from flowers.",
+   "Its caterpillars eat nettles."
+  ],
+  "fact": "A black butterfly with a bright red-orange band. It will drink tree sap and fermenting fruit.",
+  "more": [
+   "Its wings are about 1.75 to 3 inches across.",
+   "The hind wing is black with a red-orange edge band. The front wing is black with white marks near the tip.",
+   "The caterpillars eat nettles, hops and pellitory.",
+   "Grown-ups drink fermenting fruit and tree sap, and sip nectar from flowers like milkweed and asters.",
+   "It cannot stand cold winters, so many fly south."
+  ],
+  "clues": [
+   "It drinks tree sap and fermenting fruit.",
+   "Its caterpillars eat nettles.",
+   "It flies south to escape the cold.",
+   "A black butterfly with a red-orange band."
+  ],
+  "legs": 6,
+  "releaseNote": "It is a fast flyer. A photograph is kinder than trying to hold it.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Vanessa_atalanta/",
+   "https://www.inaturalist.org/observations?place_id=119370&taxon_id=49133"
+  ],
+  "notes": "Animal Diversity Web (page read): wingspan 1.75 to 3 in, black hindwing with red-orange marginal band, black forewing with white markings near the apex, caterpillars eat nettles, hops and pellitory, adults feed on fermenting fruits, bird droppings and tree sap and nectar at milkweed and asters, cannot stand extreme winter cold and migrate south. The bird-dropping fact is left out on purpose. Day: general knowledge, not on the page. mm is the middle of the wingspan. iNaturalist at the refuge: 124 observations."
+ },
+ {
+  "id": "pearl-crescent",
+  "name": "Pearl Crescent",
+  "sci": "Phyciodes tharos",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 35,
+  "active": "day",
+  "water": null,
+  "move": {
+   "dash": 80,
+   "startle": 1,
+   "jitter": 1.1,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect (butterfly)",
+   "Eats": "Nectar from flowers like asters and swamp milkweed",
+   "Job": "Pollinator",
+   "Young": "Caterpillars that hatch on aster leaves"
+  },
+  "chips": {
+   "eats": "Nectar",
+   "job": "Pollinator"
+  },
+  "bits": [
+   "It is small, 3 to 4 cm across.",
+   "It is bright orange with black edges.",
+   "Its mother lays eggs on aster leaves.",
+   "It sips nectar with a coiled tongue.",
+   "Spring ones are darker than summer ones.",
+   "It likes open, sunny, damp places."
+  ],
+  "fact": "A small, bright orange butterfly with black markings. It sips flower nectar with a coiled tongue.",
+  "more": [
+   "Its wings are 3 to 4 centimetres across.",
+   "It is black and bright orange. The girls are darker, and spring butterflies are darker than summer ones.",
+   "A mother lays her eggs on the underside of aster leaves.",
+   "It sips nectar through a coiled tongue called a proboscis, from flowers like dogbane, swamp milkweed and asters.",
+   "It likes open, damp, sunny places like roadsides, fields and meadows."
+  ],
+  "clues": [
+   "Its mother lays eggs on aster leaves.",
+   "It sips nectar with a coiled tongue.",
+   "Spring ones are darker than summer ones.",
+   "A small orange butterfly with black markings."
+  ],
+  "legs": 6,
+  "releaseNote": "It is a fast flyer. A photograph is kinder than trying to hold it.",
+  "sources": [
+   "https://animaldiversity.org/accounts/Phyciodes_tharos/",
+   "https://www.inaturalist.org/observations?place_id=119370&taxon_id=52925"
+  ],
+  "notes": "Animal Diversity Web (page read): wingspan 3 to 4 cm, black and vibrant orange, females darker, spring butterflies darker with grey mottled hindwings, eggs laid on the underside of host-plant leaves (usually asters), nectar from dogbane, swamp milkweed, shepherd's needle and asters through a coiled proboscis, prefers open moist sunny places (roadsides, fields, meadows, vacant lots). The page does not say the caterpillars eat asters, so the quick line says only where the eggs go. Day: general knowledge. iNaturalist at the refuge: 67 observations."
+ }
+]

@@ -150,8 +150,8 @@ export const petSvg = (pet, size = 46) => pet ? `<svg class="pet" width="${size}
 /** what the explorer carries, from the save; nothing here is stored or chosen */
 export function gearOn(st = S) {
   const K = kit(st), has = id => K.some(k => k.id === id && k.have);
-  return { hands: gearLevel('hands', st), net: has('waders') || has('dipnet') || has('tideboots') ? gearLevel('net', st) : -1,
-    rod: has('rod') || has('riverrod') || has('dockrod') ? gearLevel('rod', st) : -1, waders: has('waders'), pack: has('pack') };
+  return { hands: gearLevel('hands', st), net: has('waders') || has('dipnet') || has('tideboots') || has('marshboots') ? gearLevel('net', st) : -1,
+    rod: has('rod') || has('riverrod') || has('dockrod') || has('creekrod') ? gearLevel('rod', st) : -1, waders: has('waders'), pack: has('pack') };
 }
 const GLOVES = [
   null,

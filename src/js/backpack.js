@@ -36,7 +36,8 @@ const ICONS = {
   repel: 'M8 9 H16 V21 H8Z M9 9 V6 H15 V9 M11 6 V3.5 H13.5 V6 M18 4 L21 3 M18 7 H21.5 M18 10 L21 11',
 };
 Object.assign(ICONS, {
-  tideboots: ICONS.waders, dockrod: ICONS.rod,
+  tideboots: ICONS.waders, dockrod: ICONS.rod, marshboots: ICONS.waders, creekrod: ICONS.rod,
+  binoculars: 'M3 17 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M13 17 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M5.5 13.5 V6 H9 V13.5 M18.5 13.5 V6 H15 V13.5 M9 9.5 H15',
   glove1: 'M7 21 V13 L5.5 9 Q5 7.5 6.5 7.5 Q8 7.5 8.5 9 V4.5 Q8.5 3 10 3 Q11.5 3 11.5 4.5 V3.5 Q11.5 2 13 2 Q14.5 2 14.5 3.5 V4.5 Q14.5 3.5 16 3.5 Q17.5 3.5 17.5 5 V12 L19 10 Q20 9.5 20.5 10.5 Q21 11.5 20 12.5 L17 17 V21Z',
   glove2: 'M7 21 V13 L5.5 9 Q5 7.5 6.5 7.5 Q8 7.5 8.5 9 V4.5 Q8.5 3 10 3 Q11.5 3 11.5 4.5 V3.5 Q11.5 2 13 2 Q14.5 2 14.5 3.5 V4.5 Q14.5 3.5 16 3.5 Q17.5 3.5 17.5 5 V12 L19 10 Q20 9.5 20.5 10.5 Q21 11.5 20 12.5 L17 17 V21Z M9.5 8.5 H15.5',
   net1: 'M3 21 L11 13 M7 10.5 Q14 3 21.5 9 Q16 16 10.5 14 M12 7 L16 13 M16 5.5 L18.5 11',

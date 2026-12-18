@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="130" viewBox="0 0 96 130">
+<defs><radialGradient id="false-map-turtle-b" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#a9b98a"/><stop offset="1" stop-color="#4f6a3a"/></radialGradient></defs>
+<ellipse cx="48" cy="65" rx="28.8" ry="52" fill="url(#false-map-turtle-b)" stroke="#34502a" stroke-width="1"/>
+</svg>
