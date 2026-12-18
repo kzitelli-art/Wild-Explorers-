@@ -126,10 +126,11 @@
   "legs": 6,
   "releaseNote": "It is a fast flyer. A photograph is kinder than trying to hold it.",
   "sources": [
+   "https://extension.psu.edu/dragons-and-damsels-around-your-pond-and-water-garden",
    "https://en.wikipedia.org/wiki/Common_whitetail",
    "https://www.inaturalist.org/observations?place_id=119370&taxon_id=84549"
   ],
-  "notes": "Wikipedia is the only page read for this animal: Animal Diversity Web has no account text for it. Wikipedia Common whitetail (page read): male about 5 cm long, white pruinescence on the abdomen only in mature males and shown to other males as a territorial threat, brownish-black bands on otherwise translucent wings giving a checkered look, females brown and smaller, males hold a 10 to 30 m stretch of the water's edge and drive off other males, adults hawk mosquitoes and other small flying insects over ponds, marshes and slow rivers, nymphs eat mayfly larvae, small crayfish, tadpoles and minnows. Active both: no page states the hour. iNaturalist at the refuge: 67 observations."
+  "notes": "Penn State Extension (page read, general dragonfly and damselfly facts only: adults eat whatever flying insects are plentiful, such as flies, midges, beetles and mosquitoes; young nymphs eat mainly zooplankton and bigger ones ambush tadpoles, insects, snails and small fish; the page names common whitetails and green darners as pond visitors). No agency page with this animal's own account was found: Animal Diversity Web, NPS and FWS pages for it are taxonomy only, so its looks and sizes stay Wikipedia. Wikipedia is the other page read: Wikipedia Common whitetail (page read): male about 5 cm long, white pruinescence on the abdomen only in mature males and shown to other males as a territorial threat, brownish-black bands on otherwise translucent wings giving a checkered look, females brown and smaller, males hold a 10 to 30 m stretch of the water's edge and drive off other males, adults hawk mosquitoes and other small flying insects over ponds, marshes and slow rivers, nymphs eat mayfly larvae, small crayfish, tadpoles and minnows. Active both: no page states the hour. iNaturalist at the refuge: 67 observations."
  },
  {
   "id": "common-green-darner",
@@ -221,9 +222,9 @@
   },
   "quick": {
    "Group": "Insect (dragonfly)",
-   "Eats": "Small flying insects",
+   "Eats": "Flies, midges, beetles and mosquitoes",
    "Job": "Hunter",
-   "Young": "Nymphs that live underwater"
+   "Young": "Nymphs that live underwater and eat tiny animals"
   },
   "chips": {
    "eats": "Small bugs",
@@ -254,10 +255,11 @@
   "legs": 6,
   "releaseNote": "It is a fast flyer. A photograph is kinder than trying to hold it.",
   "sources": [
+   "https://extension.psu.edu/dragons-and-damsels-around-your-pond-and-water-garden",
    "https://en.wikipedia.org/wiki/Eastern_amberwing",
    "https://www.inaturalist.org/observations?place_id=119370&taxon_id=59776"
   ],
-  "notes": "Wikipedia is the only page read for this animal: Animal Diversity Web has no account text for it. Wikipedia Eastern amberwing (page read): total length no more than 25 mm, males have orange or amber wings, both sexes have a red pterostigma (the mark on the front edge of the wing), one of the only dragonflies that actively mimics a wasp, yellow and brown stripes on the abdomen, wiggles abdomen and wings like a wasp when perched, found in eastern North America. mm is 22, near the top of the stated maximum. The page says nothing on diet, so quick.Eats is the plain 'small flying insects' that every dragonfly in the game uses (Animal Diversity Web, taxonomy only for this species, gives nothing). Active both: no page states the hour. iNaturalist at the refuge: 21 observations."
+  "notes": "Penn State Extension (page read, general dragonfly and damselfly facts only: adults eat whatever flying insects are plentiful, such as flies, midges, beetles and mosquitoes; young nymphs eat mainly zooplankton and bigger ones ambush tadpoles, insects, snails and small fish; the page names common whitetails and green darners as pond visitors). No agency page with this animal's own account was found: Animal Diversity Web, NPS and FWS pages for it are taxonomy only, so its looks and sizes stay Wikipedia. Wikipedia is the other page read: Wikipedia Eastern amberwing (page read): total length no more than 25 mm, males have orange or amber wings, both sexes have a red pterostigma (the mark on the front edge of the wing), one of the only dragonflies that actively mimics a wasp, yellow and brown stripes on the abdomen, wiggles abdomen and wings like a wasp when perched, found in eastern North America. mm is 22, near the top of the stated maximum. The page says nothing on diet, so quick.Eats is the Penn State Extension line for adult dragonflies and damselflies in general. Active both: no page states the hour. iNaturalist at the refuge: 21 observations."
  },
  {
   "id": "autumn-meadowhawk",
@@ -318,10 +320,11 @@
   "legs": 6,
   "releaseNote": "It is a fast flyer. A photograph is kinder than trying to hold it.",
   "sources": [
+   "https://extension.psu.edu/dragons-and-damsels-around-your-pond-and-water-garden",
    "https://en.wikipedia.org/wiki/Autumn_meadowhawk",
    "https://www.inaturalist.org/observations?place_id=119370&taxon_id=68139"
   ],
-  "notes": "Wikipedia is the only page read for this animal: Animal Diversity Web has no account text for it. Wikipedia Autumn meadowhawk (page read): adults 30 to 35 mm, mature males brownish black on face and thorax with a red abdomen, females brown thorax and brownish-red abdomen, legs yellow, hunts flying insects from perches on rocks or bare branches, eats almost any soft-bodied flying insect (mosquitoes, flies, small moths, mayflies, flying ants), naiads in the bottom debris of lakes and ponds that wait for prey to pass by, female dips the abdomen tip on the water to lay eggs, flight season late July to early November, found in and around marshes, ponds and slow streams and across the eastern United States. Active both: no page states the hour. iNaturalist at the refuge: 99 observations."
+  "notes": "Penn State Extension (page read, general dragonfly and damselfly facts only: adults eat whatever flying insects are plentiful, such as flies, midges, beetles and mosquitoes; young nymphs eat mainly zooplankton and bigger ones ambush tadpoles, insects, snails and small fish; the page names common whitetails and green darners as pond visitors). No agency page with this animal's own account was found: Animal Diversity Web, NPS and FWS pages for it are taxonomy only, so its looks and sizes stay Wikipedia. Wikipedia is the other page read: Wikipedia Autumn meadowhawk (page read): adults 30 to 35 mm, mature males brownish black on face and thorax with a red abdomen, females brown thorax and brownish-red abdomen, legs yellow, hunts flying insects from perches on rocks or bare branches, eats almost any soft-bodied flying insect (mosquitoes, flies, small moths, mayflies, flying ants), naiads in the bottom debris of lakes and ponds that wait for prey to pass by, female dips the abdomen tip on the water to lay eggs, flight season late July to early November, found in and around marshes, ponds and slow streams and across the eastern United States. Active both: no page states the hour. iNaturalist at the refuge: 99 observations."
  },
  {
   "id": "fragile-forktail",
@@ -349,9 +352,9 @@
   },
   "quick": {
    "Group": "Insect (damselfly)",
-   "Eats": "Tiny flying insects",
+   "Eats": "Flies, midges, beetles and mosquitoes",
    "Job": "Hunter",
-   "Young": "Nymphs that live underwater"
+   "Young": "Nymphs that live underwater and eat tiny animals"
   },
   "chips": {
    "eats": "Tiny bugs",
@@ -381,10 +384,11 @@
   "legs": 6,
   "releaseNote": "It is delicate and quick. A photograph is kinder than trying to hold it.",
   "sources": [
+   "https://extension.psu.edu/dragons-and-damsels-around-your-pond-and-water-garden",
    "https://en.wikipedia.org/wiki/Fragile_forktail",
    "https://www.inaturalist.org/observations?place_id=119370&taxon_id=103498"
   ],
-  "notes": "Wikipedia is the only page read for this animal: Animal Diversity Web has no account text for it. Wikipedia Fragile forktail (page read; short page): 21 to 29 mm long, the shoulder stripes of both sexes resemble exclamation marks, one of the more common damselflies on the east coast of the US, native to most of eastern North America. Nothing else on that page (colour, diet, young), so only these facts are written; quick.Eats is the plain 'tiny flying insects' used for every damselfly and is not from a page. Active both: no page states the hour. iNaturalist at the refuge: 130 observations, the most of any damselfly here."
+  "notes": "Penn State Extension (page read, general dragonfly and damselfly facts only: adults eat whatever flying insects are plentiful, such as flies, midges, beetles and mosquitoes; young nymphs eat mainly zooplankton and bigger ones ambush tadpoles, insects, snails and small fish; the page names common whitetails and green darners as pond visitors). No agency page with this animal's own account was found: Animal Diversity Web, NPS and FWS pages for it are taxonomy only, so its looks and sizes stay Wikipedia. Wikipedia is the other page read: Wikipedia Fragile forktail (page read; short page): 21 to 29 mm long, the shoulder stripes of both sexes resemble exclamation marks, one of the more common damselflies on the east coast of the US, native to most of eastern North America. Nothing else on that page (colour, diet, young), so only these facts are written; quick.Eats is the Penn State Extension line for adult dragonflies and damselflies in general. Active both: no page states the hour. iNaturalist at the refuge: 130 observations, the most of any damselfly here."
  },
  {
   "id": "eastern-forktail",
@@ -412,9 +416,9 @@
   },
   "quick": {
    "Group": "Insect (damselfly)",
-   "Eats": "Tiny flying insects",
+   "Eats": "Flies, midges, beetles and mosquitoes",
    "Job": "Hunter",
-   "Young": "Nymphs that live underwater"
+   "Young": "Nymphs that live underwater and eat tiny animals"
   },
   "chips": {
    "eats": "Tiny bugs",
@@ -445,10 +449,11 @@
   "legs": 6,
   "releaseNote": "It is delicate and quick. A photograph is kinder than trying to hold it.",
   "sources": [
+   "https://extension.psu.edu/dragons-and-damsels-around-your-pond-and-water-garden",
    "https://en.wikipedia.org/wiki/Eastern_forktail",
    "https://www.inaturalist.org/observations?place_id=119370&taxon_id=84722"
   ],
-  "notes": "Wikipedia is the only page read for this animal: Animal Diversity Web has no account text for it. Wikipedia Eastern forktail (page read): body length 22 to 30 mm, slender with four wings folding over the back, male thorax black above with pale green sides and green shoulder stripes, abdomen mainly black with thin pale rings and the eighth and ninth segments blue, females usually grayish-blue, immature female bright orange thorax with black stripes, flies late June to early October (sometimes April to November), eastern United States. The page has no diet or young information, so quick.Eats is the plain damselfly line used on the other forktail. Active both: no page states the hour. iNaturalist at the refuge: 43 observations."
+  "notes": "Penn State Extension (page read, general dragonfly and damselfly facts only: adults eat whatever flying insects are plentiful, such as flies, midges, beetles and mosquitoes; young nymphs eat mainly zooplankton and bigger ones ambush tadpoles, insects, snails and small fish; the page names common whitetails and green darners as pond visitors). No agency page with this animal's own account was found: Animal Diversity Web, NPS and FWS pages for it are taxonomy only, so its looks and sizes stay Wikipedia. Wikipedia is the other page read: Wikipedia Eastern forktail (page read): body length 22 to 30 mm, slender with four wings folding over the back, male thorax black above with pale green sides and green shoulder stripes, abdomen mainly black with thin pale rings and the eighth and ninth segments blue, females usually grayish-blue, immature female bright orange thorax with black stripes, flies late June to early October (sometimes April to November), eastern United States. The page has no diet or young information, so quick.Eats is the Penn State Extension line for adult dragonflies and damselflies in general. Active both: no page states the hour. iNaturalist at the refuge: 43 observations."
  },
  {
   "id": "eastern-pondhawk",
@@ -509,10 +514,11 @@
   "legs": 6,
   "releaseNote": "It is a fast flyer. A photograph is kinder than trying to hold it.",
   "sources": [
+   "https://extension.psu.edu/dragons-and-damsels-around-your-pond-and-water-garden",
    "https://en.wikipedia.org/wiki/Eastern_pondhawk",
    "https://www.inaturalist.org/observations?place_id=119370&taxon_id=61495"
   ],
-  "notes": "Wikipedia is the only page read for this animal: Animal Diversity Web has no account text for it. Wikipedia Eastern pondhawk (page read): length 36 to 48 mm, female bright green with a banded abdomen, mature male blue abdomen with green face and green and blue thorax, the male's green changes to duller blue and finally powdery bluish-grey, rests on vegetation between hunts, swift-flying predator that catches damselflies and other insects on the wing, female dips abdomen in water to lay eggs while the male hovers to guard, eastern United States and Canada. Active both: no page states the hour. iNaturalist at the refuge: 56 observations."
+  "notes": "Penn State Extension (page read, general dragonfly and damselfly facts only: adults eat whatever flying insects are plentiful, such as flies, midges, beetles and mosquitoes; young nymphs eat mainly zooplankton and bigger ones ambush tadpoles, insects, snails and small fish; the page names common whitetails and green darners as pond visitors). No agency page with this animal's own account was found: Animal Diversity Web, NPS and FWS pages for it are taxonomy only, so its looks and sizes stay Wikipedia. Wikipedia is the other page read: Wikipedia Eastern pondhawk (page read): length 36 to 48 mm, female bright green with a banded abdomen, mature male blue abdomen with green face and green and blue thorax, the male's green changes to duller blue and finally powdery bluish-grey, rests on vegetation between hunts, swift-flying predator that catches damselflies and other insects on the wing, female dips abdomen in water to lay eggs while the male hovers to guard, eastern United States and Canada. Active both: no page states the hour. iNaturalist at the refuge: 56 observations."
  },
  {
   "id": "black-saddlebags",

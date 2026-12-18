@@ -111,17 +111,17 @@
   "legs": 8,
   "confuse": {
    "name": "Wolf spider",
-   "how": "They look alike and are often mixed up. A nursery web mother carries her egg sac in her fangs, but a wolf spider mother carries hers on her back."
+   "how": "They look alike and are often mixed up. A nursery web mother carries her egg sac in her fangs, but a wolf spider mother carries her babies on her back."
   },
   "safety": "care",
   "safetyNote": "Look, do not hold. A photograph is best.",
   "releaseNote": "A quick hunter. It goes straight back to the plants.",
   "sources": [
    "https://animaldiversity.org/accounts/Pisaurina_mira/",
-   "https://en.wikipedia.org/wiki/Tigrosa_helluo",
+   "https://extension.psu.edu/wolf-spiders",
    "https://www.inaturalist.org/observations?place_id=119370&taxon_id=84109"
   ],
-  "notes": "Animal Diversity Web (page read): sizes (males 9-15 mm, females 12-15 mm), yellowish brown with a light-to-dark brown band down the back and a narrow white border round the abdomen, hunts on vegetation for gnats and mosquitoes, sometimes larger insects and tadpoles, female carries the egg sac under her body with her fangs, nursery web of lashed leaves, fields, meadows and woods, mistaken for wolf spiders. The wolf-spider half of the confuse line (carries the sac on her back) is from Wikipedia Tigrosa helluo (page read). Safety line is the game's usual care wording for spiders; no page read gives a bite fact. Active both: no page read states the hour. iNaturalist at the refuge: 18 observations."
+  "notes": "Animal Diversity Web (page read): sizes (males 9-15 mm, females 12-15 mm), yellowish brown with a light-to-dark brown band down the back and a narrow white border round the abdomen, hunts on vegetation for gnats and mosquitoes, sometimes larger insects and tadpoles, female carries the egg sac under her body with her fangs, nursery web of lashed leaves, fields, meadows and woods, mistaken for wolf spiders. The wolf-spider half of the confuse line (carries her babies on her back) is from Penn State Extension 'Wolf Spiders' (page read). Safety line is the game's usual care wording for spiders; no page read gives a bite fact. Active both: no page read states the hour. iNaturalist at the refuge: 18 observations."
  },
  {
   "id": "wetland-giant-wolf-spider",
@@ -145,7 +145,7 @@
    "Group": "Arachnid (spider)",
    "Eats": "Crickets, beetles and other insects",
    "Job": "Hunter",
-   "Young": "Spiderlings that ride on the mother's back"
+   "Young": "Spiderlings that ride on the mother's back in summer"
   },
   "chips": {
    "eats": "Insects",
@@ -154,39 +154,40 @@
   "bits": [
    "It is about 17 mm long.",
    "It has a yellow stripe on its brown head end.",
-   "The mother carries her eggs on her back.",
-   "She carries the babies on her back too.",
+   "The mother carries her babies on her back.",
+   "It is about 17 mm long.",
    "It hunts at night.",
    "It hides under stones and boards."
   ],
-  "fact": "A big brown wolf spider with a yellow stripe. The mother carries her eggs on her back, and then her babies too.",
+  "fact": "A big brown wolf spider with a yellow stripe. In summer the mother carries her babies on her back.",
   "more": [
    "It is about 17 millimetres long on average.",
    "The front half of its body is brown with a yellow stripe that starts between the eyes.",
-   "The mother carries her egg sac on her back until the eggs hatch. She keeps the babies on her back until they can hunt.",
-   "It hunts at night. It eats insects such as crickets and beetles.",
-   "A mother's nest is often under stones or boards in fields and woods."
+   "In summer the mother carries her young spiderlings on her back.",
+   "It hunts at night, and hides during the day. It eats insects such as crickets and beetles.",
+   "Wolf spiders make hiding places in the soil and under boards and stones."
   ],
   "clues": [
-   "The mother carries her eggs on her back.",
-   "Her babies ride on her back too.",
-   "It hunts at night and rests under stones and boards.",
+   "The mother carries her babies on her back.",
+   "It hunts only at night.",
+   "It hides under stones and boards by day.",
    "A big brown spider with a yellow stripe."
   ],
   "legs": 8,
   "confuse": {
    "name": "Nursery web spider",
-   "how": "It looks a lot like a nursery web spider. A wolf spider mother carries her egg sac on her back, but a nursery web mother carries hers in her fangs."
+   "how": "It looks a lot like a nursery web spider. A wolf spider mother carries her babies on her back, but a nursery web mother carries her egg sac in her fangs."
   },
   "safety": "care",
-  "safetyNote": "Look, do not hold. It is not aggressive, but a photograph is best.",
+  "safetyNote": "Look, do not hold. A wolf spider can bite if it is pinned or grabbed. A photograph is best.",
   "releaseNote": "It goes straight back under its stone or board.",
   "sources": [
+   "https://extension.psu.edu/wolf-spiders",
    "https://en.wikipedia.org/wiki/Tigrosa_helluo",
    "https://animaldiversity.org/accounts/Pisaurina_mira/",
    "https://www.inaturalist.org/observations?place_id=119370&taxon_id=455063"
   ],
-  "notes": "WIKIPEDIA-ONLY (page read): size average 17 mm, brown carapace with a yellow stripe from the front eyes, eggs and hatchlings carried on the mother's back, nocturnal hunter eating crickets, fly grubs, cockroaches, mealworms and beetles, nests under stones or boards in fields and woods, not aggressive and bite not medically significant (the game still says look, do not hold). Animal Diversity Web has no account text for this species (page read, taxonomy only). Nursery web comparison from Animal Diversity Web (page read). iNaturalist at the refuge: 6 observations."
+  "notes": "Penn State Extension 'Wolf Spiders' (page read; Hogna and Tigrosa in general): spiderlings are commonly carried on the mother's back in summer, hunting spiders that come out only at night, hiding places in soil and under boards and stones, a related Tigrosa has a narrow line of yellow hairs near the eyes, bites if mishandled or pinned (pain, redness, no serious consequences). The page does not say where the egg sac is carried, so the card does not say it (Wikipedia says on the back; other sources say the spinnerets). SECONDARY, WIKIPEDIA (page read): this species averages 17 mm, brown carapace with a yellow stripe from the front eyes, eats crickets, fly grubs and beetles. Animal Diversity Web has no account text for it. Nursery web comparison from Animal Diversity Web (page read). iNaturalist at the refuge: 6 observations."
  },
  {
   "id": "eastern-tiger-swallowtail",
