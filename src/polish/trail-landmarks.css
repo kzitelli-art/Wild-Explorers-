@@ -1,0 +1,14 @@
+/* Landmarks on the trail (landmarks.js): buildings stand on their base line; lit windows and a city at dusk; the tide's flow */
+.tlm{transform:translate(-50%,-100%)}
+.tlm svg,.tcamp svg{display:block}
+.tcamp .lw,.tlm .lw{transition:fill 1.2s}
+.evening .tcamp .lw,.evening .tlm .lw{fill:#f3d98a}
+.night .tcamp,.night .tlm[data-kind=stables]{filter:drop-shadow(0 0 18px rgba(255,200,110,.45))}
+.tcity{transition:fill 1.2s}
+.evening .tcity{fill:#ffe39a}
+.flowline.up{animation-direction:reverse}
+.tlap{animation:tlap 6s ease-in-out infinite}
+@keyframes tlap{50%{opacity:.25}}
+.tbee{animation:tbee 1.3s ease-in-out infinite alternate;transform-box:fill-box}
+@keyframes tbee{to{transform:translate(6px,-5px)}}
+@media (prefers-reduced-motion:reduce){.tlap,.tbee{animation:none}}
