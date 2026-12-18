@@ -345,6 +345,10 @@ function flattenGround(wl) {
     const keep = new Set();
     svg.querySelectorAll(LIVE).forEach(el => { for (let n = el; n && n !== svg; n = n.parentNode) keep.add(n); el.querySelectorAll('*').forEach(c => keep.add(c)); });
     [...svg.children].forEach(function prune(n) { if (!keep.has(n)) n.remove(); else [...n.children].forEach(prune); });
+    const rocks = DRY.filter(d => d.t === 'ell' && LM.some(L => L.dry === d));      // the river's live lines stay off a rock that sits in it (the cider mill)
+    if (rocks.length) { const NS = 'http://www.w3.org/2000/svg', m = document.createElementNS(NS, 'mask');
+      m.id = 'tlive'; m.setAttribute('maskUnits', 'userSpaceOnUse'); m.innerHTML = `<rect width="${W}" height="${H}" fill="#fff"/>${rocks.map(d => `<ellipse cx="${d.cx}" cy="${d.cy}" rx="${d.rx}" ry="${d.ry}" fill="#000"/>`).join('')}`;
+      svg.appendChild(m); svg.querySelectorAll('.flowline,.tlap').forEach(n => n.setAttribute('mask', 'url(#tlive)')); }
     T.flat = true;
   };
   im.onerror = () => URL.revokeObjectURL(url);
