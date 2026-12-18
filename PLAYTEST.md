@@ -225,3 +225,9 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Sit on the old cider mill: walk Zayn onto the stone ring by the river (south-east of the house). He should settle on the rim facing the water and sit, the view slides a little toward the river, a faint wooden wheel rolls slowly round the trench, and a plaque says what the ring was for, with the speaker button. Does he understand it, and does he want to sit there?
 - Walk off and he stands; walk back and he sits again (the plaque only the first time each visit). Tap the fishing spot while sitting: does fishing start without fuss?
 - Scroll the whole of Bartram's Garden quickly on the iPad. It is now painted as a picture once it opens: is it smooth, and does anything look blurry, cut in strips or missing (the river's moving lines, the city lights at dusk)?
+## John Heinz Refuge (2026-12-18)
+- Find 15 animals anywhere: does the map card for John Heinz Refuge open with the binoculars line, and is the celebration told once?
+- Inside the refuge, are the five places on the trail (logs, boards, frog pond, leaf litter, milkweed) easy to tell apart, and do dragonflies and damselflies in the marsh look different enough from each other to name?
+- Do the marsh boots and creek rod show in the backpack with a picture (the boots and rod reuse the older pictures, the binoculars have their own)?
+- The three fishing spots (Fishing Point, Creek bank, Route 420 lagoon): is each reachable, and do catfish and sunfish turn up at the creek spots and carp and snakehead at the lagoon?
+- Is there any card where a fact reads wrong or too grown-up (the dragonfly cards and the spider cards are the most likely)?
