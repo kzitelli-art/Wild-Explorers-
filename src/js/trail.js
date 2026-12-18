@@ -327,7 +327,8 @@ const FLAT_OVER = 2500, LIVE = '.flowline,.tlap,.tcity,.tghost';
 function flattenGround(wl) {
   const svg = wl.querySelector('.tground');
   if (!svg || svg.getElementsByTagName('*').length < FLAT_OVER) return;
-  const markup = new XMLSerializer().serializeToString(svg), gen = (flattenGround.gen = (flattenGround.gen || 0) + 1);
+  const still = svg.cloneNode(true); still.querySelectorAll(LIVE).forEach(n => n.remove());   // the moving parts stay live (and the page's CSS does not reach a painted copy)
+  const markup = new XMLSerializer().serializeToString(still), gen = (flattenGround.gen = (flattenGround.gen || 0) + 1);
   const url = URL.createObjectURL(new Blob([markup], { type: 'image/svg+xml;charset=utf-8' })), im = new Image();
   im.onload = () => {
     URL.revokeObjectURL(url);
@@ -335,9 +336,9 @@ function flattenGround(wl) {
     const k = Math.min(1.5, window.devicePixelRatio || 1), strip = 700, frag = document.createDocumentFragment();
     try {
       for (let y = 0; y < H; y += strip) {                                    // strips keep each canvas well under Safari's size limit
-        const h = Math.min(strip, H - y), cv = document.createElement('canvas');
-        cv.className = 'tgroundbit'; cv.width = Math.ceil(W * k); cv.height = Math.ceil(h * k); cv.style.cssText = `position:absolute;left:0;top:${y}px;width:${W}px;height:${h}px`;
-        const cx = cv.getContext('2d'); cx.scale(k, k); cx.drawImage(im, 0, -y, W, H); frag.appendChild(cv);
+        const y0 = Math.max(0, y - 2), h = Math.min(strip + 2, H - y) + (y - y0), cv = document.createElement('canvas');   // strips overlap a little: no seam
+        cv.className = 'tgroundbit'; cv.width = Math.ceil(W * k); cv.height = Math.ceil(h * k); cv.style.cssText = `position:absolute;left:0;top:${y0}px;width:${W}px;height:${h}px`;
+        const cx = cv.getContext('2d'); cx.scale(k, k); cx.drawImage(im, 0, -y0, W, H); frag.appendChild(cv);
       }
     } catch (e) { return; }                                                   // could not paint it: keep the live SVG
     wl.insertBefore(frag, svg);

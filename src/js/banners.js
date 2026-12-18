@@ -28,20 +28,21 @@ export const BANNERS = {
     `<path d="M0 96 Q110 84 220 98 T400 92 L400 130 L0 130Z" fill="#b8542e"/>` + baobab(150, 112, 70, '#4a3426') + baobab(250, 108, 54, '#5a4030') + baobab(340, 116, 80, '#3d2a1e') + baobab(40, 112, 44, '#5a4030') +
     `<path d="M0 114 Q120 104 240 116 T400 110 L400 130 L0 130Z" fill="#8a3a22"/>`),
   /* Bartram's Garden: the city skyline across the Schuylkill, the stone house and its ginkgo, the meadow and its beehives */
+  /* Bartram's Garden, composed round its two heroes: the map turtle basks on a log in the Schuylkill (left), the
+     pipevine swallowtail flies in front of the old ginkgo (right). The stone house between, the city across the river. */
   bartrams: () => wrap(sky('bbg', '#cfe4ee', '#f6ecd6') +
-    [[196, 9, 22, 'f'], [206, 9, 30, 'c'], [216, 12, 50, 'k'], [230, 11, 42, 't'], [242, 7, 22, 'f'], [250, 10, 40, 's'], [261, 8, 32, 's'], [270, 10, 30, 'p'], [281, 9, 20, 'f'], [292, 8, 14, 'f']].map(([x, w, h, k]) => {
-      const t = 89 - h, c = '#a3b4c4', top = k === 's' ? `<path d="M${x} ${t} L${x + w / 2} ${t - h * .32} L${x + w} ${t}Z" fill="${c}"/>` : k === 't' ? `<path d="M${x} ${t} L${x + w / 2} ${t - 6} L${x + w} ${t}Z" fill="${c}"/>`
+    [[132, 8, 20, 'f'], [141, 8, 28, 'c'], [150, 11, 46, 'k'], [162, 10, 38, 't'], [173, 7, 20, 'f'], [181, 9, 36, 's'], [191, 7, 28, 's'], [199, 9, 26, 'p'], [209, 8, 16, 'f']].map(([x, w, h, k]) => {
+      const t = 87 - h, c = '#a3b4c4', top = k === 's' ? `<path d="M${x} ${t} L${x + w / 2} ${t - h * .32} L${x + w} ${t}Z" fill="${c}"/>` : k === 't' ? `<path d="M${x} ${t} L${x + w / 2} ${t - 5} L${x + w} ${t}Z" fill="${c}"/>`
         : k === 'p' ? `<path d="M${x + 1} ${t} L${x + w / 2} ${t - 4} L${x + w - 1} ${t}Z" fill="${c}"/>` : k === 'c' ? `<path d="M${x} ${t} L${x + w} ${t - 4} L${x + w} ${t}Z" fill="${c}"/>` : k === 'k' ? `<rect x="${x}" y="${t - 4}" width="${w}" height="4" fill="none" stroke="${c}" stroke-width="1.6"/>` : '';
       return `${top}<rect x="${x}" y="${t}" width="${w}" height="${h}" fill="${c}"/><rect x="${x + w * .62}" y="${t}" width="${w * .38}" height="${h}" fill="#93a6b8"/>`; }).join('') +
-    `<path d="M150 88 Q270 85 400 87 L400 93 L150 94Z" fill="#6f8a5e"/>` +
-    [160, 178, 300, 318, 336, 356, 376, 396].map((x, i) => round(x, 89 - (i % 2) * 2, 5 + (i % 3) * 2, '#5f7f50')).join('') +
-    `<path d="M150 93 Q270 90 400 92 L400 114 Q310 106 240 110 Q190 112 160 104Z" fill="#8fb4bc"/><path d="M200 99 H236 M262 97 H300 M320 102 H360" stroke="#e2f2f2" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>` +
-    `<path d="M0 90 Q70 78 140 86 Q190 94 236 110 Q300 122 400 118 L400 130 L0 130Z" fill="#b4ae5a"/>` +
-    [[60, 88, 16], [30, 92, 18], [4, 90, 14]].map(([x, y, r]) => round(x, y, r, '#5f8f4a') + round(x - r * .3, y - r * .3, r * .5, '#79a85e')).join('') +
-    round(104, 70, 20, '#a4b844') + round(98, 64, 10, '#cfd468') + round(114, 76, 8, '#8fa238') + `<rect x="102" y="86" width="4" height="12" fill="#4a3a26"/>` +
-    `<rect x="126" y="76" width="46" height="26" fill="#9d9483"/><path d="M121 78 L130 61 L168 61 L177 78Z" fill="#4c4a4b"/><rect x="132" y="54" width="5" height="11" fill="#8f8676"/><rect x="161" y="54" width="5" height="11" fill="#8f8676"/>` +
-    [131, 140, 156, 164].map(x => `<rect x="${x}" y="80" width="4" height="6" fill="#3b4452"/><rect x="${x}" y="90" width="4" height="6" fill="#3b4452"/>`).join('') + `<rect x="147" y="76" width="4" height="26" fill="#e6dfcc"/><rect x="146" y="91" width="6" height="11" fill="#4a3324"/>` +
-    [184, 193, 202, 211, 220].map(x => `<rect x="${x}" y="111" width="6" height="5" fill="#f6f3ea"/><rect x="${x - 1}" y="109.5" width="8" height="2.2" fill="#dcd6c4"/>`).join('') +
-    `<path d="M0 112 Q90 102 190 118 Q260 128 400 124 L400 130 L0 130Z" fill="#8ea24a"/>` +
-    [[20, 116, '#a77bc0'], [48, 120, '#e8c43a'], [92, 114, '#f4f0e8'], [130, 122, '#e8883a'], [240, 124, '#a77bc0'], [300, 126, '#e8c43a'], [350, 124, '#f4f0e8'], [70, 124, '#e8c43a'], [168, 118, '#a77bc0']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="${c}"/>`).join('')),
+    `<path d="M0 86 Q120 83 240 86 L240 91 L0 92Z" fill="#6f8a5e"/>` + [20, 44, 70, 96, 118, 226].map((x, i) => round(x, 87 - (i % 2) * 2, 5 + (i % 3) * 2, '#5f7f50')).join('') +
+    `<path d="M0 90 Q120 87 236 90 Q214 100 186 110 Q150 124 90 126 L0 124Z" fill="#8fb4bc"/><path d="M30 100 H70 M150 96 H200 M60 114 H110" stroke="#e2f2f2" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>` +
+    `<rect x="122" y="94" width="50" height="8" rx="4" fill="#6a4a2c"/><rect x="124" y="94" width="46" height="3" rx="1.5" fill="#8a6239"/><circle cx="168" cy="98" r="3.4" fill="#4a3220"/><path d="M118 104 Q146 100 176 104" stroke="#e2f2f2" stroke-width="1.2" fill="none" opacity=".7"/>` +
+    `<path d="M186 90 Q240 80 300 86 Q350 90 400 88 L400 130 L150 130 Q172 114 186 90Z" fill="#b4ae5a"/>` +
+    round(252, 66, 28, '#a4b844') + round(240, 58, 14, '#cfd468') + round(266, 74, 12, '#8fa238') + round(236, 76, 10, '#b9c04a') + `<rect x="250" y="90" width="5" height="14" fill="#4a3a26"/>` +
+    `<rect x="190" y="80" width="38" height="22" fill="#9d9483"/><path d="M186 82 L193 68 L225 68 L232 82Z" fill="#4c4a4b"/><rect x="195" y="62" width="4" height="9" fill="#8f8676"/><rect x="219" y="62" width="4" height="9" fill="#8f8676"/>` +
+    [194, 201, 214, 221].map(x => `<rect x="${x}" y="84" width="3.4" height="5" fill="#3b4452"/><rect x="${x}" y="93" width="3.4" height="5" fill="#3b4452"/>`).join('') + `<rect x="207" y="80" width="4" height="22" fill="#e6dfcc"/><rect x="206" y="93" width="6" height="9" fill="#4a3324"/>` +
+    [292, 301, 310, 319, 328].map(x => `<rect x="${x}" y="104" width="6" height="5" fill="#f6f3ea"/><rect x="${x - 1}" y="102.5" width="8" height="2.2" fill="#dcd6c4"/>`).join('') +
+    `<path d="M150 118 Q250 108 400 120 L400 130 L130 130Z" fill="#8ea24a"/><path d="M0 120 Q60 114 128 124 L132 130 L0 130Z" fill="#7f9a46"/>` +
+    [[226, 108, '#a77bc0'], [240, 112, '#e8c43a'], [254, 106, '#a77bc0'], [266, 112, '#f4f0e8'], [280, 108, '#e8883a'], [214, 114, '#e8c43a'], [300, 120, '#a77bc0'], [350, 122, '#f4f0e8'], [30, 124, '#e8c43a'], [80, 126, '#f4f0e8']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="${c}"/>`).join('')),
 };
