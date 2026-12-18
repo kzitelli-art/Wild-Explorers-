@@ -74,7 +74,7 @@ const SKY = {
   sonoran: [[40, -50], [90, -30], [140, -60], [200, -40], [250, -58], [330, -46], [370, -24], [20, -18], [300, -12]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.3 : 2}" fill="#fff7e0"/>`).join('') + `<circle cx="110" cy="-44" r="12" fill="#fff3c8"/><circle cx="116" cy="-48" r="11" fill="#5a3a6a"/>`,
   madagascar: cloud(300, -40, 1, '#fff6e6', .8) + cloud(180, -56, .7, '#fff6e6', .7) + bird(230, -20, 1.1) + bird(250, -28, .9) + bird(268, -18, .8),
   bartrams: cloud(90, -46, 1) + cloud(300, -58, .8) + cloud(210, -24, .6, '#fff', .7) + bird(150, -30, 1.1) + bird(168, -38, .85),     // an osprey or two over the river
-  heinz: cloud(80, -50, 1) + cloud(290, -56, .8) + cloud(190, -24, .6, '#fff', .7) + bird(130, -34, 1) + bird(150, -42, .8) + bird(330, -28, .8),     // a heron or two over the marsh
+  heinz: cloud(80, -46, 1) + cloud(290, -58, .8) + bird(250, -26, 1) + bird(266, -34, .8) + `<g transform="translate(330 -40) rotate(14)" opacity=".75"><path d="M-14 0 L14 0" stroke="#e8ecf0" stroke-width="5" stroke-linecap="round"/><path d="M0 0 L-6 -11 M0 0 L-6 11" stroke="#dfe3e8" stroke-width="3.4" stroke-linecap="round"/></g>`,     // egrets and a second plane far off
 };
 const withSky = (svg, id) => svg.replace(/(fill="url\(#[a-z]+\)"\/>)/, `$1${SKY[id] || ''}`);
 

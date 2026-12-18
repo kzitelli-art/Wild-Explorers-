@@ -45,9 +45,25 @@ export const BANNERS = {
     [292, 301, 310, 319, 328].map(x => `<rect x="${x}" y="104" width="6" height="5" fill="#f6f3ea"/><rect x="${x - 1}" y="102.5" width="8" height="2.2" fill="#dcd6c4"/>`).join('') +
     `<path d="M150 118 Q250 108 400 120 L400 130 L130 130Z" fill="#8ea24a"/><path d="M0 120 Q60 114 128 124 L132 130 L0 130Z" fill="#7f9a46"/>` +
     [[226, 108, '#a77bc0'], [240, 112, '#e8c43a'], [254, 106, '#a77bc0'], [266, 112, '#f4f0e8'], [280, 108, '#e8883a'], [214, 114, '#e8c43a'], [300, 120, '#a77bc0'], [350, 122, '#f4f0e8'], [30, 124, '#e8c43a'], [80, 126, '#f4f0e8']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="${c}"/>`).join('')),
-  /* John Heinz Refuge (placeholder: the trail builder replaces this): reeds and marsh water under a wide sky */
-  heinz: () => wrap(sky('bhz', '#cfe4ee', '#f1ecd2') +
-    `<path d="M0 84 Q120 78 240 86 T400 82 L400 130 L0 130Z" fill="#8fae6a"/><path d="M0 100 Q110 92 220 102 T400 98 L400 130 L0 130Z" fill="#6f9a5a"/>` +
-    `<path d="M0 112 Q100 104 200 114 T400 108 L400 130 L0 130Z" fill="#7fb4c4"/>` +
-    [30, 58, 96, 150, 300, 340, 372].map((x, i) => `<path d="M${x} 112 L${x} ${82 - (i % 3) * 4}" stroke="#7a6a3a" stroke-width="3"/><rect x="${x - 3}" y="${78 - (i % 3) * 4}" width="6" height="14" rx="3" fill="#6a4a2c"/>`).join('')),
+  /* John Heinz refuge, composed round its heroes: the false map turtle basks on a log in the impoundment (left),
+     the green darner hovers over the cattails (right). A great blue heron in the shallows, the boardwalk across
+     the front, the airport's tower on the skyline and a plane coming in low. */
+  heinz: () => wrap(sky('bhz', '#d4e6f0', '#f4eedc') +
+    `<g transform="translate(150 30) rotate(14)" opacity=".9"><path d="M-22 0 Q-24 -3 -18 -3 L18 -3 Q24 -2 26 0 Q24 2 18 3 L-18 3 Q-24 3 -22 0Z" fill="#eef0f3" stroke="#8a96a2" stroke-width=".8"/>
+      <path d="M-2 -2 L-10 -18 L-5 -18 L8 -2Z M-2 2 L-10 18 L-5 18 L8 2Z" fill="#dfe3e8" stroke="#8a96a2" stroke-width=".8"/><path d="M-20 -1 L-26 -8 L-23 -8 L-16 -1Z" fill="#dfe3e8"/>
+      <path d="M2 3 V7 M6 3 V7" stroke="#5a5a5a" stroke-width="1.2"/></g>` +
+    `<rect x="326" y="46" width="6" height="40" fill="#9aa8b6"/><path d="M320 46 H338 L335 38 H323Z" fill="#8a98a8"/><rect x="321" y="40" width="16" height="5" fill="#c8d8e4"/>` +
+    [[0, 82, 14], [22, 80, 12], [44, 83, 15], [70, 80, 13], [96, 82, 16], [120, 81, 12], [146, 83, 14], [236, 82, 13], [262, 80, 15], [290, 83, 12], [352, 82, 14], [378, 80, 15], [400, 82, 13]].map(([x, y, r]) => round(x, y, r, '#5a7a52')).join('') +
+    `<path d="M0 86 H400 V122 H0Z" fill="#7fb0b4"/><path d="M0 86 H400 V92 H0Z" fill="#6a9ea4"/>` +
+    `<path d="M30 98 H70 M210 102 H250 M300 96 H350 M90 110 H130" stroke="#e0f0f0" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>` +
+    `<rect x="120" y="94" width="54" height="8" rx="4" fill="#6a4a2c"/><rect x="122" y="94" width="50" height="3" rx="1.5" fill="#8a6239"/><circle cx="171" cy="98" r="3.4" fill="#4a3220"/><path d="M116 104 Q146 100 178 104" stroke="#e0f0f0" stroke-width="1.2" fill="none" opacity=".7"/>` +
+    `<path d="M193 104 L194 90 M199 104 L198 90" stroke="#4a4a40" stroke-width="1.4"/><path d="M186 88 Q188 78 198 79 Q206 81 204 90 Q196 93 186 88Z" fill="#7d8ea6"/>
+     <path d="M201 81 Q196 73 201 68 Q204 64 201 60" fill="none" stroke="#9aa8bc" stroke-width="3.4" stroke-linecap="round"/><circle cx="202" cy="60" r="2.8" fill="#e8ecf0"/><path d="M204 60 L213 62 L204 62Z" fill="#e8b830"/><path d="M201 58 L196 57" stroke="#2b2b2b" stroke-width="1.4"/>` +
+    [214, 222, 230, 240, 250, 258, 268, 278, 290, 300].map((x, i) => `<path d="M${x} 122 Q${x - 1} ${104 - (i % 3) * 4} ${x + 1} ${96 - (i % 3) * 4}" stroke="#5f7f3a" stroke-width="1.6" fill="none"/>${i % 2 ? `<rect x="${x - 1.4}" y="${92 - (i % 3) * 4}" width="3.4" height="9" rx="1.6" fill="#7a4e2c"/>` : ''}`).join('') +
+    [6, 18, 32, 50, 64, 84, 100, 316, 330, 344, 360, 376, 392].map((x, i) => `<path d="M${x} 124 Q${x + 2} ${112 - (i % 3) * 3} ${x - 2} ${106 - (i % 3) * 3}" stroke="${i % 2 ? '#8aa860' : '#b8a860'}" stroke-width="1.8" fill="none"/>`).join('') +
+    `<path d="M0 118 L400 114 L400 121 L0 125Z" fill="#a37a4e"/><path d="M0 118 L400 114" stroke="#4a3220" stroke-width="1.6"/><path d="M0 125 L400 121" stroke="#4a3220" stroke-width="1.6"/>` +
+    [...Array(40)].map((_, i) => `<path d="M${i * 10} ${118 - i * .1} V${125 - i * .1}" stroke="#6a4a2c" stroke-width="1"/>`).join('') +
+    `<path d="M0 112 L400 108" stroke="#5e4228" stroke-width="1.6"/>${[...Array(11)].map((_, i) => `<path d="M${i * 40} ${112 - i * .4} V${118 - i * .4}" stroke="#5e4228" stroke-width="1.6"/>`).join('')}` +
+    `<path d="M0 125 L400 121 L400 130 L0 130Z" fill="#6f8a4a"/>`),
+
 };
