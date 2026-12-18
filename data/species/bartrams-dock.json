@@ -6,7 +6,7 @@
   "rank": "species",
   "mount": "photo",
   "checked": "page-read",
-  "mm": 250,
+  "mm": 230,
   "active": "both",
   "water": null,
   "move": {
@@ -19,9 +19,9 @@
   },
   "quick": {
    "Group": "Fish",
-   "Eats": "Small fish, fish eggs, shrimp and worms",
+   "Eats": "Insect larvae, small crustaceans and small fish",
    "Job": "Hunter",
-   "Young": "Eggs laid by the thousand, no parent guards them"
+   "Young": "Thousands of sticky eggs, no parent guards them"
   },
   "chips": {
    "eats": "Small fish",
@@ -29,30 +29,30 @@
   },
   "bits": [
    "It is not really a perch.",
-   "It is silvery-white with a darker back.",
-   "It can reach nearly 50 cm.",
-   "A female lays over 150,000 eggs.",
-   "It eats small fish and fish eggs.",
+   "Its back is olive-brown to dark green, and its sides are silver.",
+   "It is usually 8 to 10 inches long.",
+   "A one-pound mother lays about 150,000 eggs.",
+   "It eats insects, small crustaceans and small fish.",
    "The park lists it in the river."
   ],
   "fact": "A silvery fish that is not a true perch. It likes brackish water but also lives in fresh water, and the park lists it in the river.",
   "more": [
    "It belongs to the temperate bass family, not the true perches.",
-   "It is silvery-white, often darker along the back, which earns it the nickname black-back.",
-   "Big ones have been reported up to 49.5 centimetres long.",
-   "It favours brackish water but also lives in fresh water and along the coast.",
-   "It eats small minnows, grass shrimp, worms and the eggs of other fish. A female can lay over 150,000 eggs in a week."
+   "It is silvery and chunky. A young one can have dark stripes like a striped bass, but a grown-up has none or only faint ones.",
+   "It averages 8 to 10 inches and under a pound. In brackish water it can reach about 15 inches.",
+   "It favours brackish water but also lives in fresh water and salt water. In spring it swims upstream to spawn.",
+   "Its sticky eggs hatch in less than five days. It eats bottom insects, mayflies, small crustaceans, water fleas and small fish."
   ],
   "clues": [
-   "It eats the eggs of other fish.",
+   "It eats insect larvae, small crustaceans and small fish.",
    "It is a bass relative, not a real perch.",
-   "A female lays over 150,000 eggs.",
-   "A silvery fish with a darker back."
+   "A one-pound mother lays about 150,000 eggs.",
+   "A silvery fish with a dark olive back."
   ],
   "legs": 0,
   "lengthIn": [
-   6,
-   12
+   8,
+   15
   ],
   "fish": {
    "fight": 0.9,
@@ -65,11 +65,16 @@
   },
   "releaseNote": "It goes back in the river so it can grow and be caught again.",
   "sources": [
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/aquatic-invasive-species",
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/white-perch",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/all-about-fish/pa_fishes_book.pdf",
    "https://en.wikipedia.org/wiki/White_perch",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=84432",
    "https://www.bartramsgarden.org/river/"
   ],
-  "notes": "lengthIn is a typical angler catch range and is NOT source-confirmed; mm likewise. Park river page (read) names white perch among the river fish. Wikipedia (page read): bass family, silvery, black-back, 49.5 cm, brackish and fresh, eggs, diet. Bait values are angler practice, not measured. Fish consumption advisory: the park page says PA DEP limits eating fish from the Tidal Schuylkill, so the game stays catch and release."
+  "notes": "Pennsylvania Fishes (PA Fish and Boat reference book PDF, read): \"although the white perch has perch in its name it does not look like, nor is it closely related to, the yellow perch\", temperate bass, silvery chunky-bodied, back olive-brown to blackish green, sides silvery green, adults have no stripes or faint ones, young may look like striped bass, nine spines in the first dorsal fin and a spine on each ventral fin, wide salinity range, spring run upstream to spawn, about 150,000 eggs for a one-pound fish, sticky eggs hatch in under five days, average 8 to 10 in and under a pound, 15 in or so and 2 lb in brackish water, diet by season. lengthIn is now [8, 15] (average to brackish maximum; was a guess [6, 12]), mm 230 (9 in). PFBC invasive-species page: white perch are native to some Pennsylvania watersheds and unwanted where introduced. PFBC search results note a Delaware estuary advisory to eat no more than one meal a month, which is why the game stays catch and release. Park river page lists white perch. Dropped Wikipedia-only \"black-back\" nickname, 49.5 cm record and \"fish eggs\" diet. Bait values are game balance, not facts. Added a care note for the spines.",
+  "safety": "care",
+  "safetyNote": "Its back fin and belly fins have sharp spines, so a grown-up should take the hook out."
  },
  {
   "id": "common-carp",
@@ -101,30 +106,30 @@
   },
   "bits": [
    "It roots in the mud for food.",
-   "It can be 40 to 80 cm long.",
+   "It often grows to about 30 inches.",
    "It came from Europe and Asia.",
-   "It is on a list of 100 worst invaders.",
+   "It has two pairs of whiskers on its mouth.",
    "It eats plants and animals.",
    "The park lists it in the river."
   ],
-  "fact": "A big golden-brown fish that roots through the mud for food. It came from Europe and Asia and is now all over the world.",
+  "fact": "A big golden-brown fish that roots through the mud for food. It came from Europe and Asia and lives in every Pennsylvania county.",
   "more": [
-   "It is a big freshwater fish of lakes and large rivers. Typical ones are 40 to 80 centimetres long.",
-   "It is a bottom feeder. It roots through sediment for insects, crustaceans, snails, worms and plants.",
-   "It is native to Europe and Asia and has been brought to every continent except Antarctica.",
+   "It is Pennsylvania’s biggest minnow, with large golden scales. Carp usually grow to about 30 inches and 10 to 15 pounds.",
+   "It is a bottom feeder. It stirs the mud with its snout and eats plants, algae, insect larvae, other small animals and even small fish.",
+   "It is not native here. It came from Europe and Asia, and by 1880 the U.S. Fish Commission had sent more than 12,000 carp to 25 states.",
    "It is on the list of the world’s 100 worst invasive species.",
    "The park names common carp among the fish of its river."
   ],
   "clues": [
    "It roots in the mud like a pig.",
    "It was brought here from Europe and Asia.",
-   "It is a bottom feeder that eats plants and animals.",
+   "It has two pairs of whiskers by its mouth.",
    "A big freshwater fish that sucks its food out of the mud."
   ],
   "legs": 0,
   "lengthIn": [
    16,
-   31
+   30
   ],
   "fish": {
    "fight": 1.6,
@@ -137,11 +142,13 @@
   },
   "releaseNote": "It is an invader, but it goes back in the river so it can grow.",
   "sources": [
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/carp",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/all-about-fish/pa_fishes_book.pdf",
    "https://en.wikipedia.org/wiki/Common_carp",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=53911",
    "https://www.bartramsgarden.org/river/"
   ],
-  "notes": "lengthIn is a typical angler catch range and is NOT source-confirmed; mm likewise. Wikipedia (page read): 40 to 80 cm average, benthic feeding, worst 100 list, range."
+  "notes": "Pennsylvania Fishes (PDF read) and PFBC carp page (read): biggest minnow in the state, native to Europe and Asia, handed out by the U.S. Fish Commission (more than 12,000 carp to 25 states by 1880), found in all 67 counties, large golden scales, two pairs of fleshy barbels, generally about 30 inches and 10 to 15 lb, omnivore that roots the bottom with its snout, parents abandon the eggs. lengthIn is now [16, 30]: 30 in from PFBC and 40 cm (16 in) from the Wikipedia typical range; the lower end is a game choice. Wikipedia only (page read): the 100 worst invaders list. PFBC search results also say the Schuylkill has a Do Not Eat advisory for carp. Park river page lists common carp."
  },
  {
   "id": "american-eel",
@@ -152,7 +159,7 @@
   "checked": "page-read",
   "mm": 800,
   "active": "night",
-  "activeSource": "https://en.wikipedia.org/wiki/American_eel",
+  "activeSource": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/all-about-fish/pa_fishes_book.pdf",
   "rare": true,
   "water": null,
   "move": {
@@ -165,7 +172,7 @@
   },
   "quick": {
    "Group": "Fish",
-   "Eats": "Insect larvae, fish and crayfish",
+   "Eats": "Insects, crayfish, frogs, fish and worms",
    "Job": "Night hunter",
    "Young": "Born far away in the Sargasso Sea, the young drift to the coast"
   },
@@ -178,27 +185,27 @@
    "Its birthplace is the Sargasso Sea.",
    "Its babies are called glass eels.",
    "It hunts mostly at night.",
-   "It can reach 1.2 metres.",
+   "It grows 2 to 3 feet long, sometimes more.",
    "The park lists it in the river."
   ],
   "fact": "A snake-shaped fish that is born in the ocean, far away, and swims up rivers like the Schuylkill to grow up.",
   "more": [
-   "The American eel spawns far out in the Atlantic, in the Sargasso Sea. The eggs hatch there.",
-   "The young drift toward North America and turn into glass eels, which enter fresh water and grow up as yellow eels.",
-   "It can grow to 1.22 metres, and a big female can lay up to 4 million eggs and dies afterwards.",
-   "It hunts mostly at night and hides in mud, sand or gravel by day.",
-   "Small eels can climb over barriers. The park lists American eel among the fish of its river."
+   "The American eel spawns far out in the Atlantic, in the Sargasso Sea. The adults die after they spawn.",
+   "The young are see-through ribbons called glass eels. They drift toward North America, and the young eels called elvers enter river mouths. Females keep swimming far upstream, mostly at night.",
+   "In Pennsylvania it grows to two or three feet, and sometimes four feet or more. The big ones are females.",
+   "It eats insects, crayfish, frogs, fish and worms, mostly at night. It hides under logs, rocks and banks, or in mud, by day.",
+   "Dams block eels. The Delaware River has the most eels of any Pennsylvania river because nothing blocks them. The park lists American eel among the fish of its river."
   ],
   "clues": [
    "It is born far away in the Sargasso Sea.",
    "It hunts at night and hides by day.",
-   "Small ones can climb over barriers.",
+   "It hides under logs and rocks.",
    "A long smooth fish shaped like a snake."
   ],
   "legs": 0,
   "lengthIn": [
    18,
-   40
+   36
   ],
   "fish": {
    "fight": 1.3,
@@ -211,11 +218,12 @@
   },
   "releaseNote": "It must swim all the way back to the sea one day, so it goes straight back in the river.",
   "sources": [
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/all-about-fish/pa_fishes_book.pdf",
    "https://en.wikipedia.org/wiki/American_eel",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=49219",
    "https://www.bartramsgarden.org/river/"
   ],
-  "notes": "lengthIn is a typical angler catch range and is NOT source-confirmed; mm likewise. Wikipedia (page read): Sargasso Sea spawning, leptocephali, glass eels, yellow eels, 1.22 m, 4 million eggs, nocturnal, climbing small eels. Delaware River named on the page. Park river page lists American eel."
+  "notes": "Pennsylvania Fishes (PDF read): only catadromous fish in North America, spawns in the Sargasso Sea then the adults die, transparent glass eels (leptocephali), elvers enter river mouths, females swim upstream mostly at night, males stay smaller near the tidewater, adult females live 10 to 20 years in fresh water, maximum size two to three feet in Pennsylvania (four or more possible), predators eating insects, crayfish, crustaceans, frogs, fish and worms mostly at night, most eels in the Delaware River because no dams. Animal Diversity Web (page read): hunts at night and hides in mud, sand or gravel by day, up to 152 cm. lengthIn [18, 36]: 36 in from PFBC (the lower end is a game choice; was a guess [18, 40]). Dropped Wikipedia-only \"climbing small eels\" and \"4 million eggs\" (PFBC says 2 million or more, ADW 4 million). PFBC search results note a Do Not Eat advisory for Schuylkill eels, so the game stays catch and release. Park river page lists American eel."
  },
  {
   "id": "striped-bass",
@@ -247,30 +255,30 @@
    "job": "Hunter"
   },
   "bits": [
-   "It has dark stripes along its sides.",
+   "It has seven or eight dark stripes on its sides.",
    "It swims from the sea up rivers.",
    "It is 20 to 35 inches on average.",
    "It is the state fish of Maryland.",
-   "The record is 124 pounds.",
+   "Ocean ones can top 100 pounds.",
    "Its other name is rockfish."
   ],
   "fact": "A silvery fish with dark stripes from gill to tail. It lives in the ocean and swims up rivers to lay eggs.",
   "more": [
-   "It is a streamlined silvery fish with dark stripes running from behind the gills to the base of the tail.",
-   "It is anadromous: it lives in the ocean and swims up rivers to spawn.",
-   "The average one is 20 to 35 inches long.",
-   "It is the state fish of Maryland, Rhode Island and South Carolina.",
-   "The largest ever recorded weighed 124 pounds."
+   "It is a streamlined silvery fish with seven or eight dark stripes along its sides.",
+   "It is anadromous: it lives in salt water and swims up rivers to spawn.",
+   "Catches of 15 to 20 pounds are not uncommon in Pennsylvania.",
+   "Young striped bass spend their first summers in the tidal Delaware River, many between the Schuylkill and the state of Delaware.",
+   "It eats just about anything alive. Young ones eat tiny animals, and big ones eat other fish, mostly at night."
   ],
   "clues": [
-   "It spends its life in the ocean and returns to rivers.",
+   "It spends most of its life in salt water and returns to rivers.",
    "Maryland calls it the state fish.",
    "It is also called rockfish.",
    "A silver fish with long dark stripes."
   ],
   "legs": 0,
   "lengthIn": [
-   20,
+   18,
    35
   ],
   "fish": {
@@ -282,13 +290,17 @@
     "spinner": 1.5
    }
   },
-  "releaseNote": "It is a protected game fish and many are caught only once, so it goes straight back in the river.",
+  "releaseNote": "It goes straight back in the river so it can grow and swim to the sea.",
   "sources": [
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/striped-bass",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/all-about-fish/pa_fishes_book.pdf",
    "https://en.wikipedia.org/wiki/Striped_bass",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=51392",
    "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=51392"
   ],
-  "notes": "Wikipedia (page read): stripes, anadromous, 20-35 in average, state fish, record. lengthIn = the average length on the page. Released-protected wording: page says \"protected game fish since 2007\" in federal ocean waters; a state rule for the Schuylkill was NOT checked. Bartram occurrence: wider Philadelphia iNaturalist box; the park page does not list it."
+  "notes": "Pennsylvania Fishes (PDF read) and PFBC striped bass page (read): anadromous in its native range, found in the Delaware River, called rockfish south of Pennsylvania and New Jersey, seven or eight dark lateral stripes, two dorsal fins with a spiny front one (so the spine care note), 15 to 20 lb catches not uncommon, sea fish over 100 lb reported, eggs drift 2 to 3 days, juveniles spend their first and second summers in the tidal Delaware from the Schuylkill River downstream, feeds on almost anything alive, mostly at night as an adult, females ready to spawn at 18 to 24 in in their fourth year. lengthIn [18, 35] (the 35 is from Wikipedia's 20 to 35 in average, the 18 from PFBC). Wikipedia only: state fish of Maryland (Rhode Island and South Carolina not repeated). Removed the \"protected game fish\" release wording (the ocean rule was never checked against a Schuylkill rule). Bartram occurrence: wider Philadelphia iNaturalist box; the park page does not list it.",
+  "safety": "care",
+  "safetyNote": "The front fin on its back has sharp spines, so a grown-up should hold it."
  },
  {
   "id": "american-shad",
@@ -297,7 +309,7 @@
   "rank": "species",
   "mount": "photo",
   "checked": "page-read",
-  "mm": 500,
+  "mm": 600,
   "active": "both",
   "rare": true,
   "water": null,
@@ -311,7 +323,7 @@
   },
   "quick": {
    "Group": "Fish",
-   "Eats": "Plankton, tiny shrimp and fish eggs",
+   "Eats": "Tiny floating animals, some worms and small fish",
    "Job": "Plankton feeder",
    "Young": "Born in rivers in spring, they go to sea in autumn"
   },
@@ -323,17 +335,17 @@
    "It swims up rivers to lay eggs.",
    "It spends most of its life in the ocean.",
    "It is a plankton eater.",
-   "It weighs 3 to 8 pounds.",
+   "It can grow to 30 inches.",
    "The young go to sea in autumn.",
-   "It can come back for several years."
+   "Mothers average 4 to 5 pounds."
   ],
-  "fact": "A silvery herring that lives in the ocean and swims up rivers like the Delaware each spring. People called it the fish that fed the nation’s founders.",
+  "fact": "A silvery herring that lives in the ocean and swims up rivers like the Delaware each spring. The spring shad run is said to have helped feed General Washington’s hungry soldiers at Valley Forge.",
   "more": [
-   "It lives most of its life in the Atlantic Ocean. After three to six years it becomes mature and swims up rivers to spawn.",
-   "Shad swim up northern rivers from Delaware to Canada in May and June.",
-   "It eats mostly plankton, small shrimp and fish eggs.",
-   "Adults weigh 3 to 8 pounds. Newly hatched young are about 9 to 10 millimetres long.",
-   "Young shad stay in the river until fall, then go down to the sea. Many adults live to breed again."
+   "It is the largest member of the herring family in Pennsylvania. It lives in the ocean and goes up rivers each spring to spawn.",
+   "The Delaware River is the only big Pennsylvania river that shad can swim up with nothing in the way.",
+   "It eats mostly tiny floating animals called zooplankton, plus some worms and small fish.",
+   "Mothers average four to five pounds, and it can grow to 30 inches.",
+   "Babies live in fresh water for months and reach the ocean by their first autumn. A mother lays about 100,000 eggs that drift in the current."
   ],
   "clues": [
    "It is born in a river and grows up in the ocean.",
@@ -344,7 +356,7 @@
   "legs": 0,
   "lengthIn": [
    18,
-   28
+   30
   ],
   "fish": {
    "fight": 1.5,
@@ -357,11 +369,14 @@
   },
   "releaseNote": "It is on a long journey between the sea and its river, so it goes straight back in.",
   "sources": [
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/species-restoration/american-shad",
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/shad",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/all-about-fish/pa_fishes_book.pdf",
    "https://en.wikipedia.org/wiki/American_shad",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=49243",
    "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=49243"
   ],
-  "notes": "lengthIn is a typical angler catch range and is NOT source-confirmed; mm likewise. Wikipedia (page read): anadromous, 3 to 6 years, Delaware to Canada runs in May and June, plankton diet, weight, fry size, juveniles to sea in autumn, repeat spawners (northern populations). \"The fish that fed the nation's founders\" is a quotation on the page. The Philadelphia Water Department fish-ladder count was NOT read, so no fish ladder claim is made. iNaturalist: genus Alosa, 1 record at the park."
+  "notes": "Pennsylvania Fishes (PDF read) and PFBC shad pages (read): largest herring in Pennsylvania, spring run credited with helping to save Washington's starving troops at Valley Forge, Delaware River the only major Pennsylvania waterway fully open to shad, grows to 30 inches and about 12 lb, females average 4 to 5 lb, mature at about 18 inches after four or five years in salt water, about 100,000 eggs on average (300,000 documented high), eggs drift and hatch in 8 to 12 days, young reach the ocean by their first autumn, feeds mostly on zooplankton plus some worms and small fish. lengthIn [18, 30] is now fully sourced (was a guess [18, 28]); mm 600. Dropped Wikipedia-only \"fed the nation's founders\" quotation, \"3 to 8 pounds\", \"9 to 10 mm fry\" and \"many live to breed again\". PFBC says there are fishways on the Schuylkill; the game still makes no fish-ladder claim. iNaturalist: genus Alosa, 1 record at the park."
  },
  {
   "id": "flathead-catfish",
@@ -370,7 +385,7 @@
   "rank": "species",
   "mount": "photo",
   "checked": "page-read",
-  "mm": 700,
+  "mm": 760,
   "active": "both",
   "water": null,
   "move": {
@@ -385,7 +400,7 @@
    "Group": "Fish (catfish family)",
    "Eats": "Fish and crayfish",
    "Job": "Hunter",
-   "Young": "Eggs laid in a hidden nest"
+   "Young": "Eggs laid in a nest hollow, guarded by the father"
   },
   "chips": {
    "eats": "Fish",
@@ -395,22 +410,22 @@
    "Its lower jaw sticks out.",
    "It is olive and mottled brown.",
    "Adults are often 15 to 45 inches.",
-   "It is the second biggest catfish in North America.",
-   "Young ones eat crayfish.",
+   "It can grow past 100 pounds.",
+   "Little ones eat water insects.",
    "Older ones eat mostly fish."
   ],
-  "fact": "A huge-headed catfish with a lower jaw that sticks out. It has been moved into many rivers, and in some it is an invader.",
+  "fact": "A huge-headed catfish with a lower jaw that sticks out. It is native to western Pennsylvania, but has been put into rivers in the east, where it does not belong.",
   "more": [
-   "It is olive-coloured, sometimes mottled with brown and black, with small eyes and a lower jaw that sticks out.",
-   "Adults are commonly 15 to 45 inches long. The biggest on record weighed 123 pounds.",
-   "It is the second-largest catfish in North America.",
-   "Young ones eat mostly crayfish. By six years old they eat almost only fish.",
-   "It has been introduced widely and in some places is an invasive animal."
+   "It is olive to yellow-brown, mottled with brown and black, with a flat wide head and a lower jaw that sticks out.",
+   "Adults are 15 to 45 inches long. It can top 100 pounds, but 20 or 30 pounds is more likely in Pennsylvania.",
+   "It is one of Pennsylvania’s biggest fish of any kind.",
+   "Little ones eat water insects. As they grow they switch to crayfish, then almost only fish.",
+   "It hides by day under banks and log jams and hunts at night. The father guards the nest."
   ],
   "clues": [
    "Its lower jaw sticks out past the top jaw.",
-   "It switches from crayfish to fish as it grows.",
-   "It is the second biggest catfish on the continent.",
+   "It switches from insects to crayfish to fish as it grows.",
+   "It hides in log jams by day and hunts at night.",
    "A flat-headed, mottled catfish."
   ],
   "legs": 0,
@@ -428,14 +443,18 @@
    }
   },
   "safety": "care",
-  "safetyNote": "It has a very wide mouth, so a grown-up should take the hook out.",
+  "safetyNote": "It has sharp fin spines and a very wide mouth, so a grown-up should take the hook out.",
   "releaseNote": "It goes back in the river. It is a big fish that needs space to grow.",
   "sources": [
+   "https://animaldiversity.org/accounts/Pylodictis_olivaris/",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/aquatic-invasive-species",
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/flathead-catfish",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/all-about-fish/pa_fishes_book.pdf",
    "https://en.wikipedia.org/wiki/Flathead_catfish",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=81552",
    "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=81552"
   ],
-  "notes": "Wikipedia (page read). The page does not say it is invasive in Pennsylvania: only that it is invasive in some areas. Bartram occurrence: wider Philadelphia iNaturalist box (2 records). Wide mouth is general; the sticking-out lower jaw is on the page."
+  "notes": "Pennsylvania Fishes (PDF read): grows longer and heavier than other Pennsylvania catfish and is one of the state's biggest fish, over 100 lb known but 20 to 30 lb more likely, native to western Pennsylvania (Ohio, Allegheny, Monongahela), strong pectoral and dorsal fin spines, lower jaw projects, flat wide head, olive to brown mottling, males guard the nest and fry, mature at about 15 in, juveniles eat insect larvae then crayfish and fish, hide by day and forage at night. PFBC invasive species page (read): flatheads are native to some Pennsylvania watersheds but have been introduced where they are unwanted. Animal Diversity Web (page read): length range 15 to 45 in (lengthIn now sourced), fish-eating above 250 mm, nocturnal. mm 760 (30 in, was a guess of 700). Removed Wikipedia-only \"second-biggest catfish in North America\" and \"123 pounds\". Bartram occurrence: wider Philadelphia iNaturalist box (2 records)."
  },
  {
   "id": "black-crappie",
@@ -444,7 +463,7 @@
   "rank": "species",
   "mount": "photo",
   "checked": "page-read",
-  "mm": 200,
+  "mm": 250,
   "active": "both",
   "water": null,
   "move": {
@@ -468,18 +487,18 @@
   "bits": [
    "Its name means black-spotted.",
    "It has seven or eight back spines.",
-   "It is usually 4 to 8 inches long.",
-   "It has black spots on its fins.",
+   "It is often 5 to 12 inches long.",
+   "It has dark blotches on its fins.",
    "Small ones eat plankton.",
    "Big ones eat small fish."
   ],
   "fact": "A silvery-green sunfish with black blotches. A black crappie has seven or eight spines on its back fin.",
   "more": [
-   "Its species name nigromaculatus means black-spotted.",
-   "It is silvery-gray to green with irregular black blotches and rows of dark spots on its fins.",
-   "Crappies are usually about 4 to 8 inches long.",
+   "Its species name nigromaculatus means black-spotted. Some people call it papermouth because its mouth is thin.",
+   "It is silvery with green or blue-gray on its back, dark spots on its sides and wavy blotches on its fins.",
+   "Adults are often 5 to 12 inches long, and it can grow to 16 inches.",
    "It has seven or eight spines on its back fin. A white crappie has five or six.",
-   "Small ones eat plankton and tiny crustaceans. Larger ones eat small fish such as shad and minnows."
+   "Little ones eat plankton, tiny crustaceans and water insects. Bigger ones eat small fish. The father guards the nest."
   ],
   "clues": [
    "It has seven or eight spines on its back fin.",
@@ -489,8 +508,8 @@
   ],
   "legs": 0,
   "lengthIn": [
-   4,
-   10
+   5,
+   16
   ],
   "fish": {
    "fight": 0.6,
@@ -506,14 +525,17 @@
    "how": "Count the back-fin spines. A black crappie has seven or eight, and a white crappie has five or six."
   },
   "safety": "care",
-  "safetyNote": "Its fins and gill cover are spiny, so a grown-up should hold it.",
+  "safetyNote": "It has sharp spines on its back fin, so a grown-up should hold it.",
   "releaseNote": "It goes back in the water so it can grow and be caught again.",
   "sources": [
+   "https://animaldiversity.org/accounts/Pomoxis_nigromaculatus/",
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/crappie",
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/all-about-fish/pa_fishes_book.pdf",
    "https://en.wikipedia.org/wiki/Black_crappie",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=49594",
    "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=49594"
   ],
-  "notes": "Wikipedia (page read). Spiny: name Pomoxis refers to the sharp gill cover; 7-8 dorsal spines. Bartram occurrence: wider Philadelphia iNaturalist box (2 records)."
+  "notes": "Pennsylvania Fishes (PDF read) and Animal Diversity Web (page read): species name nigromaculatus means black-spotted, nicknames include papermouth, olive to metallic green or blue-gray back, dark spots on silvery sides and wavy blotches on dorsal, anal and tail fins, seven or eight dorsal spines against five or six on the white crappie, young eat tiny crustaceans and aquatic insects and bigger ones fish, 3.5 in in year one, 8 in in year two, 12 in by about four years and up to 16 in, males guard the nest. ADW: typical adult 13 to 30.5 cm (5 to 12 in). lengthIn [5, 16] (was a guess [4, 10]); mm 250. The safety note now names the sharp back-fin spines (sourced) instead of the gill cover (Wikipedia only). Bartram occurrence: wider Philadelphia iNaturalist box (2 records)."
  },
  {
   "id": "northern-snakehead",
@@ -538,7 +560,7 @@
    "Group": "Fish",
    "Eats": "Fish and other water animals",
    "Job": "Hunter",
-   "Young": "Eggs, then young guarded by a parent"
+   "Young": "Eggs laid on a nest the parents make in shallow water"
   },
   "chips": {
    "eats": "Fish",
@@ -548,28 +570,28 @@
    "It came from eastern Asia.",
    "It can breathe air.",
    "It is golden-tan with dark blotches.",
-   "It can reach 1 metre.",
-   "Its head looks flat like a snake.",
-   "It has teeth on its jaws."
+   "It is often 17 to 28 inches long.",
+   "Its head is flat and pointy.",
+   "It has sharp teeth on its jaws."
   ],
   "fact": "A long, blotchy fish from eastern Asia that can breathe air. It does not belong in Pennsylvania rivers.",
   "more": [
-   "It is native to temperate East Asia and has been brought to North America, including Pennsylvania.",
+   "It is native to China, Russia and Korea. It was first found in Pennsylvania in 2004, in a lake in Philadelphia.",
    "It is golden-tan to pale brown with dark blotches and saddle-shaped marks across the back.",
-   "It can grow to about 1 metre.",
-   "It can breathe air as well as water, thanks to a special organ above its gills.",
-   "It has a small flat head, a big mouth and a long back fin. In the United States it has been found in Pennsylvania, Virginia, Maryland and other states."
+   "It is a hunter that competes with other fish for food and space.",
+   "It can breathe air as well as water, so it can survive in water with very little oxygen.",
+   "It has a flattened, pointy head, a big mouth and long fins with no spines. It is often mixed up with the bowfin."
   ],
   "clues": [
    "It can take air as well as water.",
    "It came from eastern Asia.",
-   "Its head is small and flattened.",
+   "Its head is flat and pointy.",
    "A long blotchy fish with a flat head."
   ],
   "legs": 0,
   "lengthIn": [
-   20,
-   36
+   17,
+   28
   ],
   "fish": {
    "fight": 1.5,
@@ -582,13 +604,16 @@
   },
   "safety": "care",
   "safetyNote": "It has sharp teeth, so a grown-up should take the hook out.",
-  "releaseNote": "It is an invader from Asia, so a grown-up decides what happens to it. It is never carried to another pond.",
+  "releaseNote": "It is an invader from Asia. Anglers are asked not to put it back, and to tell the Pennsylvania Fish and Boat Commission, so a grown-up should help.",
   "sources": [
+   "https://animaldiversity.org/accounts/Channa_argus/",
+   "https://www.pa.gov/agencies/fishandboat/newsroom/pfbc-documents-invasive-snakehead-fish-reproduction-in-lower-susquehanna-river-advises-anglers-to-report-and-dispose-of-any-fish-caught",
+   "https://www.pa.gov/agencies/fishandboat/fishing/all-about-fish/catch-pa-fish/snakehead",
    "https://en.wikipedia.org/wiki/Northern_snakehead",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=128487",
    "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=128487"
   ],
-  "notes": "lengthIn is a typical angler catch range and is NOT source-confirmed; mm likewise. Wikipedia (page read): East Asia native, found in PA, 1 m, air breathing (facultative), colour. \"Young guarded by a parent\" is NOT on the page read: Young line is UNCONFIRMED. PA Fish and Boat advice on reporting/killing snakeheads was NOT read, so the release line makes no legal claim. Bartram occurrence: wider Philadelphia box (2 records)."
+  "notes": "PA Fish and Boat snakehead page and 2023 press release (read): native to China, Russia and Korea, first confirmed in Pennsylvania in July 2004 in Meadow Lake in Philadelphia County, believed also in the lower Schuylkill and Delaware, predatory fish that competes with other species for food and habitat, torpedo-shaped body, long dorsal and anal fins without spines, toothed jaws, flattened pointy head, can be confused with bowfin and burbot, air-breathing, live snakeheads cannot lawfully be kept, sold or moved, anglers \"encouraged to NOT release it\" and to report it. Animal Diversity Web (page read): fully mature 44 to 72 cm (17 to 28 in, so lengthIn [17, 28], was a guess [20, 36]), average 70 cm (mm 700), both parents build a nest in shallow water and the female lays floating eggs (the old line \"young guarded by a parent\" is NOT in ADW and was removed), very sharp teeth. Wikipedia only: colour pattern. The release note now follows PFBC advice instead of the old \"a grown-up decides\"."
  },
  {
   "id": "hickory-shad",
@@ -611,7 +636,7 @@
   },
   "quick": {
    "Group": "Fish",
-   "Eats": "Small fish and shrimp",
+   "Eats": "Squid, small fish and crabs",
    "Job": "Hunter",
    "Young": "Born in rivers, then they go to sea"
   },
@@ -623,28 +648,28 @@
    "Its lower jaw sticks out.",
    "It lives in the ocean.",
    "It lays eggs in rivers.",
-   "It is greenish-gray above and silver below.",
+   "It is gray-green above and silver below.",
    "Its belly scales are saw-edged.",
-   "It is a lot like the American shad."
+   "It is an endangered fish in Pennsylvania."
   ],
   "fact": "A silvery shad whose lower jaw sticks out past its snout. It lives in the ocean and swims up rivers to lay its eggs.",
   "more": [
-   "It is green-gray on top, shiny silver on the sides and white below. Its belly scales have a serrated edge.",
-   "It lives mostly at sea, probably not far from land, and swims up rivers to spawn.",
-   "Its eggs are about 1 millimetre across and scatter over gravel bars in a gentle current.",
-   "A female averages about 37 centimetres in the fork length, and a male about 34.",
-   "It is often confused with American shad, but its lower jaw sticks out past the snout."
+   "It is silver-sided with a dark spot on the shoulder, gray-green on top, with a bronze side of the head. Its belly scales have a saw edge.",
+   "It lives in coastal ocean waters and swims far up rivers like the Delaware to spawn in fresh water.",
+   "Its eggs float and stick a little, drift with the current, and hatch in two or three days.",
+   "The most common size is about 12 to 15 inches, and a very big one is 24 inches. It rarely weighs two pounds.",
+   "It is listed as endangered in Pennsylvania because so few swim up its rivers. Its lower jaw sticks out past its snout."
   ],
   "clues": [
    "Its lower jaw sticks out past its snout.",
-   "It swims up rivers to lay eggs on gravel.",
-   "It looks a lot like another shad.",
+   "It swims up rivers to lay eggs.",
+   "It is endangered in Pennsylvania.",
    "A slim silver fish of the herring family."
   ],
   "legs": 0,
   "lengthIn": [
    12,
-   16
+   24
   ],
   "fish": {
    "fight": 1.2,
@@ -661,10 +686,11 @@
   },
   "releaseNote": "It is a visitor from the sea, so it goes straight back in.",
   "sources": [
+   "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/fishing/all-about-fish/pa_fishes_book.pdf",
    "https://en.wikipedia.org/wiki/Hickory_shad",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=49224",
    "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=49224"
   ],
-  "notes": "lengthIn is a typical angler catch range and is NOT source-confirmed; mm likewise. Wikipedia (page read): colouring, serrated belly, anadromous, eggs 1 mm over gravel bars, female 37 cm and male 34 cm fork length (Florida figures), jaw difference. Park river page does not list it; wider Philadelphia box iNaturalist record only (1)."
+  "notes": "Pennsylvania Fishes (PDF read): anadromous, enters estuaries like the Delaware and swims far upstream to spawn in rivers and creeks, listed in the endangered, threatened and candidate fishes because of its extremely limited distribution and abundance (page headed ENDANGERED), silver-sided with a dark shoulder spot and gray-green back, bronze sides of the head, lower jaw projects beyond the upper, most common size 12 to 15 inches, very large 24 inches, rarely two pounds, ocean diet of squid, small fish, fish eggs, crabs and crustaceans, buoyant slightly adhesive eggs that hatch in 48 to 70 hours, spawning believed at night in April to June. lengthIn [12, 24] and mm 350 (about 14 in) are now sourced. Wikipedia only (page read): saw-edged belly scales (kept), the 37 cm and 34 cm Florida lengths (dropped), \"often confused with American shad\" (dropped; the jaw difference is from PFBC). The park river page does not list it; wider Philadelphia box iNaturalist record only (1). FLAG: PFBC calls it endangered in Pennsylvania, so check whether the game should treat it as photo-only like the red-bellied cooter."
  }
 ]

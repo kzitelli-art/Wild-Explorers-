@@ -6,7 +6,7 @@
   "rank": "species",
   "mount": "photo",
   "checked": "page-read",
-  "mm": 65,
+  "mm": 60,
   "active": "both",
   "water": null,
   "move": {
@@ -25,7 +25,7 @@
   },
   "quick": {
    "Group": "Amphibian (frog)",
-   "Eats": "Ants, spiders, beetles and other small animals",
+   "Eats": "Insects and spiders",
    "Job": "Hunter",
    "Young": "Tadpoles that grow in ponds"
   },
@@ -44,13 +44,13 @@
   "fact": "A frog with neat square spots in two rows down its back. The park lists pickerel frogs among the animals of the Tidal Schuylkill.",
   "more": [
    "It has 7 to 21 dark, rectangular spots in two columns down its back. A leopard frog’s spots are round.",
-   "The inside of its hind legs is orange or yellow, which you only see if the frog is picked up.",
-   "It eats ants, spiders, beetles, sawfly larvae and other small animals, and hunts in the grass beside the water.",
-   "Its skin gives off poisonous secretions, but green frogs, bullfrogs and some snakes still eat it.",
-   "The park says its river holds pickerel frogs. A female’s egg mass holds about 2,000 to 3,000 eggs."
+   "The inside of its hind legs is bright yellow or orange, a warning that you only see if the frog is picked up.",
+   "It eats insects and spiders, and hunts in the grass beside the water.",
+   "Its skin gives off a toxin that can harm pets and people if swallowed.",
+   "Most are 2 to 3 inches long. The park says its river holds pickerel frogs. A female lays 2,000 to 3,000 eggs on a twig."
   ],
   "clues": [
-   "Its poison makes some animals leave it alone.",
+   "Its toxic skin is a warning to hunters.",
    "The inside of its thighs flashes orange.",
    "It hunts in the grass beside the water.",
    "A frog with square spots in two rows."
@@ -64,11 +64,12 @@
   "safetyNote": "Its skin gives off a poison that bothers other animals, so hold it gently and wash your hands after.",
   "releaseNote": "It lives by the water, so it goes straight back at the edge.",
   "sources": [
+   "https://animaldiversity.org/accounts/Lithobates_palustris/",
    "https://en.wikipedia.org/wiki/Pickerel_frog",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=66002",
    "https://www.bartramsgarden.org/river/"
   ],
-  "notes": "mm is an approximate adult length: the page read gave no usable size, so the number only scales the picture and is not repeated as a fact. Park river page names \"pickerel frogs\" (bartramsgarden.org/river, read). Spots, thigh flash, diet, poisonous secretions, eggs, predators: Wikipedia (page read). Active: both (not on page)."
+  "notes": "Animal Diversity Web (page read): adults 44 to 75 mm, average 60 mm (mm 60, was a guess of 65), 2,000 to 3,000 eggs laid in a clump on a twig, yellow warning colour on the thighs from toxic skin secretions, harmful to humans and pets if ingested (so the wash-your-hands note), eats mostly terrestrial insects and spiders, diurnal and nocturnal (so active \"both\" is right). Park river page (read) names pickerel frogs. Wikipedia only (page read): 7 to 21 rectangular spots in two rows, round spots on the leopard frog, ants/beetles diet detail. Removed \"green frogs, bullfrogs and some snakes still eat it\" (ADW says predator data are limited)."
  },
  {
   "id": "american-bullfrog",
@@ -106,34 +107,35 @@
   },
   "bits": [
    "It is a large frog.",
-   "It is 9 to 15 cm from nose to tail end.",
+   "It is usually 9 to 15 cm long.",
    "Its call sounds like a bull.",
    "It eats many kinds of animals.",
-   "Alligators, snakes and birds eat it.",
+   "It eats snakes, insects, worms and even other frogs.",
    "It is skittish and hard to catch."
   ],
   "fact": "The big frog of the east. The male’s call sounds like a bull bellowing.",
   "more": [
-   "It is 9 to 15 centimetres from snout to vent, and sometimes more. Large ones weigh up to half a kilogram.",
+   "It is usually 9 to 15 centimetres from snout to rear, and sometimes more. Large ones weigh up to half a kilogram.",
    "Its name comes from the male’s call in the breeding season, which sounds like a bull bellowing.",
-   "It is a generalist carnivore and eats a very wide range of prey.",
-   "It is native to eastern North America and lives in swamps, ponds and lakes.",
-   "Where people have brought it to other countries it is an invasive animal, but it belongs here."
+   "It sits and waits, then grabs prey with a flash of its tongue. It eats snakes, worms, insects, crustaceans, frogs and tadpoles.",
+   "It is native to eastern North America, from Nova Scotia to Florida, and lives in swamps, ponds and lakes.",
+   "People have taken it to other places, such as California and Europe, where it is an invader. Here it belongs."
   ],
   "clues": [
    "The male’s call sounds like a bellowing bull.",
-   "It will eat almost any animal that fits in its mouth.",
+   "It eats almost anything it can swallow, even other frogs.",
    "It is jumpy and hard to catch.",
    "The biggest frog around."
   ],
   "legs": 4,
   "releaseNote": "It lives in the water, so it goes straight back to its pool.",
   "sources": [
+   "https://animaldiversity.org/accounts/Lithobates_catesbeianus/",
    "https://en.wikipedia.org/wiki/American_bullfrog",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=65979",
    "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=65979"
   ],
-  "notes": "Wikipedia (page read). The Bartram occurrence is from the wider Philadelphia iNaturalist box (link above), not the park place list. Native to the east; invasive only where it was brought elsewhere."
+  "notes": "Animal Diversity Web (page read): typical length 90 to 152 mm, up to 203 mm and 0.5 kg, largest true frog in North America, call heard over 1 km, sit-and-wait hunter eating snakes, worms, insects, crustaceans, frogs and tadpoles, eats its own kind, native Nova Scotia to Florida, introduced to the West, Europe, South America and Asia, active both day and night. Wikipedia only: the bull-sound naming wording and \"skittish\". Removed the \"alligators, snakes and birds eat it\" line (Wikipedia only). The Bartram occurrence is from the wider Philadelphia iNaturalist box."
  },
  {
   "id": "pond-slider",
@@ -142,7 +144,7 @@
   "rank": "species",
   "mount": "photo",
   "checked": "page-read",
-  "mm": 200,
+  "mm": 215,
   "active": "day",
   "water": null,
   "move": {
@@ -161,29 +163,29 @@
   },
   "quick": {
    "Group": "Reptile (turtle)",
-   "Eats": "Plants, insects and small animals",
+   "Eats": "Plants and algae; young ones eat insects and small animals",
    "Job": "Omnivore",
    "Young": "Hatchlings with green and yellow stripes"
   },
   "chips": {
-   "eats": "Plants, bugs",
+   "eats": "Plants, algae",
    "job": "Omnivore"
   },
   "bits": [
    "It slides off logs when startled.",
    "Babies have a green shell.",
    "Old ones turn dark and dull.",
-   "It lives 20 to 50 years.",
+   "It can live 30 years or more.",
    "The red-eared slider is a kind of it.",
    "People set pet ones free."
   ],
-  "fact": "A turtle that slides off its log into the water when it is startled. It came from the pet trade, not from here.",
+  "fact": "A turtle that slides off its log into the water when it is startled. The ones here are not from Pennsylvania. Pet owners let them go.",
   "more": [
    "It is named for how it slides off logs and branches when startled.",
    "Hatchlings have a green upper shell, a yellow belly and green and yellow stripes. The colours fade with age.",
-   "Its lifespan runs from 20 to 50 years.",
+   "It can live up to about 30 years in the wild, and more than 40 in a tank.",
    "It is native to the south-central and southeastern United States and northern Mexico.",
-   "The red-eared slider is one form. It is a popular pet, and people letting pets go has spread it into new places."
+   "The red-eared slider is one form. It is a popular pet. When owners let pets go, the turtles spread, and Pennsylvania lists it as an unwanted invader."
   ],
   "clues": [
    "It slides off a log when it is startled.",
@@ -194,10 +196,13 @@
   "legs": 4,
   "releaseNote": "It came from the pet trade and should never be taken home. It goes back in the water where it was found.",
   "sources": [
+   "https://animaldiversity.org/accounts/Trachemys_scripta/",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/aquatic-invasive-species",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/turtles",
    "https://en.wikipedia.org/wiki/Pond_slider",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=39782"
   ],
-  "notes": "mm is an approximate adult length: the page read gave no usable size, so the number only scales the picture and is not repeated as a fact. Wikipedia (page read): name origin, colour change, lifespan 20 to 50 years, native range, pet release. Diet is NOT on the page read: the Eats line is the general sliders-eat-both claim and is UNCONFIRMED here; check against a PA Fish and Boat page. Introduced/invasive in PA: iNaturalist and the page's pet-trade statement; the Philadelphia city page on sliders was NOT read."
+  "notes": "Animal Diversity Web (page read): adult shell length average 25.4 cm for females and 17.8 cm for males (mm 215, the middle), diet (young mostly carnivorous, adults omnivores eating mostly aquatic and land plants and algae, and some animals; so the Eats line is now sourced), lives up to 30 years in the wild and 41 in captivity, native range, red-eared sliders introduced into Pennsylvania and other states, diurnal and basking (active day), owners release them. PA Fish and Boat (pages read): the red-eared slider is one of the \"least-wanted\" aquatic invaders in Pennsylvania, a Pond Slider control plan exists, regulations say it is illegal to release non-native species. Wikipedia only: name from sliding off logs, hatchling colours, \"old ones turn dark\". The \"20 to 50 years\" line was replaced."
  },
  {
   "id": "red-bellied-cooter",
@@ -206,7 +211,7 @@
   "rank": "species",
   "mount": "photo",
   "checked": "page-read",
-  "mm": 300,
+  "mm": 280,
   "active": "day",
   "rare": true,
   "protected": true,
@@ -227,17 +232,17 @@
   },
   "quick": {
    "Group": "Reptile (turtle)",
-   "Eats": "Water plants and small animals",
+   "Eats": "Water plants and algae; adults also eat small animals",
    "Job": "Omnivore",
    "Young": "Hatchlings that come from eggs in a sandy nest"
   },
   "chips": {
-   "eats": "Plants",
+   "eats": "Plants, algae",
    "job": "Omnivore"
   },
   "bits": [
    "It is a big river turtle.",
-   "Females average 30 cm long.",
+   "It grows 10 inches long or more.",
    "It is threatened in Pennsylvania.",
    "The park names it in the river.",
    "It basks on logs.",
@@ -245,9 +250,9 @@
   ],
   "fact": "A big river turtle. The park says red-bellied turtles live in its river, and in Pennsylvania this kind is a threatened species.",
   "more": [
-   "Females average about 30 centimetres long and can reach 40. Males are smaller, up to 29.5.",
-   "It is the largest basking turtle recorded in the Chesapeake Bay region.",
-   "It has been on Pennsylvania Fish and Boat Commission lists since 1978 and is threatened in the state.",
+   "It grows to an average shell length of 10 inches up to more than 12. It is a shy turtle, even though it is alert and active.",
+   "Its shell is brown to black with reddish bars, and its belly shell is yellow to reddish.",
+   "Pennsylvania lists it as threatened. Loss of the places it lives is blamed for fewer turtles.",
    "It once lived in the Tinicum wetlands in Philadelphia, and the park says red-bellied turtles live in its river.",
    "Threats include lost wetlands, collecting, and competition with the red-eared slider."
   ],
@@ -255,16 +260,19 @@
    "It is a threatened animal in Pennsylvania.",
    "It once lived in the Tinicum wetlands near Philadelphia.",
    "A pet turtle that was set free competes with it.",
-   "A big turtle with a reddish belly shell."
+   "A big dark turtle with red bars on its shell."
   ],
   "legs": 4,
   "releaseNote": "It is a protected animal, so we look, never touch, and leave it alone.",
   "sources": [
+   "https://animaldiversity.org/accounts/Pseudemys_rubriventris/",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/threatened-and-endangered-species",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/turtles",
    "https://en.wikipedia.org/wiki/Northern_red-bellied_cooter",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=39826",
    "https://www.bartramsgarden.org/river/"
   ],
-  "notes": "Wikipedia (page read): sizes, Chesapeake basking, PA threatened, PFBC lists since 1978, Tinicum, threats. Park river page (read) names \"red-bellied turtles\" in the river. The Wikipedia text on its diet was not read; Eats line is general and UNCONFIRMED. PA Fish and Boat species plan was NOT read."
+  "notes": "PA Fish and Boat Commission turtle page and threatened species page (read): northern red-bellied cooter is a threatened species with a Species Action Plan, \"one of our largest\", sun-loving, shy, average upper shell length 10 inches to better than 12 (mm 280, was a guess of 300), brown to black shell with red bars, plastron yellow to reddish, habitat destruction blamed for decline. Animal Diversity Web (page read): diurnal basker (active day), juveniles herbivorous and adults omnivorous, mostly water plants and algae (so the Eats line is now sourced). Park river page names red-bellied turtles. Wikipedia only: Tinicum, collecting and slider competition, the \"largest in Chesapeake\" line (dropped). \"Females average 30 cm\" dropped in favour of the state figure."
  },
  {
   "id": "northern-map-turtle",
@@ -273,7 +281,7 @@
   "rank": "species",
   "mount": "photo",
   "checked": "page-read",
-  "mm": 200,
+  "mm": 230,
   "active": "day",
   "rare": true,
   "water": null,
@@ -293,12 +301,12 @@
   },
   "quick": {
    "Group": "Reptile (turtle)",
-   "Eats": "Small water animals",
+   "Eats": "Snails, clams, crayfish and water insects",
    "Job": "Hunter",
    "Young": "Hatchlings from eggs the mother buries"
   },
   "chips": {
-   "eats": "Water bugs",
+   "eats": "Snails, clams",
    "job": "Hunter"
   },
   "bits": [
@@ -311,10 +319,10 @@
   ],
   "fact": "A turtle with yellow lines on its shell like the contour lines on a map. Seeing one at Bartram’s Garden is a rare treat.",
   "more": [
-   "The lines on its shell are yellow, tan or orange with dark edges, like contour lines on a map.",
+   "The lines on its shell are thin and yellow-orange, like roads on a map.",
    "Males are 10 to 16 centimetres long and females are 18 to 27, so the females are much bigger.",
    "The map lines fade with age and may show only when the shell is wet.",
-   "It basks on fallen trees and other debris near big water.",
+   "It basks on logs and rocks, and turtles often pile on top of one another.",
    "It spends the winter under water and does not come up to breathe."
   ],
   "clues": [
@@ -326,10 +334,12 @@
   "legs": 4,
   "releaseNote": "It is rare here, so it goes straight back in the water.",
   "sources": [
+   "https://animaldiversity.org/accounts/Graptemys_geographica/",
+   "https://www.pa.gov/agencies/fishandboat/conservation/species-management/reptiles-and-amphibians/turtles",
    "https://en.wikipedia.org/wiki/Northern_map_turtle",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=39858"
   ],
-  "notes": "mm is an mm 200 sits between male (100-160) and female (180-270) carapace lengths from Wikipedia (page read). The page puts its range west of the Appalachians: iNaturalist has 1 record in the park place, so it is rare. Eats: UNCONFIRMED general claim (page read only on size, markings, winter, basking)."
+  "notes": "PA Fish and Boat turtle page (read): average shell length 7 to 11 inches (mm 230, was 200), fairly common in its Pennsylvania range, greenish to olive-brown shell with thin yellow-orange lines \"like roads on a map\", piles up while basking, shy. Animal Diversity Web (page read): females eat snails, clams and crayfish, males aquatic insects, snails and small crustaceans (so the Eats line is now sourced), avid baskers (active day). Wikipedia only: the male and female cm ranges, fading lines, winter under water. \"Rare at the park\": iNaturalist has 1 record in the park place. The Wikipedia range line (west of the Appalachians) is not repeated."
  },
  {
   "id": "asian-clam",
@@ -389,10 +399,11 @@
   "legs": 0,
   "releaseNote": "It came from Asia, but it is harmless. It goes back in the water.",
   "sources": [
+   "https://animaldiversity.org/accounts/Corbicula_fluminea/",
    "https://en.wikipedia.org/wiki/Corbicula_fluminea",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=64006"
   ],
-  "notes": "Wikipedia (page read). mm 35 is typical; page says adults reach about 5 cm (50 mm): UNCONFIRMED typical size. Ballast-water spread stated on the page. USGS page not read."
+  "notes": "Animal Diversity Web (page read): filter feeder that takes plankton from the water, hermaphroditic (so \"both boy and girl\"), spring and late-summer larval release. Everything else Wikipedia (page read): shell colours, light purple inside, about 5 cm, more than 68,000 larvae a year, ballast water. mm 35 is still NOT sourced (Wikipedia gives only \"can reach about 5 cm\"); it scales the picture and no typical size is written in the text. ADW lists it as native in the Nearctic by error, so the origin line rests on Wikipedia. Active \"both\" unsourced."
  },
  {
   "id": "atlantic-blue-crab",
@@ -438,7 +449,7 @@
    "The ebb tide carries its babies to the ocean.",
    "It is rare at Bartram’s."
   ],
-  "fact": "A crab built for swimming. It lives in the salty Atlantic, and one has been found at Bartram’s Garden.",
+  "fact": "A crab built for swimming. It lives in salty bays and river mouths and can go up into fresh water. One has been found at Bartram’s Garden.",
   "more": [
    "Its name Callinectes means beautiful swimmer, and sapidus means savory.",
    "Its shell can be as wide as 23 centimetres.",
@@ -457,10 +468,12 @@
   "safetyNote": "It can pinch hard with its claws, so look and do not pick it up.",
   "releaseNote": "It is a visitor from the sea, so it goes straight back in the water.",
   "sources": [
+   "https://www.nps.gov/asis/planyourvisit/crabbing.htm",
+   "https://animaldiversity.org/accounts/Callinectes_sapidus/",
    "https://en.wikipedia.org/wiki/Callinectes_sapidus",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=49504"
   ],
-  "notes": "Wikipedia (page read). mm 150 is a typical carapace width guess; the page only gives the maximum 23 cm: UNCONFIRMED typical. Pinch: general crab care note, NOT on the page. Bartram occurrence: iNaturalist place 122846, 1 record."
+  "notes": "Animal Diversity Web (page read): last pair of legs paddle-shaped for swimming, adults mature at 120 to 170 mm (mm 150 is now inside a sourced range, was a guess), ranges into fresh water, eats fish, mollusks, worms, crustaceans and plants (so Eats is sourced), females go to river mouths so larvae reach salty water and larvae are carried offshore as the tide recedes, powerful claws. National Park Service Assateague \"Crabbing\" page (read): \"Crabs can pinch! It's their best defense\" (so the pinch note is now sourced). Wikipedia only: the name meanings, 23 cm width, Maryland state crustacean. iNaturalist: 1 record in the park place. Active \"both\": ADW lists diurnal only, so left unlabelled."
  },
  {
   "id": "eastern-mosquitofish",
@@ -489,34 +502,34 @@
   },
   "quick": {
    "Group": "Fish (livebearer)",
-   "Eats": "Small water animals",
+   "Eats": "Insects, tiny water animals and bits of plants",
    "Job": "Small hunter",
    "Young": "Babies are born alive, not hatched from eggs"
   },
   "chips": {
-   "eats": "Water bugs",
+   "eats": "Insects, plants",
    "job": "Small hunter"
   },
   "bits": [
-   "Males reach 1.5 inches.",
-   "Females reach 2.5 inches.",
+   "Males are about 1.5 inches.",
+   "Females grow up to about 2.5 inches.",
    "Its babies are born alive.",
-   "Mothers have a dark spot on the belly.",
-   "It lives in dirty water that kills other fish.",
+   "A mother-to-be has a dark spot on her belly.",
+   "It can live in many kinds of water.",
    "It is easy to mix up with a guppy."
   ],
-  "fact": "A tiny, pale fish whose babies are born alive. It is native from Florida to New Jersey and has been brought to places all around the world.",
+  "fact": "A tiny, pale fish whose babies are born alive. People took it to many places around the world to eat mosquito larvae.",
   "more": [
-   "Males reach about 1.5 inches and females about 2.5 inches.",
+   "Males are about 1.5 inches long and females up to about 2.5 inches.",
    "It is a livebearer. The female is bigger and rounder, and a pregnant one has a dark spot on her belly.",
-   "It can live in water that has chemicals that would kill other fish.",
-   "It is native from Florida to New Jersey and inland to Alabama and Tennessee.",
-   "It has been introduced around the world and is an invasive animal in many places."
+   "It eats ants and flies that fall on the water, water bugs, tiny animals and bits of plants.",
+   "It is native from Florida to New Jersey and across to Alabama.",
+   "It has been put into waters around the world to eat mosquito larvae, and it is an invasive animal in many places."
   ],
   "clues": [
    "Its babies are born alive.",
    "A pregnant mother has a dark gravid spot.",
-   "It can live in water that other fish cannot.",
+   "It can live in many kinds of water.",
    "A tiny pale fish that looks like a guppy."
   ],
   "legs": 0,
@@ -526,10 +539,11 @@
   },
   "releaseNote": "It is tiny and wild. It goes straight back in the water.",
   "sources": [
+   "https://www.fws.gov/sites/default/files/documents/Ecological-Risk-Screening-Summary-Eastern-Mosquitofish.pdf",
    "https://en.wikipedia.org/wiki/Eastern_mosquitofish",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=101204"
   ],
-  "notes": "mm is an mm 50 is between male (38) and female (64) lengths from Wikipedia (page read). Diet is NOT stated on the page: the Eats line is UNCONFIRMED. At Bartram's it is probably outside its native range (iNaturalist: introduced) - the page says native Florida to New Jersey. Water tolerance from the page (pH and chemicals), mapped to \"tolerant\" loosely."
+  "notes": "US Fish and Wildlife Service Ecological Risk Screening Summary (PDF read): native to Atlantic and Gulf Slope drainages as far west as southern Alabama, males about 35 mm and females up to 60 mm standard length (so 1.5 and 2.5 inches, mm 50 stays in the middle), livebearer with embryos in the female and a visible gravid spot, 50 to 100 young per brood, \"opportunistic omnivore\" eating insects that fall on the water, aquatic bugs, beetles, fly larvae, zooplankton, filamentous algae and plant bits (so Eats is sourced), tolerates a broad range of conditions, stocked widely for mosquito control. Wikipedia only: \"Florida to New Jersey\" (NatureServe search snippet agrees, southern New Jersey), guppy look-alike. Removed \"water that kills other fish\" (unsourced). Pennsylvania Fishes book lists the species but has no account."
  },
  {
   "id": "mummichog",
@@ -538,7 +552,7 @@
   "rank": "species",
   "mount": "photo",
   "checked": "page-read",
-  "mm": 80,
+  "mm": 100,
   "active": "both",
   "water": "tolerant",
   "move": {
@@ -560,42 +574,43 @@
    "Group": "Fish (killifish)",
    "Eats": "Almost anything small: plants and animals",
    "Job": "Omnivore",
-   "Young": "Sticky eggs laid in the marsh"
+   "Young": "Eggs laid in shallow water at high tide"
   },
   "chips": {
    "eats": "Plants, bugs",
    "job": "Omnivore"
   },
   "bits": [
-   "It is usually 7.5 to 9 cm.",
-   "It can live in salty or brackish water.",
+   "It lives in tidal creeks and marshes.",
+   "It can live in salty, brackish or fresh water.",
    "It can survive with very little oxygen.",
    "It was the first fish in space.",
-   "It buries in mud when the tide leaves a pool.",
-   "Its eggs are sticky."
+   "It buries in mud for the winter.",
+   "Its eggs are laid at high tide."
   ],
-  "fact": "A tough little marsh fish. It can burrow into mud when its tidal pool dries up.",
+  "fact": "A tough little marsh fish. It can burrow into mud for the winter.",
   "more": [
-   "It is usually 7.5 to 9 centimetres long, and up to 15 at most.",
-   "It lives in brackish and coastal water, including salt marshes and estuaries.",
-   "It is hardy. It copes with big changes in salt, temperature and oxygen.",
+   "It is a small fish, only a few inches long.",
+   "It lives in tidal creeks, salt marshes and estuaries. Some, like those around the Chesapeake Bay, live in fresh water.",
+   "It is hardy. It copes with huge changes in salt, and with low oxygen.",
    "In 1973 it became the first fish sent to space, aboard Skylab.",
-   "It eats a mix of plants and animals, and can bury itself in mud if a tidal pool dries up."
+   "It eats algae, tiny shellfish, insect larvae and plants, and can bury itself up to 20 centimetres deep in mud for the winter."
   ],
   "clues": [
    "It was the first fish sent to space.",
-   "It can bury itself in mud when its pool dries.",
-   "It is built to handle low oxygen and big changes.",
+   "It burrows into mud for the winter.",
+   "It copes with salty water and fresh water.",
    "A small mud minnow of the tidal marsh."
   ],
   "legs": 0,
   "releaseNote": "It is tiny and tough, and it goes straight back in the water.",
   "sources": [
+   "https://animaldiversity.org/accounts/Fundulus_heteroclitus/",
    "https://en.wikipedia.org/wiki/Mummichog",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=58642",
    "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=58642"
   ],
-  "notes": "Wikipedia (page read). Bartram occurrence: wider Philadelphia box iNaturalist (link), not the park place list. Park tidal wetland is FRESH tidal: the page says brackish; kept because iNaturalist has it in the tidal reach. Diet: page says agastric omnivore."
+  "notes": "Animal Diversity Web (page read): lives in tidal creeks, salt marshes and estuaries, some Chesapeake mummichogs live in fresh water, huge salinity tolerance, buries in mud in winter (up to 20.3 cm deep), eggs laid at high tide in shallow water, eats phytoplankton, mollusks, crustaceans, insect larvae, eggs and eel grass (so omnivore is sourced). ADW gives adults 12.7 to 17.8 cm while Wikipedia says usually 7.5 to 9 cm, so the text now says only \"a few inches\" and mm 100 sits between them. Wikipedia only (page read): low oxygen tolerance and first fish in space (Skylab, 1973). Removed \"buries when a tidal pool dries up\" (ADW says winter) and \"sticky eggs\". Bartram occurrence: wider Philadelphia iNaturalist box."
  },
  {
   "id": "acute-bladder-snail",
@@ -636,30 +651,31 @@
    "It can breathe air or water.",
    "It is up to 16 mm long.",
    "It twists its shell to scare off hunters.",
-   "It started in North America.",
+   "It lives on almost every continent.",
    "It lives in dirty water too."
   ],
-  "fact": "A tiny pond snail whose shell coils to the left. It started in North America, then spread all over the world.",
+  "fact": "A tiny pond snail whose shell coils to the left. It now lives all over the world.",
   "more": [
    "The shell is small, up to 16 millimetres long, and it coils to the left.",
-   "It can take oxygen from the water or from the air.",
+   "It can take oxygen from the water, and it keeps a bubble of air that it refreshes at the surface.",
    "It can twist its shell quickly to defend itself.",
-   "It started in North America and has spread to every continent but Antarctica.",
+   "It has spread to every continent but Antarctica.",
    "It can live in polluted and low-oxygen water."
   ],
   "clues": [
    "Its shell opens on the left side.",
    "It can breathe air at the surface.",
-   "It started here but spread around the world.",
+   "It lives on almost every continent.",
    "A tiny pond snail with a left-coiled shell."
   ],
   "legs": 0,
   "releaseNote": "It goes back in the water. It is tiny and harmless.",
   "sources": [
+   "https://animaldiversity.org/accounts/Physidae/",
    "https://en.wikipedia.org/wiki/Physella_acuta",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=448024"
   ],
-  "notes": "Wikipedia (page read): size 16 mm, sinistral, air and water, twisting defence, origin, spread, pollution tolerance. Eats: general; the page only mentions algae control in aquariums: algae line UNCONFIRMED beyond that. Water \"tolerant\" matches the page."
+  "notes": "Animal Diversity Web family page Physidae (read): left-coiled (sinistral) shells, most species keep an air bubble in the cavity and refresh it at the surface, feed more on detritus and periphyton (algae film) than other snail families (so \"algae and bits of plants\" is fine). Wikipedia only (page read): up to 16 mm, twisting defence, every continent but Antarctica, pollution tolerance. REMOVED \"started in North America\": a NatureServe search snippet says this species is likely a European native, so the origin is disputed. mm 12 still unsourced (scale only)."
  },
  {
   "id": "blue-dasher",
@@ -669,7 +685,7 @@
   "mount": "pin",
   "checked": "page-read",
   "mm": 34,
-  "active": "day",
+  "active": "both",
   "water": null,
   "move": {
    "dash": 80,
@@ -723,7 +739,7 @@
    "https://en.wikipedia.org/wiki/Blue_dasher",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=59774"
   ],
-  "notes": "Wikipedia (page read). Active day: general dragonfly fact, not on the page."
+  "notes": "STILL WIKIPEDIA-ONLY (page read): size 25 to 43 mm, colours, hundreds of insects a day, nymph diet. FWS and Animal Diversity Web have only taxonomy and photos for it. Active changed from \"day\" to \"both\": no open page states the activity time. Not confirmed anywhere else."
  },
  {
   "id": "shore-spider",
@@ -762,7 +778,7 @@
   },
   "bits": [
    "It belongs to the wolf spider family.",
-   "It lives near rivers.",
+   "It lives near streams and ponds.",
    "The largest female is about 6 mm.",
    "The mother carries her egg sac.",
    "Males wave their legs to court.",
@@ -770,16 +786,16 @@
   ],
   "fact": "A small wolf spider that hunts near rivers. The mother carries her egg sac with her.",
   "more": [
-   "It is a wolf spider found mainly near rivers and on farm land in eastern North America.",
-   "The largest female is about 6.2 millimetres long, and the largest male about 4.7.",
+   "It is a wolf spider found in grassland, open woods and wet ground along streams and ponds.",
+   "Females are 5 to 6 millimetres long, and males 4 to 5.",
    "It eats small insects and spiders, and larger wolf spiders and ground beetles hunt it.",
    "It can sense a danger from the chemicals and shakes left behind and may drop a leg to get away.",
-   "The male raises his legs and shakes his body to court a female. A mother keeps her egg sac with her."
+   "The male raises his front legs and waves them to court a female. A mother keeps her egg sac with her."
   ],
   "clues": [
    "The mother carries her eggs with her.",
    "It can drop a leg to escape.",
-   "The male courts by shaking his raised legs.",
+   "The male courts by waving his raised legs.",
    "A small brown spider that runs by the water."
   ],
   "legs": 8,
@@ -787,9 +803,10 @@
   "safetyNote": "Look, do not hold. It is tiny and quick, and a photograph is best.",
   "releaseNote": "A tiny runner. It goes straight back to the shore.",
   "sources": [
+   "https://animaldiversity.org/accounts/Pardosa_milvina/",
    "https://en.wikipedia.org/wiki/Pardosa_milvina",
    "https://www.inaturalist.org/observations?place_id=122846&taxon_id=153808"
   ],
-  "notes": "Wikipedia (page read). The page says it cannot climb smooth surfaces and lists the eye pattern; not used."
+  "notes": "Animal Diversity Web (page read): females 5.1 to 6.4 mm and males 4.3 to 5.0 mm (mm 5 is right), grassland, dry open woods and wet ground along streams and ponds, females carry the egg sac on the spinnerets, males wave their palps in courtship, mothers care for young. Wikipedia only: the drop-a-leg escape, diet, predators. Park river wording (\"near rivers\") replaced by the ADW streams-and-ponds habitat. Active \"both\" unsourced."
  }
 ]
