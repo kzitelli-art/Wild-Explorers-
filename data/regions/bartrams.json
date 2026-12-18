@@ -1,0 +1,119 @@
+{
+ "id": "bartrams",
+ "order": 5,
+ "name": "Bartram's Garden",
+ "where": "Philadelphia, Pennsylvania",
+ "habitats": [
+  "bartrams",
+  "bartrams-wetland",
+  "bartrams-dock"
+ ],
+ "badges": 50,
+ "place": "Bartram's Garden, Philadelphia, Pennsylvania",
+ "blurb": "Bartram's Garden in Philadelphia is the oldest surviving botanic garden in North America. John Bartram bought the land by the Schuylkill River in 1728 and built the stone house you can still see. Twice a day the river tide rises and falls 5 to 7 feet there, leaving mudflats and a marsh where turtles, frogs and fish live.",
+ "sources": [
+  "https://www.bartramsgarden.org/visit/",
+  "https://www.bartramsgarden.org/river/",
+  "https://www.bartramsgarden.org/explore/",
+  "https://www.bartramsgarden.org/botanic-garden/"
+ ],
+ "unlock": {
+  "total": 10
+ },
+ "kit": {
+  "id": "sketchbook",
+  "name": "Field sketchbook",
+  "blurb": "William Bartram was a naturalist and artist who drew the plants and animals he found. A sketchbook is for what you find."
+ },
+ "colors": [
+  "#5f8f4a",
+  "#2f6b8a"
+ ],
+ "trail": {
+  "water": "bartrams-wetland",
+  "trees": "deciduous",
+  "decor": "meadow",
+  "ground": "#5f7f3a",
+  "path": "#c9b283",
+  "tent": "#c9783a",
+  "fishing": "bartrams-dock",
+  "flow": "across",
+  "waterColors": [
+   "#3b3528",
+   "#4a7f78",
+   "#6aa8a0"
+  ],
+  "camp": {
+   "kind": "tent",
+   "at": [
+    0.09,
+    0.66
+   ]
+  },
+  "holes": [
+   {
+    "site": "bartrams-hole-dock",
+    "at": 0.2,
+    "label": "The dock"
+   },
+   {
+    "site": "bartrams-hole-pier",
+    "at": 0.5,
+    "label": "56th St pier"
+   },
+   {
+    "site": "bartrams-hole-cider",
+    "at": 0.8,
+    "label": "Cider mill rocks"
+   }
+  ]
+ },
+ "trailBlurb": "The garden along the tidal river, from the dock to the cider mill rocks. Listen for rustling.",
+ "heroes": [
+  "pipevine-swallowtail",
+  "northern-map-turtle"
+ ],
+ "geo": [
+  -75.211,
+  39.932
+ ],
+ "homeName": "Meadow & Garden",
+ "climate": "temperate",
+ "rain": {
+  "spring": 0.35,
+  "summer": 0.3,
+  "autumn": 0.3,
+  "winter": 0.25
+ },
+ "seasons": {
+  "spring": {
+   "amphibian": 1.6,
+   "wet": 1.3,
+   "reptile": 0.8,
+   "flier": 0.8
+  },
+  "summer": {
+   "flier": 1.4,
+   "reptile": 1.3,
+   "other": 1.1
+  },
+  "autumn": {
+   "caterpillar": 1.6,
+   "amphibian": 1.1,
+   "flier": 0.7
+  },
+  "winter": {
+   "flier": 0.3,
+   "reptile": 0.3,
+   "amphibian": 0.6,
+   "caterpillar": 0.5,
+   "other": 0.8
+  }
+ },
+ "rainBoost": {
+  "amphibian": 2.2,
+  "wet": 2.5,
+  "flier": 0.4,
+  "reptile": 0.6
+ }
+}

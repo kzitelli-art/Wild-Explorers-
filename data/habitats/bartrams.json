@@ -1,0 +1,156 @@
+{
+ "id": "bartrams",
+ "region": "bartrams",
+ "name": "Meadow & Garden",
+ "encounter": "scatter",
+ "blurb": "Turn over boards, logs and leaf piles in the garden and meadow.",
+ "backdrop": {
+  "bg": [
+   "#86a652",
+   "#648a3c",
+   "#3f5f2a"
+  ],
+  "close": [
+   "#8fb05a",
+   "#6f9040",
+   "#4a6a2c"
+  ],
+  "litter": [
+   "#6f9a3a",
+   "#86b048",
+   "#5c8a30",
+   "#9ab85a",
+   "#6a5a34"
+  ],
+  "kind": "grass"
+ },
+ "hello": "The garden and the meadow are full of small animals. Try the boards and the logs.",
+ "nothing": "That is fine. Garden animals hide fast, and you do not have to catch everything.",
+ "sites": {
+  "bartrams-garden-bed": {
+   "name": "garden-bed board",
+   "verb": "Lift it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "bark",
+   "pool": {
+    "eastern-garter-snake": 3,
+    "dekays-brownsnake": 3,
+    "american-toad": 3,
+    "gray-treefrog": 1,
+    "slug": 2,
+    "sowbug": 3,
+    "pill-bug": 3,
+    "earthworm": 2,
+    "millipede": 2,
+    "grove-snail": 3,
+    "harlequin-bug": 2,
+    "woodlouse-spider": 1,
+    "zebra-jumping-spider": 1,
+    "japanese-beetle": 1
+   }
+  },
+  "bartrams-hive-stand": {
+   "name": "hive-stand board",
+   "verb": "Lift it",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "bark",
+   "pool": {
+    "western-honey-bee": 4,
+    "brown-belted-bumble-bee": 3,
+    "common-eastern-bumble-bee": 3,
+    "eastern-carpenter-bee": 3,
+    "asian-lady-beetle": 2,
+    "zebra-jumping-spider": 2,
+    "eastern-boxelder-bug": 2,
+    "sowbug": 2,
+    "american-toad": 1,
+    "eastern-garter-snake": 1
+   }
+  },
+  "bartrams-meadow-log": {
+   "name": "meadow log",
+   "verb": "Roll it over",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "log",
+   "pool": {
+    "eastern-garter-snake": 3,
+    "american-toad": 3,
+    "dekays-brownsnake": 2,
+    "eastern-ratsnake": 1,
+    "millipede": 3,
+    "slug": 2,
+    "earthworm": 2,
+    "grove-snail": 2,
+    "eastern-carpenter-bee": 2,
+    "gray-treefrog": 2,
+    "european-mantis": 1,
+    "zebra-jumping-spider": 2
+   },
+   "wide": true
+  },
+  "bartrams-milkweed": {
+   "name": "milkweed patch",
+   "verb": "Look under the leaves",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "milkweed",
+   "pool": {
+    "monarch": 3,
+    "large-milkweed-bug": 4,
+    "red-milkweed-beetle": 3,
+    "brown-belted-bumble-bee": 2,
+    "western-honey-bee": 2,
+    "differential-grasshopper": 3,
+    "pipevine-swallowtail": 2,
+    "orchard-orbweaver": 2,
+    "black-and-yellow-garden-spider": 2,
+    "european-mantis": 2,
+    "carolina-mantis": 2,
+    "eastern-cicada-killer": 1,
+    "swamp-cicada": 2,
+    "spotted-lanternfly": 2,
+    "japanese-beetle": 2
+   }
+  },
+  "bartrams-orchard": {
+   "name": "orchard leaf pile",
+   "verb": "Sweep it aside",
+   "n": [
+    3,
+    5
+   ],
+   "cover": "leaves",
+   "pool": {
+    "swamp-cicada": 2,
+    "harlequin-bug": 2,
+    "eastern-boxelder-bug": 3,
+    "asian-lady-beetle": 3,
+    "japanese-beetle": 2,
+    "grove-snail": 3,
+    "gray-treefrog": 3,
+    "pill-bug": 3,
+    "sowbug": 3,
+    "woodlouse-spider": 1,
+    "spotted-lanternfly": 2,
+    "millipede": 2,
+    "slug": 2,
+    "american-toad": 2,
+    "earthworm": 2,
+    "carolina-mantis": 1,
+    "eastern-cicada-killer": 1,
+    "large-milkweed-bug": 1
+   }
+  }
+ }
+}

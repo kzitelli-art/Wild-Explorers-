@@ -1,0 +1,1026 @@
+[
+ {
+  "id": "gray-treefrog",
+  "name": "Gray Treefrog",
+  "sci": "Dryophytes versicolor",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 45,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Amphibian (frog)",
+   "Eats": "Insects, spiders and snails",
+   "Job": "Hunter",
+   "Young": "Tadpoles with tall tails that can turn red when hunters are near"
+  },
+  "chips": {
+   "eats": "Bugs, spiders",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It can change colour from gray to green or brown.",
+   "It changes colour more slowly than a chameleon.",
+   "Bright yellow patches hide on its back legs.",
+   "Only the male calls.",
+   "It lays eggs in ponds that have no fish.",
+   "It can survive freezing in winter."
+  ],
+  "fact": "A small tree frog that can turn from gray to green to brown. It can even survive having the water in its body freeze in winter.",
+  "more": [
+   "It is small for a North American frog, usually no longer than 2 inches.",
+   "Its skin is lumpy and warty. It can change colour to match its place.",
+   "Hidden yellow or orange patches on its hind legs show mostly when it jumps.",
+   "It eats insects, mites, spiders, plant lice, harvestmen and snails, and it hunts insects that gather at lights.",
+   "Tadpoles are round-bodied with tall tails. If hunters are around, the tails can turn red."
+  ],
+  "clues": [
+   "It can survive part of its body freezing in winter.",
+   "Only the male calls, with a whistled trill.",
+   "Its tadpole tail can turn red when hunters are near.",
+   "A small lumpy frog that can turn gray, green or brown."
+  ],
+  "legs": 4,
+  "confuse": {
+   "name": "Cope's gray treefrog",
+   "how": "It looks almost the same. Its trill is shorter and faster, so the call is the best way to tell them apart."
+  },
+  "releaseNote": "Frogs are wild animals, so it goes straight back where it was found.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gray_treefrog",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=1668923",
+   "https://en.wikipedia.org/wiki/Cope%27s_gray_treefrog"
+  ],
+  "notes": "mm is an mm 45 sits inside the page range, 1.5 to 2 in (3.8 to 5.1 cm) snout-to-vent length. Active time not on the page: \"both\". Freezing to -8 C, colour change, hidden yellow leg patches, tadpole tail colour, diet, fishless breeding ponds: all Wikipedia (page read). Not checked against a state agency."
+ },
+ {
+  "id": "western-honey-bee",
+  "name": "Western Honey Bee",
+  "sci": "Apis mellifera",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 13,
+  "active": "day",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect (bee)",
+   "Eats": "Flower nectar and pollen",
+   "Job": "Pollinator",
+   "Young": "Grubs raised in wax comb by worker bees"
+  },
+  "chips": {
+   "eats": "Nectar, pollen",
+   "job": "Pollinator"
+  },
+  "bits": [
+   "Bartram’s Meadow has 10 beehives.",
+   "The honey is sold at the Welcome Center.",
+   "One hive has a single queen.",
+   "Bees tell each other where flowers are by dancing.",
+   "A summer hive can hold 40,000 to 80,000 bees.",
+   "Workers sting to defend the hive."
+  ],
+  "fact": "The honey bee of beehives. Bartram’s Meadow has 10 hives, and the honey is sold in the Welcome Center.",
+  "more": [
+   "The park says its Meadow is home to 10 bee hives, kept with a Philadelphia beekeeper. The honey is harvested each year for sale in the Welcome Center.",
+   "A colony has one fertile queen, many workers and some male drones. The workers are all females.",
+   "A returning worker dances on the comb to tell the others how far away and in which direction the food is.",
+   "In midsummer a healthy hive may hold 40,000 to 80,000 bees.",
+   "Honey bees were brought to North America from Europe by people in the early 1600s."
+  ],
+  "clues": [
+   "It is kept in hives in Bartram’s Meadow.",
+   "A returning worker dances to show where the food is.",
+   "One queen lays the eggs for the whole hive.",
+   "A golden-brown bee that makes honey."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Worker honey bees sting to defend their hive, so watch them on the flower and do not grab one.",
+  "releaseNote": "It is a stinging bee and its hive needs every worker, so a photograph is the safe way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Western_honey_bee",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=47219",
+   "https://www.bartramsgarden.org/explore/"
+  ],
+  "notes": "mm is an approximate adult length: the page read gave no size for it, so the number only scales the picture and is not shown as a fact in the text. Hives, honey for sale: park map pin \"Bee Hives\" (bartramsgarden.org/explore, text read from the map data). Everything else Wikipedia (page read): single queen, waggle dance, 40,000 to 80,000 midsummer, introduced to North America early 1600s, workers sting. Drones have no stinger (page). Day only is general knowledge, not on the page, so active is \"day\" unconfirmed: change to both if unsure."
+ },
+ {
+  "id": "brown-belted-bumble-bee",
+  "name": "Brown-belted Bumble Bee",
+  "sci": "Bombus griseocollis",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 15,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 85,
+   "startle": 0.8,
+   "jitter": 1,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect (bee)",
+   "Eats": "Flower nectar and pollen",
+   "Job": "Pollinator",
+   "Young": "Grubs raised by workers in a small nest"
+  },
+  "chips": {
+   "eats": "Nectar, pollen",
+   "job": "Pollinator"
+  },
+  "bits": [
+   "Its queen is about 2 cm long.",
+   "It lives in cities as well as meadows.",
+   "It nests underground or on the surface.",
+   "A nest has fewer than 50 workers.",
+   "It visits milkweed flowers.",
+   "Males help keep the cocoons warm."
+  ],
+  "fact": "A fuzzy yellow bumble bee with a brownish band on its belly. It is common in cities and has even been seen high up on the Empire State Building.",
+  "more": [
+   "A queen is 2.1 to 2.3 centimetres long. Workers are smaller, sometimes less than a centimetre.",
+   "It lives in meadows, wetlands, farm fields and even crowded cities.",
+   "It visits milkweeds, clovers, goldenrods, bergamot and many other flowers.",
+   "It nests underground or on the surface, in small colonies of fewer than 50 workers.",
+   "It is common, and in some places its numbers may be growing."
+  ],
+  "clues": [
+   "It has been seen over 100 floors up on a skyscraper.",
+   "Its nest is small, fewer than 50 workers.",
+   "Even the males help keep the pupae warm.",
+   "A fuzzy yellow bee with a brown-yellow belt."
+  ],
+  "legs": 6,
+  "safety": "care",
+  "safetyNote": "Bumble bees can sting, and this one defends its nest, so watch it on the flower and do not grab it.",
+  "releaseNote": "It is a stinging bee and its nest needs every worker, so a photograph is the safe way to keep it.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bombus_griseocollis",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=120215"
+  ],
+  "notes": "mm 15 is between worker (<10 mm) and queen (21 to 23 mm) from the Wikipedia page (read). Empire State Building, community gardens, fewer than 50 workers, aggressively defend nests, males incubate pupae: Wikipedia. Active time not on the page (\"both\")."
+ },
+ {
+  "id": "eastern-carpenter-bee",
+  "name": "Eastern Carpenter Bee",
+  "sci": "Xylocopa virginica",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 22,
+  "active": "day",
+  "water": null,
+  "move": {
+   "dash": 80,
+   "startle": 1,
+   "jitter": 0.9,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Insect (bee)",
+   "Eats": "Flower nectar and pollen",
+   "Job": "Pollinator",
+   "Young": "Grubs in tunnels she bores in wood"
+  },
+  "chips": {
+   "eats": "Nectar, pollen",
+   "job": "Pollinator"
+  },
+  "bits": [
+   "It digs its nest tunnels in wood.",
+   "Its belly is shiny black, not fuzzy.",
+   "Males have a white spot on the face.",
+   "It is the most common big carpenter bee in the east.",
+   "It splits flowers open from the side to reach nectar.",
+   "Some females live through a second winter."
+  ],
+  "fact": "A big bee with a shiny black belly that bores round tunnels into wood. The boys have a white spot on the face.",
+  "more": [
+   "It is about as big as a bumble bee, but its abdomen is glossy black, with a slight purple shine.",
+   "Males have a white spot on the face. Females have wider heads.",
+   "It nests in wood such as milled boards, bamboo and furniture. Nests usually have one to four tunnels.",
+   "Its sharp mouthparts can slit the side of a flower to reach the nectar.",
+   "It is the most common large carpenter bee in eastern North America."
+  ],
+  "clues": [
+   "It digs round tunnels in wood.",
+   "It can slit a flower open from the side for the nectar.",
+   "Males have a white face spot.",
+   "A bee with a bare, shiny black belly."
+  ],
+  "legs": 6,
+  "confuse": {
+   "who": "common-eastern-bumble-bee",
+   "how": "A bumble bee has a fuzzy abdomen. The carpenter bee’s abdomen is bare and shiny black."
+  },
+  "safety": "care",
+  "safetyNote": "It is a big bee that can bite and sting, so look at it on the flower and do not grab it.",
+  "releaseNote": "Photograph it and leave its wooden nest alone. A bee that can sting is best left where it is.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Eastern_carpenter_bee",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=51110"
+  ],
+  "notes": "mm is an approximate adult length: the page read gave no size for it, so the number only scales the picture and is not shown as a fact in the text. Size \"similar to bumblebees\" only. Stinging is NOT on the Wikipedia page read, so the safety line is a general care note (look, do not grab) with no claim about how it stings. Active \"day\" is general knowledge, not on the page."
+ },
+ {
+  "id": "asian-lady-beetle",
+  "name": "Asian Lady Beetle",
+  "sci": "Harmonia axyridis",
+  "rank": "species",
+  "mount": "pin",
+  "checked": "page-read",
+  "mm": 7,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Insect (beetle)",
+   "Eats": "Aphids and scale insects",
+   "Job": "Aphid hunter",
+   "Young": "Larvae that hunt aphids"
+  },
+  "chips": {
+   "eats": "Aphids",
+   "job": "Aphid hunter"
+  },
+  "bits": [
+   "It is 5.5 to 8.5 mm long.",
+   "Its spots can be 0 to 22, or none at all.",
+   "Its neck shield is white with black marks.",
+   "It came from eastern Asia.",
+   "In October it often comes indoors to winter.",
+   "It can give a small bite."
+  ],
+  "fact": "A lady beetle from Asia, brought here to eat aphids. It can be orange, red or black, with many spots or none.",
+  "more": [
+   "It is 5.5 to 8.5 millimetres long, rounded like a dome.",
+   "It is one of the most variable lady beetles in the world: orange or red with 0 to 22 black spots, or black with red marks.",
+   "It is native to eastern Asia and was brought to North America and Europe to eat aphids and scale insects.",
+   "It often invades houses in October to spend the winter. People call it the Halloween beetle.",
+   "When frightened it gives off a smelly fluid, and it can give a small bite."
+  ],
+  "clues": [
+   "It was brought here to eat aphids.",
+   "It crowds into houses in October.",
+   "It smells bad when it is frightened.",
+   "A dome beetle that can be orange, red or black."
+  ],
+  "legs": 6,
+  "confuse": {
+   "who": "seven-spotted-lady-beetle",
+   "how": "The Asian lady beetle has a white shield behind its head with a black M or spots. It can have many spots, or none."
+  },
+  "releaseNote": "It is an invader from Asia, but it is still a living animal. It can go back outside in the garden.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Harmonia_axyridis",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=48484"
+  ],
+  "notes": "All from Wikipedia (page read). Invasive/introduced: stated calmly. Bite: \"known to give a small bite if provoked\"."
+ },
+ {
+  "id": "large-milkweed-bug",
+  "name": "Large Milkweed Bug",
+  "sci": "Oncopeltus fasciatus",
+  "rank": "species",
+  "mount": "pin",
+  "checked": "page-read",
+  "mm": 11,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect (true bug)",
+   "Eats": "Milkweed seeds",
+   "Job": "Seed eater",
+   "Young": "Bright red nymphs that grow in stages"
+  },
+  "chips": {
+   "eats": "Milkweed seeds",
+   "job": "Seed eater"
+  },
+  "bits": [
+   "It eats milkweed seeds.",
+   "Its colours warn birds it tastes bad.",
+   "Adults are 11 to 12 mm long.",
+   "Babies are mostly red.",
+   "It takes four nymph stages to grow up.",
+   "The park’s meadow has milkweed."
+  ],
+  "fact": "A red-orange and black bug that lives on milkweed. It sucks juice out of the seeds in the pods.",
+  "more": [
+   "Adults are 11 to 12 millimetres long, red-orange and black.",
+   "The bright colours warn predators. It is noxious, so animals learn to leave it alone.",
+   "It eats milkweed seeds, squirting saliva into the pod to turn the seed to liquid.",
+   "Babies are mostly red with black antennae. They grow through four nymph stages in about 28 to 30 days.",
+   "Bartram’s Meadow has Common Milkweed, which the park says has a special relationship with monarch butterflies."
+  ],
+  "clues": [
+   "It feeds on the seeds of milkweed pods.",
+   "Its bright colours warn it tastes bad.",
+   "Its babies are mostly red.",
+   "A red-orange and black bug with an X on its back."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Large_milkweed_bug",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=55556",
+   "https://www.bartramsgarden.org/explore/"
+  ],
+  "notes": "Wikipedia (page read). Meadow milkweed: park map pin \"Meadow\" (explore page) says Common Milkweed."
+ },
+ {
+  "id": "eastern-boxelder-bug",
+  "name": "Eastern Boxelder Bug",
+  "sci": "Boisea trivittata",
+  "rank": "species",
+  "mount": "pin",
+  "checked": "page-read",
+  "mm": 13,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect (true bug)",
+   "Eats": "Seeds of boxelder, maple and ash trees",
+   "Job": "Seed eater",
+   "Young": "Bright red nymphs"
+  },
+  "chips": {
+   "eats": "Tree seeds",
+   "job": "Seed eater"
+  },
+  "bits": [
+   "It is about 13 mm long.",
+   "It is black with red wing veins.",
+   "Its nymphs are bright red.",
+   "It eats seeds from boxelder, maple and ash trees.",
+   "It is native to eastern North America.",
+   "It smells bad when it is bothered."
+  ],
+  "fact": "A black bug with red lines that lives on boxelder and maple trees. The babies are bright red.",
+  "more": [
+   "Adults are about 13 millimetres long, dark brown or black with red wing veins and dark red eyes.",
+   "Nymphs are bright red.",
+   "It feeds almost entirely on the developing seeds of boxelder, maple and ash trees.",
+   "It spends winter in plant debris or in sheltered places, including buildings.",
+   "It is a native animal. When it is disturbed it gives off a smelly, bad-tasting liquid."
+  ],
+  "clues": [
+   "It feeds mostly on the seeds of maple trees.",
+   "The babies are bright red.",
+   "It spends winter tucked into cracks and buildings.",
+   "A black bug with red lines."
+  ],
+  "legs": 6,
+  "confuse": {
+   "who": "large-milkweed-bug",
+   "how": "It is sometimes mixed up with milkweed bugs. The boxelder bug is dark with thin red lines and lives on trees, not milkweed."
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Boxelder_bug",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=53227"
+  ],
+  "notes": "Wikipedia (page read). Mix-up with milkweed bugs: the page says it is \"sometimes confused with milkweed bugs\". The \"lives on trees, not milkweed\" wording is from \"found primarily on boxelder, other maples, and ash\"."
+ },
+ {
+  "id": "european-mantis",
+  "name": "European Mantis",
+  "sci": "Mantis religiosa",
+  "rank": "species",
+  "mount": "pin",
+  "checked": "page-read",
+  "mm": 70,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Insect (mantis)",
+   "Eats": "Insects it catches",
+   "Job": "Hunter",
+   "Young": "Nymphs that hatch from an egg case"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is 6 to 8 cm long.",
+   "Its front legs snap shut on its prey.",
+   "Its head can turn side to side.",
+   "It has a black eyespot under each front leg.",
+   "It was brought here from Europe.",
+   "It is the state insect of Connecticut."
+  ],
+  "fact": "A large green or brown mantis that holds its front legs together like praying. It came here from Europe.",
+  "more": [
+   "Females are 6 to 8 centimetres long and males 5 to 7. Females are too heavy to take off.",
+   "Its head is triangular and very mobile, with big eyes. Its front legs are built to catch fast prey.",
+   "When it is scared, it spreads its wings and raises its front legs to show two black eyespots with a pale centre.",
+   "Those black eyespots are a clue that tell this mantis from other kinds.",
+   "It is introduced in North America and found across much of the northeast. Connecticut chose it as its state insect."
+  ],
+  "clues": [
+   "It makes itself look bigger when it is scared.",
+   "It has a black spot with a white centre under each front leg.",
+   "It first came to this continent from Europe.",
+   "A mantis that stands as if it is praying."
+  ],
+  "legs": 6,
+  "confuse": {
+   "who": "chinese-mantis",
+   "how": "The European mantis has a black eyespot with a pale centre on the inside of each front leg, which is how it is told apart."
+  },
+  "releaseNote": "It is a non-native animal, but it is harmless to people. It can go back on a plant to hunt.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/European_mantis",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=53905"
+  ],
+  "notes": "Wikipedia (page read): sizes, eyespots, introduced, state insect. \"Eyespot ... distinct feature for species discrimination\". Does not say Chinese mantis has none: so the confuse wording only states the European trait; the \"tell apart\" is the page's own wording."
+ },
+ {
+  "id": "carolina-mantis",
+  "name": "Carolina Mantis",
+  "sci": "Stagmomantis carolina",
+  "rank": "species",
+  "mount": "pin",
+  "checked": "page-read",
+  "mm": 55,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Insect (mantis)",
+   "Eats": "Insects it catches",
+   "Job": "Hunter",
+   "Young": "Nymphs that match their surroundings"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Females are 47 to 60 mm long.",
+   "It can be gray, brown or green.",
+   "Its colour can shift each time it molts.",
+   "Its wings are short on the female.",
+   "It is the state insect of South Carolina.",
+   "It is native here."
+  ],
+  "fact": "A small gray, brown or green mantis that is native to the eastern United States. Its colour can change when it molts.",
+  "more": [
+   "Adult females are 47 to 60 millimetres long. Males are usually about 54 millimetres.",
+   "It is dusty brown, gray or green. Nymphs can change colour a little at each molt to match where they live.",
+   "A female’s wings reach only three-quarters of the way down her abdomen.",
+   "Both sexes have a dark dot on each front wing.",
+   "It is native to the eastern coast of the United States and is South Carolina’s state insect."
+  ],
+  "clues": [
+   "It can change colour a little each time it sheds its skin.",
+   "It has a dark dot on each front wing.",
+   "It belongs here: it is native to the east coast.",
+   "A small dusty brown mantis."
+  ],
+  "legs": 6,
+  "releaseNote": "It is a harmless hunter. It can go back on a plant.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Carolina_mantis",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=119989"
+  ],
+  "notes": "Wikipedia (page read). mm 55 is between the female and male lengths given. Eats insects: the page read only says it controls pest insects when egg cases are bought, so \"Insects\" is the general claim."
+ },
+ {
+  "id": "japanese-beetle",
+  "name": "Japanese Beetle",
+  "sci": "Popillia japonica",
+  "rank": "species",
+  "mount": "pin",
+  "checked": "page-read",
+  "mm": 15,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect (beetle)",
+   "Eats": "Leaves, flowers and fruit; grubs eat roots",
+   "Job": "Leaf eater",
+   "Young": "White grubs that live in the soil"
+  },
+  "chips": {
+   "eats": "Leaves, roots",
+   "job": "Leaf eater"
+  },
+  "bits": [
+   "It is 15 mm long.",
+   "Its wing covers are copper and its head is green.",
+   "It has white tufts of hair along each side.",
+   "It came from Japan.",
+   "It first showed up in New Jersey in 1916.",
+   "Its grubs eat grass roots."
+  ],
+  "fact": "A shiny beetle with a green head and copper wing covers. It came from Japan and eats the leaves of roses and many other plants.",
+  "more": [
+   "It is about 15 millimetres long and 10 wide, with copper wing covers and a green head and neck shield.",
+   "A row of white hair tufts sticks out below the wing covers on each side.",
+   "The grubs are white, curl up, and eat grass roots. A full-grown grub is about an inch long.",
+   "It eats the soft parts between the veins of leaves, from roses to grapes.",
+   "It was first found in the United States in 1916 in a plant nursery in New Jersey. It is a pest there, but not in Japan."
+  ],
+  "clues": [
+   "It was first seen here in a New Jersey nursery in 1916.",
+   "It eats leaves, leaving the veins behind.",
+   "Its grubs live underground and eat grass roots.",
+   "A copper-and-green beetle."
+  ],
+  "legs": 6,
+  "releaseNote": "It came from Japan and is a plant pest here, but it is a harmless beetle to hold.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Japanese_beetle",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=67760"
+  ],
+  "notes": "Wikipedia (page read). Native Japan, invasive in North America. Not a pest in Japan \"due to natural predators\". 300 plant species stated; not used."
+ },
+ {
+  "id": "harlequin-bug",
+  "name": "Harlequin Bug",
+  "sci": "Murgantia histrionica",
+  "rank": "species",
+  "mount": "pin",
+  "checked": "page-read",
+  "mm": 10,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 4
+  },
+  "quick": {
+   "Group": "Insect (stink bug)",
+   "Eats": "Plant juices from cabbage family plants",
+   "Job": "Plant sucker",
+   "Young": "Black-and-white striped eggs, then nymphs"
+  },
+  "chips": {
+   "eats": "Plant juices",
+   "job": "Plant sucker"
+  },
+  "bits": [
+   "It is black with red, orange or yellow marks.",
+   "It is a stink bug.",
+   "It eats cabbage and kale plants.",
+   "Its eggs are black and white striped.",
+   "It keeps mustard oil from its food.",
+   "Some birds will not eat it."
+  ],
+  "fact": "A bright black stink bug with red, orange and yellow markings. It feeds on cabbage, kale and mustard family plants.",
+  "more": [
+   "It is a black stink bug with red, orange, yellow and white markings.",
+   "It sucks juice from cabbage, broccoli, kale, turnip, radish and mustard.",
+   "Those plants have mustard oils. The bug stores some and tastes bad to some birds.",
+   "The eggs are black and white striped, laid in clutches of 12.",
+   "In the northern part of its range it has one generation a year and spends winter as an adult in plant debris."
+  ],
+  "clues": [
+   "It stores a sharp-tasting oil from the plants it eats.",
+   "Its eggs are striped black and white.",
+   "It spends winter hiding in plant litter.",
+   "A black bug with bright red and orange marks."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Harlequin_cabbage_bug",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=56756"
+  ],
+  "notes": "mm is an approximate adult length: the page read gave no size for it, so the number only scales the picture and is not shown as a fact in the text. All other claims Wikipedia (page read)."
+ },
+ {
+  "id": "pipevine-swallowtail",
+  "name": "Pipevine Swallowtail",
+  "sci": "Battus philenor",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 90,
+  "active": "day",
+  "water": null,
+  "move": {
+   "dash": 85,
+   "startle": 1,
+   "jitter": 1,
+   "burst": false,
+   "curl": false,
+   "size": 7
+  },
+  "quick": {
+   "Group": "Insect (butterfly)",
+   "Eats": "Flower nectar (caterpillars eat pipevine leaves)",
+   "Job": "Pollinator",
+   "Young": "Dark caterpillars that eat pipevine"
+  },
+  "chips": {
+   "eats": "Nectar",
+   "job": "Pollinator"
+  },
+  "bits": [
+   "Its hind wings shine blue.",
+   "Its wings span 7 to 13 cm.",
+   "The caterpillars eat only pipevine plants.",
+   "Caterpillars are 5 to 7 cm long.",
+   "Pipevine makes it poisonous to eat.",
+   "Adults drink nectar."
+  ],
+  "fact": "A black butterfly with shiny blue hind wings. The caterpillars eat pipevine and keep its bitter chemicals to protect themselves.",
+  "more": [
+   "Its wings measure 7 to 13 centimetres across, black with shiny blue on the hind wings.",
+   "The caterpillars feed on plants called pipevines, and they store pipevine chemicals to make them poisonous to eat.",
+   "Caterpillars are dark brown to black, about 6 to 7 centimetres long.",
+   "Adults drink the nectar of many different flowers.",
+   "It is found from New England down to Florida and west to the Pacific states."
+  ],
+  "clues": [
+   "Its caterpillars eat pipevine and store its chemicals.",
+   "The adult has shiny blue hind wings.",
+   "It drinks nectar from many flowers.",
+   "A black swallowtail that shines blue."
+  ],
+  "legs": 6,
+  "releaseNote": "It is a gentle butterfly. A photograph is kinder than touching its wings.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Battus_philenor",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=49972"
+  ],
+  "notes": "Wikipedia (page read). mm 90 is mid-wingspan (7 to 13 cm). \"Poisonous when consumed\" is the page wording. Pipevine in Bartram's botanic collection was NOT confirmed and is not claimed."
+ },
+ {
+  "id": "eastern-cicada-killer",
+  "name": "Eastern Cicada-killer",
+  "sci": "Sphecius speciosus",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 35,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Insect (wasp)",
+   "Eats": "Adults drink nectar; it hunts cicadas for its young",
+   "Job": "Cicada hunter",
+   "Young": "Grubs fed cicadas in a burrow"
+  },
+  "chips": {
+   "eats": "Nectar",
+   "job": "Cicada hunter"
+  },
+  "bits": [
+   "It is 1.5 to 5 cm long.",
+   "It hunts cicadas.",
+   "It digs a burrow in the ground.",
+   "Its burrow is about 25 to 50 cm deep.",
+   "It is a loner, not a hive wasp.",
+   "Males are smaller than females."
+  ],
+  "fact": "One of the biggest wasps in the east. A mother digs a burrow and stocks it with cicadas for her babies.",
+  "more": [
+   "It is 1.5 to 5 centimetres long, one of the largest wasps in the eastern United States.",
+   "Each female hunts cicadas and carries them to her burrow to feed her young.",
+   "A typical burrow is 25 to 50 centimetres deep and about 1.5 centimetres wide.",
+   "It is a solitary wasp, not a hornet, though some call it a sand hornet.",
+   "Males are smaller because they are given less food as larvae."
+  ],
+  "clues": [
+   "It digs a long burrow in the ground.",
+   "It feeds cicadas to its babies.",
+   "It lives alone, not in a big nest.",
+   "A huge wasp with yellow stripes."
+  ],
+  "legs": 6,
+  "confuse": {
+   "name": "European hornet",
+   "how": "A European hornet is smaller, about 3.5 cm long, and builds a paper nest. The cicada-killer is a big solitary digger."
+  },
+  "safety": "care",
+  "safetyNote": "It is a wasp and can sting, so look from a distance and do not grab it.",
+  "releaseNote": "It is a big wasp, so a photograph is the safe way to keep it. It goes back to its burrow.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sphecius_speciosus",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=51954"
+  ],
+  "notes": "Wikipedia (page read). mm 35 is mid of 15 to 50 mm. \"Reluctant to sting\" is not on the page, so not said. Pooled in garden beds near bare soil."
+ },
+ {
+  "id": "orchard-orbweaver",
+  "name": "Orchard Orbweaver",
+  "sci": "Leucauge venusta",
+  "rank": "species",
+  "mount": "jar",
+  "checked": "page-read",
+  "mm": 6,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Arachnid (spider)",
+   "Eats": "Small insects caught in its web",
+   "Job": "Web builder",
+   "Young": "Spiderlings hatch from egg sacs"
+  },
+  "chips": {
+   "eats": "Insects",
+   "job": "Web builder"
+  },
+  "bits": [
+   "Its legs and sides are leaf green.",
+   "Its back is silvery.",
+   "It hangs below its web.",
+   "Its web is often flat.",
+   "Its rear spots can be yellow, orange or red.",
+   "A wasp larva can feed on it."
+  ],
+  "fact": "A bright green spider with a silvery back and neon spots. It hangs upside down in a flat web.",
+  "more": [
+   "It has leaf-green legs and sides, with a silvery top streaked brown and black.",
+   "Its web is often flat and horizontal, with the spider hanging down in the middle.",
+   "The bright spots at the back can be yellow, orange or red, and are sometimes missing.",
+   "It lives from southern Canada to Colombia.",
+   "A wasp larva can attach to its body and feed on it."
+  ],
+  "clues": [
+   "It hangs under the middle of a flat web.",
+   "A wasp larva can feed on it.",
+   "Its back spots can be yellow, orange or red.",
+   "A bright green spider with a silvery back."
+  ],
+  "legs": 8,
+  "safety": "care",
+  "safetyNote": "Look, do not hold. She hangs in her web and is best left there.",
+  "releaseNote": "She hangs in her web, so a photograph is kinder than moving her.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Leucauge_venusta",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=778499"
+  ],
+  "notes": "mm is an approximate adult length: the page read gave no size for it, so the number only scales the picture and is not shown as a fact in the text. Very short Wikipedia page (read): colours, flat web, range, wasp parasite. \"Harmless to people\" is NOT on the page, so the safety note does not claim it."
+ },
+ {
+  "id": "zebra-jumping-spider",
+  "name": "Zebra Jumping Spider",
+  "sci": "Salticus scenicus",
+  "rank": "species",
+  "mount": "jar",
+  "checked": "page-read",
+  "mm": 7,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 3
+  },
+  "quick": {
+   "Group": "Arachnid (spider)",
+   "Eats": "Small insects and spiders",
+   "Job": "Hunter",
+   "Young": "Spiderlings"
+  },
+  "chips": {
+   "eats": "Small bugs",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is 5 to 9 mm long.",
+   "It is black with white stripes.",
+   "It has eight eyes.",
+   "Its two big front eyes see very well.",
+   "It hunts spiders and flies.",
+   "It lives on fences and walls."
+  ],
+  "fact": "A tiny black-and-white striped spider with huge front eyes. It hunts by jumping.",
+  "more": [
+   "Females are 5 to 9 millimetres long and males 5 to 6.",
+   "It is dark brown to black with white hairs that make stripes.",
+   "It has eight eyes, and the two big front eyes give it excellent vision.",
+   "It likes sunny rock faces, tree trunks, fences and house walls.",
+   "It hunts smaller spiders and other small animals, including mosquitoes almost twice its length."
+  ],
+  "clues": [
+   "It has eight eyes and two are huge.",
+   "It lives on sunny walls and fences.",
+   "It can catch a mosquito almost twice its own length.",
+   "A tiny striped spider that jumps."
+  ],
+  "legs": 8,
+  "safety": "care",
+  "safetyNote": "Look, do not hold. It is tiny and quick, and a photograph is best.",
+  "releaseNote": "A tiny jumper. It goes back where it was found.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Zebra_spider",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=68901"
+  ],
+  "notes": "Wikipedia (page read). \"Harmless\" is not on the page; not claimed."
+ },
+ {
+  "id": "grove-snail",
+  "name": "Grove Snail",
+  "sci": "Cepaea nemoralis",
+  "rank": "species",
+  "mount": "pin",
+  "checked": "page-read",
+  "mm": 22,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 25,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Mollusk (snail)",
+   "Eats": "Plants",
+   "Job": "Plant eater",
+   "Young": "Tiny snails hatched from eggs"
+  },
+  "chips": {
+   "eats": "Plants",
+   "job": "Plant eater"
+  },
+  "bits": [
+   "Its shell can be brown, pink or yellow.",
+   "It can have up to five dark stripes.",
+   "Its shell lip is dark brown.",
+   "Its shell is 18 to 25 mm wide.",
+   "It came from Europe.",
+   "It breathes air."
+  ],
+  "fact": "A land snail with a yellow, pink or brown shell, often with dark stripes. It came from Europe.",
+  "more": [
+   "The shell is 18 to 25 millimetres wide, brown, pink, yellow or nearly white, with up to five dark bands or none.",
+   "The lip of the shell opening is usually dark brown.",
+   "It is a land snail that breathes air.",
+   "It is one of the most common big land snails in Europe and has been brought to North America.",
+   "Scientists use it to study how animals vary in colour."
+  ],
+  "clues": [
+   "The lip of its shell is usually dark brown.",
+   "It was brought here from Europe.",
+   "It can have up to five dark stripes.",
+   "A land snail with a bright striped shell."
+  ],
+  "legs": 0,
+  "confuse": {
+   "name": "White-lipped snail",
+   "how": "A close relative usually has a white lip on its shell instead of a dark brown one."
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Grove_snail",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=48586"
+  ],
+  "notes": "Wikipedia (page read). White-lipped (C. hortensis) lip colour stated on the page. Diet not on the page; \"Plants\" kept as the generic snail claim - to be checked."
+ },
+ {
+  "id": "swamp-cicada",
+  "name": "Swamp Cicada",
+  "sci": "Neotibicen tibicen",
+  "rank": "species",
+  "mount": "pin",
+  "checked": "page-read",
+  "mm": 33,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Insect (cicada)",
+   "Eats": "Plant sap",
+   "Job": "Sap sucker",
+   "Young": "Nymphs that live underground"
+  },
+  "chips": {
+   "eats": "Sap",
+   "job": "Sap sucker"
+  },
+  "bits": [
+   "It is most active in the morning.",
+   "It basks to warm up first.",
+   "It often perches low.",
+   "It lives across the eastern US.",
+   "It is also called the morning cicada.",
+   "It is cold-blooded."
+  ],
+  "fact": "A big green and black cicada that is most active in the morning. It warms up in the sun before it sings.",
+  "more": [
+   "It is widespread across the eastern and central United States and part of southeastern Canada.",
+   "It is most active in the morning, so it is also called the morning cicada.",
+   "It is strictly ectothermic, so it basks in the sun to warm up before it becomes active.",
+   "It often perches on low plants, so it is often seen.",
+   "It is possibly the most common of its kind in North America."
+  ],
+  "clues": [
+   "It warms up in the sun before it starts the day.",
+   "It is also called the morning cicada.",
+   "It often sits low on plants.",
+   "A big green cicada."
+  ],
+  "legs": 6,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Neotibicen_tibicen",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=469282"
+  ],
+  "notes": "mm is an approximate adult length: the page read gave no size for it, so the number only scales the picture and is not shown as a fact in the text. Very short Wikipedia page (read). Diet (plant sap) and underground nymphs are general cicada facts NOT on the page: UNCONFIRMED, check against an extension page before relying on them."
+ }
+]

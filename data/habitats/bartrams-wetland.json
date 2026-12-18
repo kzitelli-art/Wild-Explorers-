@@ -1,0 +1,113 @@
+{
+ "id": "bartrams-wetland",
+ "region": "bartrams",
+ "name": "Tidal Wetland",
+ "encounter": "drift",
+ "blurb": "Lift a stone at the river’s edge and net what washes by. The tide goes in and out.",
+ "backdrop": {
+  "bg": [
+   "#6f8a74",
+   "#4a6a5a",
+   "#2a463c"
+  ],
+  "litter": [
+   "#6b7a68",
+   "#8a8a72",
+   "#4a5a50",
+   "#9a9478",
+   "#3f4a44"
+  ],
+  "kind": "water"
+ },
+ "unlock": {
+  "habitat": "bartrams",
+  "n": 8
+ },
+ "kit": {
+  "id": "tideboots",
+  "name": "Tide boots",
+  "blurb": "Tall boots for the muddy edge of a tidal river."
+ },
+ "nothing": "That is fine. Watch the lines in the water. They show where the current will carry things.",
+ "tip": "Hold the net where the water will carry it.",
+ "sites": {
+  "bartrams-wetland-boardwalk": {
+   "name": "boardwalk edge",
+   "verb": "Watch the surface",
+   "n": [
+    4,
+    6
+   ],
+   "cover": "ripple",
+   "pool": {
+    "blue-dasher": 3,
+    "pickerel-frog": 2,
+    "green-frog": 3,
+    "american-bullfrog": 2,
+    "pond-slider": 3,
+    "red-bellied-cooter": 1,
+    "northern-map-turtle": 1,
+    "eastern-mosquitofish": 3,
+    "mummichog": 3,
+    "common-snapping-turtle": 1
+   }
+  },
+  "bartrams-wetland-mudflat": {
+   "name": "mudflat at low tide",
+   "verb": "Look in the mud",
+   "n": [
+    4,
+    6
+   ],
+   "cover": "sand",
+   "pool": {
+    "atlantic-blue-crab": 1,
+    "asian-clam": 4,
+    "acute-bladder-snail": 3,
+    "shore-spider": 3,
+    "mummichog": 3,
+    "eastern-mosquitofish": 2,
+    "pickerel-frog": 1,
+    "green-frog": 2
+   }
+  },
+  "bartrams-wetland-reeds": {
+   "name": "reed edge",
+   "verb": "Shake the reeds",
+   "n": [
+    4,
+    6
+   ],
+   "cover": "root",
+   "pool": {
+    "pickerel-frog": 3,
+    "american-bullfrog": 3,
+    "green-frog": 3,
+    "blue-dasher": 3,
+    "acute-bladder-snail": 3,
+    "shore-spider": 2,
+    "pond-slider": 2,
+    "mummichog": 2
+   }
+  },
+  "bartrams-wetland-stones": {
+   "name": "river stones",
+   "verb": "Lift it",
+   "n": [
+    4,
+    6
+   ],
+   "cover": "stone",
+   "pool": {
+    "asian-clam": 3,
+    "atlantic-blue-crab": 1,
+    "northern-map-turtle": 1,
+    "pond-slider": 2,
+    "red-bellied-cooter": 1,
+    "acute-bladder-snail": 2,
+    "eastern-mosquitofish": 2,
+    "common-snapping-turtle": 1
+   }
+  }
+ }
+}

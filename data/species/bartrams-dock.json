@@ -1,0 +1,670 @@
+[
+ {
+  "id": "white-perch",
+  "name": "White Perch",
+  "sci": "Morone americana",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 250,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Small fish, fish eggs, shrimp and worms",
+   "Job": "Hunter",
+   "Young": "Eggs laid by the thousand, no parent guards them"
+  },
+  "chips": {
+   "eats": "Small fish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It is not really a perch.",
+   "It is silvery-white with a darker back.",
+   "It can reach nearly 50 cm.",
+   "A female lays over 150,000 eggs.",
+   "It eats small fish and fish eggs.",
+   "The park lists it in the river."
+  ],
+  "fact": "A silvery fish that is not a true perch. It likes brackish water but also lives in fresh water, and the park lists it in the river.",
+  "more": [
+   "It belongs to the temperate bass family, not the true perches.",
+   "It is silvery-white, often darker along the back, which earns it the nickname black-back.",
+   "Big ones have been reported up to 49.5 centimetres long.",
+   "It favours brackish water but also lives in fresh water and along the coast.",
+   "It eats small minnows, grass shrimp, worms and the eggs of other fish. A female can lay over 150,000 eggs in a week."
+  ],
+  "clues": [
+   "It eats the eggs of other fish.",
+   "It is a bass relative, not a real perch.",
+   "A female lays over 150,000 eggs.",
+   "A silvery fish with a darker back."
+  ],
+  "legs": 0,
+  "lengthIn": [
+   6,
+   12
+  ],
+  "fish": {
+   "fight": 0.9,
+   "bait": {
+    "worm": 1.5,
+    "minnow": 1.2,
+    "fly": 0.6,
+    "spinner": 1.0
+   }
+  },
+  "releaseNote": "It goes back in the river so it can grow and be caught again.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/White_perch",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=84432",
+   "https://www.bartramsgarden.org/river/"
+  ],
+  "notes": "lengthIn is a typical angler catch range and is NOT source-confirmed; mm likewise. Park river page (read) names white perch among the river fish. Wikipedia (page read): bass family, silvery, black-back, 49.5 cm, brackish and fresh, eggs, diet. Bait values are angler practice, not measured. Fish consumption advisory: the park page says PA DEP limits eating fish from the Tidal Schuylkill, so the game stays catch and release."
+ },
+ {
+  "id": "common-carp",
+  "name": "Common Carp",
+  "sci": "Cyprinus carpio",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 600,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Plants, insects, snails and worms from the bottom",
+   "Job": "Bottom feeder",
+   "Young": "Eggs, no parent guards them"
+  },
+  "chips": {
+   "eats": "Plants, bugs",
+   "job": "Bottom feeder"
+  },
+  "bits": [
+   "It roots in the mud for food.",
+   "It can be 40 to 80 cm long.",
+   "It came from Europe and Asia.",
+   "It is on a list of 100 worst invaders.",
+   "It eats plants and animals.",
+   "The park lists it in the river."
+  ],
+  "fact": "A big golden-brown fish that roots through the mud for food. It came from Europe and Asia and is now all over the world.",
+  "more": [
+   "It is a big freshwater fish of lakes and large rivers. Typical ones are 40 to 80 centimetres long.",
+   "It is a bottom feeder. It roots through sediment for insects, crustaceans, snails, worms and plants.",
+   "It is native to Europe and Asia and has been brought to every continent except Antarctica.",
+   "It is on the list of the world’s 100 worst invasive species.",
+   "The park names common carp among the fish of its river."
+  ],
+  "clues": [
+   "It roots in the mud like a pig.",
+   "It was brought here from Europe and Asia.",
+   "It is a bottom feeder that eats plants and animals.",
+   "A big freshwater fish that sucks its food out of the mud."
+  ],
+  "legs": 0,
+  "lengthIn": [
+   16,
+   31
+  ],
+  "fish": {
+   "fight": 1.6,
+   "bait": {
+    "worm": 2.0,
+    "minnow": 0.2,
+    "fly": 0.1,
+    "spinner": 0.1
+   }
+  },
+  "releaseNote": "It is an invader, but it goes back in the river so it can grow.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Common_carp",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=53911",
+   "https://www.bartramsgarden.org/river/"
+  ],
+  "notes": "lengthIn is a typical angler catch range and is NOT source-confirmed; mm likewise. Wikipedia (page read): 40 to 80 cm average, benthic feeding, worst 100 list, range."
+ },
+ {
+  "id": "american-eel",
+  "name": "American Eel",
+  "sci": "Anguilla rostrata",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 800,
+  "active": "night",
+  "activeSource": "https://en.wikipedia.org/wiki/American_eel",
+  "rare": true,
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 5
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Insect larvae, fish and crayfish",
+   "Job": "Night hunter",
+   "Young": "Born far away in the Sargasso Sea, the young drift to the coast"
+  },
+  "chips": {
+   "eats": "Small fish",
+   "job": "Night hunter"
+  },
+  "bits": [
+   "It is born far out in the Atlantic.",
+   "Its birthplace is the Sargasso Sea.",
+   "Its babies are called glass eels.",
+   "It hunts mostly at night.",
+   "It can reach 1.2 metres.",
+   "The park lists it in the river."
+  ],
+  "fact": "A snake-shaped fish that is born in the ocean, far away, and swims up rivers like the Schuylkill to grow up.",
+  "more": [
+   "The American eel spawns far out in the Atlantic, in the Sargasso Sea. The eggs hatch there.",
+   "The young drift toward North America and turn into glass eels, which enter fresh water and grow up as yellow eels.",
+   "It can grow to 1.22 metres, and a big female can lay up to 4 million eggs and dies afterwards.",
+   "It hunts mostly at night and hides in mud, sand or gravel by day.",
+   "Small eels can climb over barriers. The park lists American eel among the fish of its river."
+  ],
+  "clues": [
+   "It is born far away in the Sargasso Sea.",
+   "It hunts at night and hides by day.",
+   "Small ones can climb over barriers.",
+   "A long smooth fish shaped like a snake."
+  ],
+  "legs": 0,
+  "lengthIn": [
+   18,
+   40
+  ],
+  "fish": {
+   "fight": 1.3,
+   "bait": {
+    "worm": 2.0,
+    "minnow": 0.8,
+    "fly": 0.1,
+    "spinner": 0.1
+   }
+  },
+  "releaseNote": "It must swim all the way back to the sea one day, so it goes straight back in the river.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/American_eel",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=49219",
+   "https://www.bartramsgarden.org/river/"
+  ],
+  "notes": "lengthIn is a typical angler catch range and is NOT source-confirmed; mm likewise. Wikipedia (page read): Sargasso Sea spawning, leptocephali, glass eels, yellow eels, 1.22 m, 4 million eggs, nocturnal, climbing small eels. Delaware River named on the page. Park river page lists American eel."
+ },
+ {
+  "id": "striped-bass",
+  "name": "Striped Bass",
+  "sci": "Morone saxatilis",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 750,
+  "active": "both",
+  "rare": true,
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Fish and other animals",
+   "Job": "Hunter",
+   "Young": "Eggs laid in rivers; the young grow up there then go to sea"
+  },
+  "chips": {
+   "eats": "Small fish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It has dark stripes along its sides.",
+   "It swims from the sea up rivers.",
+   "It is 20 to 35 inches on average.",
+   "It is the state fish of Maryland.",
+   "The record is 124 pounds.",
+   "Its other name is rockfish."
+  ],
+  "fact": "A silvery fish with dark stripes from gill to tail. It lives in the ocean and swims up rivers to lay eggs.",
+  "more": [
+   "It is a streamlined silvery fish with dark stripes running from behind the gills to the base of the tail.",
+   "It is anadromous: it lives in the ocean and swims up rivers to spawn.",
+   "The average one is 20 to 35 inches long.",
+   "It is the state fish of Maryland, Rhode Island and South Carolina.",
+   "The largest ever recorded weighed 124 pounds."
+  ],
+  "clues": [
+   "It spends its life in the ocean and returns to rivers.",
+   "Maryland calls it the state fish.",
+   "It is also called rockfish.",
+   "A silver fish with long dark stripes."
+  ],
+  "legs": 0,
+  "lengthIn": [
+   20,
+   35
+  ],
+  "fish": {
+   "fight": 1.7,
+   "bait": {
+    "worm": 0.8,
+    "minnow": 2.0,
+    "fly": 0.5,
+    "spinner": 1.5
+   }
+  },
+  "releaseNote": "It is a protected game fish and many are caught only once, so it goes straight back in the river.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Striped_bass",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=51392",
+   "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=51392"
+  ],
+  "notes": "Wikipedia (page read): stripes, anadromous, 20-35 in average, state fish, record. lengthIn = the average length on the page. Released-protected wording: page says \"protected game fish since 2007\" in federal ocean waters; a state rule for the Schuylkill was NOT checked. Bartram occurrence: wider Philadelphia iNaturalist box; the park page does not list it."
+ },
+ {
+  "id": "american-shad",
+  "name": "American Shad",
+  "sci": "Alosa sapidissima",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 500,
+  "active": "both",
+  "rare": true,
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Plankton, tiny shrimp and fish eggs",
+   "Job": "Plankton feeder",
+   "Young": "Born in rivers in spring, they go to sea in autumn"
+  },
+  "chips": {
+   "eats": "Plankton",
+   "job": "Plankton feeder"
+  },
+  "bits": [
+   "It swims up rivers to lay eggs.",
+   "It spends most of its life in the ocean.",
+   "It is a plankton eater.",
+   "It weighs 3 to 8 pounds.",
+   "The young go to sea in autumn.",
+   "It can come back for several years."
+  ],
+  "fact": "A silvery herring that lives in the ocean and swims up rivers like the Delaware each spring. People called it the fish that fed the nation’s founders.",
+  "more": [
+   "It lives most of its life in the Atlantic Ocean. After three to six years it becomes mature and swims up rivers to spawn.",
+   "Shad swim up northern rivers from Delaware to Canada in May and June.",
+   "It eats mostly plankton, small shrimp and fish eggs.",
+   "Adults weigh 3 to 8 pounds. Newly hatched young are about 9 to 10 millimetres long.",
+   "Young shad stay in the river until fall, then go down to the sea. Many adults live to breed again."
+  ],
+  "clues": [
+   "It is born in a river and grows up in the ocean.",
+   "It returns to its river each spring.",
+   "It eats tiny floating animals.",
+   "A silvery fish of the herring family."
+  ],
+  "legs": 0,
+  "lengthIn": [
+   18,
+   28
+  ],
+  "fish": {
+   "fight": 1.5,
+   "bait": {
+    "worm": 0.1,
+    "minnow": 0.1,
+    "fly": 2.0,
+    "spinner": 1.5
+   }
+  },
+  "releaseNote": "It is on a long journey between the sea and its river, so it goes straight back in.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/American_shad",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=49243",
+   "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=49243"
+  ],
+  "notes": "lengthIn is a typical angler catch range and is NOT source-confirmed; mm likewise. Wikipedia (page read): anadromous, 3 to 6 years, Delaware to Canada runs in May and June, plankton diet, weight, fry size, juveniles to sea in autumn, repeat spawners (northern populations). \"The fish that fed the nation's founders\" is a quotation on the page. The Philadelphia Water Department fish-ladder count was NOT read, so no fish ladder claim is made. iNaturalist: genus Alosa, 1 record at the park."
+ },
+ {
+  "id": "flathead-catfish",
+  "name": "Flathead Catfish",
+  "sci": "Pylodictis olivaris",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 700,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (catfish family)",
+   "Eats": "Fish and crayfish",
+   "Job": "Hunter",
+   "Young": "Eggs laid in a hidden nest"
+  },
+  "chips": {
+   "eats": "Fish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its lower jaw sticks out.",
+   "It is olive and mottled brown.",
+   "Adults are often 15 to 45 inches.",
+   "It is the second biggest catfish in North America.",
+   "Young ones eat crayfish.",
+   "Older ones eat mostly fish."
+  ],
+  "fact": "A huge-headed catfish with a lower jaw that sticks out. It has been moved into many rivers, and in some it is an invader.",
+  "more": [
+   "It is olive-coloured, sometimes mottled with brown and black, with small eyes and a lower jaw that sticks out.",
+   "Adults are commonly 15 to 45 inches long. The biggest on record weighed 123 pounds.",
+   "It is the second-largest catfish in North America.",
+   "Young ones eat mostly crayfish. By six years old they eat almost only fish.",
+   "It has been introduced widely and in some places is an invasive animal."
+  ],
+  "clues": [
+   "Its lower jaw sticks out past the top jaw.",
+   "It switches from crayfish to fish as it grows.",
+   "It is the second biggest catfish on the continent.",
+   "A flat-headed, mottled catfish."
+  ],
+  "legs": 0,
+  "lengthIn": [
+   15,
+   45
+  ],
+  "fish": {
+   "fight": 1.7,
+   "bait": {
+    "worm": 1.0,
+    "minnow": 2.0,
+    "fly": 0.1,
+    "spinner": 0.4
+   }
+  },
+  "safety": "care",
+  "safetyNote": "It has a very wide mouth, so a grown-up should take the hook out.",
+  "releaseNote": "It goes back in the river. It is a big fish that needs space to grow.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Flathead_catfish",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=81552",
+   "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=81552"
+  ],
+  "notes": "Wikipedia (page read). The page does not say it is invasive in Pennsylvania: only that it is invasive in some areas. Bartram occurrence: wider Philadelphia iNaturalist box (2 records). Wide mouth is general; the sticking-out lower jaw is on the page."
+ },
+ {
+  "id": "black-crappie",
+  "name": "Black Crappie",
+  "sci": "Pomoxis nigromaculatus",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 200,
+  "active": "both",
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish (sunfish family)",
+   "Eats": "Plankton, small crustaceans and minnows",
+   "Job": "Hunter",
+   "Young": "Eggs laid in a nest on the bottom"
+  },
+  "chips": {
+   "eats": "Small fish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its name means black-spotted.",
+   "It has seven or eight back spines.",
+   "It is usually 4 to 8 inches long.",
+   "It has black spots on its fins.",
+   "Small ones eat plankton.",
+   "Big ones eat small fish."
+  ],
+  "fact": "A silvery-green sunfish with black blotches. A black crappie has seven or eight spines on its back fin.",
+  "more": [
+   "Its species name nigromaculatus means black-spotted.",
+   "It is silvery-gray to green with irregular black blotches and rows of dark spots on its fins.",
+   "Crappies are usually about 4 to 8 inches long.",
+   "It has seven or eight spines on its back fin. A white crappie has five or six.",
+   "Small ones eat plankton and tiny crustaceans. Larger ones eat small fish such as shad and minnows."
+  ],
+  "clues": [
+   "It has seven or eight spines on its back fin.",
+   "Its name means black-spotted.",
+   "Little ones eat plankton, big ones eat fish.",
+   "A deep, flat sunfish with black blotches."
+  ],
+  "legs": 0,
+  "lengthIn": [
+   4,
+   10
+  ],
+  "fish": {
+   "fight": 0.6,
+   "bait": {
+    "worm": 0.6,
+    "minnow": 2.0,
+    "fly": 1.0,
+    "spinner": 1.0
+   }
+  },
+  "confuse": {
+   "name": "White crappie",
+   "how": "Count the back-fin spines. A black crappie has seven or eight, and a white crappie has five or six."
+  },
+  "safety": "care",
+  "safetyNote": "Its fins and gill cover are spiny, so a grown-up should hold it.",
+  "releaseNote": "It goes back in the water so it can grow and be caught again.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Black_crappie",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=49594",
+   "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=49594"
+  ],
+  "notes": "Wikipedia (page read). Spiny: name Pomoxis refers to the sharp gill cover; 7-8 dorsal spines. Bartram occurrence: wider Philadelphia iNaturalist box (2 records)."
+ },
+ {
+  "id": "northern-snakehead",
+  "name": "Northern Snakehead",
+  "sci": "Channa argus",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 700,
+  "active": "both",
+  "rare": true,
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Fish and other water animals",
+   "Job": "Hunter",
+   "Young": "Eggs, then young guarded by a parent"
+  },
+  "chips": {
+   "eats": "Fish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "It came from eastern Asia.",
+   "It can breathe air.",
+   "It is golden-tan with dark blotches.",
+   "It can reach 1 metre.",
+   "Its head looks flat like a snake.",
+   "It has teeth on its jaws."
+  ],
+  "fact": "A long, blotchy fish from eastern Asia that can breathe air. It does not belong in Pennsylvania rivers.",
+  "more": [
+   "It is native to temperate East Asia and has been brought to North America, including Pennsylvania.",
+   "It is golden-tan to pale brown with dark blotches and saddle-shaped marks across the back.",
+   "It can grow to about 1 metre.",
+   "It can breathe air as well as water, thanks to a special organ above its gills.",
+   "It has a small flat head, a big mouth and a long back fin. In the United States it has been found in Pennsylvania, Virginia, Maryland and other states."
+  ],
+  "clues": [
+   "It can take air as well as water.",
+   "It came from eastern Asia.",
+   "Its head is small and flattened.",
+   "A long blotchy fish with a flat head."
+  ],
+  "legs": 0,
+  "lengthIn": [
+   20,
+   36
+  ],
+  "fish": {
+   "fight": 1.5,
+   "bait": {
+    "worm": 0.6,
+    "minnow": 1.5,
+    "fly": 0.4,
+    "spinner": 1.5
+   }
+  },
+  "safety": "care",
+  "safetyNote": "It has sharp teeth, so a grown-up should take the hook out.",
+  "releaseNote": "It is an invader from Asia, so a grown-up decides what happens to it. It is never carried to another pond.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Northern_snakehead",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=128487",
+   "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=128487"
+  ],
+  "notes": "lengthIn is a typical angler catch range and is NOT source-confirmed; mm likewise. Wikipedia (page read): East Asia native, found in PA, 1 m, air breathing (facultative), colour. \"Young guarded by a parent\" is NOT on the page read: Young line is UNCONFIRMED. PA Fish and Boat advice on reporting/killing snakeheads was NOT read, so the release line makes no legal claim. Bartram occurrence: wider Philadelphia box (2 records)."
+ },
+ {
+  "id": "hickory-shad",
+  "name": "Hickory Shad",
+  "sci": "Alosa mediocris",
+  "rank": "species",
+  "mount": "photo",
+  "checked": "page-read",
+  "mm": 350,
+  "active": "both",
+  "rare": true,
+  "water": null,
+  "move": {
+   "dash": 60,
+   "startle": 1,
+   "jitter": 0.4,
+   "burst": false,
+   "curl": false,
+   "size": 6
+  },
+  "quick": {
+   "Group": "Fish",
+   "Eats": "Small fish and shrimp",
+   "Job": "Hunter",
+   "Young": "Born in rivers, then they go to sea"
+  },
+  "chips": {
+   "eats": "Small fish",
+   "job": "Hunter"
+  },
+  "bits": [
+   "Its lower jaw sticks out.",
+   "It lives in the ocean.",
+   "It lays eggs in rivers.",
+   "It is greenish-gray above and silver below.",
+   "Its belly scales are saw-edged.",
+   "It is a lot like the American shad."
+  ],
+  "fact": "A silvery shad whose lower jaw sticks out past its snout. It lives in the ocean and swims up rivers to lay its eggs.",
+  "more": [
+   "It is green-gray on top, shiny silver on the sides and white below. Its belly scales have a serrated edge.",
+   "It lives mostly at sea, probably not far from land, and swims up rivers to spawn.",
+   "Its eggs are about 1 millimetre across and scatter over gravel bars in a gentle current.",
+   "A female averages about 37 centimetres in the fork length, and a male about 34.",
+   "It is often confused with American shad, but its lower jaw sticks out past the snout."
+  ],
+  "clues": [
+   "Its lower jaw sticks out past its snout.",
+   "It swims up rivers to lay eggs on gravel.",
+   "It looks a lot like another shad.",
+   "A slim silver fish of the herring family."
+  ],
+  "legs": 0,
+  "lengthIn": [
+   12,
+   16
+  ],
+  "fish": {
+   "fight": 1.2,
+   "bait": {
+    "worm": 0.1,
+    "minnow": 0.1,
+    "fly": 1.8,
+    "spinner": 1.5
+   }
+  },
+  "confuse": {
+   "who": "american-shad",
+   "how": "Look at the jaw. The hickory shad’s lower jaw sticks out past its snout."
+  },
+  "releaseNote": "It is a visitor from the sea, so it goes straight back in.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hickory_shad",
+   "https://www.inaturalist.org/observations?place_id=122846&taxon_id=49224",
+   "https://www.inaturalist.org/observations?nelat=39.955&nelng=-75.17&swlat=39.88&swlng=-75.235&taxon_id=49224"
+  ],
+  "notes": "lengthIn is a typical angler catch range and is NOT source-confirmed; mm likewise. Wikipedia (page read): colouring, serrated belly, anadromous, eggs 1 mm over gravel bars, female 37 cm and male 34 cm fork length (Florida figures), jaw difference. Park river page does not list it; wider Philadelphia box iNaturalist record only (1)."
+ }
+]

@@ -1,0 +1,98 @@
+{
+ "id": "bartrams-dock",
+ "region": "bartrams",
+ "name": "River Dock",
+ "encounter": "fish",
+ "blurb": "Pick a bait, cast from the dock, and wait for the bobber. Every fish goes back.",
+ "backdrop": {
+  "bg": [
+   "#7a8f98",
+   "#506a78",
+   "#2c4452"
+  ],
+  "litter": [
+   "#6b7a70",
+   "#8a8a7a",
+   "#4a5a58",
+   "#9a9480",
+   "#3f4a48"
+  ],
+  "kind": "water"
+ },
+ "nothing": "Nothing bit. That happens to every fisherman. Try another bait, or come back to this spot another day.",
+ "tip": "When the bobber goes under, tap. Then hold to reel, and let go when the line pulls too hard.",
+ "unlock": {
+  "habitat": "bartrams-wetland",
+  "n": 5
+ },
+ "kit": {
+  "id": "dockrod",
+  "name": "Dock rod",
+  "blurb": "A rod for fishing from the dock on the Tidal Schuylkill."
+ },
+ "sites": {
+  "bartrams-hole-dock": {
+   "name": "the dock",
+   "verb": "Fish it",
+   "n": [
+    1,
+    1
+   ],
+   "cover": "ripple",
+   "pool": {
+    "white-perch": 6,
+    "common-carp": 4,
+    "channel-catfish": 4,
+    "bluegill": 4,
+    "pumpkinseed": 3,
+    "largemouth-bass": 2,
+    "black-crappie": 2,
+    "american-eel": 1,
+    "striped-bass": 1,
+    "flathead-catfish": 1
+   }
+  },
+  "bartrams-hole-pier": {
+   "name": "56th St pier",
+   "verb": "Fish it",
+   "n": [
+    1,
+    1
+   ],
+   "cover": "ripple",
+   "pool": {
+    "white-perch": 5,
+    "channel-catfish": 4,
+    "common-carp": 3,
+    "striped-bass": 2,
+    "american-shad": 2,
+    "hickory-shad": 1,
+    "northern-snakehead": 1,
+    "american-eel": 2,
+    "flathead-catfish": 1,
+    "bluegill": 2
+   }
+  },
+  "bartrams-hole-cider": {
+   "name": "Cider mill rocks",
+   "verb": "Fish it",
+   "n": [
+    1,
+    1
+   ],
+   "cover": "ripple",
+   "pool": {
+    "largemouth-bass": 3,
+    "bluegill": 4,
+    "pumpkinseed": 3,
+    "black-crappie": 3,
+    "common-carp": 3,
+    "white-perch": 3,
+    "american-eel": 2,
+    "northern-snakehead": 2,
+    "american-shad": 1,
+    "common-snapping-turtle": 1
+   }
+  }
+ }
+}
