@@ -13,7 +13,7 @@ const withSave = d => ({ content: `(${seed})(${JSON.stringify(JSON.stringify(d))
 /** after moving him by hand the camera glides to follow; wait until it has settled before aiming a tap */
 const settle = async page => { let last = null; for (let i = 0; i < 40; i++) { const c = await page.evaluate(() => ({ ...window.__cc.trail.cam }));
   if (last && Math.hypot(c.x - last.x, c.y - last.y) < 0.5) return; last = c; await page.waitForTimeout(80); } };
-const T = page => page.evaluate(() => { const t = window.__cc.trail; return { me: { ...t.me }, day: t.day.t, cam: { ...t.cam }, spots: t.spots.map(s => ({ x: s.x, y: s.y, habitat: s.habitat, done: s.rec.done })), beams: t.beams.map(b => ({ x: b.x, y: b.y, found: b.found, used: b.used })) }; });
+const T = page => page.evaluate(() => { const t = window.__cc.trail; return { me: { ...t.me }, day: t.day.t, cam: { ...t.cam }, spots: t.spots.map(s => ({ x: s.x, y: s.y, habitat: s.habitat, done: s.rec.done, supply: s.supply || null })), beams: t.beams.map(b => ({ x: b.x, y: b.y, found: b.found, used: b.used })) }; });
 const enter = async h => { await tap(h, h.page.locator('#map [data-go=forest]')); await h.page.waitForSelector('#field.trail .tme .avatar'); };
 /** put a finger on a world point (scrolling is the game's job, so only points on screen) */
 const press = async (h, wx, wy, ms = 0) => { const { page } = h; const t = await T(page), b = await page.locator('#field').boundingBox();
@@ -45,14 +45,14 @@ for (const vp of VIEWPORTS) test(`trail at ${vp.name}: walk to a rustling log, c
   // walk to the nearest forest log on this side of the creek and touch it
   const nearBank = p => page.evaluate(p => window.__cc.trail.side(p) < 0, p);
   let spot = null;
-  for (const s of start.spots.filter(s => s.habitat === 'forest').sort((a, b) => Math.hypot(a.x - moved.me.x, a.y - moved.me.y) - Math.hypot(b.x - moved.me.x, b.y - moved.me.y)))
+  for (const s of start.spots.filter(s => s.habitat === 'forest' && !s.supply).sort((a, b) => Math.hypot(a.x - moved.me.x, a.y - moved.me.y) - Math.hypot(b.x - moved.me.x, b.y - moved.me.y)))
     if (await nearBank(s)) { spot = s; break; }
-  spot ??= start.spots.filter(s => s.habitat === 'forest').sort((a, b) => Math.hypot(a.x - moved.me.x, a.y - moved.me.y) - Math.hypot(b.x - moved.me.x, b.y - moved.me.y))[0];   // some days every log is across the creek
+  spot ??= start.spots.filter(s => s.habitat === 'forest' && !s.supply).sort((a, b) => Math.hypot(a.x - moved.me.x, a.y - moved.me.y) - Math.hypot(b.x - moved.me.x, b.y - moved.me.y))[0];   // some days every log is across the creek
   for (let i = 0; i < 40 && !(await page.locator('#closeup:not([hidden])').count()); i++) {
     const t = await T(page), el = page.locator('.tspot.fresh').nth(0);
     const fb = await page.locator('#field').boundingBox(); if (!fb) { await page.waitForTimeout(200); continue; }   // the close-up has just opened
     const onScreen = Math.abs(spot.x - t.cam.x - vp.width / 2) < vp.width / 2 - 60 && spot.y - t.cam.y > 40 && spot.y - t.cam.y < fb.height - 40;
-    if (onScreen) { const b = await page.locator('#field').boundingBox(); await page.mouse.click(b.x + spot.x - t.cam.x, b.y + spot.y - t.cam.y); await page.waitForTimeout(900); }
+    if (onScreen) { await page.mouse.click(fb.x + spot.x - t.cam.x, fb.y + spot.y - t.cam.y); await page.waitForTimeout(900); }
     else await press(h, spot.x, spot.y, 600);
   }
   await page.waitForSelector('#closeup:not([hidden]) .crit');
