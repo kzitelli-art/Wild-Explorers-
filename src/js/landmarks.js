@@ -300,6 +300,41 @@ function skylineSvg(L) {
   return `<g class="tskyline" opacity=".92">${s}</g>`;
 }
 
+/** the old cider mill: a broad low shelf of schist sloping to the river, with a round trench cut into it
+    around a flat stone middle (a wooden wheel was rolled round it to crush apples). Spring bluebells and
+    yellow woodland poppies round its edge; a faint ghost of the wheel rolls round while he sits there. */
+function ciderMillSvg(L) {
+  const { x, y, w, h, rnd } = L, rx = w / 2, ry = h / 2, { cx, cy, r } = L.ring, rr = r, sea = L.season || 'spring';
+  let s = `<ellipse cx="${f(x + 8)}" cy="${f(y + 12)}" rx="${f(rx)}" ry="${f(ry)}" fill="rgba(0,0,0,.28)"/>`;
+  // the outcrop: darker and wetter toward the water (east), lighter where it rises from the bank
+  s += `<path d="${blob(x, y, rx, ry, rnd, 14, .1)}" fill="#6f6c64" stroke="#3e3b35" stroke-width="3"/>`;
+  s += `<path d="${blob(x + rx * .28, y + ry * .05, rx * .62, ry * .78, rnd, 12, .12)}" fill="#5f5c55" opacity=".8"/>`;
+  s += `<path d="${blob(x - rx * .2, y - ry * .08, rx * .72, ry * .74, rnd, 12, .1)}" fill="#8d8a80"/>`;
+  s += `<path d="${blob(x - rx * .32, y - ry * .22, rx * .42, ry * .4, rnd, 10, .12)}" fill="#a29e93" opacity=".8"/>`;
+  for (let i = 0; i < 9; i++) { const yy = y - ry * .7 + i * ry * .17, x0 = x - rx * .8 + rnd() * 20;     // the schist's layers, running down to the water
+    s += `<path d="M${f(x0)} ${f(yy)} q${f(rx * .5)} ${f(-8 + rnd() * 6)} ${f(rx * 1.3)} ${f(10 + rnd() * 8)}" stroke="#5a574f" stroke-width="1.6" fill="none" opacity=".45"/>`; }
+  for (let i = 0; i < 34; i++) { const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * .9;
+    s += `<circle cx="${f(x + Math.cos(a) * rx * d)}" cy="${f(y + Math.sin(a) * ry * d)}" r="${f(.9 + rnd() * .8)}" fill="#fbfbf4" opacity="${f(.5 + rnd() * .5)}"/>`; }   // mica glints
+  // the ring: a smooth rim to sit on, the trench, the flat stone in the middle
+  s += `<circle cx="${f(cx)}" cy="${f(cy + 4)}" r="${f(rr + 16)}" fill="rgba(0,0,0,.18)"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(rr + 16)}" fill="#b2ada1"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(rr + 16)}" fill="none" stroke="#7a766c" stroke-width="2"/>`;
+  s += `<path d="M${f(cx - rr - 12)} ${f(cy - 6)} A${f(rr + 12)} ${f(rr + 12)} 0 0 1 ${f(cx + rr * .5)} ${f(cy - rr - 9)}" stroke="#d2cdc0" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(rr)}" fill="none" stroke="#3f3c36" stroke-width="${f(rr * .38)}"/>`;
+  s += `<circle cx="${f(cx)}" cy="${f(cy + 2)}" r="${f(rr)}" fill="none" stroke="#2f2c28" stroke-width="${f(rr * .2)}" opacity=".7"/>`;
+  s += `<path d="M${f(cx - rr * .82)} ${f(cy + rr * .62)} A${f(rr * 1.02)} ${f(rr * 1.02)} 0 0 0 ${f(cx + rr * .82)} ${f(cy + rr * .62)}" stroke="#6a665e" stroke-width="2.5" fill="none" opacity=".8"/>`;
+  s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(rr * .78)}" fill="#a6a296"/><circle cx="${f(cx - rr * .15)}" cy="${f(cy - rr * .18)}" r="${f(rr * .48)}" fill="#bab5a9" opacity=".8"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(rr * .78)}" fill="none" stroke="#6f6b62" stroke-width="2"/>`;
+  s += `<rect x="${f(cx - 5)}" y="${f(cy - 5)}" width="10" height="10" rx="2" fill="#5a564e" opacity=".75"/>`;       // the socket where the wheel's post stood
+  // the ghost of the wheel: shown (faintly, rolling round) only while he sits here
+  s += `<g class="tghost" style="transform-origin:${f(cx)}px ${f(cy)}px"><path d="M${f(cx)} ${f(cy)} L${f(cx + rr)} ${f(cy)}" stroke="#d9c49a" stroke-width="5" stroke-linecap="round"/><rect x="${f(cx + rr - 7)}" y="${f(cy - 22)}" width="14" height="44" rx="6" fill="#c8a46a" stroke="#7a5a34" stroke-width="2"/><circle cx="${f(cx)}" cy="${f(cy)}" r="6" fill="#c8a46a"/></g>`;
+  // wildflowers round the landward edge (the park names bluebells, woodland poppy and passionflower here)
+  const n = sea === 'winter' ? 4 : sea === 'autumn' ? 8 : 22;
+  for (let i = 0; i < n; i++) { const a = Math.PI * (.45 + rnd() * 1.1), d = 1.02 + rnd() * .14, px = x + Math.cos(a) * rx * d, py = y + Math.sin(a) * ry * d, k = rnd();
+    if (sea === 'winter' || sea === 'autumn' && k < .6) s += `<path d="M${f(px)} ${f(py)} l-4 -3 l4 -4 l4 4Z" fill="${pick(rnd, ['#9a6a3a', '#b8843a'])}" opacity=".8"/>`;
+    else if (k < .5 && sea === 'spring') s += `<path d="M${f(px)} ${f(py + 6)} q-1 -8 2 -14" stroke="#4f7a3a" stroke-width="1.6" fill="none"/>${[0, 1, 2].map(j => `<ellipse cx="${f(px + 2 + j * 2.6)}" cy="${f(py - 8 + j * 4)}" rx="2.6" ry="3.4" fill="#6f84d8"/>`).join('')}`;
+    else if (k < .82 || sea !== 'summer') s += `${[0, 90, 180, 270].map(t => `<ellipse cx="${f(px)}" cy="${f(py - 4)}" rx="2.8" ry="4.2" fill="#f2c230" transform="rotate(${t} ${f(px)} ${f(py)})"/>`).join('')}<circle cx="${f(px)}" cy="${f(py)}" r="1.8" fill="#c8862a"/>`;
+    else s += `${[...Array(8)].map((_, t) => `<ellipse cx="${f(px)}" cy="${f(py - 5)}" rx="1.6" ry="5" fill="#eae2f4" transform="rotate(${t * 45} ${f(px)} ${f(py)})"/>`).join('')}<circle cx="${f(px)}" cy="${f(py)}" r="3" fill="#7a4aa8"/>`; }
+  return s;
+}
+
 /* ---------- the kinds ---------- */
 /* layer: 'under' is drawn before the paths (fields), 'over' after them (water, boardwalk), 'stand' stands up.
    solid(L): where he cannot walk. keep(L): where no random log, tree or flower is put. */
@@ -315,6 +350,10 @@ export const KINDS = {
   boardwalk: { layer: 'over', size: [220, 220], draw: boardwalkSvg, keep: L => ell(L.x, L.y, L.w / 2 + 40, L.w / 2 + 40),
     trees: L => [[-.15, -.05], [.12, .18]].map(([tx, ty], i) => ({ x: L.x + tx * L.w, y: L.y + ty * L.w, r: 52 + i * 8, tone: 0, look: 'cypress' })) },
   skyline: { layer: 'over', size: [240, 300], draw: skylineSvg, keep: () => null },
+  /* a stone ring at the river's edge he can sit on (sit: {say, source}); dry to stand on even over the mud; fish from its river side */
+  'cider-mill': { layer: 'over', size: [300, 210], draw: ciderMillSvg, keep: L => ell(L.x, L.y, L.w / 2 + 50, L.h / 2 + 50),
+    prep: L => { const r = L.ring || 40; L.ring = { cx: L.x - L.w * .12, cy: L.y - L.h * .04, r }; L.seat = ell(L.ring.cx, L.ring.cy, r + 22, r + 22); L.dry = ell(L.x, L.y, L.w / 2 - 6, L.h / 2 - 6);
+      L.sitAt = { x: L.ring.cx + r * .95, y: L.ring.cy + r * .35 }; L.fishAt = { x: L.ring.cx + r + 62, y: L.ring.cy - 6 }; } },
   hives: { layer: 'stand', size: [200, 82], keep: L => rect(L.x - L.w / 2 - 30, L.y - 80, L.x + L.w / 2 + 30, L.y + 30),
     solid: L => rect(L.x - L.w / 2 + 8, L.y - 50, L.x + L.w / 2 - 8, L.y - 2), draw: L => BUILDINGS.hives(L) },
   building: { layer: 'stand', size: null, draw: L => (BUILDINGS[L.look] || BUILDINGS.shed)(L),
@@ -333,12 +372,14 @@ export const KINDS = {
 };
 
 /** turn a trail's landmark list into placed things, in trail pixels */
-export function placeLandmarks(list, W, H) {
+export function placeLandmarks(list, W, H, bank = null) {
   return (list || []).map((d, i) => {
     const K = KINDS[d.kind]; if (!K || !Array.isArray(d.at)) return null;
     const L = { ...d, K, i, x: d.at[0] * W, y: d.at[1] * H, rnd: mulberry(hash(d.kind + ':' + d.at.join(','))) };
+    if (d.atBank != null && bank) L.x = bank(L.y) + d.atBank;            // set against the river's bank, wherever the bank runs
     [L.w, L.h] = d.size || (d.kind === 'building' ? bsize[d.look] : K.size) || [200, 200];
     if (d.kind === 'hives') { L.w = Math.ceil((d.n || 10) / 2) * 34 + 30; L.h = 82; }
+    if (K.prep) K.prep(L);
     L.solid = K.solid ? K.solid(L) : null; L.keep = K.keep(L);
     return L;
   }).filter(Boolean);

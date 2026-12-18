@@ -206,6 +206,7 @@ export function avatar(look = {}, st = S, size = 180, { pet = false, head = fals
   ${(HAIR_BACK[L.hairStyle] || HAIR_BACK[0])(hr)}
   ${backPk ? PACKS[backPk]() : ''}
   <g class="g-legs">${leg(0, '#4a5a6b')}${leg(23, '#4a5a6b')}<g class="g-boots">${boot(0)}${boot(23)}</g></g>
+  ${trail ? `<g class="g-sit">${[0, 23].map(dx => `<rect x="${39 + dx}" y="108" width="19" height="26" rx="8" fill="#4a5a6b"/><rect x="${52 + dx}" y="110" width="6" height="22" rx="3" fill="${SH}"/><ellipse cx="${48.5 + dx}" cy="114" rx="7" ry="4" fill="#6a7a8b" opacity=".6"/>`).join('')}<g transform="translate(0 -18)">${boot(0)}${boot(23)}</g></g>` : ''}
   <rect x="34" y="66" width="52" height="54" rx="14" fill="#e8dcc0"/><path d="M60 70 L60 112" stroke="rgba(0,0,0,.15)" stroke-width="1"/><circle cx="60" cy="80" r="1.3" fill="#b8a888"/><circle cx="60" cy="91" r="1.3" fill="#b8a888"/><circle cx="60" cy="102" r="1.3" fill="#b8a888"/>
   ${wadersMenu ? waderLegs('g-waders') : trail && G.waders ? waderLegs('g-waders g-wet') : ''}
   <g class="g-vest"><path d="M34 80 Q34 66 48 66 L53 66 L53 120 L34 120Z M86 80 Q86 66 72 66 L67 66 L67 120 L86 120Z" fill="${vs}"/>

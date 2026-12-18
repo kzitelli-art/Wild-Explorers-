@@ -130,10 +130,9 @@
    },
    {
     "site": "bartrams-hole-cider",
-    "at": 0.585,
-    "label": "Cider mill rocks",
-    "on": "rocks",
-    "trench": true
+    "at": 0.6,
+    "label": "Old cider mill",
+    "on": "cider-mill"
    },
    {
     "site": "bartrams-hole-pier",
@@ -415,7 +414,7 @@
    {
     "kind": "garden",
     "at": [
-     0.44,
+     0.43,
      0.535
     ],
     "size": [
@@ -635,6 +634,23 @@
     ],
     "n": 3,
     "r": 56
+   },
+   {
+    "kind": "cider-mill",
+    "at": [
+     0.6,
+     0.6
+    ],
+    "atBank": 24,
+    "size": [
+     270,
+     200
+    ],
+    "ring": 56,
+    "sit": {
+     "say": "The old cider mill. Long ago, people rolled a wooden wheel around this stone ring to crush apples for cider.",
+     "source": "https://www.bartramsgarden.org/explore/"
+    }
    }
   ],
   "water": "bartrams-wetland"

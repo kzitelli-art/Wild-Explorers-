@@ -82,13 +82,14 @@ const keptAt = (x, y, pad = 0) => (!!RIV && x > RIV.bank(y) - pad) || wallAt(x, 
 T.wallAt = (x, y) => wallAt(x, y); T.inRiver = (x, y) => inRiver(x, y);
 const nearPath = (p, extra) => PATHS.some(q => q.at.some(s => Math.hypot(s.x - p.x, s.y - p.y) < q.w / 2 + extra));
 function prepWorld() {
-  LM = placeLandmarks(WD.landmarks, W, H);
-  PATHS = (WD.paths || []).map(p => { const pts = p.pts.map(([x, y]) => [x * W, y * H]), style = p.style || 'dirt'; return { style, w: p.w || PATH_W[style] || 30, d: smooth(pts), at: sample(pts) }; });
   T.tide = WD.river ? (T.tideFix != null ? { k: T.tideFix, rising: true } : tideAt()) : null;
   RIV = WD.river ? riverOf(WD.river, T.tide) : null;
+  LM = placeLandmarks(WD.landmarks, W, H, RIV && RIV.bank);
+  if (LM.length) { const season = conditions(T.region).season; LM.forEach(L => { L.season = season; }); }
+  PATHS = (WD.paths || []).map(p => { const pts = p.pts.map(([x, y]) => [x * W, y * H]), style = p.style || 'dirt'; return { style, w: p.w || PATH_W[style] || 30, d: smooth(pts), at: sample(pts) }; });
   const ck = WD.camp && CAMP_KINDS[WD.camp]; campSolid = ck && ck.solid ? ck.solid(CAMP) : null;
-  DRY = [];
-  T.riv = RIV; T.landmarks = LM.map(L => L.look ? `${L.kind}:${L.look}` : L.kind);   // for tests
+  DRY = LM.filter(L => L.dry).map(L => L.dry);                       // a landmark he can stand on over the mud (the cider mill's rock)
+  T.riv = RIV; T.landmarks = LM.map(L => L.look ? `${L.kind}:${L.look}` : L.kind); T.lms = LM;   // for tests
 }
 
 /* ---------- laying out a day ---------- */
@@ -107,7 +108,8 @@ function layout() {
       && !LM.some(M => M !== L && M.keep && inside(M.keep, p.x, p.y, 10)) && lmTrees.every(q => dist(p, q) > 34))) { t.season = season; lmTrees.push(t); taken.push({ x: t.x, y: t.y, r: t.r * .55 }); }
   // fishing spots on a river: a pier out past the mudflat, or rocks at the edge, at the places the data names
   const riverHoles = [], riverSpots = [];
-  if (WD.fish && RIV && WD.holes) WD.holes.forEach(h => { const y = h.at * H, b = RIV.bank(y), m = RIV.mud(y);
+  if (WD.fish && RIV && WD.holes) WD.holes.forEach(h => { const y = h.at * H, b = RIV.bank(y), m = RIV.mud(y), on = h.on && LM.find(L => L.kind === h.on && L.fishAt);
+    if (on) { const p = { ...on.fishAt }; taken.push({ ...p, r: 90 }); riverSpots.push({ ...p, type: h.site, habitat: WD.fish, fishing: true, label: h.label, rock: true }); return; }   // fish from a landmark (the cider mill)
     if (h.on === 'rocks') { const shape = ell(b + m * .55, y, m * .55 + 56, 50); DRY.push(shape); riverHoles.push({ kind: 'rocks', shape, trench: !!h.trench });
       const p = { x: shape.cx + shape.rx * .3, y: y - 12 }; taken.push({ ...p, r: 90 }); riverSpots.push({ ...p, type: h.site, habitat: WD.fish, fishing: true, label: h.label, rock: true }); return; }
     const half = h.half || 40, r = rect(b - 40, y - half, b + m + (h.pier || 70), y + half); DRY.push(r); riverHoles.push({ kind: 'pier', rect: r, style: h.style || 'wood' });
@@ -342,6 +344,7 @@ function build() {
     if (T.spots.some(s => under(t, s)) || T.beams.some(b => under(t, b))) t.el.classList.add('thin'); });
   meEl = ent('tme', T.me.x, T.me.y, `<span class="tsh"></span><span class="tbody">${avatar(S.profile.look, S, 82, { trail: true })}</span><span class="tbubble"></span>`, T.me.y);
   meEl.style.left = meEl.style.top = '0';
+  T.sitting = null; stillT = 0;                                    // a fresh drawing of him stands up
   T.pet = { x: T.me.x - 40, y: T.me.y + 4 };
   const pk = wornPet(S.profile.look);
   petEl = pk ? ent('tpet', 0, 0, `<span class="tbody">${petSvg(pk, 46)}</span>`, T.me.y) : null;
@@ -450,13 +453,15 @@ function tick(now) {
 
   const vw = patchEl.clientWidth, vh = patchEl.clientHeight;
   const lead = T.target ? Math.min(1, dist(me, T.target) / 200) : 0, ld = T.target ? Math.atan2(T.target.y - me.y, T.target.x - me.x) : 0;   // look ahead where he is going
-  const wx = Math.max(0, Math.min(W - vw, me.x + Math.cos(ld) * lead * vw * .18 - vw / 2)), wy = Math.max(0, Math.min(H - vh, me.y + Math.sin(ld) * lead * vh * .16 - vh * .56));
+  const look = T.sitting ? T.sitting.look : 0;                       // sitting: the camera eases over to take in the river
+  const wx = Math.max(0, Math.min(W - vw, me.x + Math.cos(ld) * lead * vw * .18 - vw / 2 + look * Math.min(vw * .14, 160))), wy = Math.max(0, Math.min(H - vh, me.y + Math.sin(ld) * lead * vh * .16 - vh * .56));
   const ck = T.camSet ? Math.min(1, dt * 3.5) : 1; T.camSet = true;
   T.cam.x += (wx - T.cam.x) * ck; T.cam.y += (wy - T.cam.y) * ck;
   if (vw > W) T.cam.x = (W - vw) / 2; if (vh > H) T.cam.y = (H - vh) / 2;
   world.style.transform = `translate3d(${-T.cam.x.toFixed(1)}px,${-T.cam.y.toFixed(1)}px,0)`;
   meEl.style.transform = `translate3d(${me.x.toFixed(1)}px,${me.y.toFixed(1)}px,0)`;
   meEl.style.zIndex = Math.round(me.y);
+  sitCheck(walking, dt);
   meEl.classList.toggle('walk', walking); meEl.classList.toggle('wet', wet); meEl.classList.toggle('left', me.face < 0);
   meEl.classList.toggle('atfish', !wet && T.spots.some(s => s.fishing && dist(s, me) < 150));   // by a fishing spot his rod is in his hand
   if (petEl) {                                       // the companion trots along a little behind
@@ -474,6 +479,26 @@ function tick(now) {
     buddyEl.style.transform = `translate3d(${B.x.toFixed(1)}px,${B.y.toFixed(1)}px,0)`; buddyEl.style.zIndex = Math.round(B.y);
     buddyEl.firstChild.firstChild.style.transform = `rotate(${B.a.toFixed(0)}deg)`;
     buddyEl.classList.toggle('walk', d > gap + 2);
+  }
+}
+
+/* ---------- sitting down on a landmark that has a seat (the old cider mill) ---------- */
+let stillT = 0;
+function sitCheck(walking, dt) {
+  stillT = walking || T.target ? 0 : stillT + dt;
+  const L = stillT > .35 ? LM.find(M => M.sit && M.seat && inside(M.seat, T.me.x, T.me.y)) : null;
+  if (L && L.sitAt && !T.sitting && dist(T.me, L.sitAt) > 8) { T.target = { ...L.sitAt }; T.path = [T.target]; stillT = 0; return; }   // settle onto the rim, facing the river
+  if ((T.sitting && T.sitting.L) === (L || undefined) || (!T.sitting && !L)) return;
+  T.sitting = L ? { L, look: RIV ? 1 : Math.sign(W / 2 - T.me.x) || 1 } : null;       // face the river (east, the only river side so far)
+  meEl.classList.toggle('sit', !!L); patchEl.classList.toggle('sitting', !!L);
+  if (L) T.me.face = T.sitting.look;
+  patchEl.querySelectorAll('.tplaque').forEach(n => n.remove());
+  const key = L && `${T.seed}/${L.kind}`;
+  if (L && L.sit.say && !(T.plaques || (T.plaques = new Set())).has(key)) {            // the plaque once a visit
+    T.plaques.add(key);
+    const el = document.createElement('div'); el.className = 'tplaque'; el.setAttribute('role', 'status');
+    el.innerHTML = `${spk(L.sit.say)}<span>${esc(L.sit.say)}</span>`;
+    patchEl.appendChild(el); setTimeout(() => { el.classList.add('off'); setTimeout(() => el.remove(), 400); }, 9000);
   }
 }
 
@@ -634,7 +659,7 @@ export function enterTrail(region, areaId = 'home', from = null) {
   const back = from && WD.links.find(l => l.to === from);
   if (back) { const p = signAt(back); T.me = { x: Math.max(70, Math.min(W - 70, p.x + (back.edge === 'west' ? 90 : back.edge === 'east' ? -90 : 0))), y: Math.max(130, Math.min(H - 90, p.y + (back.edge === 'north' ? 90 : back.edge === 'south' ? -90 : 0))), face: 1 }; }
   else if (T.area !== areaId) T.me = { x: CAMP.x + 70, y: CAMP.y + 30, face: 1 };
-  T.area = areaId;
+  T.area = areaId; T.plaques = new Set(); T.sitting = null; stillT = 0;
   const key = region.id + '/' + areaId;
   if (!world || T.built !== key) { layout(); build(); T.built = key; teach(); }
   else { layout(); build(); }

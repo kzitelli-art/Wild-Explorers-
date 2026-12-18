@@ -12,3 +12,19 @@
 .tbee{animation:tbee 1.3s ease-in-out infinite alternate;transform-box:fill-box}
 @keyframes tbee{to{transform:translate(6px,-5px)}}
 @media (prefers-reduced-motion:reduce){.tlap,.tbee{animation:none}}
+/* sitting on a seat landmark (the old cider mill): knees up, a little lower, no bob; the ghost of the wheel rolls round */
+.tme .avatar .g-sit{display:none}
+.tme.sit .avatar .g-sit{display:inline}
+.tme.sit .avatar .g-legs{display:none}
+.tme.sit .tbody svg{transform:translateY(9%);animation:none}
+.tme.sit .tsh{width:56px;left:-28px}
+.tghost{opacity:0;transition:opacity 1.2s;transform-box:view-box}
+.field.sitting .tghost{opacity:.4;animation:tghost 14s linear infinite}
+@keyframes tghost{to{transform:rotate(360deg)}}
+.tplaque{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(calc(100% - 24px),520px);box-sizing:border-box;
+  background:#f4ead2;color:#2b2620;border:3px solid #8a6239;border-radius:12px;padding:10px 14px;font:600 16px/1.35 var(--read);box-shadow:0 6px 16px rgba(0,0,0,.35);
+  animation:tplaque .5s cubic-bezier(.3,1.3,.5,1) both}
+.tplaque .spk{flex:none}
+.tplaque.off{opacity:0;transition:opacity .4s}
+@keyframes tplaque{from{opacity:0;transform:translate(-50%,-10px)}}
+@media (prefers-reduced-motion:reduce){.field.sitting .tghost{animation:none}}
