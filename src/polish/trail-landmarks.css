@@ -28,3 +28,19 @@
 .tplaque.off{opacity:0;transition:opacity .4s}
 @keyframes tplaque{from{opacity:0;transform:translate(-50%,-10px)}}
 @media (prefers-reduced-motion:reduce){.field.sitting .tghost{animation:none}}
+/* standing up on a tower's deck (sit.pose 'up'): lifted onto the deck, no shadow on the ground */
+.tme.perch .tbody{transform:translate(-50%,calc(-92% - var(--lift,0px)))}
+.tme.perch.left .tbody{transform:translate(-50%,calc(-92% - var(--lift,0px))) scaleX(-1)}
+.tme.perch .tsh{display:none}
+.tme.perch .tbody svg{animation:none}
+/* planes crossing the sky (planes in the trail data); scenery only */
+.tplane{position:absolute;left:0;top:0;z-index:45;width:0;height:0;pointer-events:none;will-change:transform}
+.tplane span{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.tplane .tplsh{transform:translate(calc(-50% + 70px),calc(-50% + 120px));opacity:.14;filter:brightness(0)}
+.tplane svg{display:block;width:min(300px,64vw);height:auto}
+.tbeacon{animation:twinkle 1.1s infinite ease-in-out}
+.tlight{transition:fill 1.2s}
+.evening .tlight{fill:#ffd860}
+@media (prefers-reduced-motion:reduce){.tplane{display:none}.tbeacon{animation:none}}
+/* a fishing spot on a bank that faces west: the rod and bobber point the other way */
+.tspot.tfish.tflip svg{transform:scaleX(-1)}

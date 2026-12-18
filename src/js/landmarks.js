@@ -19,8 +19,18 @@ const pick = (r, a) => a[Math.floor(r() * a.length)];
 /* ---------- shapes: where he cannot walk, and where nothing random goes ---------- */
 export const rect = (x0, y0, x1, y1) => ({ t: 'rect', x0, y0, x1, y1 });
 export const ell = (cx, cy, rx, ry) => ({ t: 'ell', cx, cy, rx, ry });
+const bbox = pts => ({ x0: Math.min(...pts.map(p => p[0])), y0: Math.min(...pts.map(p => p[1])), x1: Math.max(...pts.map(p => p[0])), y1: Math.max(...pts.map(p => p[1])) });
+/** a polygon (a lake), and a line with a half-width (a creek, a boardwalk, a highway) */
+export const poly = pts => ({ t: 'poly', pts, ...bbox(pts) });
+export const line = (pts, half) => ({ t: 'line', pts, half, ...bbox(pts) });
+const segD = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
+const edgeD = (pts, x, y, closed) => { let m = Infinity; for (let i = 0; i < pts.length - (closed ? 0 : 1); i++) m = Math.min(m, segD(x, y, pts[i], pts[(i + 1) % pts.length])); return m; };
+const pip = (pts, x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
 export function inside(s, x, y, pad = 0) {
   if (!s) return false;
+  if (Array.isArray(s)) return s.some(q => inside(q, x, y, pad));
+  if (s.t === 'poly') { if (x < s.x0 - pad || x > s.x1 + pad || y < s.y0 - pad || y > s.y1 + pad) return false; return pip(s.pts, x, y) || (pad > 0 && edgeD(s.pts, x, y, true) < pad); }
+  if (s.t === 'line') { const h = s.half + pad; if (x < s.x0 - h || x > s.x1 + h || y < s.y0 - h || y > s.y1 + h) return false; return edgeD(s.pts, x, y, false) < h; }
   if (s.t === 'rect') return x > s.x0 - pad && x < s.x1 + pad && y > s.y0 - pad && y < s.y1 + pad;
   return ((x - s.cx) / (s.rx + pad)) ** 2 + ((y - s.cy) / (s.ry + pad)) ** 2 < 1;
 }
@@ -132,6 +142,7 @@ export function stoneHouseSvg() {
 /* the camps a world can have: the picture, where its door is, and whether he walks round it */
 export const CAMP_KINDS = {
   'stone-house': { svg: stoneHouseSvg, fire: false, solid: c => rect(c.x - 94, c.y - 44, c.x + 94, c.y + 20) },
+  'visitor-center': { svg: () => visitorSvg(), fire: false, solid: c => rect(c.x - 178, c.y - 50, c.x + 178, c.y + 18) },
 };
 
 /* ---------- standing buildings (anchored at the middle of their base) ---------- */
@@ -160,6 +171,7 @@ const BUILDINGS = {
      ${[30, 48, 66, 84, 102, 120].map(x => `<path d="M${x} 50 V100 M${x} 50 L${x + (x - 75) * .25} 18" stroke="#f4f4ee" stroke-width="2"/>`).join('')}<path d="M12 74 H138" stroke="#f4f4ee" stroke-width="2"/>
      ${[[24, 92], [56, 90], [92, 92], [124, 90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#5f9a4a" opacity=".8"/>`).join('')}
      <rect x="12" y="50" width="126" height="50" fill="none" stroke="#8a9a98" stroke-width="1.5"/>`),
+  visitor: L => visitorSvg(),
   /* a farm tool shed */
   shed: L => stand(90, 80, `<ellipse cx="45" cy="74" rx="42" ry="6" fill="rgba(0,0,0,.25)"/>
      <rect x="12" y="34" width="66" height="40" fill="#8a5a36" stroke="#3b2414" stroke-width="2.5"/>${[22, 32, 42, 52, 62].map(x => `<path d="M${x} 34 V74" stroke="#6e4528" stroke-width="1.5"/>`).join('')}
@@ -174,7 +186,7 @@ const BUILDINGS = {
     const bees = [...Array(9)].map((_, i) => `<circle class="tbee" cx="${20 + (i * 37) % (w - 30)}" cy="${6 + (i * 13) % 24}" r="2.2" fill="#f2c230" stroke="#3a2a10" stroke-width=".8" style="animation-delay:-${(i * .37).toFixed(2)}s"/>`).join('');
     return stand(w, 82, `<ellipse cx="${w / 2}" cy="74" rx="${w / 2 - 4}" ry="8" fill="rgba(0,0,0,.22)"/>${s}${bees}`); },
 };
-const bsize = { stables: [300, 160], boathouse: [190, 150], greenhouse: [150, 110], shed: [90, 80] };
+const bsize = { visitor: [380, 170], stables: [300, 160], boathouse: [190, 150], greenhouse: [150, 110], shed: [90, 80] };
 
 /* ---------- ground pieces ---------- */
 /** the meadow: tall gold-green grasses and wildflowers */
@@ -335,6 +347,122 @@ function ciderMillSvg(L) {
   return s;
 }
 
+/* ---------- water and ways drawn from point lists (Heinz: the impoundment, Darby Creek, the boardwalks, I-95) ---------- */
+const ring = pts => 'M' + pts.map(p => `${f(p[0])} ${f(p[1])}`).join(' L') + 'Z';
+const open = pts => 'M' + pts.map(p => `${f(p[0])} ${f(p[1])}`).join(' L');
+/** points every `step` along a ring or a line, with the direction there */
+function along(pts, step, closed) {
+  const out = [], n = pts.length - (closed ? 0 : 1);
+  for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (let t = 0; t < l; t += step) out.push({ x: a[0] + (b[0] - a[0]) * t / l, y: a[1] + (b[1] - a[1]) * t / l, nx: -(b[1] - a[1]) / l, ny: (b[0] - a[0]) / l }); }
+  return out;
+}
+const tuft = (x, y, l, c) => `<path d="M${f(x)} ${f(y)} l-3 ${f(-l)} M${f(x)} ${f(y)} l2 ${f(-l * .9)} M${f(x)} ${f(y)} l6 ${f(-l * .7)}" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`;
+/** a still lake (non-tidal, like the impoundment): reeds round a ragged edge, shallows, islands of marsh, ripples */
+function lakeSvg(L) {
+  const { pts, rnd } = L, d = ring(pts), id = 'lk' + L.i, fringe = L.fringe == null ? 18 : L.fringe;
+  let s = `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>`;
+  s += `<path d="${d}" fill="#7d9a64" stroke="#7d9a64" stroke-width="${fringe * 2}" stroke-linejoin="round"/>`;
+  s += `<path d="${d}" fill="#5f8f96"/><g clip-path="url(#${id})"><path d="${d}" fill="none" stroke="#86b4ae" stroke-width="40" stroke-linejoin="round" opacity=".85"/><path d="${d}" fill="none" stroke="#a9cbc0" stroke-width="12" stroke-linejoin="round" opacity=".7"/>`;
+  const b = bbox(pts);
+  for (let i = 0; i < (b.x1 - b.x0) * (b.y1 - b.y0) / 9000; i++) { const x = b.x0 + rnd() * (b.x1 - b.x0), y = b.y0 + rnd() * (b.y1 - b.y0);
+    if (pip(pts, x, y)) s += rnd() < .7 ? `<path d="M${f(x)} ${f(y)} q10 -4 20 0 q10 4 20 0" stroke="#d4e8e4" stroke-width="2" fill="none" opacity=".45"/>` : `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(8 + rnd() * 6)}" ry="${f(5 + rnd() * 4)}" fill="#4f8a44" opacity=".85"/>`; }
+  s += '</g>';
+  for (const p of along(pts, 22, true)) { const o = rnd() * fringe; s += tuft(p.x - p.nx * o, p.y - p.ny * o, 12 + rnd() * 14, pick(rnd, ['#4f7a42', '#8aa860', '#a9b878', '#5f8a4a', '#c8b878'])); }
+  for (const q of L.isl || []) { s += `<path d="${ring(q)}" fill="#7f9c5c" stroke="#6a8a4c" stroke-width="6" stroke-linejoin="round"/>`;
+    for (const p of along(q, 18, true)) s += tuft(p.x + (rnd() - .5) * 10, p.y + (rnd() - .5) * 10, 12 + rnd() * 12, pick(rnd, ['#4f7a42', '#8aa860', '#a9b878'])); }
+  return s;
+}
+/** a tidal creek: reedy banks, a mud band the tide covers and uncovers, brown water that flows both ways */
+function creekSvg(L) {
+  const { pts, rnd } = L, w = L.w || 70, mud = L.mud || 26, k = L.tidal && L.tide ? L.tide.k : 1, d = smooth(pts);
+  let s = `<path d="${d}" fill="none" stroke="#6f8f5a" stroke-width="${w + mud * 2 + 30}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += `<path d="${d}" fill="none" stroke="#7d6c50" stroke-width="${w + mud * 2}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#6a5a42" stroke-width="${w + mud}" stroke-linecap="round" opacity=".8"/>`;
+  s += `<path d="${d}" fill="none" stroke="#5d7f73" stroke-width="${f(w + mud * 2 * k)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#4f7069" stroke-width="${f(w * .45)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += `<path d="${d}" fill="none" stroke="#b8cfc4" stroke-width="3" opacity=".5" class="tlap" stroke-dasharray="40 30"/>`;
+  s += `<path d="${d}" class="flowline${L.tide && L.tide.rising ? ' up' : ''}" style="stroke-width:2.4;animation-duration:3.4s"/>`;
+  for (const p of along(pts, 26, false)) for (const sd of [1, -1]) { const o = w / 2 + mud + 4 + rnd() * 12; s += tuft(p.x + p.nx * o * sd, p.y + p.ny * o * sd, 12 + rnd() * 14, pick(rnd, ['#4f7a42', '#8aa860', '#a9b878', '#c8b878'])); }
+  return s;
+}
+/** a plank boardwalk with rails, out over water and marsh */
+function walkwaySvg(L) {
+  const d = open(L.pts), w = L.w || 46;
+  return `<path d="${d}" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="${w + 8}" stroke-linejoin="round" transform="translate(5 8)"/>
+   <path d="${d}" fill="none" stroke="#4a3220" stroke-width="${w + 8}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#a37a4e" stroke-width="${w}" stroke-linejoin="round"/>
+   <path d="${d}" fill="none" stroke="#6a4a2c" stroke-width="${w}" stroke-dasharray="2 9" stroke-linejoin="round"/>
+   <path d="${d}" fill="none" stroke="#c9a676" stroke-width="${w - 12}" stroke-linejoin="round" opacity=".25"/>`;
+}
+/** the wooden observation tower: legs, a zig-zag of stairs, an open deck with a rail */
+function towerSvg(L) {
+  return stand(150, 240, `<ellipse cx="75" cy="232" rx="64" ry="9" fill="rgba(0,0,0,.3)"/>
+   ${[22, 128].map(x => `<rect x="${x - 5}" y="70" width="10" height="164" fill="#6e4f30" stroke="#3b2814" stroke-width="2"/>`).join('')}
+   ${[50, 100].map(x => `<rect x="${x - 4}" y="74" width="8" height="160" fill="#5e4228"/>`).join('')}
+   ${[100, 150, 200].map(y => `<path d="M22 ${y} L128 ${y + 40} M128 ${y} L22 ${y + 40}" stroke="#5e4228" stroke-width="4"/>`).join('')}
+   <path d="M34 228 L116 186 L34 144 L116 102" fill="none" stroke="#a37a4e" stroke-width="12" stroke-linejoin="round"/><path d="M34 228 L116 186 L34 144 L116 102" fill="none" stroke="#6a4a2c" stroke-width="12" stroke-dasharray="2 7"/>
+   <rect x="6" y="62" width="138" height="16" rx="2" fill="#a37a4e" stroke="#3b2814" stroke-width="3"/>
+   <path d="M8 62 V34 H142 V62 M8 46 H142" fill="none" stroke="#5e4228" stroke-width="4"/>${[30, 52, 75, 98, 120].map(x => `<path d="M${x} 34 V62" stroke="#5e4228" stroke-width="3"/>`).join('')}
+   <path d="M2 34 L75 6 L148 34Z" fill="#5f6f4a" stroke="#2f3626" stroke-width="3" stroke-linejoin="round"/><path d="M75 6 V34" stroke="#2f3626" stroke-width="2"/>`);
+}
+/** the visitor centre (the Cusano Environmental Education Center): long and low, wood and glass under a green roof */
+const visitorSvg = () => stand(380, 170, `<ellipse cx="190" cy="160" rx="184" ry="10" fill="rgba(0,0,0,.28)"/>
+   <rect x="20" y="70" width="340" height="88" fill="#a7825a" stroke="#4a3220" stroke-width="3"/>${[...Array(17)].map((_, i) => `<path d="M${30 + i * 20} 70 V158" stroke="#8e6c48" stroke-width="2"/>`).join('')}
+   <rect x="128" y="76" width="124" height="82" fill="#9fc4cc" stroke="#e8e2d0" stroke-width="3"/>${[159, 190, 221].map(x => `<path d="M${x} 76 V158" stroke="#e8e2d0" stroke-width="3"/>`).join('')}<path d="M128 116 H252" stroke="#e8e2d0" stroke-width="3"/>
+   <rect class="lw" x="40" y="96" width="60" height="30" fill="#3b4452" stroke="#e8e2d0" stroke-width="2.5"/><rect class="lw" x="280" y="96" width="60" height="30" fill="#3b4452" stroke="#e8e2d0" stroke-width="2.5"/>
+   <path d="M4 76 L40 30 L340 30 L376 76Z" fill="#5f8a5a" stroke="#2f4a2c" stroke-width="3" stroke-linejoin="round"/>${[...Array(15)].map((_, i) => `<path d="M${62 + i * 18} 31 L${50 + i * 19.6} 75" stroke="#4f7a4a" stroke-width="2"/>`).join('')}
+   <rect x="170" y="128" width="40" height="30" fill="#3b2a1c"/>`);
+/** a car park, cars seen from above */
+function lotSvg(L) {
+  const { x, y, w, h, rnd } = L, x0 = x - w / 2, y0 = y - h / 2;
+  let s = `<rect x="${f(x0)}" y="${f(y0)}" width="${f(w)}" height="${f(h)}" rx="8" fill="#8d8a84" stroke="#6f6c66" stroke-width="4"/>`;
+  for (let yy = y0 + 10; yy < y0 + h - 30; yy += 64) for (let xx = x0 + 14; xx < x0 + w - 24; xx += 34) { s += `<path d="M${f(xx)} ${f(yy)} V${f(yy + 44)}" stroke="#e8e6de" stroke-width="2"/>`;
+    if (rnd() < .45) s += `<rect x="${f(xx + 6)}" y="${f(yy + 4)}" width="22" height="38" rx="7" fill="${pick(rnd, ['#d8322a', '#2a6ad8', '#e8e8e8', '#3a3a3a', '#f2c230', '#6a8a9a'])}"/><rect x="${f(xx + 9)}" y="${f(yy + 12)}" width="16" height="10" rx="2" fill="#2b3440" opacity=".8"/>`; }
+  return s;
+}
+/** a highway on its bank: lanes, dashes, a few cars and trucks; underpasses where a trail goes beneath */
+function highwaySvg(L) {
+  const { pts, rnd } = L, w = L.w || 110, d = smooth(pts);
+  let s = `<path d="${d}" fill="none" stroke="#8a9a6a" stroke-width="${w + 46}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#5a5a5c" stroke-width="${w + 10}" stroke-linejoin="round"/>
+   <path d="${d}" fill="none" stroke="#45464a" stroke-width="${w}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#c9c6bc" stroke-width="5" stroke-linejoin="round"/>`;
+  for (const o of [-.27, .27]) s += `<path d="${d}" fill="none" stroke="#e8e6de" stroke-width="2.2" stroke-dasharray="18 22" transform="translate(0 ${f(o * w)})" opacity=".7"/>`;
+  for (const p of along(pts, 140, false)) if (rnd() < .55) { const truck = rnd() < .3, o = (rnd() < .5 ? -1 : 1) * w * (.14 + rnd() * .22), a = Math.atan2(p.ny, p.nx) * 180 / Math.PI + 90;
+    s += `<g transform="translate(${f(p.x + p.nx * o)} ${f(p.y + p.ny * o)}) rotate(${f(a)})"><rect x="${truck ? -26 : -14}" y="-8" width="${truck ? 52 : 28}" height="16" rx="4" fill="${pick(rnd, truck ? ['#e8e8e8', '#d8d0c0'] : ['#d8322a', '#2a6ad8', '#e8e8e8', '#3a3a3a', '#f2c230'])}"/>${truck ? '' : '<rect x="0" y="-6" width="8" height="12" rx="2" fill="#2b3440" opacity=".7"/>'}</g>`; }
+  for (const u of L.under || []) s += `<rect x="${f(u.at[0] * L.W - (u.w || 70) / 2)}" y="${f(u.at[1] * L.H - w)}" width="${u.w || 70}" height="${f(w * 2)}" fill="#2a2a2c" opacity=".55"/><rect x="${f(u.at[0] * L.W - (u.w || 70) / 2 + 8)}" y="${f(u.at[1] * L.H - w)}" width="${(u.w || 70) - 16}" height="${f(w * 2)}" fill="#b8aa86" opacity=".7"/>`;
+  return s;
+}
+const railSvg = L => { const d = smooth(L.pts); return `<path d="${d}" fill="none" stroke="#7a7266" stroke-width="30" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#5a4a3a" stroke-width="22" stroke-dasharray="4 8"/><path d="${d}" fill="none" stroke="#9a9aa0" stroke-width="16"/><path d="${d}" fill="none" stroke="#7a7266" stroke-width="11"/>`; };
+/** the airport beyond the highway: mown grass, a fence, a runway with its lights (they glow at dusk) */
+function airportSvg(L) {
+  const { pts, rnd } = L, d = ring(pts);
+  let s = `<path d="${d}" fill="#a3bc84"/>`;
+  for (let i = 0; i < 30; i++) { const b = bbox(pts), x = b.x0 + rnd() * (b.x1 - b.x0), y = b.y0 + rnd() * (b.y1 - b.y0); if (pip(pts, x, y)) s += `<path d="M${f(x)} ${f(y)} h${f(40 + rnd() * 60)}" stroke="#8fae6e" stroke-width="14" opacity=".5"/>`; }
+  if (L.runway) { const [[ax, ay], [bx, by]] = L.runway.map(([x, y]) => [x * L.W, y * L.H]), a = Math.atan2(by - ay, bx - ax) * 180 / Math.PI, l = Math.hypot(bx - ax, by - ay), rw = L.runwayW || 90;
+    s += `<g transform="translate(${f(ax)} ${f(ay)}) rotate(${f(a)})"><rect x="0" y="${-rw / 2}" width="${f(l)}" height="${rw}" fill="#55565a"/><path d="M0 0 H${f(l)}" stroke="#f4f2ea" stroke-width="3" stroke-dasharray="40 30"/>
+      ${[...Array(Math.floor(l / 60))].map((_, i) => `<circle class="tlight" cx="${30 + i * 60}" cy="${-rw / 2 - 6}" r="4" fill="#f4e6a0"/><circle class="tlight" cx="${30 + i * 60}" cy="${rw / 2 + 6}" r="4" fill="#f4e6a0"/>`).join('')}
+      ${[0, 1, 2, 3, 4, 5].map(i => `<rect x="12" y="${-rw / 2 + 8 + i * 13}" width="34" height="7" fill="#f4f2ea"/>`).join('')}</g>`; }
+  s += `<path d="${d}" fill="none" stroke="#6f6c66" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#9a978e" stroke-width="2"/>`;
+  return s;
+}
+/** wading birds standing in the shallows: scenery to look at, not to catch */
+const WADERS = {
+  heron: () => stand(70, 96, `<ellipse cx="34" cy="90" rx="22" ry="5" fill="rgba(0,0,0,.25)"/><path d="M30 90 L32 60 M40 90 L38 60" stroke="#4a4a40" stroke-width="2.5"/>
+    <path d="M18 54 Q22 36 40 38 Q56 42 52 60 Q40 66 18 54Z" fill="#7d8ea6"/><path d="M22 48 Q38 52 50 50" stroke="#5f6e84" stroke-width="2" fill="none"/>
+    <path d="M44 40 Q36 26 44 18 Q50 12 44 6" fill="none" stroke="#9aa8bc" stroke-width="7" stroke-linecap="round"/><circle cx="45" cy="6" r="5.5" fill="#e8ecf0"/><path d="M44 2 L36 0" stroke="#2b2b2b" stroke-width="2.5"/>
+    <path d="M49 6 L66 9 L49 9Z" fill="#e8b830"/><circle cx="47" cy="5" r="1.2" fill="#2b2620"/>`),
+  egret: () => stand(60, 92, `<ellipse cx="30" cy="86" rx="18" ry="4.5" fill="rgba(0,0,0,.22)"/><path d="M27 86 L28 58 M34 86 L33 58" stroke="#2b2b2b" stroke-width="2.4"/>
+    <path d="M16 52 Q20 36 34 38 Q48 42 44 58 Q34 62 16 52Z" fill="#fbfbf6" stroke="#d8d8d0" stroke-width="1.5"/>
+    <path d="M38 40 Q30 28 38 20 Q44 14 38 8" fill="none" stroke="#fbfbf6" stroke-width="6" stroke-linecap="round"/><path d="M38 40 Q30 28 38 20 Q44 14 38 8" fill="none" stroke="#d8d8d0" stroke-width="1" stroke-linecap="round" transform="translate(2 0)"/>
+    <circle cx="39" cy="8" r="4.5" fill="#fbfbf6"/><path d="M42 8 L56 11 L42 11Z" fill="#f2c230"/><circle cx="41" cy="7" r="1.1" fill="#2b2620"/>`),
+};
+/** an airliner seen from below, landing gear down, and its shadow: crosses the sky now and then */
+export const planeSvg = () => `<svg width="300" height="260" viewBox="-150 -130 300 260" aria-hidden="true">
+  <g opacity=".9"><path d="M0 -112 Q9 -104 9 -80 L9 78 Q8 100 0 110 Q-8 100 -9 78 L-9 -80 Q-9 -104 0 -112Z" fill="#f4f6f8" stroke="#9aa4ae" stroke-width="2"/>
+  <path d="M9 -12 L128 40 L128 52 L9 26Z M-9 -12 L-128 40 L-128 52 L-9 26Z" fill="#e4e8ec" stroke="#9aa4ae" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M7 78 L44 98 L44 106 L6 98Z M-7 78 L-44 98 L-44 106 L-6 98Z" fill="#e4e8ec" stroke="#9aa4ae" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="38" y="6" width="14" height="30" rx="6" fill="#b8c0c8" stroke="#7a848e" stroke-width="1.5"/><rect x="-52" y="6" width="14" height="30" rx="6" fill="#b8c0c8" stroke="#7a848e" stroke-width="1.5"/>
+  <path d="M0 -92 V70" stroke="#2a6ad8" stroke-width="3" opacity=".5"/><circle cx="0" cy="-104" r="3" fill="#6a7a8a"/>
+  <circle cx="5" cy="14" r="3" fill="#3a3a3a"/><circle cx="-5" cy="14" r="3" fill="#3a3a3a"/><circle cx="0" cy="-70" r="2.4" fill="#3a3a3a"/>
+  <circle class="tbeacon" cx="128" cy="46" r="3" fill="#2ac84a"/><circle class="tbeacon" cx="-128" cy="46" r="3" fill="#e8402a"/></g></svg>`;
+
 /* ---------- the kinds ---------- */
 /* layer: 'under' is drawn before the paths (fields), 'over' after them (water, boardwalk), 'stand' stands up.
    solid(L): where he cannot walk. keep(L): where no random log, tree or flower is put. */
@@ -350,6 +478,24 @@ export const KINDS = {
   boardwalk: { layer: 'over', size: [220, 220], draw: boardwalkSvg, keep: L => ell(L.x, L.y, L.w / 2 + 40, L.w / 2 + 40),
     trees: L => [[-.15, -.05], [.12, .18]].map(([tx, ty], i) => ({ x: L.x + tx * L.w, y: L.y + ty * L.w, r: 52 + i * 8, tone: 0, look: 'cypress' })) },
   skyline: { layer: 'over', size: [240, 300], draw: skylineSvg, keep: () => null },
+  /* still water with ragged reedy edges and islands (pts: the outline). He cannot walk in it; a walkway over it is dry. */
+  lake: { layer: 'under', water: true, over: true, size: [0, 0], draw: lakeSvg, solid: L => poly(L.pts), keep: L => poly(L.pts) },
+  /* a creek along a line of points, w wide; tidal: true uncovers a mud band (mud px each side) at low tide */
+  creek: { layer: 'under', water: true, over: true, size: [0, 0], draw: creekSvg, solid: L => line(L.pts, (L.w || 70) / 2 + (L.tidal && L.tide ? L.tide.k : 1) * (L.mud || 26)), keep: L => line(L.pts, (L.w || 70) / 2 + (L.mud || 26) + 10) },
+  /* a plank boardwalk along a line of points: dry to walk on, over water or marsh */
+  walkway: { layer: 'over', size: [0, 0], draw: walkwaySvg, keep: L => line(L.pts, (L.w || 46) / 2 + 20), prep: L => { L.dry = line(L.pts, (L.w || 46) / 2 + 6); } },
+  /* a highway on a bank (and the rail line beside it): fenced off; under: [{at, w}] are underpasses a trail goes through */
+  highway: { layer: 'over', over: true, size: [0, 0], draw: highwaySvg, solid: L => line(L.pts, (L.w || 110) / 2 + 22), keep: L => line(L.pts, (L.w || 110) / 2 + 50),
+    prep: L => { L.dry = (L.under || []).map(u => rect(u.at[0] * L.W - (u.w || 70) / 2 + 6, u.at[1] * L.H - (L.w || 110), u.at[0] * L.W + (u.w || 70) / 2 - 6, u.at[1] * L.H + (L.w || 110))); } },
+  rail: { layer: 'under', over: true, size: [0, 0], draw: railSvg, solid: L => line(L.pts, 18), keep: L => line(L.pts, 40) },
+  /* the airport beyond the fence (pts: its outline; runway: two points) */
+  airport: { layer: 'under', size: [0, 0], draw: airportSvg, solid: L => poly(L.pts), keep: L => poly(L.pts) },
+  lot: { layer: 'under', size: [300, 160], draw: lotSvg, keep: L => rect(L.x - L.w / 2, L.y - L.h / 2, L.x + L.w / 2, L.y + L.h / 2) },
+  /* an observation tower he climbs: sit: {say, pose: 'up'} puts him on the deck and shows the plaque */
+  tower: { layer: 'stand', size: [150, 240], draw: towerSvg, solid: L => rect(L.x - 62, L.y - 40, L.x + 62, L.y - 4), keep: L => rect(L.x - 90, L.y - 240, L.x + 90, L.y + 70),
+    prep: L => { L.seat = ell(L.x, L.y + 26, 70, 30); L.sitAt = { x: L.x, y: L.y + 16 }; } },
+  /* a heron or an egret standing in the shallows (look: heron | egret) */
+  wader: { layer: 'stand', size: [70, 96], draw: L => (WADERS[L.look] || WADERS.heron)(L), keep: () => null },
   /* a stone ring at the river's edge he can sit on (sit: {say, source}); dry to stand on even over the mud; fish from its river side */
   'cider-mill': { layer: 'over', size: [300, 210], draw: ciderMillSvg, keep: L => ell(L.x, L.y, L.w / 2 + 50, L.h / 2 + 50),
     prep: L => { const r = L.ring || 40; L.ring = { cx: L.x - L.w * .12, cy: L.y - L.h * .04, r }; L.seat = ell(L.ring.cx, L.ring.cy, r + 22, r + 22); L.dry = ell(L.x, L.y, L.w / 2 - 6, L.h / 2 - 6);
@@ -372,10 +518,14 @@ export const KINDS = {
 };
 
 /** turn a trail's landmark list into placed things, in trail pixels */
-export function placeLandmarks(list, W, H, bank = null) {
+export function placeLandmarks(list, W, H, bank = null, tide = null) {
+  const px = p => p.map(([x, y]) => [x * W, y * H]);
   return (list || []).map((d, i) => {
-    const K = KINDS[d.kind]; if (!K || !Array.isArray(d.at)) return null;
-    const L = { ...d, K, i, x: d.at[0] * W, y: d.at[1] * H, rnd: mulberry(hash(d.kind + ':' + d.at.join(','))) };
+    const K = KINDS[d.kind]; if (!K || !(Array.isArray(d.at) || Array.isArray(d.pts))) return null;
+    const at = d.at || [d.pts.reduce((a, p) => a + p[0], 0) / d.pts.length, d.pts.reduce((a, p) => a + p[1], 0) / d.pts.length];
+    const L = { ...d, K, i, x: at[0] * W, y: at[1] * H, W, H, tide, rnd: mulberry(hash(d.kind + ':' + at.join(','))) };
+    if (d.pts) L.pts = px(d.pts);
+    if (d.islands) L.isl = d.islands.map(px);
     if (d.atBank != null && bank) L.x = bank(L.y) + d.atBank;            // set against the river's bank, wherever the bank runs
     [L.w, L.h] = d.size || (d.kind === 'building' ? bsize[d.look] : K.size) || [200, 200];
     if (d.kind === 'hives') { L.w = Math.ceil((d.n || 10) / 2) * 34 + 30; L.h = 82; }
