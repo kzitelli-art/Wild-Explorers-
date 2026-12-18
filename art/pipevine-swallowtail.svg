@@ -1,3 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="90" viewBox="0 0 100 90">
-<ellipse id="pipevine-swallowtail-body" cx="50.0" cy="49.50000000000001" rx="34.0" ry="32.4" fill="#2a3a7a"/><circle id="pipevine-swallowtail-head" cx="50.0" cy="15.3" r="10.799999999999999" fill="#2a3a7a" stroke="#222" stroke-width=".8"/>
+<defs><linearGradient id="pipevine-swallowtail-fw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2030"/><stop offset="0.55" stop-color="#10131c"/><stop offset="1" stop-color="#2a3a52"/></linearGradient><radialGradient id="pipevine-swallowtail-hw" cx="0.25" cy="0.3" r="0.9"><stop offset="0" stop-color="#1a1a30"/><stop offset="0.3" stop-color="#1a4a9a"/><stop offset="0.6" stop-color="#28a0d8"/><stop offset="1" stop-color="#2a5a9a"/></radialGradient><linearGradient id="pipevine-swallowtail-sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a7ab0" stop-opacity="0"/><stop offset="1" stop-color="#5a7ab0" stop-opacity="0.65"/></linearGradient><radialGradient id="pipevine-swallowtail-bd" cx="0.35" cy="0.3" r="0.78"><stop offset="0" stop-color="#40445a"/><stop offset="1" stop-color="#0a0a12"/></radialGradient><radialGradient id="pipevine-swallowtail-ab" cx="0.35" cy="0.3" r="0.78"><stop offset="0" stop-color="#3a3e54"/><stop offset="1" stop-color="#08080e"/></radialGradient><radialGradient id="pipevine-swallowtail-hd" cx="0.35" cy="0.3" r="0.78"><stop offset="0" stop-color="#40445a"/><stop offset="1" stop-color="#0a0a12"/></radialGradient></defs>
+<g transform="translate(-1.82 -1.14) scale(1)">
+<path d="M48 44 C38 42 22 46 16 56 C12 62 16 68 18 70 Q16 74 20 76 Q22 79 25 77 Q27 81 30 79 L32 90 Q35 86 35 80 Q39 80 40 76 C44 66 48 56 48 44Z" fill="url(#pipevine-swallowtail-hw)" stroke="#0a1020" stroke-width="1"/>
+<circle cx="19" cy="66" r="1.5" fill="#e8e4d4" fill-opacity="0.95"/>
+<circle cx="22" cy="73" r="1.5" fill="#e8e4d4" fill-opacity="0.95"/>
+<circle cx="27" cy="77" r="1.5" fill="#e8e4d4" fill-opacity="0.95"/>
+<circle cx="33" cy="78" r="1.5" fill="#e8e4d4" fill-opacity="0.95"/>
+<path d="M48 38 C42 24 26 8 4 8 C2 12 3 24 8 34 C12 44 22 50 36 50 C42 50 47 46 48 38Z" fill="url(#pipevine-swallowtail-fw)" stroke="#080a12" stroke-width="1"/>
+<path d="M24 22 C16 16 8 14 4 12 C4 22 8 32 14 38 C18 40 22 34 24 22Z" fill="#4a6aa8" fill-opacity="0.3"/>
+<path d="M47 38 L6 12 M46 40 L4 22 M45 44 L10 36 M44 47 L18 46M47 46 L22 58 M46 48 L18 66 M47 50 L26 76" fill="none" stroke="#06080e" stroke-width="0.7" stroke-opacity="0.8"/>
+<path d="M38 22 Q28 14 16 12" stroke="#fff" stroke-width="2" fill="none" stroke-opacity="0.25" stroke-linecap="round"/>
+<path d="M38 52 Q26 50 20 60" stroke="#a8e8ff" stroke-width="1.6" fill="none" stroke-opacity="0.4" stroke-linecap="round"/>
+<path d="M50.5 22 Q44 8 36 4" fill="none" stroke="#0a0a10" stroke-width="1" stroke-linecap="round"/>
+<circle cx="36" cy="4" r="1.4" fill="#0a0a10"/>
+<path d="M56 44 C66 42 82 46 88 56 C92 62 88 68 86 70 Q88 74 84 76 Q82 79 79 77 Q77 81 74 79 L72 90 Q69 86 69 80 Q65 80 64 76 C60 66 56 56 56 44Z" fill="url(#pipevine-swallowtail-hw)" stroke="#0a1020" stroke-width="1"/>
+<circle cx="85" cy="66" r="1.5" fill="#e8e4d4" fill-opacity="0.95"/>
+<circle cx="82" cy="73" r="1.5" fill="#e8e4d4" fill-opacity="0.95"/>
+<circle cx="77" cy="77" r="1.5" fill="#e8e4d4" fill-opacity="0.95"/>
+<circle cx="71" cy="78" r="1.5" fill="#e8e4d4" fill-opacity="0.95"/>
+<path d="M56 38 C62 24 78 8 100 8 C102 12 101 24 96 34 C92 44 82 50 68 50 C62 50 57 46 56 38Z" fill="url(#pipevine-swallowtail-fw)" stroke="#080a12" stroke-width="1"/>
+<path d="M80 22 C88 16 96 14 100 12 C100 22 96 32 90 38 C86 40 82 34 80 22Z" fill="#4a6aa8" fill-opacity="0.3"/>
+<path d="M57 38 L98 12 M58 40 L100 22 M59 44 L94 36 M60 47 L86 46M57 46 L82 58 M58 48 L86 66 M57 50 L78 76" fill="none" stroke="#06080e" stroke-width="0.7" stroke-opacity="0.8"/>
+<path d="M66 22 Q76 14 88 12" stroke="#fff" stroke-width="2" fill="none" stroke-opacity="0.12" stroke-linecap="round"/>
+<path d="M66 52 Q78 50 84 60" stroke="#a8e8ff" stroke-width="1.6" fill="none" stroke-opacity="0.4" stroke-linecap="round"/>
+<path d="M53.5 22 Q60 8 68 4" fill="none" stroke="#0a0a10" stroke-width="1" stroke-linecap="round"/>
+<circle cx="68" cy="4" r="1.4" fill="#0a0a10"/>
+<ellipse cx="52" cy="32" rx="3.6" ry="7" fill="url(#pipevine-swallowtail-bd)" stroke="#04040a" stroke-width="0.7"/>
+<path d="M48.8 38 Q48.2 62 52 72 Q55.8 62 55.2 38Z" fill="url(#pipevine-swallowtail-ab)" stroke="#04040a" stroke-width="0.7"/>
+<circle cx="52" cy="22" r="3.8" fill="url(#pipevine-swallowtail-hd)" stroke="#04040a" stroke-width="0.7"/>
+<circle cx="50.6" cy="21" r="0.9" fill="#fff" fill-opacity="0.6"/>
+<path d="M49.4 40 h5.2 M49.2 46 h5.6 M49.2 52 h5.6 M49.6 58 h4.8 M50.2 64 h3.6" stroke="#7a82a8" stroke-width="0.4" stroke-opacity="0.7"/>
+</g>
 </svg>

@@ -1,3 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="52" height="140" viewBox="0 0 52 140">
-<ellipse id="european-mantis-body" cx="26.0" cy="77.0" rx="17.68" ry="50.4" fill="#7a9a3a"/><circle id="european-mantis-head" cx="26.0" cy="23.8" r="6.24" fill="#7a9a3a" stroke="#222" stroke-width=".8"/>
+<defs><linearGradient id="european-mantis-abd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8ac050"/><stop offset="0.5" stop-color="#b0dc78"/><stop offset="1" stop-color="#6a9a38"/></linearGradient><linearGradient id="european-mantis-wing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6aa83a"/><stop offset="0.5" stop-color="#a4d46a"/><stop offset="1" stop-color="#78b040"/></linearGradient><linearGradient id="european-mantis-pr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7ab848"/><stop offset="0.5" stop-color="#a8d870"/><stop offset="1" stop-color="#6aa038"/></linearGradient><radialGradient id="european-mantis-hd" cx="0.38" cy="0.3" r="0.78"><stop offset="0" stop-color="#c0e890"/><stop offset="1" stop-color="#6aa038"/></radialGradient><radialGradient id="european-mantis-el" cx="0.35" cy="0.3" r="0.78"><stop offset="0" stop-color="#e8f0b8"/><stop offset="0.5" stop-color="#9ab850"/><stop offset="1" stop-color="#4a6a1c"/></radialGradient><radialGradient id="european-mantis-er" cx="0.35" cy="0.3" r="0.78"><stop offset="0" stop-color="#e8f0b8"/><stop offset="0.5" stop-color="#9ab850"/><stop offset="1" stop-color="#4a6a1c"/></radialGradient></defs>
+<g transform="translate(-3.53 21.47) scale(0.78)">
+<path d="M35 60 L22 54" stroke="#26401a" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M22 54 L11 66" stroke="#26401a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M11 66 L7 84" stroke="#26401a" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+<path d="M35 60 L22 54" stroke="#7ab048" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M22 54 L11 66" stroke="#7ab048" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+<path d="M11 66 L7 84" stroke="#7ab048" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<path d="M32.86 58.48 L24.54 54.64 M19.74 55.91 L12.7 63.59 M10 69.18 L7.44 80.7" stroke="#d8f0a8" stroke-width="0.5" stroke-linecap="round" fill="none" stroke-opacity="0.55"/>
+<path d="M7 84 q-1.28 1.35 -0.76 1.96 M7 84 q0.59 1.77 -0.14 2.1" stroke="#26401a" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+<path d="M35 68 L23 76" stroke="#26401a" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M23 76 L16 92" stroke="#26401a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M16 92 L14 112" stroke="#26401a" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+<path d="M35 68 L23 76" stroke="#7ab048" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M23 76 L16 92" stroke="#7ab048" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+<path d="M16 92 L14 112" stroke="#7ab048" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<path d="M32.57 69.04 L24.89 74.16 M21.4 78.73 L16.92 88.97 M15.36 95.57 L14.08 108.37" stroke="#d8f0a8" stroke-width="0.5" stroke-linecap="round" fill="none" stroke-opacity="0.55"/>
+<path d="M14 112 q-1.11 1.5 -0.53 2.04 M14 112 q0.8 1.69 0.11 2.1" stroke="#26401a" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+<path d="M41 60 L54 54" stroke="#26401a" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M54 54 L65 66" stroke="#26401a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M65 66 L69 84" stroke="#26401a" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+<path d="M41 60 L54 54" stroke="#7ab048" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M54 54 L65 66" stroke="#7ab048" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+<path d="M65 66 L69 84" stroke="#7ab048" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<path d="M43.14 58.48 L51.46 54.64 M55.7 56.41 L62.74 64.09 M65.44 69.3 L68 80.82" stroke="#d8f0a8" stroke-width="0.5" stroke-linecap="round" fill="none" stroke-opacity="0.55"/>
+<path d="M69 84 q-0.59 1.77 0.14 2.1 M69 84 q1.28 1.35 0.76 1.96" stroke="#26401a" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+<path d="M41 68 L53 76" stroke="#26401a" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M53 76 L60 92" stroke="#26401a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M60 92 L62 112" stroke="#26401a" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+<path d="M41 68 L53 76" stroke="#7ab048" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M53 76 L60 92" stroke="#7ab048" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+<path d="M60 92 L62 112" stroke="#7ab048" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<path d="M43.43 69.04 L51.11 74.16 M53.92 79.03 L58.4 89.27 M60.08 95.63 L61.36 108.43" stroke="#d8f0a8" stroke-width="0.5" stroke-linecap="round" fill="none" stroke-opacity="0.55"/>
+<path d="M62 112 q-0.8 1.69 -0.11 2.1 M62 112 q1.11 1.5 0.53 2.04" stroke="#26401a" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+<path d="M30 62 C27 100 30 124 38 124 C46 124 49 100 46 62Z" fill="url(#european-mantis-abd)" stroke="#26401a" stroke-width="1"/>
+<path d="M37 50 C32 46 25 52 25 66 C25 90 29 104 35 108 L37 106Z" fill="url(#european-mantis-wing)" stroke="#26401a" stroke-width="0.9"/>
+<path d="M26.5 54 Q25 78 32 102" fill="none" stroke="#5aa028" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M36 54 Q33 70 34 100 M36 56 Q32 76 32.6 97 M36 58 Q31 82 31.2 94 M36 60 Q30 88 29.8 91 M36 62 Q29 94 28.4 88 " fill="none" stroke="#26401a" stroke-width="0.45" stroke-opacity="0.5"/>
+<path d="M39 50 C44 46 51 52 51 66 C51 90 47 104 41 108 L39 106Z" fill="url(#european-mantis-wing)" stroke="#26401a" stroke-width="0.9"/>
+<path d="M49.5 54 Q51 78 44 102" fill="none" stroke="#5aa028" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M40 54 Q43 70 42 100 M40 56 Q44 76 43.4 97 M40 58 Q45 82 44.8 94 M40 60 Q46 88 46.2 91 M40 62 Q47 94 47.6 88 " fill="none" stroke="#26401a" stroke-width="0.45" stroke-opacity="0.5"/>
+<path d="M30 58 Q28 80 32 98" stroke="#fff" stroke-width="2" fill="none" stroke-opacity="0.25" stroke-linecap="round"/>
+<path d="M34 24 C30 24 29 30 33 34 L34.8 58 L41.2 58 L43 34 C47 30 46 24 42 24Z" fill="url(#european-mantis-pr)" stroke="#26401a" stroke-width="0.9"/>
+<path d="M38 30 L38 56 M32.5 32 Q35 36 35 40" stroke="#26401a" stroke-width="0.5" stroke-opacity="0.6" fill="none"/>
+<path d="M33 28 Q34.4 42 35.4 54" stroke="#fff" stroke-width="1.1" fill="none" stroke-opacity="0.3"/>
+<path d="M34 30 L25 16 L29 34" fill="none" stroke="#26401a" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 30 L25 16 L29 34" fill="none" stroke="#8ac858" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M33 28 L26 17" fill="none" stroke="#fff" stroke-width="0.9" stroke-opacity="0.4" stroke-linecap="round"/>
+<path d="M32 26 l-2 1.6 M29.4 22 l-2 1.6 M27 18.6 l-2 1.5 M27.4 25 l2 0.2 M28.4 30 l2 0.2" stroke="#26401a" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="32" cy="29" r="2.3" fill="#f8f6e8" stroke="#101010" stroke-width="1"/>
+<circle cx="32" cy="29" r="0.8" fill="#101010"/>
+<path d="M42 30 L51 16 L47 34" fill="none" stroke="#26401a" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42 30 L51 16 L47 34" fill="none" stroke="#8ac858" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43 28 L50 17" fill="none" stroke="#fff" stroke-width="0.9" stroke-opacity="0.4" stroke-linecap="round"/>
+<path d="M44 26 l2 1.6 M46.6 22 l2 1.6 M49 18.6 l2 1.5 M48.6 25 l-2 0.2 M47.6 30 l-2 0.2" stroke="#26401a" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="44" cy="29" r="2.3" fill="#f8f6e8" stroke="#101010" stroke-width="1"/>
+<circle cx="44" cy="29" r="0.8" fill="#101010"/>
+<path d="M31 8 Q38 4 45 8 L42 22 Q38 24 34 22Z" fill="url(#european-mantis-hd)" stroke="#26401a" stroke-width="0.9"/>
+<ellipse cx="31" cy="11" rx="3.4" ry="4.6" fill="url(#european-mantis-el)" stroke="#26401a" stroke-width="0.6" transform="rotate(-12 31 11)"/>
+<circle cx="30" cy="8.8" r="0.9" fill="#fff" fill-opacity="0.75"/>
+<circle cx="30.4" cy="11.4" r="0.9" fill="#101010"/>
+<ellipse cx="45" cy="11" rx="3.4" ry="4.6" fill="url(#european-mantis-er)" stroke="#26401a" stroke-width="0.6" transform="rotate(12 45 11)"/>
+<circle cx="44" cy="8.8" r="0.9" fill="#fff" fill-opacity="0.75"/>
+<circle cx="45.6" cy="11.4" r="0.9" fill="#101010"/>
+<path d="M35 18 Q38 20 41 18" fill="none" stroke="#26401a" stroke-width="0.8"/>
+<path d="M36 8 Q32 0 25 1" fill="none" stroke="#26401a" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M40 8 Q44 0 51 1" fill="none" stroke="#26401a" stroke-width="0.7" stroke-linecap="round"/>
+</g>
 </svg>

@@ -1,3 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="34" height="40" viewBox="0 0 34 40">
-<ellipse id="asian-lady-beetle-body" cx="17.0" cy="22.0" rx="11.56" ry="14.399999999999999" fill="#e0702a"/><circle id="asian-lady-beetle-head" cx="17.0" cy="6.800000000000001" r="4.08" fill="#e0702a" stroke="#222" stroke-width=".8"/>
+<defs><radialGradient id="asian-lady-beetle-ely" cx="0.36" cy="0.28" r="0.85"><stop offset="0" stop-color="#ffa040"/><stop offset="0.5" stop-color="#ec6a1c"/><stop offset="1" stop-color="#a83a0c"/></radialGradient><clipPath id="asian-lady-beetle-ec"><path d="M32 25 C46 24 56 34 56 48 C56 62 46 70 32 70 C18 70 8 62 8 48 C8 34 18 24 32 25Z"/></clipPath><radialGradient id="asian-lady-beetle-hd" cx="0.36" cy="0.3" r="0.78"><stop offset="0" stop-color="#4a3a34"/><stop offset="1" stop-color="#14100e"/></radialGradient><radialGradient id="asian-lady-beetle-pr" cx="0.36" cy="0.3" r="0.78"><stop offset="0" stop-color="#fffaf0"/><stop offset="0.7" stop-color="#f0e4c8"/><stop offset="1" stop-color="#c8b890"/></radialGradient></defs>
+<g transform="translate(0.48 1.41) scale(0.52)">
+<path d="M20 30 L12 26" stroke="#0a0604" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M12 26 L6 28" stroke="#0a0604" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M20 30 L12 26" stroke="#2a1a14" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M12 26 L6 28" stroke="#2a1a14" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<path d="M18.76 28.89 L13.64 26.33 M10.82 26.05 L6.98 27.33" stroke="#6a5a50" stroke-width="0.52" stroke-linecap="round" fill="none" stroke-opacity="0.55"/>
+<path d="M6 28 q-1.59 -0.35 -1.82 0.31 M6 28 q-1.06 1.24 -1.64 0.84" stroke="#0a0604" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+<path d="M18 42 L8 42" stroke="#0a0604" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M8 42 L3 46" stroke="#0a0604" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M18 42 L8 42" stroke="#2a1a14" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M8 42 L3 46" stroke="#2a1a14" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<path d="M16.2 41.56 L9.8 41.56 M6.89 42.46 L3.69 45.02" stroke="#6a5a50" stroke-width="0.52" stroke-linecap="round" fill="none" stroke-opacity="0.55"/>
+<path d="M3 46 q-1.62 0.22 -1.6 0.92 M3 46 q-0.57 1.53 -1.25 1.36" stroke="#0a0604" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+<path d="M20 54 L12 58" stroke="#0a0604" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M12 58 L6 64" stroke="#0a0604" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M20 54 L12 58" stroke="#2a1a14" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M12 58 L6 64" stroke="#2a1a14" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<path d="M18.36 54.33 L13.24 56.89 M10.69 58.85 L6.85 62.69" stroke="#6a5a50" stroke-width="0.52" stroke-linecap="round" fill="none" stroke-opacity="0.55"/>
+<path d="M6 64 q-1.58 0.4 -1.48 1.09 M6 64 q-0.4 1.58 -1.09 1.48" stroke="#0a0604" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+<path d="M44 30 L52 26" stroke="#0a0604" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M52 26 L58 28" stroke="#0a0604" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M44 30 L52 26" stroke="#2a1a14" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M52 26 L58 28" stroke="#2a1a14" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<path d="M45.24 28.89 L50.36 26.33 M53.18 26.05 L57.02 27.33" stroke="#6a5a50" stroke-width="0.52" stroke-linecap="round" fill="none" stroke-opacity="0.55"/>
+<path d="M58 28 q1.06 1.24 1.64 0.84 M58 28 q1.59 -0.35 1.82 0.31" stroke="#0a0604" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+<path d="M46 42 L56 42" stroke="#0a0604" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M56 42 L61 46" stroke="#0a0604" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M46 42 L56 42" stroke="#2a1a14" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M56 42 L61 46" stroke="#2a1a14" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<path d="M47.8 41.56 L54.2 41.56 M57.11 42.46 L60.31 45.02" stroke="#6a5a50" stroke-width="0.52" stroke-linecap="round" fill="none" stroke-opacity="0.55"/>
+<path d="M61 46 q0.57 1.53 1.25 1.36 M61 46 q1.62 0.22 1.6 0.92" stroke="#0a0604" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+<path d="M44 54 L52 58" stroke="#0a0604" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M52 58 L58 64" stroke="#0a0604" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M44 54 L52 58" stroke="#2a1a14" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M52 58 L58 64" stroke="#2a1a14" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<path d="M45.64 54.33 L50.76 56.89 M52.85 59.31 L56.69 63.15" stroke="#6a5a50" stroke-width="0.52" stroke-linecap="round" fill="none" stroke-opacity="0.55"/>
+<path d="M58 64 q0.4 1.58 1.09 1.48 M58 64 q1.58 0.4 1.48 1.09" stroke="#0a0604" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+<path d="M32 25 C46 24 56 34 56 48 C56 62 46 70 32 70 C18 70 8 62 8 48 C8 34 18 24 32 25Z" fill="url(#asian-lady-beetle-ely)"/>
+<g clip-path="url(#asian-lady-beetle-ec)"><circle cx="18" cy="36" r="3.2" fill="#2a1210" fill-opacity="0.9"/><circle cx="46" cy="36" r="3.2" fill="#2a1210" fill-opacity="0.9"/><circle cx="24" cy="32" r="2.4" fill="#2a1210" fill-opacity="0.9"/><circle cx="40" cy="32" r="2.4" fill="#2a1210" fill-opacity="0.9"/><circle cx="15" cy="48" r="3.4" fill="#2a1210" fill-opacity="0.9"/><circle cx="49" cy="48" r="3.4" fill="#2a1210" fill-opacity="0.9"/><circle cx="24" cy="44" r="3.2" fill="#2a1210" fill-opacity="0.9"/><circle cx="40" cy="44" r="3.2" fill="#2a1210" fill-opacity="0.9"/><circle cx="22" cy="57" r="3.3" fill="#2a1210" fill-opacity="0.9"/><circle cx="42" cy="57" r="3.3" fill="#2a1210" fill-opacity="0.9"/><circle cx="14" cy="59" r="2.4" fill="#2a1210" fill-opacity="0.9"/><circle cx="50" cy="59" r="2.4" fill="#2a1210" fill-opacity="0.9"/><circle cx="29" cy="53" r="2.6" fill="#2a1210" fill-opacity="0.9"/><circle cx="35" cy="53" r="2.6" fill="#2a1210" fill-opacity="0.9"/><circle cx="29" cy="38" r="2.2" fill="#2a1210" fill-opacity="0.9"/><circle cx="35" cy="38" r="2.2" fill="#2a1210" fill-opacity="0.9"/><circle cx="28" cy="63" r="2.2" fill="#2a1210" fill-opacity="0.9"/><circle cx="36" cy="63" r="2.2" fill="#2a1210" fill-opacity="0.9"/></g>
+<path d="M32 25 C46 24 56 34 56 48 C56 62 46 70 32 70 C18 70 8 62 8 48 C8 34 18 24 32 25Z" fill="none" stroke="#6a2008" stroke-width="1.1"/>
+<path d="M32 26 L32 70" stroke="#5a1a08" stroke-width="0.9" stroke-opacity="0.8"/>
+<path d="M16 34 Q12 46 17 58" stroke="#fff" stroke-width="3" fill="none" stroke-opacity="0.4" stroke-linecap="round"/>
+<ellipse cx="23" cy="30" rx="5" ry="2.2" fill="#fff" fill-opacity="0.5" transform="rotate(-25 23 30)"/>
+<ellipse cx="32" cy="12" rx="9" ry="6.5" fill="url(#asian-lady-beetle-hd)" stroke="#0a0604" stroke-width="0.8"/>
+<ellipse cx="29" cy="9.5" rx="3" ry="1.5" fill="#fff" fill-opacity="0.35"/>
+<path d="M29 8 Q26 2 22 2" stroke="#1a1210" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M35 8 Q38 2 42 2" stroke="#1a1210" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M19 20 Q18 12 25 14 Q32 16 39 14 Q46 12 45 20 Q45 29 32 29 Q19 29 19 20Z" fill="url(#asian-lady-beetle-pr)" stroke="#6a5a40" stroke-width="0.9"/>
+<path d="M24 17 L24 26 M24 18 L32 25 L40 18 M40 17 L40 26" fill="none" stroke="#1c1210" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
 </svg>

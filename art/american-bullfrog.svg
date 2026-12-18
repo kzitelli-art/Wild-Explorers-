@@ -1,3 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="116" viewBox="0 0 100 116">
-<ellipse id="american-bullfrog-body" cx="50.0" cy="63.800000000000004" rx="34.0" ry="41.76" fill="#6a8a3a"/><circle id="american-bullfrog-head" cx="50.0" cy="19.720000000000002" r="12.0" fill="#6a8a3a" stroke="#222" stroke-width=".8"/>
+<defs><radialGradient id="american-bullfrog-sk" cx="0.36" cy="0.28" r="0.85"><stop offset="0" stop-color="#8ab048"/><stop offset="0.55" stop-color="#5e8a30"/><stop offset="1" stop-color="#34521a"/></radialGradient><radialGradient id="american-bullfrog-lim" cx="0.3" cy="0.3" r="0.9"><stop offset="0" stop-color="#7a9e3c"/><stop offset="0.6" stop-color="#52762a"/><stop offset="1" stop-color="#2e4818"/></radialGradient><clipPath id="american-bullfrog-bc"><path d="M56 31.2 C71.4 31.2 79.1 44.2 76.9 65 C74.7 83.2 68.1 93.6 56 94.89999999999999 C43.9 93.6 37.3 83.2 35.099999999999994 65 C32.9 44.2 40.599999999999994 31.2 56 31.2Z"/></clipPath><clipPath id="american-bullfrog-hc"><path d="M56 2.6 C67 2.6 76.9 11.7 78 28.6 C71.4 36.400000000000006 40.599999999999994 36.400000000000006 34 28.6 C35.099999999999994 11.7 45 2.6 56 2.6Z"/></clipPath><radialGradient id="american-bullfrog-irl" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#e8dca0"/><stop offset="0.5" stop-color="#b09a48"/><stop offset="1" stop-color="#4a3a10"/></radialGradient><radialGradient id="american-bullfrog-irr" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#e8dca0"/><stop offset="0.5" stop-color="#b09a48"/><stop offset="1" stop-color="#4a3a10"/></radialGradient></defs>
+<g transform="translate(-2.85 -1.25) scale(0.94)">
+<path d="M26.3 106.6 L10.31 102.52 Q15.85 106.34 10.13 109.88 Q15.81 111.4 10.19 118.1 Q18.04 114.99 17 120.91 Q22.63 116.57 24.31 122.98Z" fill="#5e8a30" fill-opacity="0.9" stroke="#233016" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M26.3 106.6 L10.31 102.52 M26.3 106.6 L10.13 109.88 M26.3 106.6 L10.19 118.1 M26.3 106.6 L17 120.91 M26.3 106.6 L24.31 122.98" stroke="#233016" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+<path d="M13.1 71.5 L26.3 106.6" stroke="#233016" stroke-width="9.24" fill="none" stroke-linecap="round"/>
+<path d="M13.1 71.5 L26.3 106.6" stroke="#5e8a30" stroke-width="7.48" fill="none" stroke-linecap="round"/>
+<path d="M43.9 81.9 L13.1 71.5" stroke="#233016" stroke-width="14.3" fill="none" stroke-linecap="round"/>
+<path d="M43.9 81.9 L13.1 71.5" stroke="#5e8a30" stroke-width="12.54" fill="none" stroke-linecap="round"/>
+<path d="M39.9 78.9 L16.1 68.5" stroke="#fff" stroke-width="2.64" stroke-opacity="0.28" fill="none" stroke-linecap="round"/>
+<path d="M22.34 69.78 l0.6 8.8 M19.26 68.74 l0.6 8.8 M21.7 86.05 l-5.5 4 M25 96.58 l-5.5 4" stroke="#2e4818" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round" fill="none"/>
+<path d="M41.7 48.1 L31.8 57.2 L35.1 67.6" stroke="#233016" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M41.7 48.1 L31.8 57.2 L35.1 67.6" stroke="#5e8a30" stroke-width="3.96" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35.1 67.6 l-6.57 4.73 M35.1 67.6 l-5.94 6.02 M35.1 67.6 l-4.6 6.58 M35.1 67.6 l-2.7 6.34 " stroke="#233016" stroke-width="1.54" fill="none" stroke-linecap="round"/>
+<path d="M85.7 106.6 L101.69 102.52 Q96.15 106.34 101.87 109.88 Q96.19 111.4 101.81 118.1 Q93.96 114.99 95 120.91 Q89.37 116.57 87.69 122.98Z" fill="#5e8a30" fill-opacity="0.9" stroke="#233016" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M85.7 106.6 L101.69 102.52 M85.7 106.6 L101.87 109.88 M85.7 106.6 L101.81 118.1 M85.7 106.6 L95 120.91 M85.7 106.6 L87.69 122.98" stroke="#233016" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+<path d="M98.9 71.5 L85.7 106.6" stroke="#233016" stroke-width="9.24" fill="none" stroke-linecap="round"/>
+<path d="M98.9 71.5 L85.7 106.6" stroke="#5e8a30" stroke-width="7.48" fill="none" stroke-linecap="round"/>
+<path d="M68.1 81.9 L98.9 71.5" stroke="#233016" stroke-width="14.3" fill="none" stroke-linecap="round"/>
+<path d="M68.1 81.9 L98.9 71.5" stroke="#5e8a30" stroke-width="12.54" fill="none" stroke-linecap="round"/>
+<path d="M72.1 78.9 L95.9 68.5" stroke="#fff" stroke-width="2.64" stroke-opacity="0.28" fill="none" stroke-linecap="round"/>
+<path d="M89.66 69.78 l0.6 8.8 M92.74 68.74 l0.6 8.8 M90.3 86.05 l5.5 4 M87 96.58 l5.5 4" stroke="#2e4818" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round" fill="none"/>
+<path d="M70.3 48.1 L80.2 57.2 L76.9 67.6" stroke="#233016" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70.3 48.1 L80.2 57.2 L76.9 67.6" stroke="#5e8a30" stroke-width="3.96" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76.9 67.6 l6.57 4.73 M76.9 67.6 l5.94 6.02 M76.9 67.6 l4.6 6.58 M76.9 67.6 l2.7 6.34 " stroke="#233016" stroke-width="1.54" fill="none" stroke-linecap="round"/>
+<path d="M56 31.2 C71.4 31.2 79.1 44.2 76.9 65 C74.7 83.2 68.1 93.6 56 94.89999999999999 C43.9 93.6 37.3 83.2 35.099999999999994 65 C32.9 44.2 40.599999999999994 31.2 56 31.2Z" fill="url(#american-bullfrog-sk)"/>
+<g clip-path="url(#american-bullfrog-bc)"><ellipse cx="45" cy="39" rx="7.7" ry="4.4" fill="#3a5a1c" fill-opacity="0.6"/><ellipse cx="65.9" cy="44.2" rx="6.6" ry="4.95" fill="#3a5a1c" fill-opacity="0.6" transform="rotate(25 65.9 44.2)"/><ellipse cx="49.4" cy="59.8" rx="8.8" ry="5.5" fill="#3a5a1c" fill-opacity="0.6" transform="rotate(50 49.4 59.8)"/><ellipse cx="67" cy="65" rx="6.6" ry="4.4" fill="#3a5a1c" fill-opacity="0.6" transform="rotate(75 67 65)"/><ellipse cx="43.9" cy="78" rx="6.6" ry="3.96" fill="#3a5a1c" fill-opacity="0.6" transform="rotate(100 43.9 78)"/><ellipse cx="59.3" cy="80.6" rx="7.7" ry="4.4" fill="#3a5a1c" fill-opacity="0.6" transform="rotate(125 59.3 80.6)"/><path d="M69.87 59.85 l0.7 0.42 M68.69 72.85 l0.7 0.42 M49.82 52.08 l0.7 0.42 M62.21 62.58 l0.7 0.42 M65.2 75.56 l0.7 0.42 M70.67 51.37 l0.7 0.42 M65.27 60.68 l0.7 0.42 M43.88 62.06 l0.7 0.42 M46.63 48.82 l0.7 0.42 M65.69 53.72 l0.7 0.42 M65.78 73.12 l0.7 0.42 M53.3 74.68 l0.7 0.42 M65.36 59.86 l0.7 0.42 M69.16 57.62 l0.7 0.42 M69.76 63.95 l0.7 0.42 M62.57 74.05 l0.7 0.42 M61.08 62.14 l0.7 0.42 M62.1 49.28 l0.7 0.42 M61.52 66.01 l0.7 0.42 M41.96 69.23 l0.7 0.42 M72.28 67.04 l0.7 0.42 M74.13 56.14 l0.7 0.42 M46.75 75.04 l0.7 0.42 M68.48 65.22 l0.7 0.42 M54.31 46.63 l0.7 0.42 M57.88 55.27 l0.7 0.42 " stroke="#c8dc88" stroke-width="0.9" fill="none" stroke-opacity="0.5"/></g>
+<path d="M56 31.2 C71.4 31.2 79.1 44.2 76.9 65 C74.7 83.2 68.1 93.6 56 94.89999999999999 C43.9 93.6 37.3 83.2 35.099999999999994 65 C32.9 44.2 40.599999999999994 31.2 56 31.2Z" fill="none" stroke="#233016" stroke-width="1.1"/>
+<path d="M42.8 39 Q38.4 54.6 41.7 70.2" stroke="#fff" stroke-width="3" fill="none" stroke-opacity="0.28" stroke-linecap="round"/>
+<path d="M56 2.6 C67 2.6 76.9 11.7 78 28.6 C71.4 36.400000000000006 40.599999999999994 36.400000000000006 34 28.6 C35.099999999999994 11.7 45 2.6 56 2.6Z" fill="url(#american-bullfrog-sk)"/>
+<g clip-path="url(#american-bullfrog-hc)"><ellipse cx="48.3" cy="20.8" rx="4.4" ry="2.2" fill="#3a5a1c" fill-opacity="0.5"/><ellipse cx="63.7" cy="20.8" rx="4.4" ry="2.2" fill="#3a5a1c" fill-opacity="0.5"/><path d="M36.2 24.7 Q56 29.900000000000002 75.8 24.7 L75.8 27.3 Q56 32.5 36.2 27.3Z" fill="#cce07a" fill-opacity="0.85"/></g>
+<path d="M56 2.6 C67 2.6 76.9 11.7 78 28.6 C71.4 36.400000000000006 40.599999999999994 36.400000000000006 34 28.6 C35.099999999999994 11.7 45 2.6 56 2.6Z" fill="none" stroke="#233016" stroke-width="1.1"/>
+<path d="M37.3 26.65 Q56 32.5 74.7 26.65" stroke="#233016" stroke-width="0.8" fill="none" stroke-opacity="0.8"/>
+<circle cx="52.7" cy="7.8" r="0.9" fill="#233016"/>
+<circle cx="59.3" cy="7.8" r="0.9" fill="#233016"/>
+<ellipse cx="43.35" cy="14.95" rx="7.34" ry="6.94" fill="url(#american-bullfrog-sk)" stroke="#233016" stroke-width="0.9"/>
+<circle cx="43.35" cy="14.95" r="5.94" fill="url(#american-bullfrog-irl)" stroke="#233016" stroke-width="0.6"/>
+<ellipse cx="43.35" cy="14.95" rx="4.16" ry="1.66" fill="#0a0806"/>
+<circle cx="41.09" cy="12.57" r="1.54" fill="#fff" fill-opacity="0.85"/>
+<ellipse cx="68.65" cy="14.95" rx="7.34" ry="6.94" fill="url(#american-bullfrog-sk)" stroke="#233016" stroke-width="0.9"/>
+<circle cx="68.65" cy="14.95" r="5.94" fill="url(#american-bullfrog-irr)" stroke="#233016" stroke-width="0.6"/>
+<ellipse cx="68.65" cy="14.95" rx="4.16" ry="1.66" fill="#0a0806"/>
+<circle cx="66.39" cy="12.57" r="1.54" fill="#fff" fill-opacity="0.85"/>
+<circle cx="37.3" cy="23.4" r="5.2" fill="none" stroke="#2e4818" stroke-width="0.8" stroke-opacity="0.6"/>
+<circle cx="74.7" cy="23.4" r="5.2" fill="none" stroke="#2e4818" stroke-width="0.8" stroke-opacity="0.6"/>
+</g>
 </svg>
