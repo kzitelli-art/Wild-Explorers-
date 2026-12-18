@@ -213,3 +213,10 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Tidal Wetland needs the Tide boots (8 meadow animals), the River Dock needs the Dock rod (5 wetland animals). Do the two new pieces of kit read clearly in the Backpack?
 - River Dock: the three holes are labelled The dock, 56th St pier and Cider mill rocks. Does he catch an eel or a shad (rare) and read the "born in the Sargasso Sea" and "swims up from the ocean" lines?
 - All drawings are placeholder silhouettes until the art lands. The trail map and world card are placeholders too.
+## Bartram's Garden trail (2026-12-18)
+- Open Bartram's Garden on the iPad and walk from the house up to the meadow and the beehives, then down to the river. Does it feel like the real park (you have been there)? Is anything in the wrong place?
+- The river is tall-thin like the park: does the trail scroll smoothly up and down on the iPad, with no stutter when he walks past the meadow or the farm (the ground is bigger than other worlds)?
+- Walk him into the river: he should stop at the water and hear "The river is too deep". Try at a low tide and a high tide (morning vs afternoon): at low tide there is brown mud he can walk out on; at high tide the water comes up to the stones.
+- Walk out along the dock, onto the Cider Mill rocks and out on the 56th St pier: can he reach each one and start fishing?
+- He walks round the house, the stables, the boathouse, the hives and the pond, not through them. If he ever gets stuck on one, note where.
+- At dusk the house windows and the city across the river light up. Does Zayn notice?
