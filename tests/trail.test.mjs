@@ -314,3 +314,54 @@ test("Bartram's Garden: he sits on the old cider mill's stone ring, reads its pl
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
 });
+
+// John Heinz refuge: the impoundment, Darby Creek, the boardwalks and tower, I-95 and the airport, from the trail data.
+const HEINZ = fs.existsSync(path.join(ROOT, 'data/regions/heinz.json'));
+const openHeinz = async (vp, tide) => {
+  const h = await open(browser, vp, { place: null, trail: true, init: withSave({ found: {}, placed: [], research: {}, profile: { name: 'Zayn', openAll: true }, meta: { version: 5 } }) });
+  await h.page.evaluate(k => { window.__cc.trail.tideFix = k; }, tide);
+  await tap(h, h.page.locator('#map [data-go=heinz]')); await h.page.waitForSelector('#field.trail .tme .avatar');
+  return h;
+};
+test('John Heinz refuge: its landmarks are drawn, nothing hides in water or a wall, and every fishing and net spot can be walked to at high and low tide', { skip: !HEINZ }, async () => {
+  for (const tide of [1, 0]) {
+    const h = await openHeinz(DESKTOP, tide); const { page } = h;
+    const t = await page.evaluate(() => { const T = window.__cc.trail, start = { x: T.CAMP.x + 40, y: T.CAMP.y + 60 };
+      return { lm: T.landmarks, camp: !!document.querySelector('.tcamp'), waders: document.querySelectorAll('.tlm[data-kind=heron],.tlm[data-kind=egret]').length,
+        spots: T.spots.map(s => ({ label: s.label, kind: s.fishing ? 'fish' : s.wade ? 'net' : 'land', wall: T.wallAt(s.x, s.y), wet: T.inWater(s.x, s.y),
+          reach: (p => p.length > 0 && Math.hypot(p[p.length - 1].x - s.x, p[p.length - 1].y - s.y) < window.__cc.TRAIL_TUNE.reach + 26)(T.findPath(start, { x: s.x, y: s.y + 30 })) })) }; });   // close enough to touch it, as in play
+    for (const k of ['lake', 'creek', 'walkway', 'tower', 'highway', 'rail', 'airport', 'wader:heron', 'wader:egret', 'lot']) assert.ok(t.lm.includes(k), `${k} is drawn`);
+    assert.ok(t.camp, 'the visitor center is the camp'); assert.ok(t.waders >= 3, 'herons and egrets in the shallows');
+    assert.deepEqual(t.spots.filter(s => s.kind === 'fish').map(s => s.label).sort(), ['Creek bank', 'Fishing Point', 'Route 420 lagoon']);
+    assert.ok(t.spots.filter(s => s.kind === 'net').length >= 3, 'net spots along the water');
+    for (const s of t.spots) { assert.ok(!s.wall && !s.wet, `${s.label || s.kind} is on dry ground`); if (s.kind !== 'land') assert.ok(s.reach, `${s.label || s.kind} can be walked to (tide ${tide})`); }
+    assert.deepEqual(h.errors, []);
+    await h.ctx.close();
+  }
+});
+
+test('John Heinz refuge: the impoundment stops him at its edge; he climbs the tower to look out; planes pass over without getting in the way', { skip: !HEINZ }, async () => {
+  const h = await openHeinz(TABLET, .5); const { page } = h;
+  // from the west dike, walk east into the impoundment: he stops at the water and hears why
+  const s = await page.evaluate(() => { const T = window.__cc.trail, b = T.spots.find(x => x.label === 'Creek bank'); T.me.x = b.x; T.me.y = b.y + 20; T.day.left = false; T.target = null; T.path = null; return { x: T.me.x, y: T.me.y, dry: !T.wallAt(b.x, b.y + 20) }; });
+  assert.ok(s.dry, 'starting on the dike');
+  await settle(page);
+  for (let i = 0; i < 6; i++) await press(h, s.x + 300, s.y + 60, 500);
+  const me = (await T(page)).me;
+  assert.ok(!(await page.evaluate(m => window.__cc.trail.inWater(m.x, m.y), me)), 'he is not in the water');
+  await page.waitForFunction(() => /too deep/.test(document.getElementById('notes').textContent), null, { timeout: 8000 });
+  // the observation tower: stand at its foot and he climbs onto the deck; the plaque says what the refuge is
+  const L = await page.evaluate(() => { const T = window.__cc.trail, L = T.lms.find(l => l.kind === 'tower'); T.target = null; T.path = null; T.me.x = L.sitAt.x + 2; T.me.y = L.sitAt.y + 2; return { say: L.sit.say }; });
+  await page.waitForSelector('.tme.perch', { state: 'attached', timeout: 8000 });
+  await page.waitForSelector('.tplaque');
+  assert.equal((await page.locator('.tplaque span').innerText()).trim(), L.say);
+  await shot(h, 'trail-heinz-tower');
+  // a plane crosses: it is scenery, so a finger on it still walks him
+  await page.waitForSelector('.tplane', { state: 'attached', timeout: 15000 });
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.tplane')).pointerEvents), 'none');
+  const hit = await page.evaluate(() => { const r = document.querySelector('.tplane .tplbody svg').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, f = document.getElementById('field').getBoundingClientRect();
+    const el = document.elementFromPoint(Math.min(Math.max(x, f.left + 10), f.right - 10), Math.min(Math.max(y, f.top + 10), f.bottom - 100)); return !!el && !el.closest('.tplane'); });
+  assert.ok(hit, 'touches go through the plane');
+  assert.deepEqual(h.errors, []);
+  await h.ctx.close();
+});
