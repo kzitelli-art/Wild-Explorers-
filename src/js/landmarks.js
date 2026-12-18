@@ -21,7 +21,7 @@ export const rect = (x0, y0, x1, y1) => ({ t: 'rect', x0, y0, x1, y1 });
 export const ell = (cx, cy, rx, ry) => ({ t: 'ell', cx, cy, rx, ry });
 const bbox = pts => ({ x0: Math.min(...pts.map(p => p[0])), y0: Math.min(...pts.map(p => p[1])), x1: Math.max(...pts.map(p => p[0])), y1: Math.max(...pts.map(p => p[1])) });
 /** a polygon (a lake), and a line with a half-width (a creek, a boardwalk, a highway) */
-export const poly = pts => ({ t: 'poly', pts, ...bbox(pts) });
+export const poly = (pts, inset = 0) => ({ t: 'poly', pts, inset, ...bbox(pts) });   // inset: the outermost px of the outline are not walled (a trail on its edge)
 export const line = (pts, half) => ({ t: 'line', pts, half, ...bbox(pts) });
 const segD = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
 const edgeD = (pts, x, y, closed) => { let m = Infinity; for (let i = 0; i < pts.length - (closed ? 0 : 1); i++) m = Math.min(m, segD(x, y, pts[i], pts[(i + 1) % pts.length])); return m; };
@@ -29,7 +29,8 @@ const pip = (pts, x, y) => { let c = false; for (let i = 0, j = pts.length - 1; 
 export function inside(s, x, y, pad = 0) {
   if (!s) return false;
   if (Array.isArray(s)) return s.some(q => inside(q, x, y, pad));
-  if (s.t === 'poly') { if (x < s.x0 - pad || x > s.x1 + pad || y < s.y0 - pad || y > s.y1 + pad) return false; return pip(s.pts, x, y) || (pad > 0 && edgeD(s.pts, x, y, true) < pad); }
+  if (s.t === 'poly') { const e = pad - (s.inset || 0); if (x < s.x0 - e || x > s.x1 + e || y < s.y0 - e || y > s.y1 + e) return false;
+    return pip(s.pts, x, y) ? (e >= 0 || edgeD(s.pts, x, y, true) > -e) : e > 0 && edgeD(s.pts, x, y, true) < e; }
   if (s.t === 'line') { const h = s.half + pad; if (x < s.x0 - h || x > s.x1 + h || y < s.y0 - h || y > s.y1 + h) return false; return edgeD(s.pts, x, y, false) < h; }
   if (s.t === 'rect') return x > s.x0 - pad && x < s.x1 + pad && y > s.y0 - pad && y < s.y1 + pad;
   return ((x - s.cx) / (s.rx + pad)) ** 2 + ((y - s.cy) / (s.ry + pad)) ** 2 < 1;
@@ -426,7 +427,10 @@ function highwaySvg(L) {
   for (const o of [-.27, .27]) s += `<path d="${d}" fill="none" stroke="#e8e6de" stroke-width="2.2" stroke-dasharray="18 22" transform="translate(0 ${f(o * w)})" opacity=".7"/>`;
   for (const p of along(pts, 140, false)) if (rnd() < .55) { const truck = rnd() < .3, o = (rnd() < .5 ? -1 : 1) * w * (.14 + rnd() * .22), a = Math.atan2(p.ny, p.nx) * 180 / Math.PI + 90;
     s += `<g transform="translate(${f(p.x + p.nx * o)} ${f(p.y + p.ny * o)}) rotate(${f(a)})"><rect x="${truck ? -26 : -14}" y="-8" width="${truck ? 52 : 28}" height="16" rx="4" fill="${pick(rnd, truck ? ['#e8e8e8', '#d8d0c0'] : ['#d8322a', '#2a6ad8', '#e8e8e8', '#3a3a3a', '#f2c230'])}"/>${truck ? '' : '<rect x="0" y="-6" width="8" height="12" rx="2" fill="#2b3440" opacity=".7"/>'}</g>`; }
-  for (const u of L.under || []) s += `<rect x="${f(u.at[0] * L.W - (u.w || 70) / 2)}" y="${f(u.at[1] * L.H - w)}" width="${u.w || 70}" height="${f(w * 2)}" fill="#2a2a2c" opacity=".55"/><rect x="${f(u.at[0] * L.W - (u.w || 70) / 2 + 8)}" y="${f(u.at[1] * L.H - w)}" width="${(u.w || 70) - 16}" height="${f(w * 2)}" fill="#b8aa86" opacity=".7"/>`;
+  for (const u of L.under || []) { const bx = u.at[0] * L.W, by = u.at[1] * L.H, bw = u.w || 70, x0 = bx - bw / 2, y0 = by - w - 10, bh = w * 2 + 20;   // a footbridge over the road: planks, rails, its shadow
+    s += `<rect x="${f(x0 + 8)}" y="${f(y0 + 12)}" width="${bw}" height="${f(bh)}" fill="rgba(0,0,0,.35)"/><rect x="${f(x0)}" y="${f(y0)}" width="${bw}" height="${f(bh)}" fill="#a37a4e" stroke="#4a3220" stroke-width="3"/>
+      ${[...Array(Math.floor(bh / 10))].map((_, i) => `<path d="M${f(x0)} ${f(y0 + 10 * (i + 1))} H${f(x0 + bw)}" stroke="#6a4a2c" stroke-width="2"/>`).join('')}
+      <path d="M${f(x0 + 5)} ${f(y0)} V${f(y0 + bh)} M${f(x0 + bw - 5)} ${f(y0)} V${f(y0 + bh)}" stroke="#3b2814" stroke-width="5"/>`; }
   return s;
 }
 const railSvg = L => { const d = smooth(L.pts); return `<path d="${d}" fill="none" stroke="#7a7266" stroke-width="30" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#5a4a3a" stroke-width="22" stroke-dasharray="4 8"/><path d="${d}" fill="none" stroke="#9a9aa0" stroke-width="16"/><path d="${d}" fill="none" stroke="#7a7266" stroke-width="11"/>`; };
@@ -479,20 +483,20 @@ export const KINDS = {
     trees: L => [[-.15, -.05], [.12, .18]].map(([tx, ty], i) => ({ x: L.x + tx * L.w, y: L.y + ty * L.w, r: 52 + i * 8, tone: 0, look: 'cypress' })) },
   skyline: { layer: 'over', size: [240, 300], draw: skylineSvg, keep: () => null },
   /* still water with ragged reedy edges and islands (pts: the outline). He cannot walk in it; a walkway over it is dry. */
-  lake: { layer: 'under', water: true, over: true, size: [0, 0], draw: lakeSvg, solid: L => poly(L.pts), keep: L => poly(L.pts) },
+  lake: { layer: 'under', water: true, over: true, size: [0, 0], draw: lakeSvg, solid: L => poly(L.pts, L.inset == null ? 26 : L.inset), keep: L => poly(L.pts) },
   /* a creek along a line of points, w wide; tidal: true uncovers a mud band (mud px each side) at low tide */
   creek: { layer: 'under', water: true, over: true, size: [0, 0], draw: creekSvg, solid: L => line(L.pts, (L.w || 70) / 2 + (L.tidal && L.tide ? L.tide.k : 1) * (L.mud || 26)), keep: L => line(L.pts, (L.w || 70) / 2 + (L.mud || 26) + 10) },
   /* a plank boardwalk along a line of points: dry to walk on, over water or marsh */
   walkway: { layer: 'over', size: [0, 0], draw: walkwaySvg, keep: L => line(L.pts, (L.w || 46) / 2 + 20), prep: L => { L.dry = line(L.pts, (L.w || 46) / 2 + 6); } },
-  /* a highway on a bank (and the rail line beside it): fenced off; under: [{at, w}] are underpasses a trail goes through */
+  /* a highway on a bank: fenced off; under: [{at, w}] are footbridges a trail crosses it by */
   highway: { layer: 'over', over: true, size: [0, 0], draw: highwaySvg, solid: L => line(L.pts, (L.w || 110) / 2 + 22), keep: L => line(L.pts, (L.w || 110) / 2 + 50),
     prep: L => { L.dry = (L.under || []).map(u => rect(u.at[0] * L.W - (u.w || 70) / 2 + 6, u.at[1] * L.H - (L.w || 110), u.at[0] * L.W + (u.w || 70) / 2 - 6, u.at[1] * L.H + (L.w || 110))); } },
-  rail: { layer: 'under', over: true, size: [0, 0], draw: railSvg, solid: L => line(L.pts, 18), keep: L => line(L.pts, 40) },
+  rail: { layer: 'under', over: true, size: [0, 0], draw: railSvg, solid: L => line(L.pts, L.half == null ? 8 : L.half), keep: L => line(L.pts, 40) },
   /* the airport beyond the fence (pts: its outline; runway: two points) */
   airport: { layer: 'under', size: [0, 0], draw: airportSvg, solid: L => poly(L.pts), keep: L => poly(L.pts) },
   lot: { layer: 'under', size: [300, 160], draw: lotSvg, keep: L => rect(L.x - L.w / 2, L.y - L.h / 2, L.x + L.w / 2, L.y + L.h / 2) },
   /* an observation tower he climbs: sit: {say, pose: 'up'} puts him on the deck and shows the plaque */
-  tower: { layer: 'stand', size: [150, 240], draw: towerSvg, solid: L => rect(L.x - 62, L.y - 40, L.x + 62, L.y - 4), keep: L => rect(L.x - 90, L.y - 240, L.x + 90, L.y + 70),
+  tower: { layer: 'stand', size: [150, 240], draw: towerSvg, solid: L => L.walkThrough ? null : rect(L.x - 62, L.y - 40, L.x + 62, L.y - 4), keep: L => rect(L.x - 90, L.y - 240, L.x + 90, L.y + 70),
     prep: L => { L.seat = ell(L.x, L.y + 26, 70, 30); L.sitAt = { x: L.x, y: L.y + 16 }; } },
   /* a heron or an egret standing in the shallows (look: heron | egret) */
   wader: { layer: 'stand', size: [70, 96], draw: L => (WADERS[L.look] || WADERS.heron)(L), keep: () => null },

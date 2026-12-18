@@ -43,4 +43,5 @@
 .evening .tlight{fill:#ffd860}
 @media (prefers-reduced-motion:reduce){.tplane{display:none}.tbeacon{animation:none}}
 /* a fishing spot on a bank that faces west: the rod and bobber point the other way */
-.tspot.tfish.tflip svg{transform:scaleX(-1)}
+.tspot.tfish.tface-west svg{transform:scaleX(-1)}
+.tspot.tfish.tface-south svg{transform:rotate(90deg)}

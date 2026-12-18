@@ -82,7 +82,7 @@ const inWater = (x, y) => inRiver(x, y) || LM.some(L => L.K.water && L.solid && 
 const waterSay = () => (RIV && RIV.say) || WD.waterSay || 'The water is too deep to walk in.';
 /** a place nothing random should be put: walls, the river side of the bank, inside a landmark that keeps its ground */
 const keptAt = (x, y, pad = 0) => (!!RIV && x > RIV.bank(y) - pad) || wallAt(x, y, pad) || LM.some(L => L.keep && inside(L.keep, x, y, pad * .3));
-T.wallAt = (x, y) => wallAt(x, y); T.inRiver = (x, y) => inRiver(x, y); T.inWater = (x, y) => inWater(x, y);
+T.findPath = (a, b) => findPath(a, b); T.wallAt = (x, y) => wallAt(x, y); T.wallWho = (x, y) => LM.filter(L => L.solid && inside(L.solid, x, y) && !(L.K.over && onDry(x, y))).map(L => L.kind); T.inRiver = (x, y) => inRiver(x, y); T.inWater = (x, y) => inWater(x, y);
 const nearPath = (p, extra) => PATHS.some(q => q.at.some(s => Math.hypot(s.x - p.x, s.y - p.y) < q.w / 2 + extra));
 function prepWorld() {
   T.tide = WD.river || WD.tidal ? (T.tideFix != null ? { k: T.tideFix, rising: true } : tideAt()) : null;
@@ -93,7 +93,7 @@ function prepWorld() {
   PATHS = (WD.paths || []).map(p => { const pts = p.pts.map(([x, y]) => [x * W, y * H]), style = p.style || 'dirt'; return { style, w: p.w || PATH_W[style] || 30, d: smooth(pts), at: sample(pts) }; });
   const ck = WD.camp && CAMP_KINDS[WD.camp]; campSolid = ck && ck.solid ? ck.solid(CAMP) : null;
   DRY = LM.filter(L => L.dry).flatMap(L => L.dry);                       // a landmark he can stand on over the mud (the cider mill's rock)
-  T.riv = RIV; T.landmarks = LM.map(L => L.look ? `${L.kind}:${L.look}` : L.kind); T.lms = LM;   // for tests
+  T.riv = RIV; T.landmarks = LM.map(L => L.look ? `${L.kind}:${L.look}` : L.kind); T.lms = LM; T.pathPts = PATHS.flatMap(p => p.at);   // for tests
 }
 
 /* ---------- laying out a day ---------- */
@@ -113,7 +113,7 @@ function layout() {
   // fishing spots on a river: a pier out past the mudflat, or rocks at the edge, at the places the data names
   const riverHoles = [], riverSpots = [];
   if (WD.fish && NOCREEK && WD.holes) WD.holes.forEach(h => {
-    if (h.pos) { const p = { x: h.pos[0] * W, y: h.pos[1] * H }; taken.push({ ...p, r: 90 }); riverSpots.push({ ...p, type: h.site, habitat: WD.fish, fishing: true, label: h.label, rock: true, flip: h.face === 'west' }); return; }   // a spot on the bank, where the data puts it
+    if (h.pos) { const p = { x: h.pos[0] * W, y: h.pos[1] * H }; taken.push({ ...p, r: 90 }); riverSpots.push({ ...p, type: h.site, habitat: WD.fish, fishing: true, label: h.label, rock: true, face: h.face }); return; }   // a spot on the bank, where the data puts it
     if (!RIV) return;
     const y = h.at * H, b = RIV.bank(y), m = RIV.mud(y), on = h.on && LM.find(L => L.kind === h.on && L.fishAt);
     if (on) { const p = { ...on.fishAt }; taken.push({ ...p, r: 90 }); riverSpots.push({ ...p, type: h.site, habitat: WD.fish, fishing: true, label: h.label, rock: true }); return; }   // fish from a landmark (the cider mill)
@@ -379,7 +379,7 @@ function build() {
     if (!ck || ck.fire) ent('tcampfire', CAMP.x + 96, CAMP.y + 54, fireSvg, CAMP.y + 60); }
   LM.filter(L => L.K.layer === 'stand').forEach(L => { L.el = ent('tlm', L.x, L.y, L.K.draw(L), L.y); L.el.dataset.kind = L.look || L.kind; });
   T.spots.forEach(s => { const cfg = SITES[s.type], w = cfg.wide ? 150 : 104, h = Math.round(w * (cfg.wide ? .38 : .56));
-    s.el = s.rec.el = s.fishing ? ent('tspot fresh tfish' + (s.flip ? ' tflip' : ''), s.x, s.y, `${s.rock ? rockRodSvg() : holeSvg()}${s.label ? `<span class="tsign">${esc(s.label)}</span>` : ''}<span class="thint"></span>`, s.y - 8)
+    s.el = s.rec.el = s.fishing ? ent('tspot fresh tfish' + (s.face ? ' tface-' + s.face : ''), s.x, s.y, `${s.rock ? rockRodSvg() : holeSvg()}${s.label ? `<span class="tsign">${esc(s.label)}</span>` : ''}<span class="thint"></span>`, s.y - 8)
       : ent('tspot' + (s.rec.done ? ' spent' : ' fresh') + (s.habitat === 'creek' || s.wade ? ' wet' : ''), s.x, s.y, `<span class="tsh"></span>${coverArt(cfg, w, h)}<span class="thint"></span>`, s.y - 8);
     s.el.dataset.type = s.type; });
   const region = REGIONS.find(r => r.id === T.region);
