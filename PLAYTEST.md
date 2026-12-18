@@ -221,3 +221,7 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Down in the south-east by the marsh, the net spots sit right on the river's edge. Before the tide boots, touching one should say what opens it.
 - He walks round the house, the stables, the boathouse, the hives and the pond, not through them. If he ever gets stuck on one, note where.
 - At dusk the house windows and the city across the river light up. Does Zayn notice?
+## The old cider mill (2026-12-18)
+- Sit on the old cider mill: walk Zayn onto the stone ring by the river (south-east of the house). He should settle on the rim facing the water and sit, the view slides a little toward the river, a faint wooden wheel rolls slowly round the trench, and a plaque says what the ring was for, with the speaker button. Does he understand it, and does he want to sit there?
+- Walk off and he stands; walk back and he sits again (the plaque only the first time each visit). Tap the fishing spot while sitting: does fishing start without fuss?
+- Scroll the whole of Bartram's Garden quickly on the iPad. It is now painted as a picture once it opens: is it smooth, and does anything look blurry, cut in strips or missing (the river's moving lines, the city lights at dusk)?

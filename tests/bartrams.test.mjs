@@ -15,7 +15,7 @@ test('Bartram\'s Garden is the fifth world with its three places', () => {
   assert.deepEqual(region.habitats.map(h => HABITATS[h].encounter), ['scatter', 'drift', 'fish']);
   assert.equal(region.unlock.total, 10);
   assert.equal(region.kit.id, 'sketchbook');
-  assert.deepEqual(region.trail.holes.map(h => h.label).sort(), ['56th St pier', 'Cider mill rocks', 'The dock']);
+  assert.deepEqual(region.trail.holes.map(h => h.label).sort(), ['56th St pier', 'Old cider mill', 'The dock']);
   for (const h of region.trail.holes) assert.ok(HABITATS['bartrams-dock'].sites[h.site], 'every fishing hole is a site: ' + h.site);
   for (const id of region.heroes) assert.ok(byId(id), id);
 });

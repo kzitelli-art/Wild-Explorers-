@@ -221,7 +221,7 @@ test("Bartram's Garden: the house, garden, meadow and river are where the park h
   assert.equal(await page.locator('.tcamp').count(), 1); assert.equal(await page.locator('.tcampfire').count(), 0, 'the stone house, not a campfire');
   assert.equal(await page.locator('.tlm[data-kind=stables]').count(), 1);
   for (const s of t.spots.filter(s => !s.fishing && !s.edge)) { assert.ok(!s.wall && !s.wet, `a log at ${Math.round(s.x)},${Math.round(s.y)} is not in a wall or the river`); assert.ok(s.x < s.bank - 40, 'and is on land'); }
-  assert.deepEqual(t.spots.filter(s => s.fishing).map(s => s.label), ['The dock', 'Cider mill rocks', '56th St pier']);
+  assert.deepEqual(t.spots.filter(s => s.fishing).map(s => s.label).sort(), ['56th St pier', 'Old cider mill', 'The dock']);
   for (const s of t.spots.filter(s => s.fishing)) assert.ok(!s.wet && s.x > s.bank, `${s.label} is out over the river and dry to stand on`);
   await shot(h, 'trail-bartrams');
   assert.deepEqual(h.errors, []); assert.deepEqual(h.external, []);
@@ -275,6 +275,42 @@ test("Bartram's Garden: the tidal wetland in the south-east: net spots on the ri
   assert.ok(t.water.length >= 3, `net spots along the edge (${t.water.length})`);
   for (const w of t.water) { assert.ok(w.y > t.H * .7, 'in the south, by the wetland'); assert.ok(w.edge > 0 && w.edge < 60 && !w.wet && !w.wall, 'at the edge, on dry ground'); }
   await shot(h, 'trail-bartrams-wetland');
+  assert.deepEqual(h.errors, []);
+  await h.ctx.close();
+});
+
+test("Bartram's Garden: he sits on the old cider mill's stone ring, reads its plaque once, and stands up when he walks on", { skip: !BARTRAM }, async () => {
+  const h = await openBartram(TABLET, .3); const { page } = h;
+  const L = await page.evaluate(() => { const t = window.__cc.trail, L = t.lms.find(l => l.kind === 'cider-mill'); t.me.x = L.ring.cx - 150; t.me.y = L.ring.cy + 20; t.day.left = false; t.target = null; t.path = null;
+    return { ring: L.ring, sitAt: L.sitAt, say: L.sit.say, dry: t.wallAt(L.sitAt.x, L.sitAt.y) === false && !t.inRiver(L.sitAt.x, L.sitAt.y) }; });
+  assert.ok(L.dry, 'the rim is dry rock to sit on, whatever the tide');
+  assert.equal(await page.locator('.tme.sit').count(), 0, 'standing to begin with');
+  await settle(page);
+  // walk onto the ring (to its middle stone): he settles on the rim and sits
+  let sat = false;
+  for (let i = 0; i < 30 && !sat; i++) { const m = await page.evaluate(() => ({ ...window.__cc.trail.me }));
+    if (Math.hypot(m.x - L.ring.cx, m.y - L.ring.cy) > 70) { await press(h, L.ring.cx, L.ring.cy + 10, 300).catch(() => {}); await page.waitForTimeout(300); }
+    else sat = await page.waitForSelector('.tme.sit', { state: 'attached', timeout: 6000 }).then(() => true, () => false); }
+  assert.ok(sat, 'he sits down');
+  const p = await page.evaluate(() => ({ ...window.__cc.trail.me }));
+  assert.ok(Math.hypot(p.x - L.sitAt.x, p.y - L.sitAt.y) < 16, 'on the rim, by the river');
+  assert.ok(await page.locator('#field.sitting').count(), 'the ghost of the wheel shows');
+  await page.waitForSelector('.tplaque');
+  assert.equal((await page.locator('.tplaque').innerText()).trim(), L.say);
+  assert.equal(await page.locator('.tplaque .spk').count(), 1, 'with a read-aloud button');
+  await shot(h, 'trail-bartrams-cider-mill');
+  // walk away: he stands up; come back: he sits again, but the plaque was for once this visit
+  await press(h, L.ring.cx - 200, L.ring.cy + 40, 500);
+  await page.waitForFunction(() => !document.querySelector('.tme.sit'), null, { timeout: 8000 });
+  assert.equal(await page.locator('.tplaque').count(), 0);
+  await page.waitForTimeout(1500);
+  sat = false;
+  for (let i = 0; i < 30 && !sat; i++) { const m = await page.evaluate(() => ({ ...window.__cc.trail.me }));
+    if (Math.hypot(m.x - L.ring.cx, m.y - L.ring.cy) > 70) { await press(h, L.ring.cx, L.ring.cy + 10, 300).catch(() => {}); await page.waitForTimeout(300); }
+    else sat = await page.waitForSelector('.tme.sit', { state: 'attached', timeout: 6000 }).then(() => true, () => false); }
+  assert.ok(sat, 'sits again');
+  await page.waitForTimeout(600);
+  assert.equal(await page.locator('.tplaque').count(), 0, 'the plaque only once a visit');
   assert.deepEqual(h.errors, []);
   await h.ctx.close();
 });
