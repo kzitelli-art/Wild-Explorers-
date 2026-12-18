@@ -79,6 +79,7 @@ const inRiver = (x, y, pad = 0) => !!RIV && x > RIV.water(y) - pad && !onDry(x, 
 const wallAt = (x, y, pad = 0) => inRiver(x, y, pad) || (!!campSolid && inside(campSolid, x, y, pad)) || LM.some(L => L.solid && inside(L.solid, x, y, pad));
 /** a place nothing random should be put: walls, the river side of the bank, inside a landmark that keeps its ground */
 const keptAt = (x, y, pad = 0) => (!!RIV && x > RIV.bank(y) - pad) || wallAt(x, y, pad) || LM.some(L => L.keep && inside(L.keep, x, y, pad * .3));
+T.wallAt = (x, y) => wallAt(x, y); T.inRiver = (x, y) => inRiver(x, y);
 const nearPath = (p, extra) => PATHS.some(q => q.at.some(s => Math.hypot(s.x - p.x, s.y - p.y) < q.w / 2 + extra));
 function prepWorld() {
   LM = placeLandmarks(WD.landmarks, W, H);
@@ -87,6 +88,7 @@ function prepWorld() {
   RIV = WD.river ? riverOf(WD.river, T.tide) : null;
   const ck = WD.camp && CAMP_KINDS[WD.camp]; campSolid = ck && ck.solid ? ck.solid(CAMP) : null;
   DRY = [];
+  T.riv = RIV; T.landmarks = LM.map(L => L.look ? `${L.kind}:${L.look}` : L.kind);   // for tests
 }
 
 /* ---------- laying out a day ---------- */
