@@ -64,7 +64,7 @@ test('backpack groups gear by world; earned and locked look different; tapping a
   await tap(h, page.locator('.tab[data-v=backpack]'));
   await page.waitForSelector('#backpackview .bgitem');
   const worlds = await page.locator('.bgworld[data-world] .bghead').allInnerTexts();
-  assert.deepEqual(worlds.map(t => t.trim()), ['Chestnut Ridge', 'Amazon Rainforest', 'Sonoran Desert', 'Madagascar', "Bartram's Garden", 'Anywhere']);
+  assert.deepEqual(worlds.map(t => t.trim()), ['Chestnut Ridge', 'Amazon Rainforest', 'Sonoran Desert', 'Madagascar', "Bartram's Garden", 'John Heinz Refuge', 'Anywhere']);
   assert.equal(await page.locator('[data-world=chestnut-ridge] .bgitem').count(), 3, 'cup, waders and rod live in the first world');
   assert.equal(await page.locator('[data-world=amazon] .bgitem').count(), 3);
   assert.ok(await page.locator('.bgitem.got').count() >= 1 && await page.locator('.bgitem.locked').count() >= 1, 'both earned and locked are on show');
