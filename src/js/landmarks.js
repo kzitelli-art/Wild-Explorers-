@@ -384,6 +384,11 @@ export function riverSvg(R, W, H) {
   s += fl(0, 3, 0) + fl(-50, 2, -.9) + fl(46, 2, -1.7);
   // the far bank: trees and low buildings along the water
   s += `<path d="${line(R.far)} L${W + 10} ${H + step} L${W + 10} ${-step}Z" fill="#6f7f58"/><path d="${line(R.far)}" fill="none" stroke="#5e5444" stroke-width="10"/>`;
+  // beyond the shore: a road, then the roofs of the neighbourhood across the river
+  s += `<path d="${line(y => R.far(y) + 96)}" fill="none" stroke="#8f8a80" stroke-width="18"/><path d="${line(y => R.far(y) + 96)}" fill="none" stroke="#d8d2c0" stroke-width="1.6" stroke-dasharray="12 14"/>`;
+  for (let y = -10; y < H + 30; y += 46) for (let x0 = 0; ; x0 += 66) { const x = R.far(y) + 126 + x0 + (rnd() - .5) * 10; if (x > W + 20) break; if (rnd() < .18) continue;
+    const w = 44 + rnd() * 16, h = 30 + rnd() * 8, c = pick(rnd, ['#8a6a5a', '#7a7470', '#9a7a62', '#6f6a64', '#8a8070']);
+    s += `<rect x="${f(x + 3)}" y="${f(y + 4)}" width="${f(w)}" height="${f(h)}" fill="rgba(0,0,0,.2)"/><rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${c}" opacity=".85"/><rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h / 2)}" fill="#fff" opacity=".12"/><path d="M${f(x)} ${f(y + h / 2)} H${f(x + w)}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>`; }
   for (let y = -20; y < H + 20; y += 34 + rnd() * 26) { const x = R.far(y) + 26 + rnd() * 50, r = 22 + rnd() * 16, c = pick(rnd, [['#4f6f46', '#668a58'], ['#5a7a4c', '#74965e'], ['#46663f', '#5f8452']]);   // trees along the far shore
     s += `<circle cx="${f(x + 4)}" cy="${f(y + 6)}" r="${f(r)}" fill="rgba(0,0,0,.18)"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c[0]}"/><circle cx="${f(x - r * .25)}" cy="${f(y - r * .25)}" r="${f(r * .55)}" fill="${c[1]}"/>`; }
   return s;
