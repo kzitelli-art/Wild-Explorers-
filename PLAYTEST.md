@@ -207,3 +207,9 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Open the Backpack on the iPad: without reading, can Zayn tell which gear is his (cream card, gold edge) and which is still to earn (dark outline with a bar)? Does he understand the bar and "5 / 8" as "nearly there"?
 - Field gloves and Pro gloves should look like gloves (Pro has a gold cuff), Waders like wading boots. Do the gloves card and the cup he sees in the field feel like the same thing to him?
 - Supplies: five round slots fill as he carries more. Does he get what the little stone-with-sparkle, star and ribbon pictures under them mean? Tap a card: does the speaker button read the line aloud clearly?
+## Bartram's Garden, the fifth world (2026-12-18)
+- Map: a fifth card, "Bartram's Garden", locked until he has found 10 animals. When it opens, does the celebration make sense next to the Sonoran one (both open at 10)?
+- Meadow & Garden: the hive-stand board has honey bees and bumble bees, the milkweed patch has milkweed bugs and monarchs. Does he understand the stinging bees are photo only?
+- Tidal Wetland needs the Tide boots (8 meadow animals), the River Dock needs the Dock rod (5 wetland animals). Do the two new pieces of kit read clearly in the Backpack?
+- River Dock: the three holes are labelled The dock, 56th St pier and Cider mill rocks. Does he catch an eel or a shad (rare) and read the "born in the Sargasso Sea" and "swims up from the ocean" lines?
+- All drawings are placeholder silhouettes until the art lands. The trail map and world card are placeholders too.

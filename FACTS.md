@@ -1006,3 +1006,18 @@ The "about the size of" comparisons on cards use everyday objects: sesame seed (
 grain of rice (about 7 mm), pea (about 8 to 10 mm), US penny (19.05 mm, US Mint), paper clip
 (about 33 mm for a standard No. 1), AA battery (50.5 mm, IEC LR6), crayon (about 92 mm),
 unsharpened pencil (about 190 mm). These are general values, not checked against a source page.
+
+---
+
+# Bartram's Garden, Philadelphia (38 species, 2026-12-18)
+
+Files: `data/species/bartrams.json` (meadow and garden, 17), `bartrams-wetland.json` (12), `bartrams-dock.json` (fish, 9).
+
+**How this was checked:** unlike the older sections, every record here was checked against a **full page read**, but only of Wikipedia (the network allowed `en.wikipedia.org`, `bartramsgarden.org`, `inaturalist.org` and `fishandboat.com`, which redirects to a blocked host; PSU Extension, PA Game Commission, NPS, BugGuide and animaldiversity.org were refused). Each record's `checked` is `"page-read"` and its `notes` say which sentence came from where, and which lines are **UNCONFIRMED**. No claim was checked against a state agency or extension page: that pass is still to do.
+
+- **Park claims** (10 meadow hives and honey for sale, milkweed in the Meadow, pickerel frogs, red-bellied turtles, white perch, common carp, bluegill, channel catfish and American eel in the river, 5 to 7 feet of tide, the oldest surviving botanic garden, William Bartram as naturalist and artist) come from pages read on bartramsgarden.org (`/river/`, `/visit/`, `/botanic-garden/` and the map pins on `/explore/`).
+- **Occurrence:** each record links the iNaturalist place (Bartram's Garden, place 122846) or, for fish and a few others with no record inside the park, the wider Philadelphia box. The box is evidence the animal lives in the tidal rivers nearby, not at the dock.
+- **Sizes marked unconfirmed** (the page read gave none, so `mm` is a scale guess): honey bee, carpenter bee, harlequin bug, orchard orbweaver, swamp cicada, pickerel frog, pond slider. Others used a page range or its midpoint (named in `notes`). `lengthIn` for every fish except striped bass (the page's average) is a typical angler catch, **not source-confirmed**.
+- **Unconfirmed lines** (in `notes`): swamp cicada diet and nymphs, grove snail and pond slider and red-bellied cooter and map turtle and mosquitofish diet, snakehead parenting, blue crab pinch, carpenter bee and orchard orbweaver stinging/harmlessness (no safety claim is made beyond "look, do not grab"), day or night activity where the page is silent (set to "both").
+- **Not claimed:** a fish ladder (the Philadelphia Water Department page was not read), John Bartram planting the ginkgo (the park says it came from London in 1785), pipevine in the park's collection, eastern oyster and goldfish (left out on purpose).
+- **Safety and release lines** follow the older records: stinging bees and the cicada-killer are photo only, the red-bellied cooter is a protected animal (Pennsylvania threatened per Wikipedia, PA Fish and Boat plan not read), invaders get a calm line, every fish goes back (the park page says PA DEP limits eating Tidal Schuylkill fish).
