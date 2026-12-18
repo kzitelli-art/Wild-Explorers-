@@ -74,7 +74,7 @@ test('museum: one case per region, and positions he chose are kept', async () =>
   const { page } = h;
   await tap(h, page.locator('.tab[data-v=museum]'));
   await page.waitForSelector('.ctab');
-  assert.equal(await page.locator('.ctab').count(), 5, 'four regions and the fish wall');
+  assert.equal(await page.locator('.ctab').count(), 6, 'five regions and the fish wall');
   await tap(h, page.locator('.ctab[data-c=chestnut-ridge]'));
   assert.deepEqual(await page.locator('#foam .spec').evaluateAll(n => n.map(x => x.dataset.id)), ['redback-salamander']);
   const pos = await page.locator('#foam .spec').first().evaluate(n => [n.style.left, n.style.top]);

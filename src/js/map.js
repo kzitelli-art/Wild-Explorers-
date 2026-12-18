@@ -1,5 +1,5 @@
 /* ============ THE MAP ============
-   The first screen. Four regions, each with its places. A place opens when
+   The first screen. Each world and its places. A place opens when
    he has earned the piece of kit for it, by finding animals. Never by paying. */
 import { REGIONS, HABITATS, byId, artFit } from './data.js';
 import { S } from './state.js';
@@ -72,6 +72,7 @@ const SKY = {
   'chestnut-ridge': cloud(70, -38, 1.1) + cloud(250, -52, .9) + cloud(340, -20, .7) + bird(170, -30) + bird(186, -38, .8),
   amazon: cloud(90, -44, 1.2, '#eaf6ee', .7) + cloud(300, -30, 1, '#eaf6ee', .6) + `<g transform="translate(205 -40)"><path d="M0 0 Q10 -8 22 -2 L34 4 Q22 4 12 6 Z" fill="#d8322a"/><path d="M6 0 Q12 -16 24 -14 Q16 -6 14 2Z" fill="#2a6ad8"/><path d="M8 2 Q16 -2 22 6" stroke="#f2c230" stroke-width="3" fill="none"/><path d="M34 4 L52 14 L36 8Z" fill="#d8322a"/></g>`,
   sonoran: [[40, -50], [90, -30], [140, -60], [200, -40], [250, -58], [330, -46], [370, -24], [20, -18], [300, -12]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.3 : 2}" fill="#fff7e0"/>`).join('') + `<circle cx="110" cy="-44" r="12" fill="#fff3c8"/><circle cx="116" cy="-48" r="11" fill="#5a3a6a"/>`,
+  bartrams: cloud(80, -40, 1, '#fff', .85) + cloud(290, -52, .8, '#fff', .8) + bird(190, -26) + bird(206, -34, .8),
   madagascar: cloud(300, -40, 1, '#fff6e6', .8) + cloud(180, -56, .7, '#fff6e6', .7) + bird(230, -20, 1.1) + bird(250, -28, .9) + bird(268, -18, .8),
 };
 const withSky = (svg, id) => svg.replace(/(fill="url\(#[a-z]+\)"\/>)/, `$1${SKY[id] || ''}`);
@@ -93,7 +94,7 @@ const globe = ([lon, lat]) => `<svg class="wglobe" viewBox="0 0 120 60" aria-hid
 
 const lastRegion = () => { try { const h = localStorage.getItem('cc-last.' + currentId()); return h && HABITATS[h] ? HABITATS[h].region : null; } catch (e) { return null; } };
 
-/* The world picker: four places to walk, each a painted scene with its animals.
+/* The world picker: the places to walk, each a painted scene with its animals.
    Tapping anywhere on a world walks straight onto its trail. */
 function renderWorlds() {
   const rk = rank(), hint = document.getElementById('hshint'), last = lastRegion(), tk = todaysTasks(), start = !last && rk.badges === 0 ? REGIONS[0].id : null;   // a new explorer: start at home

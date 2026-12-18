@@ -27,4 +27,8 @@ export const BANNERS = {
   madagascar: () => wrap(sky('bma', '#f6d9a0', '#f0b070') + round(84, 46, 20, '#fff0c0') +
     `<path d="M0 96 Q110 84 220 98 T400 92 L400 130 L0 130Z" fill="#b8542e"/>` + baobab(150, 112, 70, '#4a3426') + baobab(250, 108, 54, '#5a4030') + baobab(340, 116, 80, '#3d2a1e') + baobab(40, 112, 44, '#5a4030') +
     `<path d="M0 114 Q120 104 240 116 T400 110 L400 130 L0 130Z" fill="#8a3a22"/>`),
+  bartrams: () => wrap(sky('bba', '#cfe6ee', '#f1efd8') +
+    `<path d="M0 84 Q90 66 190 82 T400 76 L400 130 L0 130Z" fill="#9cc27a"/><path d="M250 96 Q320 84 400 92 L400 130 L240 130Z" fill="#6aa8b8"/>` +
+    [[60, 70, 16], [120, 66, 20], [170, 72, 14]].map(([x, y, r]) => round(x, y, r, '#4f8a46') + `<rect x="${x - 2}" y="${y + r - 4}" width="4" height="14" fill="#4a3a26"/>`).join('') +
+    `<path d="M0 110 Q100 98 220 112 T400 106 L400 130 L0 130Z" fill="#5f8a48"/><path d="M216 130 Q250 112 300 114 Q350 116 400 120 L400 130Z" fill="#7fb4c4"/>`),
 };

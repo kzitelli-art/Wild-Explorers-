@@ -42,20 +42,21 @@ test('the rule: totals, found-there and openAll (pure)', () => {
   assert.equal(kit(rawWith(10)).find(k => k.opens === 'Sonoran Desert').have, true);
 });
 
-test('the v3 fixture is a save from before worlds had to be opened: it keeps all four', async () => {
+test('the v3 fixture is a save from before worlds had to be opened: it keeps every world', async () => {
   const { migrate } = await import('../src/js/save.js');
   const s = migrate(JSON.parse(JSON.stringify(V3.data)));
   const open = REGIONS.filter(r => !regionNeed(r, s)).map(r => r.id);
   assert.deepEqual(open, REGIONS.map(r => r.id), 'nobody loses a world they could already walk into');
 });
 
-for (const vp of [PHONE, TABLET]) test(`a new explorer at ${vp.name}: three locked worlds that cannot be entered`, async () => {
+for (const vp of [PHONE, TABLET]) test(`a new explorer at ${vp.name}: four locked worlds that cannot be entered`, async () => {
   const h = await open(browser, vp, { place: null, trail: true });
   const { page } = h;
-  assert.equal(await page.locator('#map .region.world.locked').count(), 3);
+  assert.equal(await page.locator('#map .region.world.locked').count(), 4);
   assert.equal(await page.locator('#map .region.world:not(.locked)').count(), 1);
   assert.match(await page.locator('#map .region.world[data-r=sonoran]').innerText(), /Find 10 more animals to open/);
   assert.match(await page.locator('#map .region.world[data-r=amazon]').innerText(), /Find 40 more animals to open/);
+  assert.match(await page.locator('#map .region.world[data-r=bartrams]').innerText(), /Find 10 more animals to open/);
   await tap(h, page.locator('#map .region.world[data-r=madagascar]'));
   await page.waitForSelector('#sheet.on');
   const t = await page.locator('#card').innerText();
@@ -68,7 +69,7 @@ for (const vp of [PHONE, TABLET]) test(`a new explorer at ${vp.name}: three lock
   await h.ctx.close();
 });
 
-test('ten badges open the desert, with one celebration', async () => {
+test('ten badges open the desert and Bartram\'s Garden, each celebrated once', async () => {
   const h = await open(browser, TABLET, { place: null, trail: true, init: withSave(rawWith(10), `localStorage.setItem('cc-world-seen.p1','["chestnut-ridge"]')`) });
   const { page } = h;
   await page.waitForSelector('#sheet.on #wo-go');
@@ -79,8 +80,14 @@ test('ten badges open the desert, with one celebration', async () => {
   await toMe(h);
   await tap(h, page.locator('.tab[data-v=field]'));
   await page.waitForSelector('#map .region.world');
+  await page.waitForSelector('#sheet.on #wo-later');
+  assert.match(await page.locator('#card').innerText(), /Bartram's Garden is open!/, 'the second world that opened at ten gets its own turn');
+  await tap(h, page.locator('#wo-later'));
+  await toMe(h);
+  await tap(h, page.locator('.tab[data-v=field]'));
+  await page.waitForSelector('#map .region.world');
   await page.waitForTimeout(500);
-  assert.equal(await page.locator('#sheet.on').count(), 0, 'told once only');
+  assert.equal(await page.locator('#sheet.on').count(), 0, 'each told once only');
   await h.ctx.close();
 });
 

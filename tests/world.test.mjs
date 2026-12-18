@@ -1,4 +1,4 @@
-// Phase 1: the map, four regions, the creek's net-in-the-current, the stream
+// Phase 1: the map, five regions, the creek's net-in-the-current, the stream
 // reading, and the character with his kit, skills and badge books.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,10 +15,10 @@ let browser;
 test.before(async () => { browser = await chromium.launch(); });
 test.after(async () => { await browser.close(); });
 
-for (const vp of VIEWPORTS) test(`map at ${vp.name}: four regions, places earned by finding animals`, async () => {
+for (const vp of VIEWPORTS) test(`map at ${vp.name}: five regions, places earned by finding animals`, async () => {
   const h = await open(browser, vp, { place: null });
   const { page } = h;
-  assert.deepEqual(await page.locator('#map .rhead b').allInnerTexts(), ['Chestnut Ridge', 'Amazon Rainforest', 'Sonoran Desert', 'Madagascar']);
+  assert.deepEqual(await page.locator('#map .rhead b').allInnerTexts(), ['Chestnut Ridge', 'Amazon Rainforest', 'Sonoran Desert', 'Madagascar', "Bartram's Garden"]);
   assert.deepEqual(await page.locator('#map [data-go]').evaluateAll(els => els.map(e => e.dataset.go)), ['forest'], 'only home is open at the start; the other worlds open by finding animals');
   assert.match(await page.locator('#map .place.locked').first().innerText(), /Find 8 more forest floor animals to earn your waders/);
   assert.match(await page.locator('#map .region').nth(1).innerText(), /Find 40 more animals anywhere to earn your jungle boots/);
@@ -37,13 +37,13 @@ test('his existing collection has already earned the creek', async () => {
   const h = await open(browser, TABLET, { place: null, init: withSave(V3.data) });
   const { page } = h;
   const places = await page.locator('#map [data-go]').evaluateAll(els => els.map(e => e.dataset.go));
-  assert.ok(['forest', 'creek', 'sonoran', 'amazon', 'madagascar'].every(p => places.includes(p)), 'an explorer from before keeps every world, and the creek is earned: ' + places);
+  assert.ok(['forest', 'creek', 'sonoran', 'amazon', 'madagascar', 'bartrams'].every(p => places.includes(p)), 'an explorer from before keeps every world, and the creek is earned: ' + places);
   assert.match(await page.locator('#map .region').first().innerText(), /22 of 150 badges/);
   await shot(h, 'map-zayn');
   await h.ctx.close();
 });
 
-for (const [place, where] of [['amazon', 'Amazon rainforest, Brazil'], ['sonoran', 'Sonoran Desert, Arizona'], ['madagascar', 'Madagascar']])
+for (const [place, where] of [['amazon', 'Amazon rainforest, Brazil'], ['sonoran', 'Sonoran Desert, Arizona'], ['madagascar', 'Madagascar'], ['bartrams', "Bartram's Garden, Philadelphia, Pennsylvania"]])
   test(`${place}: flip, catch, name, and the find is stamped with the region`, async () => {
     const h = await open(browser, place === 'sonoran' ? PHONE : DESKTOP, { place, init: withSave(openAll) });
     const { page } = h;

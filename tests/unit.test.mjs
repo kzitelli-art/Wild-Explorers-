@@ -296,7 +296,7 @@ test('worlds to open: a save from before keeps every world; a new explorer start
   const { REGIONS } = await import('../src/js/data.js');
   const old = migrate(JSON.parse(JSON.stringify(V3.data)));
   assert.equal(old.profile.allWorlds, true, 'an existing explorer is marked');
-  assert.ok(REGIONS.every(r => worldOpen(r, old)), 'and keeps all four worlds');
+  assert.ok(REGIONS.every(r => worldOpen(r, old)), 'and keeps every world, the newest too (nobody loses a world, and a pre-worlds save has never had to earn one)');
   assert.equal(migrate(JSON.parse(JSON.stringify(old))).profile.allWorlds, true, 'it survives a save and reload');
   const fresh = migrate(blank());
   assert.ok(!fresh.profile.allWorlds, 'a new explorer is not');
