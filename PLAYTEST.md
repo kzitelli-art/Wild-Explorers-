@@ -231,3 +231,9 @@ Watch him the first time without helping. What he does unprompted is the whole p
 - Do the marsh boots and creek rod show in the backpack with a picture (the boots and rod reuse the older pictures, the binoculars have their own)?
 - The three fishing spots (Fishing Point, Creek bank, Route 420 lagoon): is each reachable, and do catfish and sunfish turn up at the creek spots and carp and snakehead at the lagoon?
 - Is there any card where a fact reads wrong or too grown-up (the dragonfly cards and the spider cards are the most likely)?
+## John Heinz refuge (2026-12-18)
+- Open the John Heinz refuge on the iPad. Walk from the visitor center across the Big Boardwalk, round the dike to the tower and down to Beaver Pond. Does it feel like the real refuge? Anything in the wrong place?
+- Stand at the foot of the observation tower: he climbs up onto the deck and a plaque says what the refuge is. Does Zayn like being up there? Walk away and he comes down.
+- Wait a little: a plane comes in low over the refuge every half minute or so, with its shadow on the ground. Is it calm and nice, or distracting? Does a finger on the plane still walk him (it should)?
+- Try walking into the impoundment from the dike: he stops at the edge with "The water is too deep". Fish at Creek bank (by the tower), Fishing Point and, over the footbridge across I-95, the Route 420 lagoon.
+- At dusk the runway lights glow beyond the fence. Scroll the whole refuge quickly: smooth?
